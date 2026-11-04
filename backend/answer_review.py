@@ -20,6 +20,25 @@ GRADES = {"correct": 1.0, "partial": 0.5, "incorrect": 0.0}
 SUPPORT = {"supported": 1.0, "partial": 0.5, "unsupported": 0.0, "uncertain": None}
 CITATION = {"correct": 1.0, "partial": 0.5, "incorrect": 0.0, "not_applicable": None}
 ERRORS = {"retrieval_missing", "alias", "relation", "ocr", "generation", "other"}
+ERRORS.update(
+    {
+        "diagram_missing",
+        "chunk_break",
+        "entity_missing",
+        "relation_direction",
+        "retrieval_noise",
+        "context_truncation",
+        "citation_error",
+        "api_failure",
+    }
+)
+
+
+class Claim(BaseModel):
+    text: str = Field(default="", max_length=4000)
+    support: Literal["supported", "partial", "unsupported", "uncertain"]
+    source_indices: list[int] = Field(default_factory=list)
+    citation_supported: bool | None = None
 
 
 class Start(BaseModel):
@@ -29,6 +48,9 @@ class Start(BaseModel):
 
 
 class Scores(BaseModel):
+    claims: list[Claim] = Field(default_factory=list, max_length=50)
+    retrieval_sufficiency: Literal["sufficient", "partial", "insufficient", "uncertain"] | None = None
+    refusal_correct: bool | None = None
     points: dict[str, Literal["correct", "partial", "incorrect"] | None] = Field(default_factory=dict)
     evidence_support: Literal["supported", "partial", "unsupported", "uncertain"] | None = None
     citation_grade: Literal["correct", "partial", "incorrect", "not_applicable"] | None = None
@@ -48,6 +70,17 @@ class Owner(BaseModel):
     reviewer: str = Field(min_length=1, max_length=100)
 
 
+class Adjudication(Owner):
+    other_session_id: str
+    question_id: str
+    mode: str
+    repeat: int = Field(ge=0)
+    point_id: str
+    labels_sha256: str
+    final_grade: Literal["correct", "partial", "incorrect"]
+    reason: str = Field(min_length=1, max_length=8000)
+
+
 class Cursor(Owner):
     question_id: str
     answer_id: str
@@ -55,6 +88,14 @@ class Cursor(Owner):
 
 def answer_hash(answer):
     return hashlib.sha256(answer.encode("utf-8")).hexdigest()
+
+
+def scorable(row):
+    return (
+        row.get("status", "success") == "success"
+        and isinstance(row.get("answer"), str)
+        and bool(row["answer"].strip())
+    )
 
 
 def source_view(e):
@@ -85,7 +126,7 @@ def rubric_score(question, scores):
 def resource_summary(rows):
     """Read measured usage only; unknown measurements stay null rather than zero."""
     result = {}
-    for mode in MODES:
+    for mode in sorted({r["mode"] for r in rows}):
         values = [r for r in rows if r["mode"] == mode]
         delays = [r["elapsed_s"] for r in values if isinstance(r.get("elapsed_s"), (int, float))]
         currencies = {c for r in values for c in r.get("estimated_cost_by_currency", {})}
@@ -121,6 +162,8 @@ class AnswerReview:
             CREATE TABLE IF NOT EXISTS grades(
                 seq INTEGER PRIMARY KEY AUTOINCREMENT,session_id TEXT,answer_id TEXT,revision INTEGER,
                 payload TEXT,UNIQUE(session_id,answer_id,revision));
+            CREATE TABLE IF NOT EXISTS adjudications(seq INTEGER PRIMARY KEY AUTOINCREMENT,
+                first_session TEXT,second_session TEXT,payload TEXT);
             """)
 
     def connect(self):
@@ -132,13 +175,15 @@ class AnswerReview:
         from research.stage6_experiments import load_frozen
 
         campaign = json.loads((path / "manifest.json").read_text("utf-8"))
+        methods = campaign.get("methods", campaign.get("modes", []))
         if (
-            campaign.get("phase") != 6
+            campaign.get("phase") not in (6, "rectification")
             or campaign.get("run_type") != "formal"
-            or set(campaign.get("modes", [])) != set(MODES)
-            or len(campaign["modes"]) != 5
+            or not methods
+            or len(set(methods)) != len(methods)
+            or any(m not in (*MODES, "bm25", "bge", "hybrid_text") for m in methods)
         ):
-            raise ValueError("只接入第六阶段冻结题集的完整五模式正式运行")
+            raise ValueError("只接入冻结题集的五模式或整改强基线正式运行")
         payload = {
             k: v
             for k, v in campaign.items()
@@ -175,24 +220,41 @@ class AnswerReview:
             seen.add(key)
             rows.append(row)
             checks[str(file.relative_to(self.s.root))] = digest(file)
-        expected = {(q["id"], m, r) for q in questions for m in MODES for r in range(repeats)}
+        expected = {(q["id"], m, r) for q in questions for m in methods for r in range(repeats)}
         if seen - expected:
             raise ValueError("运行包含冻结题集之外的任务")
-        complete = len(seen) == len(expected) and all(
-            r.get("status") == "success"
-            and isinstance(r.get("answer"), str)
-            and r["answer"].strip()
-            and r.get("index_id") == campaign["index_id"]
-            and r.get("question_type")
-            == next(q["question_type"] for q in questions if q["id"] == r["question_id"])
-            and r.get("question") == next(q["question"] for q in questions if q["id"] == r["question_id"])
-            for r in rows
-        )
-        return campaign, questions, rows, checks, complete, len(expected)
+        for r in rows:
+            if r.get("status") == "success" and (
+                r.get("index_id") != campaign["index_id"]
+                or r.get("question") != next(q["question"] for q in questions if q["id"] == r["question_id"])
+            ):
+                raise ValueError("成功答案与冻结题目或索引不匹配")
+        for qid, method, repeat in sorted(expected - seen):
+            q = next(q for q in questions if q["id"] == qid)
+            rows.append(
+                {
+                    "question_id": qid,
+                    "question": q["question"],
+                    "question_type": q["question_type"],
+                    "mode": method,
+                    "repeat": repeat,
+                    "status": "not_run",
+                    "answer": "",
+                    "citations": [],
+                }
+            )
+        return campaign, questions, rows, checks, any(scorable(r) for r in rows), len(expected)
+
+    def run_paths(self):
+        return [
+            p
+            for folder in ["research/stage6/runs", "research/rectification/runs"]
+            for p in (self.s.root / folder).glob("*/manifest.json")
+        ]
 
     def runs(self):
         result = []
-        for file in sorted((self.s.root / "research/stage6/runs").glob("*/manifest.json")):
+        for file in sorted(self.run_paths()):
             row = {"id": file.parent.name, "ready": False}
             try:
                 campaign, questions, rows, _, ready, total = self.run_data(file.parent)
@@ -202,9 +264,9 @@ class AnswerReview:
                     questions=len(questions),
                     total_answers=total,
                     successful=sum(r.get("status") == "success" for r in rows),
-                    message="完整五模式结果可开始盲审"
+                    message="可评分成功答案；全部失败/未完成任务保留在可靠性分母"
                     if ready
-                    else "等待全部五模式答案；失败/缺失任务不视为零分",
+                    else "尚无可评分回答；计划任务与失败仍可核查",
                 )
             except (ValueError, KeyError, OSError, TypeError) as exc:
                 row["message"] = str(exc)
@@ -257,18 +319,14 @@ class AnswerReview:
             }
         else:
             path = next(
-                (
-                    p.parent
-                    for p in (self.s.root / "research/stage6/runs").glob("*/manifest.json")
-                    if p.parent.name == body.run_id
-                ),
+                (p.parent for p in self.run_paths() if p.parent.name == body.run_id),
                 None,
             )
             if path is None:
                 raise ValueError("正式运行不存在；先人工审核金标准并完成获批实验")
             campaign, questions, rows, checks, ready, _ = self.run_data(path)
             if not ready:
-                raise ValueError("五模式结果尚未全部成功，暂不能开始完整对比评分")
+                raise ValueError("尚无成功回答可供评分；失败任务仍保留")
             with self.connect() as db:
                 existing = db.execute(
                     "SELECT id FROM sessions WHERE kind='formal' AND source_run=? AND reviewer=? ORDER BY created_at LIMIT 1",
@@ -289,6 +347,7 @@ class AnswerReview:
                 answers = [dict(r) for r in rows if r["question_id"] == q["id"] and r["repeat"] == repeat]
                 secrets.SystemRandom().shuffle(answers)
                 for i, answer in enumerate(answers):
+                    answer.setdefault("answer", "")
                     answer.update(
                         blind_id=uuid.uuid4().hex,
                         label=chr(65 + i),
@@ -359,6 +418,13 @@ class AnswerReview:
                         "citations": [source_view(s) for s in answer.get("citations", [])],
                         "revision": state.get("revision", 0),
                         "status": state.get("status", "pending"),
+                        "scorable": bool(scorable(answer)),
+                        "execution_status": answer.get("status", "success"),
+                        "failure_reason": answer.get("message", "")
+                        if session["revealed_at"]
+                        else "任务未得到可评分回答"
+                        if not scorable(answer)
+                        else "",
                         "scores": state.get("scores", Scores().model_dump()),
                         "rubric_score": rubric_score(q, state.get("scores", Scores().model_dump())),
                         "reviewed_at": state.get("reviewed_at"),
@@ -378,7 +444,8 @@ class AnswerReview:
                     "answers": answers,
                 }
             )
-        total = sum(len(g["answers"]) for g in groups)
+        planned_total = sum(len(g["answers"]) for g in groups)
+        total = sum(a["scorable"] for g in groups for a in g["answers"])
         done = sum(a["status"] == "submitted" for g in groups for a in g["answers"])
         return {
             "id": ident,
@@ -389,7 +456,12 @@ class AnswerReview:
             "dataset_version": snapshot["dataset_version"],
             "groups": groups,
             "cursor": json.loads(session["cursor"]),
-            "progress": {"submitted": done, "total": total},
+            "progress": {
+                "submitted": done,
+                "total": total,
+                "planned": planned_total,
+                "not_scorable": planned_total - total,
+            },
             "summary": self.summary(session, snapshot, states) if session["revealed_at"] else None,
         }
 
@@ -412,6 +484,8 @@ class AnswerReview:
             )
             if answer is None:
                 raise HTTPException(404, "匿名答案不存在")
+            if not scorable(answer):
+                raise ValueError("失败或未完成任务不能伪装为可评分回答")
             q = next(q for q in snapshot["questions"] if q["id"] == answer["question_id"])
             state = self.states(db, ident).get(answer_id, {})
             if state.get("revision", 0) != body.revision or body.answer_sha256 != answer["answer_sha256"]:
@@ -421,6 +495,8 @@ class AnswerReview:
             if set(scores["points"]) - ids or set(scores["error_tags"]) - ERRORS:
                 raise ValueError("得分点或错误类型不在当前评分表中")
             if body.action == "submit":
+                if any(not c["text"].strip() for c in scores["claims"]):
+                    raise ValueError("请填写或移除空的主张标注")
                 if (
                     rubric_score(q, scores) is None
                     or scores["evidence_support"] is None
@@ -435,6 +511,17 @@ class AnswerReview:
                     raise ValueError("可答题缺少来源应评引用错误；不适用仅用于无引用的拒答题")
                 if not answer.get("citations") and scores["citation_grade"] in {"correct", "partial"}:
                     raise ValueError("答案没有可核验引用，不能标为引用正确")
+                if snapshot["source_manifest"].get("protocol") == "course-evaluation-v2":
+                    if scores["retrieval_sufficiency"] is None:
+                        raise ValueError("请单独判断检索证据是否足以回答")
+                    if q["question_type"] == "unanswerable" and scores["refusal_correct"] is None:
+                        raise ValueError("拒答题需单独判断拒答是否正确")
+                if any(
+                    i < 0 or i >= len(answer.get("citations", []))
+                    for c in scores["claims"]
+                    for i in c["source_indices"]
+                ):
+                    raise ValueError("主张对应证据编号无效")
             if body.action == "draft" and scores == state.get("scores"):
                 return {"saved": True, "revision": state["revision"], "status": state["status"]}
             record = {
@@ -468,6 +555,7 @@ class AnswerReview:
                 states.get(a["blind_id"], {}).get("status") != "submitted"
                 for g in snapshot["groups"]
                 for a in g["answers"]
+                if scorable(a)
             ):
                 raise ValueError("所有匿名答案提交评分后才能揭示模式")
             if not session["revealed_at"]:
@@ -484,6 +572,7 @@ class AnswerReview:
                     continue
                 scores = state["scores"]
                 support = scores["evidence_support"]
+                claims = [c for c in scores.get("claims", []) if c["support"] != "uncertain"]
                 rows.append(
                     {
                         "question_id": q["id"],
@@ -502,6 +591,16 @@ class AnswerReview:
                         "citation_accuracy": CITATION[scores["citation_grade"]],
                         "unsupported_answer": None if support == "uncertain" else int(support != "supported"),
                         "answer_relevance": None,
+                        "unsupported_claim_rate": sum(c["support"] != "supported" for c in claims)
+                        / len(claims)
+                        if claims
+                        else None,
+                        "claims_judged": len(claims),
+                        "claim_judgments": scores.get("claims", []),
+                        "evidence_sufficiency": {"sufficient": 1.0, "partial": 0.5, "insufficient": 0.0}.get(
+                            scores.get("retrieval_sufficiency")
+                        ),
+                        "refusal_correct": scores.get("refusal_correct"),
                         "point_scores": scores["points"],
                         "evidence_support": scores["evidence_support"],
                         "citation_grade": scores["citation_grade"],
@@ -511,14 +610,19 @@ class AnswerReview:
                         "dataset_version": snapshot["dataset_version"],
                         "session_id": session["id"],
                         "evaluation_kind": session["kind"],
+                        "content_type": (q.get("research") or {}).get("content_type"),
+                        "evidence_types": (q.get("research") or {}).get("evidence_types", []),
+                        "split": (q.get("research") or {}).get("split", "unassigned"),
                     }
                 )
         return rows
 
     def summary(self, session, snapshot, states):
         labels = self.labels(session, snapshot, states)
+        from research.paired_analysis import paired_analysis
+
         result = {}
-        for mode in MODES:
+        for mode in sorted({r["mode"] for r in snapshot["raw_rows"]}):
             rows = [r for r in labels if r["mode"] == mode]
             result[mode] = {"n": len(rows)}
             for field in [
@@ -527,6 +631,9 @@ class AnswerReview:
                 "faithfulness",
                 "citation_accuracy",
                 "unsupported_answer",
+                "unsupported_claim_rate",
+                "evidence_sufficiency",
+                "refusal_correct",
             ]:
                 values = [r[field] for r in rows if r[field] is not None]
                 result[mode][field] = sum(values) / len(values) if values else None
@@ -537,12 +644,32 @@ class AnswerReview:
             if all(q["question_type"] == "unanswerable" for q in snapshot["questions"])
             else "answerable",
             "modes": result,
+            "reliability": {
+                m: {
+                    "planned": sum(r["mode"] == m for r in snapshot["raw_rows"]),
+                    "scorable": sum(r["mode"] == m and bool(scorable(r)) for r in snapshot["raw_rows"]),
+                    "scored": sum(r["mode"] == m for r in labels),
+                    "states": {
+                        status: sum(
+                            r["mode"] == m and r.get("status", "success") == status
+                            for r in snapshot["raw_rows"]
+                        )
+                        for status in sorted({r.get("status", "success") for r in snapshot["raw_rows"]})
+                    },
+                }
+                for m in sorted({r["mode"] for r in snapshot["raw_rows"]})
+            },
             "observed_resources": resource_summary(snapshot["raw_rows"])
             if session["kind"] == "formal"
             else {},
             "citation_definition": "Answer-level ordinal citation score 1/0.5/0; not per-citation precision.",
             "score_definition": "Per-answer sum(weight*grade)/sum(weight); grade=1/0.5/0. Macro mean across questions/repeats. Strict accuracy requires all points correct. Null judgments excluded per metric, denominator shown.",
             "formal_results": session["kind"] == "formal",
+            "paired": paired_analysis(labels),
+            "by_content_type": {
+                kind: paired_analysis([r for r in labels if r.get("content_type") == kind])
+                for kind in sorted({r["content_type"] for r in labels if r.get("content_type")})
+            },
         }
 
 
@@ -573,6 +700,70 @@ def answer_review_router(settings):
     @router.post("/sessions/{ident}/reveal")
     def reveal(ident: str, body: Owner):
         return service.reveal(ident, body.reviewer)
+
+    @router.get("/sessions/{ident}/agreement")
+    def agreement_report(ident: str, reviewer: str):
+        from research.paired_analysis import agreement
+
+        with service.connect() as db:
+            session, snapshot = service.session(ident, reviewer, db)
+            if not session["revealed_at"] or session["kind"] != "formal":
+                raise ValueError("正式独立评分完成并揭示后才可比较评分者")
+            first = service.labels(session, snapshot, service.states(db, ident))
+            others = db.execute(
+                "SELECT id,reviewer FROM sessions WHERE kind='formal' AND source_run=? AND reviewer!=? AND revealed_at IS NOT NULL",
+                (session["source_run"], session["reviewer"]),
+            ).fetchall()
+            results = []
+            for other in others:
+                osession, osnapshot = service.session(other["id"], other["reviewer"], db)
+                second = service.labels(osession, osnapshot, service.states(db, other["id"]))
+                results.append(
+                    {
+                        "other_reviewer": other["reviewer"],
+                        "other_session_id": other["id"],
+                        "labels_sha256": fingerprint([first, second]),
+                        **agreement(first, second),
+                    }
+                )
+            adjudications = [
+                json.loads(r[0])
+                for r in db.execute(
+                    "SELECT payload FROM adjudications WHERE first_session=? ORDER BY seq", (ident,)
+                )
+            ]
+        return {
+            "independent_human_raters": 1 + len(results),
+            "comparisons": results,
+            "status": "available" if results else "pending_second_human_review",
+            "adjudications": adjudications,
+        }
+
+    @router.post("/sessions/{ident}/adjudicate")
+    def adjudicate(ident: str, body: Adjudication):
+        report = agreement_report(ident, body.reviewer)
+        comparison = next(
+            (r for r in report["comparisons"] if r["other_session_id"] == body.other_session_id), None
+        )
+        if comparison is None or comparison["labels_sha256"] != body.labels_sha256:
+            raise ValueError("独立评分版本不匹配")
+        if not any(
+            all(d[k] == getattr(body, k) for k in ["question_id", "mode", "repeat", "point_id"])
+            for d in comparison["disagreements"]
+        ):
+            raise ValueError("该项不是已记录的评分分歧")
+        record = {
+            **body.model_dump(),
+            "reviewed_at": now(),
+            "reviewer_kind": "human",
+            "original_ratings_preserved": True,
+        }
+        with service.connect() as db:
+            db.execute(
+                "INSERT INTO adjudications(first_session,second_session,payload) VALUES (?,?,?)",
+                (ident, body.other_session_id, json.dumps(record, ensure_ascii=False)),
+            )
+        return record
 
     @router.post("/sessions/{ident}/cursor")
     def cursor(ident: str, body: Cursor):
@@ -613,8 +804,8 @@ def answer_review_router(settings):
                     rows = [
                         {
                             **r,
-                            **labels_by_key[(r["question_id"], r["mode"], r["repeat"])],
-                            "human_judgment": labels_by_key[(r["question_id"], r["mode"], r["repeat"])],
+                            **labels_by_key.get((r["question_id"], r["mode"], r["repeat"]), {}),
+                            "human_judgment": labels_by_key.get((r["question_id"], r["mode"], r["repeat"])),
                         }
                         for r in snapshot["raw_rows"]
                     ]

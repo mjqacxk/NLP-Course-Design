@@ -303,6 +303,13 @@ def review_metrics(items, reviews, samples):
             scores[kind + "_denominator"] = len(decided)
             scores[kind + "_partial"] = sum(r["label"] == "partial" for r in labeled)
             scores[kind + "_uncertain"] = sum(r["label"] == "uncertain" for r in labeled)
+            ocr = [
+                r["criteria"]["ocr_induced_error"]
+                for r in labeled
+                if r.get("criteria", {}).get("ocr_induced_error") is not None
+            ]
+            scores[kind + "_ocr_induced_error_rate"] = sum(ocr) / len(ocr) if ocr else None
+            scores[kind + "_ocr_induced_error_denominator"] = len(ocr)
             if kind == "entity":
                 noise = [r for r in labeled if r.get("ocr_noise") is not None]
                 scores["ocr_noise_entity_ratio"] = (
@@ -330,6 +337,7 @@ def review_metrics(items, reviews, samples):
 
 
 class HumanReview(BaseModel):
+    criteria: dict[str, bool | None] = Field(default_factory=dict)
     snapshot: str
     item_id: str
     label: str
@@ -407,6 +415,22 @@ def stage5_router(settings, store):
         )
         if body.label not in LABELS or not body.reviewer.strip() or item is None:
             raise ValueError("审核对象、标签或审核人无效")
+        allowed = {
+            "name_correct",
+            "type_correct",
+            "course_scope",
+            "duplicate",
+            "normalization_valid",
+            "endpoints_correct",
+            "description_correct",
+            "over_inference",
+            "direction_error",
+            "missing_conditions",
+            "noise",
+            "ocr_induced_error",
+        }
+        if set(body.criteria) - allowed:
+            raise ValueError("未知审核维度")
         row = {**body.model_dump(), "kind": item["kind"], "reviewer_kind": "human", "reviewed_at": now()}
         db.append("reviews", row, body.snapshot)
         return {"saved": True, "review": row}

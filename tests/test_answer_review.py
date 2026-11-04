@@ -207,13 +207,17 @@ def test_conflicts_wrong_answer_hash_and_owner_do_not_overwrite(tmp_path):
     assert err.value.status_code == 403
 
 
-def test_missing_mode_or_failed_run_cannot_start_formal_grading(tmp_path, monkeypatch):
+def test_partial_run_keeps_missing_tasks_and_allows_available_answer_grading(tmp_path, monkeypatch):
     _, service, path = formal(tmp_path, monkeypatch)
     next((path / "tasks").glob("*.json")).unlink()
     run = service.runs()[0]
-    assert not run["ready"] and run["successful"] == 74
-    with pytest.raises(ValueError, match="尚未全部成功"):
-        service.create(Start(run_id=run["id"], reviewer="fixture-human"))
+    assert run["ready"] and run["successful"] == 74
+    view = service.create(Start(run_id=run["id"], reviewer="fixture-human"))
+    assert view["progress"]["planned"] == 75
+    assert view["progress"]["total"] == 74 and view["progress"]["not_scorable"] == 1
+    missing = next(a for g in view["groups"] for a in g["answers"] if not a["scorable"])
+    with pytest.raises(ValueError, match="不能伪装"):
+        service.save(view["id"], missing["id"], request(missing))
 
 
 def test_changed_raw_answer_blocks_existing_review_without_erasing_grades(tmp_path, monkeypatch):

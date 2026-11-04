@@ -26,6 +26,7 @@ from .quality import quality_router, ReviewDB, graph_snapshot
 from .stage5 import stage5_router
 from .review6 import review6_router
 from .answer_review import answer_review_router
+from .research_evidence import evidence_router
 
 logger = logging.getLogger("nlp_course")
 logging.getLogger("nano-vectordb").setLevel(logging.WARNING)
@@ -74,6 +75,7 @@ def create_app(settings=None, embedding_client=None):
     app.include_router(stage5_router(settings, store))
     app.include_router(review6_router(settings, store))
     app.include_router(answer_review_router(settings))
+    app.include_router(evidence_router(settings, store))
     if ((settings.root/'research/stage4/expansion_plan.json').exists()
             and (settings.root/'config/kg_expansion.json').exists()):
         # Review the isolated expansion without changing the existing paid-query profile.

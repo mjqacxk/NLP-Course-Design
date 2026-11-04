@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field
 from .parsing import digest
 from .quality import fingerprint, validate_qa
 from .store import now
+from .research_schema import ResearchLabels, PROTOCOL, validate_labels
 
 CATEGORIES = {
     "definition": "fact",
@@ -30,6 +31,7 @@ FIELDS = (
     "gold_evidence",
     "review_notes",
     "scope_absence_confirmed",
+    "research",
 )
 
 
@@ -41,6 +43,7 @@ class Point(BaseModel):
 
 
 class Content(BaseModel):
+    research: ResearchLabels | None = None
     question: str = Field(max_length=4000)
     reference_answer: str = Field(default="", max_length=16000)
     category: Literal["definition", "principle", "comparison", "cross_chapter", "multi_hop", "unanswerable"]
@@ -58,7 +61,7 @@ class Edit(BaseModel):
 
 
 class Decision(Edit):
-    decision: Literal["approve", "reject", "pending"]
+    decision: Literal["approve", "reject", "pending", "verify"]
     reviewer: str = Field(min_length=1, max_length=100)
     evidence_confirmed: bool = False
 
@@ -91,7 +94,15 @@ class ReviewService:
         path = self.directory / "materials.json"
         if not path.exists():
             return {"items": [], "recommended_ids": [], "scope_pages": [], "material_hash": "empty"}
-        return json.loads(path.read_text("utf-8"))
+        material = json.loads(path.read_text("utf-8"))
+        overlay = self.s.root / "research/rectification/question_audit.json"
+        if overlay.exists():
+            amendments = json.loads(overlay.read_text("utf-8"))["current40"]
+            for row in material["items"]:
+                if row["id"] in amendments:
+                    row.update(amendments[row["id"]]["amendment"])
+                    row["research_audit"] = amendments[row["id"]]
+        return material
 
     def state(self, base, db=None):
         if db is None:
@@ -104,7 +115,7 @@ class ReviewService:
             )
         ]
         material_version = fingerprint(content_of(base))
-        content = events[-1]["content"] if events else content_of(base)
+        content = Content(**events[-1]["content"]).model_dump() if events else content_of(base)
         decision = next((r for r in reversed(events) if r["kind"] == "decision"), None)
         status = "pending"
         if (
@@ -113,7 +124,12 @@ class ReviewService:
             and decision["material_version"] == material_version
             and fingerprint(decision["content"]) == fingerprint(content)
         ):
-            status = {"approve": "approved", "reject": "rejected", "pending": "pending"}[decision["decision"]]
+            status = {
+                "approve": "approved",
+                "reject": "rejected",
+                "pending": "pending",
+                "verify": "verification_needed",
+            }[decision["decision"]]
         return {
             **base,
             **content,
@@ -129,6 +145,13 @@ class ReviewService:
             ),
             "max_score": sum(p["weight"] for p in content["scoring_points"]),
             "last_saved_at": events[-1]["at"] if events else None,
+            "approval_kind": (
+                "human_modified_approved"
+                if fingerprint(content) != fingerprint(content_of(base))
+                else "human_approved"
+            )
+            if status == "approved"
+            else None,
         }
 
     def listing(self):
@@ -153,11 +176,14 @@ class ReviewService:
                 "category_coverage": {
                     c: sum(r["category"] == c for r in approved) for c in CATEGORIES if c != "unanswerable"
                 },
-                "ready_to_freeze": len(approved) >= 15 and len({r["category"] for r in approved}) >= 3,
+                "ready_to_freeze": len(approved) >= 15
+                and len({(r.get("research") or {}).get("content_type", r["category"]) for r in approved})
+                >= 3,
             },
         }
 
     def validate_approval(self, content):
+        validate_labels(content.get("research"), content["gold_evidence"], content["scoring_points"])
         scope = {(p["document_id"], p["page"]) for p in self.materials()["scope_pages"]}
         row = {**content, "question_type": CATEGORIES[content["category"]]}
         issues = validate_qa(row, self.store, scope)
@@ -248,7 +274,10 @@ class ReviewService:
                 if r["review_status"] == "approved"
                 and (r["category"] == "unanswerable") == (body.kind == "refusal")
             ]
-            if body.kind == "answerable" and (len(rows) < 15 or len({r["category"] for r in rows}) < 3):
+            if body.kind == "answerable" and (
+                len(rows) < 15
+                or len({(r.get("research") or {}).get("content_type", r["category"]) for r in rows}) < 3
+            ):
                 raise ValueError("需至少15道明确批准的可答题，覆盖至少3类；拒答题不计入")
             if not rows:
                 raise ValueError("尚无已批准的拒答题")
@@ -292,6 +321,7 @@ class ReviewService:
                 raise ValueError("真实图谱文件不存在，不能冻结")
             payload = {
                 "schema": "human-gold-v1",
+                "evaluation_protocol": PROTOCOL,
                 "kind": body.kind,
                 "index_id": material["index_id"],
                 "graph_sha256": digest(graph_path),
@@ -440,6 +470,13 @@ def review6_router(settings, store):
 
     @router.get("/plan/{version}")
     def plan(version: str):
+        from research.stage6_experiments import load_frozen
+
+        if load_frozen(settings.root, version)[0].get("evaluation_protocol") == PROTOCOL:
+            from research.controlled_experiments import plan as controlled_plan
+
+            _, campaign, _ = controlled_plan(settings, store, version)
+            return {"campaign": campaign, "protocol": PROTOCOL}
         from research.stage6_experiments import prepare
 
         return prepare(settings, store, version)[1]

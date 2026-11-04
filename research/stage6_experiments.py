@@ -71,6 +71,8 @@ def load_frozen(root, version):
     payload = {
         k: manifest[k] for k in ["schema", "kind", "index_id", "graph_sha256", "scope_pages", "scope_sha256"]
     }
+    if "evaluation_protocol" in manifest:
+        payload["evaluation_protocol"] = manifest["evaluation_protocol"]
     payload["records"] = records
     if fingerprint(payload) != version:
         raise ValueError("冻结版本哈希不匹配，停止")
