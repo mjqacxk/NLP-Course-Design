@@ -1,0 +1,123 @@
+{
+  "id": "97f6e18e821ad8d3baf847597195bdbf461460168fd1e69a4d37ce4064042f5f",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "只依据所给课程原文回答问题的两个部分。first回答第一部分，second回答第二部分。每部分填写一个原文片段编号和简短结论。该部分依据不足时，值和引用都填空字符串。不使用外部知识，不把未给出的内容视为已证实。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"某项词级任务给每个词分配句法标签。它叫什么？若需要带句法树的英文语料做进一步训练，课件介绍的是哪个资源？\", \"excerpts\": {\"E5cea4a\": \"PennTreeBank（宾州树库）\\n词项和句法标记。\\nSyntactically annotated Brown, plus others incl. 1989\\nWall Street Journal\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 256,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "E5cea4a"
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "source"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "E5cea4a"
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "source"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T14:21:25.587943+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"value\": \"E5cea4a\", \"source\": \"E5cea4a\"}, \"second\": {\"value\": \"E5cea4a\", \"source\": \"E5cea4a\"}}"
+        }
+      }
+    ],
+    "created": 1794147688,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 53,
+      "prompt_tokens": 175,
+      "total_tokens": 228,
+      "prompt_tokens_details": {
+        "cached_tokens": 120
+      }
+    },
+    "id": "chatcmpl-DOQIdyBauCTtVhH4b2MegZiBK16SeTSr",
+    "timings": {
+      "cache_n": 120,
+      "prompt_n": 55,
+      "prompt_ms": 247.547,
+      "prompt_per_token_ms": 4.500854545454545,
+      "prompt_per_second": 222.18003045886235,
+      "predicted_n": 53,
+      "predicted_ms": 1954.548,
+      "predicted_per_token_ms": 37.58746153846154,
+      "predicted_per_second": 26.60461651491803
+    }
+  },
+  "completed_at": "2026-11-08T14:21:28.692500+00:00",
+  "elapsed_s": 3.1045237999933306
+}

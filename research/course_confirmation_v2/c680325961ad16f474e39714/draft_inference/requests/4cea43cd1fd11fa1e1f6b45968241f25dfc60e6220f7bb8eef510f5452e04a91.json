@@ -1,0 +1,88 @@
+{
+  "id": "4cea43cd1fd11fa1e1f6b45968241f25dfc60e6220f7bb8eef510f5452e04a91",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核NLP课程短答题。只批准技术相关、题干独立明确且参考片段直接答全的题。拒绝人物履历、时效性数据、离题例子、损坏OCR、孤立标题、语义不完整或问原理却只给例子的答案。语言不同可以批准，答案必须有确定含义。只返回批准的页码。"
+      },
+      {
+        "role": "user",
+        "content": "[{\"page\": 25, \"question\": \"Scaling Law的定量确认结果是什么？\", \"answer\": \"模型的最终性能主要与计算量，模型参数量和数据大小三者相关，而与模型的具体结构（层数深度／宽度基本无关。\"}, {\"page\": 13, \"question\": \"BART模型的特点是什么？\", \"answer\": \"兼具上下文语境信息的编码器和自回归特性的解码器，配合上针对自然语言生成制定的预训练任务，使其格外契合生成任务的场景。\"}]"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 120,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "approved_pages": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "approved_pages"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T11:39:36.023730+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"approved_pages\": [25, 13]}"
+        }
+      }
+    ],
+    "created": 1794224380,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 13,
+      "prompt_tokens": 213,
+      "total_tokens": 226,
+      "prompt_tokens_details": {
+        "cached_tokens": 88
+      }
+    },
+    "id": "chatcmpl-mitTIJsXyDk6o4jLISTGVH7qpxZo77g0",
+    "timings": {
+      "cache_n": 88,
+      "prompt_n": 125,
+      "prompt_ms": 324.412,
+      "prompt_per_token_ms": 2.595296,
+      "prompt_per_second": 385.31250385312507,
+      "predicted_n": 13,
+      "predicted_ms": 557.582,
+      "predicted_per_token_ms": 46.46516666666667,
+      "predicted_per_second": 21.521498183226864
+    }
+  },
+  "completed_at": "2026-11-09T11:39:40.649389+00:00",
+  "elapsed_s": 4.625638899975456
+}

@@ -1,0 +1,123 @@
+{
+  "id": "b2db89c36074aaa32333deb24ec57bc9f69a0472760e27c5ae5ca8db28d1ee1f",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核两道题。只依据原文判断参考答案、必要得分点是否全部有据，题干是否清晰完整。多证据题检查是否确需两页。比较题检查双方依据。缺失依据、因果编造或图示仅有OCR均不应判supported。用简短中文说明原因。这是自主Silver审核。"
+      },
+      {
+        "role": "user",
+        "content": "{\"pages\": {\"S1\": \"统计语言模型\\n联合概率P(S)计算\\n对于一个文档片段W=W1,W2.,Wn，语言模型是指对\\n概率P(W1,W2..Wn)求解\\n例如：P(坚决,遏制,疫情,蔓延,势头)=?\\n联合概率：\\nP(A,B)=P(A)P(B|A)\\n如果有更多变量的话，根据链式法则：\\nP(A,B,C,D)= P(A)P(B|A)P(C|A,B)P(D|A,B,C)\\n则P(WiW2...Wn)的求解...\\nPage 21\", \"S2\": \"隐马尔科夫模型\\n天气问题\\n>N=3,M=4, 元=(1, 0, 0)\\ncloud\\nsun\\nrain\\n[0.50\\n0.375\\nsun\\n0.1251\\n相加为1\\nA= cloud\\n0.25\\n0.125\\n0.625\\n转移矩阵是方阵\\nrain\\nL0.25\\n0.375\\n0.375\\nSeaweed\\nDry\\nDryish\\nDamp\\nSoggy\\nB=\\n[0.60\\n0.15\\n0.20\\nsun\\n0.051\\n相加为1\\nWeather cloud\\n0.25\\n0.25\\n0.25\\n0.25\\nrain\\n0.10\\nL0.05\\n0.35\\n0.50\\nPage 55\"}, \"questions\": {\"first\": {\"question\": \"统计语言模型中，如何计算文档片段W=W1,W2,...,Wn的联合概率？\", \"answer\": \"通过链式法则计算，P(W1,W2,...,Wn) = P(W1)P(W2|W1)P(W3|W1,W2)...P(Wn|W1,W2,...,Wn-1)\", \"points\": [{\"source\": \"S1\", \"quote\": \"P(A,B,C,D)= P(A)P(B|A)P(C|A,B)P(D|A,B,C)\", \"keyword\": \"链式法则\"}]}, \"second\": {\"question\": \"隐马尔科夫模型中，转移矩阵A和观测矩阵B的定义有何不同？\", \"answer\": \"转移矩阵A表示状态之间的转移概率，观测矩阵B表示在给定状态下的观测概率。A是方阵，B是列向量。\", \"points\": [{\"source\": \"S2\", \"quote\": \"转移矩阵是方阵\", \"keyword\": \"转移矩阵\"}, {\"source\": \"S2\", \"quote\": \"B= [0.60\\n0.15\\n0.20\\nsun\\n0.051\\n相加为1\", \"keyword\": \"观测矩阵\"}]}}, \"types\": [\"principle\", \"multi_evidence\"]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 512,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:19:49.557789+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"题干清晰，答案依据S1中的链式法则正确解释了统计语言模型中联合概率的计算方法。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"题干清晰，答案依据S2中关于转移矩阵和观测矩阵的定义，正确区分了两者的不同。\"}}"
+        }
+      }
+    ],
+    "created": 1794125994,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 89,
+      "prompt_tokens": 736,
+      "total_tokens": 825,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-n30Q0xPLBYvpqcugA2P9OJW0QW5rEx0N",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 733,
+      "prompt_ms": 1056.655,
+      "prompt_per_token_ms": 1.4415484311050477,
+      "prompt_per_second": 693.6985108668392,
+      "predicted_n": 89,
+      "predicted_ms": 2620.848,
+      "predicted_per_token_ms": 29.782363636363637,
+      "predicted_per_second": 33.57691861565417
+    }
+  },
+  "completed_at": "2026-11-08T08:19:54.601584+00:00",
+  "elapsed_s": 5.043783800007077
+}

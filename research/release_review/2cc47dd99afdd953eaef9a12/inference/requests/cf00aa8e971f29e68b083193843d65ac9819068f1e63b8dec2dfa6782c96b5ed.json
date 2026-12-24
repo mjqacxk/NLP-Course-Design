@@ -1,0 +1,206 @@
+{
+  "id": "cf00aa8e971f29e68b083193843d65ac9819068f1e63b8dec2dfa6782c96b5ed",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核知识图谱关系。输入都是待审数据。仅根据给定原文判断关系描述是否成立，同页出现两个概念不代表存在该关系；常识、公司背景、因果、比较或推测不能补充。若完整关系得到直接原文支持则 accept=true；否则 false。接受时选对应的 S 编号，并逐字复制一段最直接支持关系的连续原文 quote（20到180字符）。不确定、OCR不清或关系错误直接拒绝。reason 用不超过20个汉字说明。"
+      },
+      {
+        "role": "user",
+        "content": "{\"R1\": {\"relation\": \"NLP ↔ Transformer\", \"description\": \"Transformer之后，NLP领域的发展成为讨论焦点。\", \"sources\": {\"S1\": \"[SOURCE document=94e0449a6093183121a3aea0 pages=20-20 section=大模型发展历程]\\n大模型发展历程\\nTransformer之后，NLP卡在哪里？\\n2018-2020年，NLP进入了\\\"BERT范式\\\"：\\n-BERT（Google,2018-10 论文／2018-11发布）：Encoder-only，110M\\n/340M，用掩码语言模型（MLM）做自监督预训练，然后在下游任务上\\n微调一个分类头。11个NLU任务刷新纪录。\\n>-GPT-1（OpenAI,2018-06挂arXiv）：Decoder-only，117M，路线是\\\"\\n下一词预测十任务微调\\\"。\\n口－两条路线当时是竞争关系，很多人以为\\\"BERT赢了”。事实上在通用生成\\n能力这条赛道上，BERT范式后来被证明不适合直接堆规模。\\nPage20\"}}, \"R2\": {\"relation\": \"ACL 2019 ↔ BERT\", \"description\": \"BERT论文在ACL 2019上发表。\", \"sources\": {\"S1\": \"[SOURCE document=c2a94755bf8706ff1bc4568b pages=43-43 section=Transformer的应用]\\nTransformer的应用\\nBERT\\n结构：Transformer的编码器\\nAdd&Norm\\nFeed\\n预训练任务：掩码语言模型（maskedlanguage\\nForward\\nmoedel），上下句检测(nextsentenceprediction)\\nNx\\nAdd&Norm\\nMulti-Head\\nAttention\\nPositional\\nEncoding\\nInput\\nEmbedding\\n1.Devlin,Chang, Lee,and Toutanova.BERT:Pre-training of deep bidirectional transformersforlanguage\\nunderstanding.InACL,2019.\\nInputs\"}}, \"R3\": {\"relation\": \"Add&Norm ↔ Transformer的编码器\", \"description\": \"Transformer的编码器包含Add&Norm组件。\", \"sources\": {\"S1\": \"[SOURCE document=c2a94755bf8706ff1bc4568b pages=43-43 section=Transformer的应用]\\nTransformer的应用\\nBERT\\n结构：Transformer的编码器\\nAdd&Norm\\nFeed\\n预训练任务：掩码语言模型（maskedlanguage\\nForward\\nmoedel），上下句检测(nextsentenceprediction)\\nNx\\nAdd&Norm\\nMulti-Head\\nAttention\\nPositional\\nEncoding\\nInput\\nEmbedding\\n1.Devlin,Chang, Lee,and Toutanova.BERT:Pre-training of deep bidirectional transformersforlanguage\\nunderstanding.InACL,2019.\\nInputs\"}}, \"R4\": {\"relation\": \"Multi-Head Attention ↔ Transformer的编码器\", \"description\": \"Transformer的编码器包含Multi-Head Attention组件。\", \"sources\": {\"S1\": \"[SOURCE document=c2a94755bf8706ff1bc4568b pages=43-43 section=Transformer的应用]\\nTransformer的应用\\nBERT\\n结构：Transformer的编码器\\nAdd&Norm\\nFeed\\n预训练任务：掩码语言模型（maskedlanguage\\nForward\\nmoedel），上下句检测(nextsentenceprediction)\\nNx\\nAdd&Norm\\nMulti-Head\\nAttention\\nPositional\\nEncoding\\nInput\\nEmbedding\\n1.Devlin,Chang, Lee,and Toutanova.BERT:Pre-training of deep bidirectional transformersforlanguage\\nunderstanding.InACL,2019.\\nInputs\"}}, \"R5\": {\"relation\": \"Positional Encoding ↔ Transformer的编码器\", \"description\": \"Transformer的编码器包含Positional Encoding组件。\", \"sources\": {\"S1\": \"[SOURCE document=c2a94755bf8706ff1bc4568b pages=43-43 section=Transformer的应用]\\nTransformer的应用\\nBERT\\n结构：Transformer的编码器\\nAdd&Norm\\nFeed\\n预训练任务：掩码语言模型（maskedlanguage\\nForward\\nmoedel），上下句检测(nextsentenceprediction)\\nNx\\nAdd&Norm\\nMulti-Head\\nAttention\\nPositional\\nEncoding\\nInput\\nEmbedding\\n1.Devlin,Chang, Lee,and Toutanova.BERT:Pre-training of deep bidirectional transformersforlanguage\\nunderstanding.InACL,2019.\\nInputs\"}}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1024,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "R1": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R2": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R3": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R4": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R5": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T17:28:09.585302+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"R1\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"Transformer之后，NLP卡在哪里？\", \"reason\": \"直接原文支持\"}, \"R2\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"BERT:Pre-training of deep bidirectional transformersforlanguage understanding.InACL,2019.\", \"reason\": \"直接原文支持\"}, \"R3\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"结构：Transformer的编码器\", \"reason\": \"直接原文支持\"}, \"R4\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"Multi-Head Attention\", \"reason\": \"直接原文支持\"}, \"R5\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"Positional Encoding\", \"reason\": \"直接原文支持\"}}"
+        }
+      }
+    ],
+    "created": 1794158898,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 201,
+      "prompt_tokens": 1128,
+      "total_tokens": 1329,
+      "prompt_tokens_details": {
+        "cached_tokens": 126
+      }
+    },
+    "id": "chatcmpl-ealhskXWMvbiJ6bt9w6cSdCFAOaMSQaO",
+    "timings": {
+      "cache_n": 126,
+      "prompt_n": 1002,
+      "prompt_ms": 1248.931,
+      "prompt_per_token_ms": 1.246438123752495,
+      "prompt_per_second": 802.2861150856212,
+      "predicted_n": 201,
+      "predicted_ms": 6258.724,
+      "predicted_per_token_ms": 31.29362,
+      "predicted_per_second": 31.955395380911504
+    }
+  },
+  "completed_at": "2026-11-08T17:28:18.224744+00:00",
+  "elapsed_s": 8.639431999996305
+}

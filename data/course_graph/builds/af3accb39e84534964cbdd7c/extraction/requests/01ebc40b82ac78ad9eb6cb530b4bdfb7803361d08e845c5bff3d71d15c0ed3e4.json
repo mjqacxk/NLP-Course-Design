@@ -1,0 +1,457 @@
+{
+  "id": "01ebc40b82ac78ad9eb6cb530b4bdfb7803361d08e845c5bff3d71d15c0ed3e4",
+  "request_key": "6fa453fee6fb14214a582dc11f49262268479bbf412b1f20126d9666c328f990",
+  "attempt": 1,
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "从NLP课件中抽取明确的知识关系。只使用提供的实体ID、关系类型和原文行号。每条关系必须由同一页的一段连续原文明示，subject和object都必须在该段出现。start/end是原文行号，包含首尾，最多20行。不要把同页出现视为语义关系。不要根据常识补充，不从问句、练习题或目录推断事实。关系方向必须准确。is_a=A属于B；part_of=A是B的组成部分；uses=A使用B；used_for=A用于任务B；predicts=A预测B；outputs=A输出B；takes_input=A接收B作为输入；mitigates=A缓解B；contrasts_with=原文对比A和B；represents=A表示B；evaluated_by=A用指标B评价；trained_by=A用方法B训练；extends=A扩展自B；stores=A存储B；requires=A依赖B。候选记忆和细胞状态不是LSTM的额外门；不要把缓解问题改成保证解决问题。JSON每个P编号对应该页的关系数组。逐页处理，只能用该页列出的实体ID。每页最多三条最重要的明示关系；无直接关系则该页返回空数组。"
+      },
+      {
+        "role": "user",
+        "content": "{\"entities\": [{\"id\": \"bilstm\", \"label\": \"双向LSTM\"}, {\"id\": \"conditional-probability\", \"label\": \"条件概率\"}, {\"id\": \"emission\", \"label\": \"发射概率\"}, {\"id\": \"entity\", \"label\": \"实体\"}, {\"id\": \"lm\", \"label\": \"语言模型\"}, {\"id\": \"ner\", \"label\": \"命名实体识别\"}, {\"id\": \"ngram\", \"label\": \"N-gram语言模型\"}, {\"id\": \"nnlm\", \"label\": \"神经网络语言模型（NNLM）\"}, {\"id\": \"probability\", \"label\": \"概率\"}, {\"id\": \"rnn\", \"label\": \"循环神经网络（RNN）\"}, {\"id\": \"softmax\", \"label\": \"Softmax\"}], \"pages\": [{\"id\": \"P1\", \"concepts_present\": [\"bilstm\", \"entity\", \"ner\", \"rnn\"], \"lines\": {\"1\": \"目录\", \"2\": \"知识回顾\", \"3\": \"循环神经网络(RNN)\", \"4\": \"RNN模型架构\", \"5\": \"RNN训练\", \"6\": \"RNN应用\", \"7\": \"RNN变体\", \"8\": \"BiLSTM命名实体识别\", \"9\": \"Page 2\"}}, {\"id\": \"P2\", \"concepts_present\": [\"lm\", \"probability\"], \"lines\": {\"1\": \"语言模型回顾\", \"2\": \"语言模型\", \"3\": \"预测一个句子在语言中出现的概率，等价于计算下一\", \"4\": \"个词出现的概率。\", \"5\": \"■形式化定义如下\", \"6\": \">对于给定的词序列x)1(，x)2(,…，x)t(，计算下一个词\", \"7\": \"x)t+1(的出现概率\", \"8\": \"P( x(t+1)| x)t(, ., x)1()\", \"9\": \"其中x(t+1)可以是词典中的任意单词V= {Wi,,Wivl})\", \"10\": \"books\", \"11\": \"laptops\", \"12\": \"Eg.thestudentsopenedtheir\", \"13\": \"exams\", \"14\": \"minds\", \"15\": \"Page 3\"}}, {\"id\": \"P3\", \"concepts_present\": [\"lm\", \"probability\"], \"lines\": {\"1\": \"语言模型回顾\", \"2\": \"语言模型\", \"3\": \"语言模型可以看作一个系统，用于对任意一段文本赋\", \"4\": \"予一个概率\", \"5\": \"= P(α(1)) × P(α(2)| α(1)\", \"6\": \"X ... × P(α(T))\", \"7\": \"(T-1)\", \"8\": \"= II P(α(t) a(t-1),., ()\", \"9\": \"t=1\", \"10\": \"语言模型提供的\", \"11\": \"Page 4\"}}, {\"id\": \"P4\", \"concepts_present\": [\"conditional-probability\", \"lm\", \"ngram\", \"probability\"], \"lines\": {\"1\": \"语言模型回顾\", \"2\": \"N-gram语言模型\", \"3\": \"基于假设：x(t+1)\", \"4\": \"的出现概率依赖于前面出现的n-1个\", \"5\": \"n+2)\", \"6\": \"假设\", \"7\": \"P(α(t+1), a(t),..., a(t-n+2)\", \"8\": \"条件概率\", \"9\": \"P(α(t),...,aα(t-n+2))\", \"10\": \"α(t)\", \"11\": \"(t-n+2)\", \"12\": \"count(α(t+1),\", \"13\": \"近似统计\", \"14\": \"count(α(t),...,a(t-n+2))\", \"15\": \"Page 5\"}}, {\"id\": \"P5\", \"concepts_present\": [\"lm\", \"nnlm\"], \"lines\": {\"1\": \"语言模型回顾\", \"2\": \"神经语言模型NNLM（前馈）\", \"3\": \"基于窗口(window-based)\", \"4\": \"模型的输入是什么？输出又是什么？\", \"5\": \"0000\", \"6\": \"[the\", \"7\": \"students\", \"8\": \"open\", \"9\": \"Theirl\", \"10\": \"Page 6\"}}, {\"id\": \"P6\", \"concepts_present\": [\"emission\", \"lm\", \"nnlm\", \"probability\", \"softmax\"], \"lines\": {\"1\": \"语言模型回顾\", \"2\": \"神经语言模型NNLM\", \"3\": \"固定窗口大小的神经语言模型\", \"4\": \"books\", \"5\": \"laptops\", \"6\": \"输出概率分布\", \"7\": \"9 = softmax(Uh + b2) e RlVl\", \"8\": \"隐藏层(hiddenlayer)\", \"9\": \"h= f(We+bi)\", \"10\": \"wordembeddings串连接\", \"11\": \"e = [e(1); e(2); e(3); e(4)]\", \"12\": \"words/one-hotvectors\", \"13\": \"the\", \"14\": \"students\", \"15\": \"opened\", \"16\": \"their\", \"17\": \"α(2)\", \"18\": \"a(1)\", \"19\": \"α(3)\", \"20\": \"x)1(, x)2(, x)3(, x)t(\", \"21\": \"α(4)\", \"22\": \"Page 7\"}}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 2304,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "P1": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "bilstm",
+                      "entity",
+                      "ner",
+                      "rnn"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "bilstm",
+                      "entity",
+                      "ner",
+                      "rnn"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P2": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "lm",
+                      "probability"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "lm",
+                      "probability"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P3": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "lm",
+                      "probability"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "lm",
+                      "probability"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P4": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "conditional-probability",
+                      "lm",
+                      "ngram",
+                      "probability"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "conditional-probability",
+                      "lm",
+                      "ngram",
+                      "probability"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P5": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "lm",
+                      "nnlm"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "lm",
+                      "nnlm"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P6": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "emission",
+                      "lm",
+                      "nnlm",
+                      "probability",
+                      "softmax"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "emission",
+                      "lm",
+                      "nnlm",
+                      "probability",
+                      "softmax"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-13T09:10:32.320934+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"P1\": [\n    {\n      \"subject\": \"bilstm\",\n      \"predicate\": \"part_of\",\n      \"object\": \"rnn\",\n      \"start\": 8,\n      \"end\": 8\n    },\n    {\n      \"subject\": \"ner\",\n      \"predicate\": \"part_of\",\n      \"object\": \"rnn\",\n      \"start\": 3,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"entity\",\n      \"predicate\": \"part_of\",\n      \"object\": \"rnn\",\n      \"start\": 3,\n      \"end\": 3\n    }\n  ],\n  \"P2\": [\n    {\n      \"subject\": \"lm\",\n      \"predicate\": \"used_for\",\n      \"object\": \"probability\",\n      \"start\": 3,\n      \"end\": 7\n    }\n  ],\n  \"P3\": [\n    {\n      \"subject\": \"lm\",\n      \"predicate\": \"used_for\",\n      \"object\": \"probability\",\n      \"start\": 3,\n      \"end\": 4\n    }\n  ],\n  \"P4\": [\n    {\n      \"subject\": \"ngram\",\n      \"predicate\": \"represents\",\n      \"object\": \"conditional-probability\",\n      \"start\": 3,\n      \"end\": 8\n    }\n  ],\n  \"P5\": [\n    {\n      \"subject\": \"nnlm\",\n      \"predicate\": \"part_of\",\n      \"object\": \"lm\",\n      \"start\": 2,\n      \"end\": 2\n    }\n  ],\n  \"P6\": [\n    {\n      \"subject\": \"softmax\",\n      \"predicate\": \"used_for\",\n      \"object\": \"probability\",\n      \"start\": 6,\n      \"end\": 7\n    },\n    {\n      \"subject\": \"emission\",\n      \"predicate\": \"part_of\",\n      \"object\": \"nnlm\",\n      \"start\": 2,\n      \"end\": 3\n    }\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794561047,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 423,
+      "prompt_tokens": 1510,
+      "total_tokens": 1933,
+      "prompt_tokens_details": {
+        "cached_tokens": 275
+      }
+    },
+    "id": "chatcmpl-LmyLLeXH89L5DTZJoaPMFK41vZDZwQ1r",
+    "timings": {
+      "cache_n": 275,
+      "prompt_n": 1235,
+      "prompt_ms": 1543.705,
+      "prompt_per_token_ms": 1.2499635627530363,
+      "prompt_per_second": 800.023320517845,
+      "predicted_n": 423,
+      "predicted_ms": 12134.57,
+      "predicted_per_token_ms": 28.754905213270142,
+      "predicted_per_second": 34.77667523447473
+    }
+  },
+  "completed_at": "2026-11-13T09:10:47.565212+00:00",
+  "elapsed_s": 15.244270100003632
+}

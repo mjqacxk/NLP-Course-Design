@@ -1,0 +1,88 @@
+{
+  "id": "4d43f345b6c305103c90074fcc66ad4efbb101f580a4d48533d86fadcb1b3d3a",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核NLP课程短答题。只批准技术相关、题干独立明确且参考片段直接答全的题。拒绝人物履历、时效性数据、离题例子、损坏OCR、孤立标题、语义不完整或问原理却只给例子的答案。语言不同可以批准，答案必须有确定含义。只返回批准的页码。"
+      },
+      {
+        "role": "user",
+        "content": "[{\"page\": 45, \"question\": \"天气变化如何用markov模型表示？\", \"answer\": \"例如：天气变化可看成markov模型：\\n 天气状态：{Sl:sun，S2:cloud，S3:rain\\n状态转移概率图如下所示\"}, {\"page\": 80, \"question\": \"如何定义天气状态的转移概率？\", \"answer\": \"O={dry, damp, soggy}\\nb;(01)\\n(8t(1), 8t(2), 8t(3))\\nSeaweed\\ncloud\\nsun\\nrain\\nB=\\nDryishDamp\\nSoggy\"}, {\"page\": 60, \"question\": \"为什么打破观测独立假设对建模有利？\", \"answer\": \"打破观测独立假设为什么好？\\n对于大多数待标注的序列而言，序列的内容\\n本不是独立的，打破观测独立性会使得模型\"}]"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 120,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "approved_pages": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "approved_pages"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T11:46:44.997300+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"approved_pages\": [45, 80, 60]}"
+        }
+      }
+    ],
+    "created": 1794224808,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 17,
+      "prompt_tokens": 299,
+      "total_tokens": 316,
+      "prompt_tokens_details": {
+        "cached_tokens": 88
+      }
+    },
+    "id": "chatcmpl-O8iMuxacso49BktpISKhUYeBFlBtEdFx",
+    "timings": {
+      "cache_n": 88,
+      "prompt_n": 211,
+      "prompt_ms": 1378.956,
+      "prompt_per_token_ms": 6.535336492890995,
+      "prompt_per_second": 153.01430937607873,
+      "predicted_n": 17,
+      "predicted_ms": 587.496,
+      "predicted_per_token_ms": 36.7185,
+      "predicted_per_second": 27.2342279777224
+    }
+  },
+  "completed_at": "2026-11-09T11:46:48.396047+00:00",
+  "elapsed_s": 3.3987430999986827
+}

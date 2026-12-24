@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 240,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按顺序分别简答两个问题；每项末尾用[P1]这样的编号注明直接支持该项的课件。证据不足请说明。"
+   },
+   {
+    "role": "user",
+    "content": "（1）CBOW模型的优化方法有哪些？\n（2）RNN 的梯度消失会削弱保留哪一类信息的能力？\n[P1] Word2vec模型\nCBOW模型的优化方法\n 基 于Hierarchical Softmax\n基于Negative Sampling\nSoftmac(zi) =\nc=1 ezc\nProjection\nInput Layer\nHidden Layer\nOutput Layer\nLayer\nv(Contert(w)1)\nv(Conteat(w)2)\nconcatenate\nv(Conteat(w)n-1)\nSample: (Contert(w),w)\nXw\nYw\n本质都是为了避免计算词表维度的Softmax，因为涉及到庞大\n的指数加和。\nPage 41\n[P2] Word2vec模型\nCBOW模型的优化方法\n基于Hierarchical Softmax\n基于Negative Sampling\nv(Contert(w)i) v(Contert(w)2)\nv(Contert(w)2e)\nInput Layer\nsummation\nProjection Layer\nXw\n38\nOutput Layer\n23\n=1\n15\n喜欢\n观看\n巴西\nSample: (Contert(w),w)\nPage 42\n足球\n世界杯\n[P3] 长短时记忆网络LSTM\nRNN梯度消失问题\nay(t)\nay(t)\n梯度：：\nJ(4) (0)\naWn\nSh(1)\nh(1)\nh(2)\nh(3)\nh(4)\nSh(2)\nah(3)\nSh(2)\ngj(4)\ngj(4)\nSh(3)\nSh(4)\ng(4)\nh(1)\nSh(1)\n(t)e\nSh(2)\nSh(2)\ngh(3)\nah(3)\nOh(4)\nPage 62\n[P4] 长短时记忆网络LSTM\nRNN梯度消失问题\n，距离远的梯度会丢失，模型难以保留长距离信息\n隐层信息不断被改写\n(q + ()x *M + (t-)y um)o = (a)y\n用LSTM结构\n可以接收上一步的隐层信息\n也可以保留远距离信息\nPage63"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"CBOW模型的优化方法包括基于Hierarchical Softmax和基于Negative Sampling。这两种方法都是为了避免计算词表维度的Softmax，因为涉及到庞大的指数加和。[P1]\",\n   \"a2\": \"RNN的梯度消失问题会削弱保留长距离信息的能力。因为距离远的梯度会丢失，模型难以保留长距离信息，隐层信息不断被改写。[P3]\"}"
+    }
+   }
+  ],
+  "created": 1796146214,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 103,
+   "prompt_tokens": 520,
+   "total_tokens": 623,
+   "prompt_tokens_details": {
+    "cached_tokens": 42
+   }
+  },
+  "id": "chatcmpl-31Kqjbo9xayajoThhvnCNXrFBXE7PEav",
+  "timings": {
+   "cache_n": 42,
+   "prompt_n": 478,
+   "prompt_ms": 484.118,
+   "prompt_per_token_ms": 1.0127991631799163,
+   "prompt_per_second": 987.3625851548588,
+   "predicted_n": 103,
+   "predicted_ms": 2458.254,
+   "predicted_per_token_ms": 24.100529411764704,
+   "predicted_per_second": 41.492864447693364
+  }
+ }
+}

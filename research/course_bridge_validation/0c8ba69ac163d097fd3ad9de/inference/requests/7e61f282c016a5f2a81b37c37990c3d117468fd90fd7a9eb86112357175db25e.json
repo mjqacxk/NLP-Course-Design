@@ -1,0 +1,109 @@
+{
+  "id": "7e61f282c016a5f2a81b37c37990c3d117468fd90fd7a9eb86112357175db25e",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你在做闭卷证据实验。根据提供的课件摘录作答，已知量来自题面。先在 facts 中分别写出本题用到的两条规则，每条规则写 source 和逐字连续 quote。只能使用给定摘录。缺少某条规则的原文就不填写该规则。只有两条规则均由不同课件摘录直接支持才写 final，否则 final 必须为空字符串。最终值遵守题面格式。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"前缀 w x y 的候选字符对频次为 wx=8、xy=3。只执行一轮 BPE，再用二元语言模型预测下一个 token。这一步作为历史的 token 是什么？最终值只写 token。\", \"excerpts\": {}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 384,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "facts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "enum": [
+                      ""
+                    ]
+                  },
+                  "quote": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "source",
+                  "quote"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 2
+            },
+            "final": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "facts",
+            "final"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T12:51:47.078679+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"facts\": [], \"final\": \"y\"}"
+        }
+      }
+    ],
+    "created": 1794228715,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 11,
+      "prompt_tokens": 176,
+      "total_tokens": 187,
+      "prompt_tokens_details": {
+        "cached_tokens": 165
+      }
+    },
+    "id": "chatcmpl-X6mTeCHKlSkXOAAwUAlLhufexMvZ9sOJ",
+    "timings": {
+      "cache_n": 165,
+      "prompt_n": 11,
+      "prompt_ms": 110.272,
+      "prompt_per_token_ms": 10.024727272727274,
+      "prompt_per_second": 99.7533372025537,
+      "predicted_n": 11,
+      "predicted_ms": 277.1,
+      "predicted_per_token_ms": 27.71,
+      "predicted_per_second": 36.088054853843374
+    }
+  },
+  "completed_at": "2026-11-09T12:51:55.762994+00:00",
+  "elapsed_s": 8.684309100033715
+}

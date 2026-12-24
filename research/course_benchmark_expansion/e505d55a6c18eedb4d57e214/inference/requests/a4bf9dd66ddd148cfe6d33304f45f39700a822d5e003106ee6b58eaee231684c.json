@@ -1,0 +1,114 @@
+{
+  "id": "a4bf9dd66ddd148cfe6d33304f45f39700a822d5e003106ee6b58eaee231684c",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是独立回合的课件题目审核员。只使用题目和列出的片段。逐题验证题干是否自然、自足、无歧义，答案及每一项得分点是否由对应片段完整支持。仅词项相同不代表支撑。检查题型，比较须有双方，原理须有机制。多证据题逐个设想去掉一个来源，判断是否会缺失必要事实。跨章是两章互补；真正多跳还需明确第一步所得概念支撑第二步，并列两章或并列定义不是多跳。数值公式如果符号不清、仅有图或缺条件则拒绝。把页码、单元、内部编号作为题干条件时拒绝。每题写明具体理由，不接受无据的推断。"
+      },
+      {
+        "role": "user",
+        "content": "{\"dac9e5ed4215ce78-1\": {\"question\": \"普遍语法（Universal Grammar）的定义是什么？它在语言学中的作用是什么？\", \"answer\": \"普遍语法是一套所有人类语言都必须遵循的基本原则、条件和规则系统，代表了人类语言最深层的共性。它被认为是语言能力的底层规则，儿童在学习母语时，会根据语言环境将这些预设的参数拨到正确的位置，从而掌握特定语言的语法。\", \"type\": \"principle\", \"bridge\": \"普遍语法\", \"points\": [{\"claim\": \"普遍语法是所有语言共有的、不可更改的底层规则。\", \"quote\": \"普遍语法(Universal Grammar,\\n, UG)\\n普遍语法并非某一种具体语言的语法，而是所有人类语言都必须遵循\\n的一套基本原则、条件和规则系统。它就像一个“语法的语法”，代\\n表了人类语言最深层的共性。\", \"source\": \"P1\"}, {\"claim\": \"普遍语法是所有语言共有的、不可更改的底层规则。\", \"quote\": \"的一套基本原则、条件和规则系统。它就像一个“语法的语法”，代\\n表了人类语言最深层的共性。\\n普遍语法是所有语言共有的、不可更改的底层规则。\\n参数：是不同语言之间存在差异的选项。例如，一个参数可能决定\\n主语是否可以省略”\", \"source\": \"P1\"}, {\"claim\": \"儿童在学习母语时，就像是根据听到的语言环境，将这些预设的开关拨到正确的位置。\", \"quote\": \"参数：是不同语言之间存在差异的选项。例如，一个参数可能决定\\n主语是否可以省略”\\n儿童在学习母语时，就像是根据听到的语言环境，将这些预设的开\\n关拨到正确的位置。一旦参数被设定，他们就掌握了这门特定语言的\\n语法。\", \"source\": \"P1\"}]}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 760,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "dac9e5ed4215ce78-1": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "type_correct": {
+                  "type": "boolean"
+                },
+                "both_pages_needed": {
+                  "type": "boolean"
+                },
+                "chained_reasoning": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "type_correct",
+                "both_pages_needed",
+                "chained_reasoning",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "dac9e5ed4215ce78-1"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T13:45:16.037448+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"dac9e5ed4215ce78-1\": {\n    \"supported\": true,\n    \"clear\": true,\n    \"type_correct\": true,\n    \"both_pages_needed\": false,\n    \"chained_reasoning\": false,\n    \"reason\": \"题干自然、自足，没有歧义。题干要求定义和作用，答案中的三个得分点均来自同一页面（P1），且每个得分点都直接对应题干中的定义和作用。定义部分明确指出普遍语法是所有语言共有的、不可更改的底层规则，作用部分说明儿童在学习母语时会根据语言环境调整参数以掌握特定语言的语法。所有信息均来自题干中提供的片段，没有依赖其他页面或章节的内容。题型为原理类，答案中的得分点均由题干中提供的片段完整支持，没有超出题干内容。\"\n  }\n}"
+        }
+      }
+    ],
+    "created": 1794145521,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 203,
+      "prompt_tokens": 603,
+      "total_tokens": 806,
+      "prompt_tokens_details": {
+        "cached_tokens": 166
+      }
+    },
+    "id": "chatcmpl-WrnwcY4BMQ4o4IQQFb2tDWgOwTCUa7od",
+    "timings": {
+      "cache_n": 166,
+      "prompt_n": 437,
+      "prompt_ms": 617.793,
+      "prompt_per_token_ms": 1.4137139588100687,
+      "prompt_per_second": 707.3566712474891,
+      "predicted_n": 203,
+      "predicted_ms": 4941.244,
+      "predicted_per_token_ms": 24.461603960396037,
+      "predicted_per_second": 40.880393682238726
+    }
+  },
+  "completed_at": "2026-11-08T13:45:21.930244+00:00",
+  "elapsed_s": 5.892790699988836
+}

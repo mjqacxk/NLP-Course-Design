@@ -1,0 +1,101 @@
+{
+  "id": "cf54f077e2737507c0c48753153c9dcef825607a2134aa38500d0b54a07ccb69",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "逐字段核对课件。选择能够直接证明该字段值的原文片段编号。必须核对主体、字段名称、方向和单位。选项出现于原文仅代表字符串存在，与当前字段无关、来源对象不同、只在页码中出现、或无法确定时输出 NONE。例如问尺寸时，含数量但无尺寸关系的片段应选 NONE。每个 field_id 恰好返回一个选项编号，不要抄写文本，也不要凭常识补全。"
+      },
+      {
+        "role": "user",
+        "content": "{\"pages\": [{\"text\": \"NLP的行业应用\\n Question answering\\n IBM Watson in Jeopardy 《危险边缘》，2011.2\\n战胜了两位人类冠军选手\\nWILLIAMWILKINSON'S\\nBram Stoker\\nANACCOUNTOFTHEPRINCIPALITIESOF\\nWALLACHIAAND MOLDOVIA”\\nINSPIREDTHISAUTHOR'S\\nMOST FAMOUS NOVEL\\n“Watson”\\n超级计算机，具有自然语言能力，在问及\\n问题时可以像Google搜索引擎那样找到信息，并且可\\n以快速检索它的巨型知识数据库，找到最为适合的答\\n案，即使Jeopardy问答中常常会有双关语或者谜语。\\nPage 30\", \"fields\": [{\"field_id\": \"watson-base\", \"question\": \"Watson 击败了几位人类冠军？\", \"options\": [{\"id\": \"S1\", \"text\": \"两位\", \"context\": \"\\n Question answering\\n IBM Watson in Jeopardy 《危险边缘》，2011.2\\n战胜了两位人类冠军选手\\nWILLIAMWILKINSON'S\\nBram Stoker\\nANACCOUNTOFTHEPRINCIPALI\"}]}]}, {\"text\": \"NLP的行业应用\\nText Categorization\\nAssigning one (or more) pre-defined category to a text\\nMail Filter\\nFriend\\nInbox\\nSPAM\\nSpammer\\nPage 28\", \"fields\": [{\"field_id\": \"categories-base\", \"question\": \"文本分类为文本分配的是什么？\", \"options\": [{\"id\": \"S1\", \"text\": \"pre-defined category\", \"context\": \"NLP的行业应用\\nText Categorization\\nAssigning one (or more) pre-defined category to a text\\nMail Filter\\nFriend\\nInbox\\nSPAM\\nSpammer\\nPage 28\"}]}]}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 320,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "field_id": {
+                    "type": "string"
+                  },
+                  "choice": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "field_id",
+                  "choice"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "fields"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T03:33:13.933383+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"fields\": [{\"field_id\": \"watson-base\", \"choice\": \"S1\"}, {\"field_id\": \"categories-base\", \"choice\": \"S1\"}]}"
+        }
+      }
+    ],
+    "created": 1794108797,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 36,
+      "prompt_tokens": 529,
+      "total_tokens": 565,
+      "prompt_tokens_details": {
+        "cached_tokens": 117
+      }
+    },
+    "id": "chatcmpl-ajTuZpuX0vNTNFIJ7tTLv9HAyOgKd2Nf",
+    "timings": {
+      "cache_n": 117,
+      "prompt_n": 412,
+      "prompt_ms": 612.348,
+      "prompt_per_token_ms": 1.4862815533980582,
+      "prompt_per_second": 672.8200304402072,
+      "predicted_n": 36,
+      "predicted_ms": 2030.577,
+      "predicted_per_token_ms": 58.016485714285714,
+      "predicted_per_second": 17.2364800743828
+    }
+  },
+  "completed_at": "2026-11-08T03:33:17.845033+00:00",
+  "elapsed_s": 3.911633800016716
+}

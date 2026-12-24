@@ -1,0 +1,473 @@
+{
+  "id": "16893d25d6302d5057143262a7ff02d04c67af8d2561357712d60ab89654ec4d",
+  "request_key": "3473534624d38b0f39e9f979b7a71711ca8a1c8bb40214580a4f08f044edc78c",
+  "attempt": 1,
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "从NLP课件中抽取明确的知识关系。只使用提供的实体ID、关系类型和原文行号。每条关系必须由同一页的一段连续原文明示，subject和object都必须在该段出现。start/end是原文行号，包含首尾，最多20行。不要把同页出现视为语义关系。不要根据常识补充，不从问句、练习题或目录推断事实。关系方向必须准确。is_a=A属于B；part_of=A是B的组成部分；uses=A使用B；used_for=A用于任务B；predicts=A预测B；outputs=A输出B；takes_input=A接收B作为输入；mitigates=A缓解B；contrasts_with=原文对比A和B；represents=A表示B；evaluated_by=A用指标B评价；trained_by=A用方法B训练；extends=A扩展自B；stores=A存储B；requires=A依赖B。候选记忆和细胞状态不是LSTM的额外门；不要把缓解问题改成保证解决问题。JSON每个P编号对应该页的关系数组。逐页处理，只能用该页列出的实体ID。每页最多三条最重要的明示关系；无直接关系则该页返回空数组。"
+      },
+      {
+        "role": "user",
+        "content": "{\"entities\": [{\"id\": \"attention\", \"label\": \"注意力机制\"}, {\"id\": \"decoder\", \"label\": \"解码器\"}, {\"id\": \"decoding\", \"label\": \"解码\"}, {\"id\": \"emnlp\", \"label\": \"EMNLP\"}, {\"id\": \"encoder\", \"label\": \"编码器\"}, {\"id\": \"encoder-decoder\", \"label\": \"编码器-解码器\"}, {\"id\": \"llm\", \"label\": \"大语言模型\"}, {\"id\": \"lm\", \"label\": \"语言模型\"}, {\"id\": \"long-dependency\", \"label\": \"长期依赖\"}, {\"id\": \"lstm\", \"label\": \"长短时记忆网络（LSTM）\"}, {\"id\": \"mt\", \"label\": \"机器翻译\"}, {\"id\": \"rnn\", \"label\": \"循环神经网络（RNN）\"}, {\"id\": \"self-attention\", \"label\": \"自注意力\"}, {\"id\": \"transformer\", \"label\": \"Transformer\"}], \"pages\": [{\"id\": \"P1\", \"concepts_present\": [\"attention\", \"self-attention\", \"transformer\"], \"lines\": {\"1\": \"目录\", \"2\": \"自注意力机制(Self-attention）\", \"3\": \"Transformer模型\", \"4\": \"Transformer应用\", \"5\": \"Page 12\"}}, {\"id\": \"P2\", \"concepts_present\": [\"attention\", \"decoder\", \"decoding\", \"encoder\", \"encoder-decoder\", \"long-dependency\", \"lstm\", \"mt\", \"rnn\", \"self-attention\", \"transformer\"], \"lines\": {\"1\": \"Transformer模型\", \"2\": \"Attentionisallyouneed\", \"3\": \">Google2016年上线的神经机器翻译系统GNMT：LSTM编码器-解码器，\", \"4\": \"注意力是后加上的“外挂”。痛点很具体一一循环结构必须按时间步一\", \"5\": \"个接一个算，训练没法并行，堆再多GPU也吃不满；长距离依赖还要绕\", \"6\": \"很长的路。\", \"7\": \"储备有两块：一是Bahdanau等人2014年已经证明注意力作为辅助机\", \"8\": \"制有效；二是Jakob Uszkoreit（Google Research）从2016年起一直在\", \"9\": \"想一个更激进的方案一一干脆扔掉RNN，让序列内部自注意力（self-\", \"10\": \"attention）自己完成建模。\", \"11\": \"2017年5月Facebook发了卷积版seq2seg（Gehring等人的fairseq论\", \"12\": \"文），证明不用循环结构也能打赢LSTM。这相当于告诉Google的团队：\", \"13\": \"循环不是必须的，那注意力为什么不行？\", \"14\": \"Page 13\"}}, {\"id\": \"P3\", \"concepts_present\": [\"attention\", \"emnlp\", \"lstm\", \"rnn\", \"self-attention\"], \"lines\": {\"1\": \"RNN模型回顾\", \"2\": \"自注意力机制\", \"3\": \"在2015年的ICLR会议上，「1]提出了注意力机制。「2]在LSTM模型上提出\", \"4\": \"了自注意力机制。\", \"5\": \"https:/ /v.qq.com/x/page/t0150rxggyf.html\", \"6\": \"1.\", \"7\": \"Bahdanau,Cho,&Bengio.Neural machinetranslationbyjointlylearning to alignand\", \"8\": \"translate.InICLR,2015.\", \"9\": \"2.\", \"10\": \"Cheng,Dong,&Lapata.LongShort-TermMemory-NetworksforMachineReading.In\", \"11\": \"EMNLP,2016.\", \"12\": \"Page 14\"}}, {\"id\": \"P4\", \"concepts_present\": [\"attention\", \"transformer\"], \"lines\": {\"1\": \"Transformer模型\", \"2\": \"Attentionisallyouneed\", \"3\": \"2016年里慢慢酿了一年左右。真正动手是2017年初：Go0gleBrain\", \"4\": \"和 Research 的一拨人（Vaswani、Shazeer、Parmar、Jones、Kaiser 等）\", \"5\": \"在内部hackathon上搭出了第一个纯注意力原型一一按作者回忆，能跑\", \"6\": \"通的版本差不多一两个晚上就出来了。之后是常规但密集的科研冲刺：\", \"7\": \"消融实验、调参、刷WMT英法/英德榜，用Kaiser的tensor2tensor库\", \"8\": \"快速迭代（Gomez当时还是实习生，全程参与）。2017年6月12日挂\", \"9\": \"arXiv，投NeurIPS2017直接中。从团队成型到投稿，大约四五个月。\", \"10\": \"Page 15\"}}, {\"id\": \"P5\", \"concepts_present\": [\"llm\", \"lm\", \"transformer\"], \"lines\": {\"1\": \"Transformer模型\", \"2\": \"Attentionisallyouneed\", \"3\": \"八位作者当时的目标是“一个更快更好的翻译模型”，没人预见它会成\", \"4\": \"为后来一切大语言模型的底座。名字Transformer取得很朴素，就是\", \"5\": \"“把表示一层层变换”的意思。六位作者后来各立门户一一Character.AI、\", \"6\": \"Cohere、Adept、SakanaAI、Inceptive的创始团队里都有这张作者列表\", \"7\": \"上的人\", \"8\": \"Page16\"}}, {\"id\": \"P6\", \"concepts_present\": [\"attention\", \"rnn\", \"transformer\"], \"lines\": {\"1\": \"Transformer模型\", \"2\": \"Attentionisallyouneed\", \"3\": \"RNN+注意力机制导致模型只能关注历史信息，不能关注未来的信息。\", \"4\": \"b1\", \"5\": \"62\", \"6\": \"63\", \"7\": \"b4\", \"8\": \"Q2\", \"9\": \"Q3\", \"10\": \"Canbeeitherinputorahiddenlayer\", \"11\": \"Page 17\"}}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 2304,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "P1": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "self-attention",
+                      "transformer"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "self-attention",
+                      "transformer"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P2": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "decoder",
+                      "decoding",
+                      "encoder",
+                      "encoder-decoder",
+                      "long-dependency",
+                      "lstm",
+                      "mt",
+                      "rnn",
+                      "self-attention",
+                      "transformer"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "decoder",
+                      "decoding",
+                      "encoder",
+                      "encoder-decoder",
+                      "long-dependency",
+                      "lstm",
+                      "mt",
+                      "rnn",
+                      "self-attention",
+                      "transformer"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P3": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "emnlp",
+                      "lstm",
+                      "rnn",
+                      "self-attention"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "emnlp",
+                      "lstm",
+                      "rnn",
+                      "self-attention"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P4": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "transformer"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "transformer"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P5": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "llm",
+                      "lm",
+                      "transformer"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "llm",
+                      "lm",
+                      "transformer"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P6": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "rnn",
+                      "transformer"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "rnn",
+                      "transformer"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-13T09:15:22.676168+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"P1\": [\n    {\n      \"subject\": \"self-attention\",\n      \"predicate\": \"is_a\",\n      \"object\": \"attention\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"transformer\",\n      \"predicate\": \"is_a\",\n      \"object\": \"attention\",\n      \"start\": 3,\n      \"end\": 3\n    }\n  ],\n  \"P2\": [\n    {\n      \"subject\": \"self-attention\",\n      \"predicate\": \"contrasts_with\",\n      \"object\": \"rnn\",\n      \"start\": 9,\n      \"end\": 9\n    },\n    {\n      \"subject\": \"self-attention\",\n      \"predicate\": \"contrasts_with\",\n      \"object\": \"lstm\",\n      \"start\": 9,\n      \"end\": 9\n    },\n    {\n      \"subject\": \"self-attention\",\n      \"predicate\": \"contrasts_with\",\n      \"object\": \"encoder-decoder\",\n      \"start\": 13,\n      \"end\": 13\n    }\n  ],\n  \"P3\": [\n    {\n      \"subject\": \"self-attention\",\n      \"predicate\": \"is_a\",\n      \"object\": \"attention\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"self-attention\",\n      \"predicate\": \"is_a\",\n      \"object\": \"attention\",\n      \"start\": 4,\n      \"end\": 4\n    }\n  ],\n  \"P4\": [\n    {\n      \"subject\": \"transformer\",\n      \"predicate\": \"is_a\",\n      \"object\": \"attention\",\n      \"start\": 2,\n      \"end\": 2\n    }\n  ],\n  \"P5\": [\n    {\n      \"subject\": \"transformer\",\n      \"predicate\": \"is_a\",\n      \"object\": \"lm\",\n      \"start\": 4,\n      \"end\": 4\n    },\n    {\n      \"subject\": \"transformer\",\n      \"predicate\": \"is_a\",\n      \"object\": \"llm\",\n      \"start\": 4,\n      \"end\": 4\n    }\n  ],\n  \"P6\": [\n    {\n      \"subject\": \"attention\",\n      \"predicate\": \"uses\",\n      \"object\": \"rnn\",\n      \"start\": 3,\n      \"end\": 3\n    }\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794561340,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 517,
+      "prompt_tokens": 1660,
+      "total_tokens": 2177,
+      "prompt_tokens_details": {
+        "cached_tokens": 288
+      }
+    },
+    "id": "chatcmpl-Q2DUL5joyBuRLRrKNRqcY5t9XSjUZJCZ",
+    "timings": {
+      "cache_n": 288,
+      "prompt_n": 1372,
+      "prompt_ms": 1866.987,
+      "prompt_per_token_ms": 1.360777696793003,
+      "prompt_per_second": 734.8738903913096,
+      "predicted_n": 517,
+      "predicted_ms": 15180.129,
+      "predicted_per_token_ms": 29.418854651162793,
+      "predicted_per_second": 33.99180599848657
+    }
+  },
+  "completed_at": "2026-11-13T09:15:40.942025+00:00",
+  "elapsed_s": 18.265844699999434
+}

@@ -1,0 +1,187 @@
+{
+  "state": "completed",
+  "evidence": [
+    {
+      "id": "C0",
+      "kind": "original_chunk",
+      "data": {
+        "reference_id": "",
+        "content": "match either the beginning or ending of a word.\n\nIf you have _vi_ or _vim_ on your system, you can try this out with that editor. Just follow these steps. They're easy even if you have never used _vim_ before. In a command or shell window, change directories to where the poem is located and then open it with:\n\n    vim rime.txt\n\nThen enter the following search command:\n\n    /\\>\n\nand press Enter or Return. The forward slash (`/`) is the way you begin a search in _vim_. Watch the cursor and you'll see that this search will find the ends of words. Press _n_ to repeat the search. Next enter:\n\n    /\\<\n\nfollowed by Enter or Return. This time the search will find the beginning of words. To exit _vim_ , just type `ZZ`.\n\nThis syntax also works with _grep_. Since the early 1970s, _grep_ like _sed_ has been a Unix mainstay. (In the 1980s, I had a coworker who had a vanity license plate that said _GREP._ ) Try this command from a shell prompt:\n\n    grep -Eoc '\\<(THE|The|the)\\>' rime.txt\n\nThe - _E_ option indicates that you want to use extended regular expressions (EREs) rather than the basic regular expressions (BREs) which are used by _grep_ by default. The `-o` option means you want to show in the result only that part of the line that matches the pattern, and the `-c` option means only return a count of the result. The pattern in single quotes will match either _THE_ , _The_ , or _the_ as whole words. That's what the `\\<` and `\\>` help you find.\n\nThis command will return:\n\n    259\n\nwhich is the count of the words found.\n\nOn the other hand, if you don't include the `\\<` and `\\>`, you get a different result. Do it this way:\n\n    grep -Eoc '(THE|The|the)' rime.txt\n\nand you will get a different number:\n\n    327\n\nWhy? Because the pattern will match only whole words, plus _any_ sequence of characters that contain the word. So that is one reason why the `\\<` and `\\>` can come in handy.\n\n# Other Anchors\n\nSimilar to the `^` anchor is the following, a shorthand that matches the start of a subject:\n\n    \\A\n\nThis is not available with all regex implementations, but you can get it with Perl and PCRE (Perl Compatible Regular Expressions), for example. To match the end of a subject, you can use `\\A`'s companion.\n\n    \\Z\n\nAlso, in some contexts:\n\n    \\z\n\n _pcregrep_ is a version of _grep_ for the PCRE library. (See Technical Notes to find out where to get it.) Once installed, to try this syntax with _pcregrep_ , you could do something like this:\n\n    pcregrep -c '\\A\\s*(THE|The|the)' rime.txt\n\nwhich will return a count (`-c`) of 108 occurrences of the word _the_ (in three cases) which occur near the beginning of a line, preceded by whitespace (zero or more). Next enter this command:\n\n    pcregrep -n '(MARINERE|Marinere)(.)?\\Z' rime.txt\n\nThis matches either _MARINERE_ or _Marinere_ at the end of a line (subject) and is followed by any optional character, which in this case is either a punctuation mark or the letter _S_. (The parentheses around the dot are not essential.)\n\nYou'll see this output:\n\n    1:THE RIME OF THE ANCYENT MARINERE,\n    10:     It is an ancyent Marinere,\n    38:       The bright-eyed Marinere.\n    63:       The bright-eyed Marinere.\n    105:     \"God save thee, ancyent Marinere!\n    282:     \"I fear thee, ancyent Marinere!\n    702:     He loves to talk with Marineres\n\nThe `-n` option with _pcregrep_ gives you the line numbers at the beginning of each line of output. The command line options of _pcregrep_ are very similar to those of _grep_. To see them, do:\n\n    pcre --help\n\n# Quoting a Group of Characters as Literals\n\nYou can use these sequences to quote a set of characters as literals:\n\n    \\Q\n\nand\n\n    \\E\n\nTo show you how this works, enter the following metacharacters in the lower box of RegExr:\n\n    .^$*+?|(){}[]\\-\n\nThese 15 metacharacters are treated as special characters in regular expressions, used for encoding a pattern. (The hyphen is treated specially, as signifying a range, inside of the square brackets of a character class. Otherwise, it's not special.)\n\nIf you try to match those characters in the upper text box of RegExr, nothing will happen. Why? Because RegExr thinks (if it can think) that you are entering a regular expression, not literal characters. Now try:\n\n    \\Q$\\E\n\nand it will match `$` because anything between `\\Q` and `\\E` is interpreted as a literal character (see Figure 3-3). (Remember, you can precede a metacharacer with a \\ to make it literal.)\n\nFigure 3-3. Quoting metacharacters as literals\n\n# Adding Tags\n\nIn RegExr, uncheck _global_ and check _multiline_ ,",
+        "file_path": "unknown_source",
+        "chunk_id": "chunk-871194e30f8b96c97da5f751cfc5db94"
+      }
+    },
+    {
+      "id": "E0",
+      "kind": "generated_graph_description",
+      "data": {
+        "entity_name": "grep",
+        "entity_type": "artifact",
+        "description": "A command-line utility for searching text using regular expressions in files.",
+        "source_id": "chunk-871194e30f8b96c97da5f751cfc5db94",
+        "file_path": "unknown_source",
+        "created_at": 1794048324
+      }
+    },
+    {
+      "id": "E1",
+      "kind": "generated_graph_description",
+      "data": {
+        "entity_name": "pcregrep",
+        "entity_type": "artifact",
+        "description": "A version of grep for the PCRE library, used for searching text using regular expressions.",
+        "source_id": "chunk-871194e30f8b96c97da5f751cfc5db94",
+        "file_path": "unknown_source",
+        "created_at": 1794048324
+      }
+    },
+    {
+      "id": "E2",
+      "kind": "generated_graph_description",
+      "data": {
+        "entity_name": "vim",
+        "entity_type": "artifact",
+        "description": "A text editor used for editing files in a Unix-like operating system.",
+        "source_id": "chunk-871194e30f8b96c97da5f751cfc5db94",
+        "file_path": "unknown_source",
+        "created_at": 1794048324
+      }
+    },
+    {
+      "id": "E3",
+      "kind": "generated_graph_description",
+      "data": {
+        "entity_name": "Electronic data interchange (EDI) files",
+        "entity_type": "content",
+        "description": "Creative or informational works related to electronic data interchange.",
+        "source_id": "chunk-10db67a394832e5765f465ee8b20cf70",
+        "file_path": "unknown_source",
+        "created_at": 1794048448
+      }
+    },
+    {
+      "id": "E4",
+      "kind": "generated_graph_description",
+      "data": {
+        "entity_name": "Normal.dotm",
+        "entity_type": "location",
+        "description": "A default template in Microsoft Word that contains a class object named ThisDocument.",
+        "source_id": "chunk-acbf34447e6bf2fe6b7202f623b46d6d",
+        "file_path": "unknown_source",
+        "created_at": 1794048370
+      }
+    },
+    {
+      "id": "E5",
+      "kind": "generated_graph_description",
+      "data": {
+        "entity_name": "Number",
+        "entity_type": "artifact",
+        "description": "A class used to demonstrate the dynamic nature of variables and the scope of data members in a program.<SEP>An abstract concept representing a data type that holds numerical values and is used in the context of object-oriented programming.",
+        "source_id": "chunk-4ef89727de3733cc476f2bcb150dfc24<SEP>chunk-8a5aba00f1fc0a1487553cd59a9b7b59",
+        "file_path": "unknown_source",
+        "created_at": 1794048412
+      }
+    },
+    {
+      "id": "E6",
+      "kind": "generated_graph_description",
+      "data": {
+        "entity_name": "Marinere",
+        "entity_type": "concept",
+        "description": "A fictional character or entity from the poem 'The Rime of the Ancient Mariner.'",
+        "source_id": "chunk-871194e30f8b96c97da5f751cfc5db94",
+        "file_path": "unknown_source",
+        "created_at": 1794048324
+      }
+    },
+    {
+      "id": "R0",
+      "kind": "generated_graph_description",
+      "data": {
+        "src_id": "Normal.dotm",
+        "tgt_id": "Project Explorer",
+        "description": "The Project Explorer displays the Normal.dotm template as a root in the project tree.",
+        "keywords": "document,object,template",
+        "weight": 1.0,
+        "source_id": "chunk-acbf34447e6bf2fe6b7202f623b46d6d",
+        "file_path": "unknown_source",
+        "created_at": 1794048370
+      }
+    },
+    {
+      "id": "R1",
+      "kind": "generated_graph_description",
+      "data": {
+        "src_id": "grep",
+        "tgt_id": "vim",
+        "description": "Both vim and grep are command-line tools used for text processing and searching.",
+        "keywords": "command-line tools,text editing",
+        "weight": 1.0,
+        "source_id": "chunk-871194e30f8b96c97da5f751cfc5db94",
+        "file_path": "unknown_source",
+        "created_at": 1794048324
+      }
+    },
+    {
+      "id": "R2",
+      "kind": "generated_graph_description",
+      "data": {
+        "src_id": "grep",
+        "tgt_id": "pcregrep",
+        "description": "Grep and pcregrep are both tools used for searching text using regular expressions.",
+        "keywords": "regular expressions,text searching",
+        "weight": 1.0,
+        "source_id": "chunk-871194e30f8b96c97da5f751cfc5db94",
+        "file_path": "unknown_source",
+        "created_at": 1794048324
+      }
+    },
+    {
+      "id": "R3",
+      "kind": "generated_graph_description",
+      "data": {
+        "src_id": "Number",
+        "tgt_id": "getX",
+        "description": "The getX method retrieves values from the Number concept and manages memory allocation within its execution scope.",
+        "keywords": "memory allocation,value retrieval",
+        "weight": 1.0,
+        "source_id": "chunk-8a5aba00f1fc0a1487553cd59a9b7b59",
+        "file_path": "unknown_source",
+        "created_at": 1794048412
+      }
+    },
+    {
+      "id": "R4",
+      "kind": "generated_graph_description",
+      "data": {
+        "src_id": "Marinere",
+        "tgt_id": "RegExr",
+        "description": "RegExr is a tool for learning and testing regular expressions, while Marinere is a fictional entity from a poem.",
+        "keywords": "regular expressions,text processing",
+        "weight": 1.0,
+        "source_id": "chunk-871194e30f8b96c97da5f751cfc5db94",
+        "file_path": "unknown_source",
+        "created_at": 1794048324
+      }
+    },
+    {
+      "id": "R5",
+      "kind": "generated_graph_description",
+      "data": {
+        "src_id": "Perl",
+        "tgt_id": "top.sed",
+        "description": "Perl code is saved in a file called top.sed for processing text files.",
+        "keywords": "file processing,scripting",
+        "weight": 1.0,
+        "source_id": "chunk-ab1ccc7ef9df67799ea7e57afc9a7b18",
+        "file_path": "unknown_source",
+        "created_at": 1794048324
+      }
+    }
+  ],
+  "answer": "259",
+  "citations": [
+    "C0"
+  ]
+}

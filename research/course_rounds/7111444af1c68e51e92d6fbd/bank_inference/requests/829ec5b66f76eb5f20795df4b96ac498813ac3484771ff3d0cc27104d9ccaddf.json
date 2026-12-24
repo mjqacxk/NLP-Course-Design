@@ -1,0 +1,123 @@
+{
+  "id": "829ec5b66f76eb5f20795df4b96ac498813ac3484771ff3d0cc27104d9ccaddf",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核两道题。只依据原文判断参考答案、必要得分点是否全部有据，题干是否清晰完整。多证据题检查是否确需两页。比较题检查双方依据。缺失依据、因果编造或图示仅有OCR均不应判supported。用简短中文说明原因。这是自主Silver审核。"
+      },
+      {
+        "role": "user",
+        "content": "{\"pages\": {\"S1\": \"自然语言\\n自然产生的语言，不会总是规则的，总会是不完\\n美的。\\n原始人的语言，只认识五个字：\\nhttps://www.bilibili.com/video/BV1vP4y1R7qu\\n语言是人类与其他动物最重要的区别\\n逻辑思维以语言的形式表达\\n知识以文字的形式记录和传播\\n如果人工智能想要获取知识，\\n就必须懂得理解人类使用的不\\n太精确、可能有歧义、混乱的\\n语言。\", \"S2\": \"文本生成任务介绍\\nRealization\\n The generation of natural language text from\\nsyntactic/semantic representations\\nSemantic dependency graphs (logical forms) example:\\ns[dcl]inp/np\\nhave.03\\n<IENSE>pres\\nh1\\n<Arg0>\\n<Arg1>\\nhe\\npoint\\nh2\\np1\\nNUM>S\\n<Arg1>\\n<Dety\\n<GenRel>\\nwant.01\\n<TENSE>pres\\nnp/n\\n<Arg1>\\nh3\\nhe\\nm1\\nnp\\nmake.03\\ndu/dulqis\\nLogical form for he has a point he wants to make, with gold standard CCG supertags for\\neach node\\nPage 96\"}, \"questions\": {\"first\": {\"question\": \"什么是自然语言？\", \"answer\": \"自然语言是自然产生的语言，不会总是规则的，总会是不完美的。\", \"points\": [{\"source\": \"S1\", \"quote\": \"自然语言\\n自然产生的语言，不会总是规则的，总会是不完\\n美的。\", \"keyword\": \"自然语言\"}, {\"source\": \"S1\", \"quote\": \"语言是人类与其他动物最重要的区别\", \"keyword\": \"语言\"}]}, \"second\": {\"question\": \"自然语言与人工智能的关系是什么？\", \"answer\": \"人工智能想要获取知识，就必须懂得理解人类使用的不太精确、可能有歧义、混乱的语言。\", \"points\": [{\"source\": \"S1\", \"quote\": \"如果人工智能想要获取知识，\\n就必须懂得理解人类使用的不\\n太精确、可能有歧义、混乱的\\n语言。\", \"keyword\": \"人工智能\"}]}}, \"types\": [\"definition\", \"comparison\"]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 512,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:07:01.213567+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"题干明确，答案直接引用了S1中的原文内容，关键词‘自然语言’和‘语言’均在原文中出现。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"题干明确，答案直接引用了S1中的原文内容，关键词‘人工智能’在原文中出现。\"}}"
+        }
+      }
+    ],
+    "created": 1794125226,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 91,
+      "prompt_tokens": 566,
+      "total_tokens": 657,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-Demzl6PnQLr8NTsaonJzzhNcuudMWDWr",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 563,
+      "prompt_ms": 868.631,
+      "prompt_per_token_ms": 1.542861456483126,
+      "prompt_per_second": 648.1463360160989,
+      "predicted_n": 91,
+      "predicted_ms": 2751.113,
+      "predicted_per_token_ms": 30.56792222222222,
+      "predicted_per_second": 32.7140324661328
+    }
+  },
+  "completed_at": "2026-11-08T08:07:06.025347+00:00",
+  "elapsed_s": 4.811772799992468
+}

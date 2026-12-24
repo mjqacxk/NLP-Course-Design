@@ -1,0 +1,76 @@
+{
+ "request": {
+  "model": "qwen25-3b-instruct-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 32,
+  "messages": [
+   {
+    "role": "system",
+    "content": "依据题目和课程参考答案判断给定学生回答。等价表述可接受；必须答全题目要求且没有实质矛盾。复述问题、空答、答非所问、仅答一部分都计0。忽略引用格式，只判断答案内容。"
+   },
+   {
+    "role": "user",
+    "content": "{\"question\": \"计算一系列很小的词概率时，先取对数主要能避免哪类数值问题？\", \"reference\": \"避免下溢出\", \"answer\": \"（2）计算一系列很小的词概率时，先取对数主要能避免浮点数下溢出的问题。因为小概率的乘积会导致数值过小，无法在计算机中准确表示，而取对数后可以将乘积转化为求和运算，避免数值下溢。  \"}"
+   }
+  ],
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "grade",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "score": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      }
+     },
+     "required": [
+      "score"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"score\": 1 }"
+    }
+   }
+  ],
+  "created": 1796146384,
+  "model": "qwen25-3b-instruct-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 8,
+   "prompt_tokens": 172,
+   "total_tokens": 180,
+   "prompt_tokens_details": {
+    "cached_tokens": 68
+   }
+  },
+  "id": "chatcmpl-nnyrvVasbpwTaI6227FUGeediSfs0ipH",
+  "timings": {
+   "cache_n": 68,
+   "prompt_n": 104,
+   "prompt_ms": 255.342,
+   "prompt_per_token_ms": 2.4552115384615387,
+   "prompt_per_second": 407.2968802625498,
+   "predicted_n": 8,
+   "predicted_ms": 276.781,
+   "predicted_per_token_ms": 39.54014285714286,
+   "predicted_per_second": 25.29075333928268
+  }
+ }
+}

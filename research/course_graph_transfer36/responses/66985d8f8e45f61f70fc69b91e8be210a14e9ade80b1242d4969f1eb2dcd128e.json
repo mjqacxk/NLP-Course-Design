@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 160,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按题目顺序用中文简短回答。每项最多30字，末尾附直接支持它的一处或多处页码如[P2]。资料不足写证据不足。"
+   },
+   {
+    "role": "user",
+    "content": "请分别回答：动态规划保存中间结果可避免什么？在 SPO 单表中复杂图查询反复执行什么关系操作？\n[P1] 动态规划算法回顾\n动态规划算法\n动态规划（Dynamic Programming，简称DP）是一种通\n过把复杂问题分解为相对简单的子问题，并存储子问题\n的解以避免重复计算来求解最优化问题的算法思想。\n两个关键性质\n1.最优子结构\n (Optimal Substructure)\n口问题的最优解包含其子问题的最优解。也就是说，我们可以\n通过局部最优解推导出全局最优解。\n2.重叠子问题\n(Overlapping Subproblems)\n口在递归求解过程中，相同的子问题会被反复计算。动态规划\n通过表格（数组或哈希表）将已计算过的结果保存下来，下\n一次需要时直接查表，从而将指数级的时间复杂度降低到多\n项式级。\nPage 65\n[P2] 动态规划算法回顾\n动态规划算法\n通用步骤\n>1，定义状态（State Definition）：明确dp[i]或\ndp[i][i]$代表什么物理含义或数学求解目标。\n2，推导状态转移方程（State Transition Equation）：\n找出当前状态与前面已知状态之间的递推关系。\n>3，确定初始状态与边界条件（BaseCases）：为递推提\n供起点（例如 $dp[0] = 0$ 或 $dp[1] = 1$)\n>4，确定计算顺序（ComputationOrder）：确保在计算\n某个状态时，它所依赖的前置状态已经被计算出来（通\n常是从小到大自底向上计算）。\nPage 66\n[P3] 基于表的知识图谱存储\n利用关系型数据存储知识图谱最简单的办法就是构建一个由主体、\n谓词和客体三列构成的表，将知识图谱中的每个SPO三元组看做该表\n中的一条记录，直接存储到关系型数据库中，如下表所示\n主体\n谓词\n客体\n出生地\n利昂内尔·梅西\n阿根廷\n利昂内尔·梅西\nisA\n足球运动员\n利昂内尔·梅西\n生日\n1987-06-24\n利昂内尔·梅西\n效力\n巴黎圣日耳曼足球俱乐部\n利昂内尔·梅西\n荣誉\n金球奖\n出生地\n杰西·林加德\n英格兰\n杰西·林加德\nisA\n足球运动员\n当用户输入一个查询请求时，\n需要将其转换为对应的查询SQL语句。\n(Self-Join)\n但是稍微复杂一点的查询，\n需要大量的自连接\n操作,\n香询代价过于昂贵\nNBA总决赛MVP\n英文名\nNBAFinalsMVP\nPage 18\n[P4] 知识图谱的表示与存储\n在图数据库技术还不成熟的初期，关系型数据库因其成熟的技术架\n构，成为知识图谱存储的首选方案。但是关系型数据库却并不善于\n处理“关系”，在关系型数据库上进行图数据上的多跳查询，会产\n生大量的连接操作，其计算复杂度随着查询的跳数增多呈指数级增\n长。\n图数据库则充分利用图的结构对数据进行建模，将一张图对应到一\n个邻接列表，再基于这个邻接列表建立索引，优化关联查询。\n>例如，查询“获得NBAFinals MVP荣誉的球员效力于哪个俱乐部”，只要依\n次对\"NBAFinalsMVP\"\n\"NBA总决赛MVP\"、\n“科比·布莱恩特\n三个节点的邻居节点进行检索即可。\n随着相关技术和工具的逐渐成熟，图数据库已逐渐成为知识图谱存\n储和查询引擎搭建的基础设施。\nPage 25"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"避免重复计算\", \"a2\": \"大量自连接操作\" }"
+    }
+   }
+  ],
+  "created": 1796128804,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 22,
+   "prompt_tokens": 889,
+   "total_tokens": 911,
+   "prompt_tokens_details": {
+    "cached_tokens": 427
+   }
+  },
+  "id": "chatcmpl-jxth5hbvHtxPSiLnNV2N2krh3xtxDL97",
+  "timings": {
+   "cache_n": 427,
+   "prompt_n": 462,
+   "prompt_ms": 380.406,
+   "prompt_per_token_ms": 0.8233896103896104,
+   "prompt_per_second": 1214.4918849860412,
+   "predicted_n": 22,
+   "predicted_ms": 458.888,
+   "predicted_per_token_ms": 21.85180952380952,
+   "predicted_per_second": 45.76280050905668
+  }
+ }
+}

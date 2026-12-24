@@ -1,0 +1,447 @@
+{
+  "id": "6b447559a3c6c360f27b9cb0b797cc5f4e1cc9dfc4686ab8a427fe2dc417947f",
+  "request_key": "19d76d1ee5e4bac25c83f8504603e40ea931270f0f9386db3453224c994dff96",
+  "attempt": 1,
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "从NLP课件中抽取明确的知识关系。只使用提供的实体ID、关系类型和原文行号。每条关系必须由同一页的一段连续原文明示，subject和object都必须在该段出现。start/end是原文行号，包含首尾，最多20行。不要把同页出现视为语义关系。不要根据常识补充，不从问句、练习题或目录推断事实。关系方向必须准确。is_a=A属于B；part_of=A是B的组成部分；uses=A使用B；used_for=A用于任务B；predicts=A预测B；outputs=A输出B；takes_input=A接收B作为输入；mitigates=A缓解B；contrasts_with=原文对比A和B；represents=A表示B；evaluated_by=A用指标B评价；trained_by=A用方法B训练；extends=A扩展自B；stores=A存储B；requires=A依赖B。候选记忆和细胞状态不是LSTM的额外门；不要把缓解问题改成保证解决问题。JSON每个P编号对应该页的关系数组。逐页处理，只能用该页列出的实体ID。每页最多三条最重要的明示关系；无直接关系则该页返回空数组。"
+      },
+      {
+        "role": "user",
+        "content": "{\"entities\": [{\"id\": \"classification\", \"label\": \"分类\"}, {\"id\": \"coreference\", \"label\": \"指代消解\"}, {\"id\": \"entity\", \"label\": \"实体\"}, {\"id\": \"entity-linking\", \"label\": \"实体链接\"}, {\"id\": \"event-extraction\", \"label\": \"事件抽取\"}, {\"id\": \"kg\", \"label\": \"知识图谱\"}, {\"id\": \"likelihood\", \"label\": \"似然\"}, {\"id\": \"link-prediction\", \"label\": \"链接预测\"}, {\"id\": \"relation\", \"label\": \"关系\"}], \"pages\": [{\"id\": \"P1\", \"concepts_present\": [\"entity\", \"kg\", \"relation\"], \"lines\": {\"1\": \"知识图谱介绍\", \"2\": \" Knowledge graph\", \"3\": \" A type of databases, entities from nodes and relations\", \"4\": \"form edges.\", \"5\": \"capitalof\", \"6\": \"US\", \"7\": \"relation\", \"8\": \"entity\", \"9\": \"Washington\", \"10\": \"DC\", \"11\": \"entity\", \"12\": \"Page 86\"}}, {\"id\": \"P2\", \"concepts_present\": [\"entity\", \"entity-linking\", \"kg\"], \"lines\": {\"1\": \"知识图谱相关技术\", \"2\": \"Entity linking (entity disambiguation)\", \"3\": \" Determines the identity of entity mentioned from text.\", \"4\": \"Sameentityhasmultiplementions\", \"5\": \"The US\", \"6\": \"The states\", \"7\": \"USA\", \"8\": \"America\", \"9\": \" Related task: Named entity normalization\", \"10\": \" Finds a canonical term for named entity mentions\", \"11\": \"Page 87\"}}, {\"id\": \"P3\", \"concepts_present\": [\"kg\", \"link-prediction\"], \"lines\": {\"1\": \"知识图谱相关技术\", \"2\": \" Link prediction (knowledge graph completion)\", \"3\": \"Knowledge graphs allow knowledge inference.\", \"4\": \"given\", \"5\": \"\\\"John is a singer\\\",\", \"6\": \"“\\\"John is from Italy\\\"\", \"7\": \"\\\"John is from Rome\\\"\", \"8\": \"“\\\"ltaly has a singer\\\"\", \"9\": \"\\\"Rome is in Italy\\\",\", \"10\": \"Page 88\"}}, {\"id\": \"P4\", \"concepts_present\": [\"classification\", \"event-extraction\"], \"lines\": {\"1\": \"事件抽取介绍\", \"2\": \"Event Detection\", \"3\": \"Trigger word: \\\"Trump visited Tokyo.\\\"\", \"4\": \"\\\"Trump's Tokyo visit has finished.\\\"\", \"5\": \"Event type classification\", \"6\": \"\\\"DIPLOMATIC VISIT\\\"\", \"7\": \"Argument extraction\", \"8\": \"\\\"VISITOR-Trump\", \"9\": \"Page 89\"}}, {\"id\": \"P5\", \"concepts_present\": [\"event-extraction\", \"likelihood\"], \"lines\": {\"1\": \"事件抽取任务\", \"2\": \"EventDetection\", \"3\": \" News event detection (first story detection)\", \"4\": \" Event factuality prediction (predict the likelihood of event)\", \"5\": \"Event\", \"6\": \"Likelihood\", \"7\": \"Trump'svisittoTokyohasfinished\", \"8\": \"Trump'svisitto Tokyoisscheduledon June1\", \"9\": \"0.96\", \"10\": \"0.7\", \"11\": \"TrumpislikelytovisitTokyointhis Asiatrip\", \"12\": \"Event time extraction (e.g. temporal ordering of events)\", \"13\": \"Causality detection\", \"14\": \"Page 90\"}}, {\"id\": \"P6\", \"concepts_present\": [\"coreference\", \"event-extraction\"], \"lines\": {\"1\": \"事件抽取任务\", \"2\": \"Event Coreference Resolution\", \"3\": \"“I interviewed Mary yesterday. It went very smooth.\", \"4\": \"It\\\"\", \"5\": \"refers to the interviewing event\", \"6\": \"Zero-pronouns\", \"7\": \"“Mary went to Russia to see the World Cup. Tom too.\\\"\", \"8\": \" verb phrase ellipsis\", \"9\": \"Page 91\"}}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 2304,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "P1": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "entity",
+                      "kg",
+                      "relation"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "entity",
+                      "kg",
+                      "relation"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P2": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "entity",
+                      "entity-linking",
+                      "kg"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "entity",
+                      "entity-linking",
+                      "kg"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P3": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "kg",
+                      "link-prediction"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "kg",
+                      "link-prediction"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P4": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "classification",
+                      "event-extraction"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "classification",
+                      "event-extraction"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P5": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "event-extraction",
+                      "likelihood"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "event-extraction",
+                      "likelihood"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P6": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "coreference",
+                      "event-extraction"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "coreference",
+                      "event-extraction"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-13T08:58:02.621345+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"P1\": [\n    {\n      \"subject\": \"kg\",\n      \"predicate\": \"stores\",\n      \"object\": \"entity\",\n      \"start\": 3,\n      \"end\": 5\n    },\n    {\n      \"subject\": \"kg\",\n      \"predicate\": \"uses\",\n      \"object\": \"relation\",\n      \"start\": 7,\n      \"end\": 8\n    },\n    {\n      \"subject\": \"relation\",\n      \"predicate\": \"is_a\",\n      \"object\": \"entity\",\n      \"start\": 8,\n      \"end\": 10\n    }\n  ],\n  \"P2\": [\n    {\n      \"subject\": \"entity-linking\",\n      \"predicate\": \"represents\",\n      \"object\": \"entity\",\n      \"start\": 2,\n      \"end\": 4\n    },\n    {\n      \"subject\": \"entity-linking\",\n      \"predicate\": \"used_for\",\n      \"object\": \"entity\",\n      \"start\": 5,\n      \"end\": 7\n    },\n    {\n      \"subject\": \"entity-linking\",\n      \"predicate\": \"represents\",\n      \"object\": \"kg\",\n      \"start\": 9,\n      \"end\": 11\n    }\n  ],\n  \"P3\": [\n    {\n      \"subject\": \"link-prediction\",\n      \"predicate\": \"is_a\",\n      \"object\": \"kg\",\n      \"start\": 2,\n      \"end\": 4\n    },\n    {\n      \"subject\": \"kg\",\n      \"predicate\": \"extends\",\n      \"object\": \"link-prediction\",\n      \"start\": 3,\n      \"end\": 5\n    },\n    {\n      \"subject\": \"kg\",\n      \"predicate\": \"uses\",\n      \"object\": \"link-prediction\",\n      \"start\": 5,\n      \"end\": 7\n    }\n  ],\n  \"P4\": [\n    {\n      \"subject\": \"classification\",\n      \"predicate\": \"is_a\",\n      \"object\": \"event-extraction\",\n      \"start\": 1,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"event-extraction\",\n      \"predicate\": \"uses\",\n      \"object\": \"classification\",\n      \"start\": 4,\n      \"end\": 6\n    },\n    {\n      \"subject\": \"event-extraction\",\n      \"predicate\": \"uses\",\n      \"object\": \"event-extraction\",\n      \"start\": 7,\n      \"end\": 9\n    }\n  ],\n  \"P5\": [\n    {\n      \"subject\": \"event-extraction\",\n      \"predicate\": \"uses\",\n      \"object\": \"likelihood\",\n      \"start\": 3,\n      \"end\": 5\n    },\n    {\n      \"subject\": \"likelihood\",\n      \"predicate\": \"is_a\",\n      \"object\": \"event-extraction\",\n      \"start\": 5,\n      \"end\": 7\n    },\n    {\n      \"subject\": \"event-extraction\",\n      \"predicate\": \"uses\",\n      \"object\": \"likelihood\",\n      \"start\": 9,\n      \"end\": 11\n    }\n  ],\n  \"P6\": [\n    {\n      \"subject\": \"coreference\",\n      \"predicate\": \"is_a\",\n      \"object\": \"event-extraction\",\n      \"start\": 1,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"event-extraction\",\n      \"predicate\": \"uses\",\n      \"object\": \"coreference\",\n      \"start\": 4,\n      \"end\": 6\n    },\n    {\n      \"subject\": \"event-extraction\",\n      \"predicate\": \"uses\",\n      \"object\": \"coreference\",\n      \"start\": 7,\n      \"end\": 9\n    }\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794560308,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 802,
+      "prompt_tokens": 1198,
+      "total_tokens": 2000,
+      "prompt_tokens_details": {
+        "cached_tokens": 275
+      }
+    },
+    "id": "chatcmpl-c3nUDly9PcqhD0JIBpjzqMKjrdW8YsNP",
+    "timings": {
+      "cache_n": 275,
+      "prompt_n": 923,
+      "prompt_ms": 1335.116,
+      "prompt_per_token_ms": 1.4464962080173347,
+      "prompt_per_second": 691.3256975423859,
+      "predicted_n": 802,
+      "predicted_ms": 23150.232,
+      "predicted_per_token_ms": 28.901662921348315,
+      "predicted_per_second": 34.60008521728854
+    }
+  },
+  "completed_at": "2026-11-13T08:58:28.320796+00:00",
+  "elapsed_s": 25.6994332999966
+}

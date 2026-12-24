@@ -1,0 +1,111 @@
+{
+  "id": "9da3e68d78d34dac6445cd00f9c41838a05fe442d75a15b793dff33d959a2225",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你在做闭卷证据实验。根据提供的课件摘录作答，已知量来自题面。先在 facts 中分别写出本题用到的两条规则，每条规则写 source 和逐字连续 quote。只能使用给定摘录。缺少某条规则的原文就不填写该规则。只有两条规则均由不同课件摘录直接支持才写 final，否则 final 必须为空字符串。最终值遵守题面格式。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"字符级 RNN 的训练串为 axpz，当前输入片段为 axp。用字符表 [x,p,z,a] 按顺序编码该样本的监督标签。最终值只写四维独热向量，如 [1,0,0,0]。\", \"excerpts\": {\"Pd047d78\": \"A segment is used as input text.\\n.Its nextcharis usedaslabel.\\n.Training data: (segment, next char) pairs\", \"Pc1b66d3\": \"最简单的词向量方式是独热码，即用一个与词典大小\\n相同的向量来表示每个词。每个词向量的分量只有一\\n个为1，其他全为0，为1的位置就对应着该词在词典\\n中的位置\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 384,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "facts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "enum": [
+                      "",
+                      "Pd047d78",
+                      "Pc1b66d3"
+                    ]
+                  },
+                  "quote": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "source",
+                  "quote"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 2
+            },
+            "final": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "facts",
+            "final"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T12:49:35.472059+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"facts\": [{\"source\": \"Pd047d78\", \"quote\": \"A segment is used as input text.\\n.Its nextcharis usedaslabel.\"}, {\"source\": \"Pc1b66d3\", \"quote\": \"最简单的词向量方式是独热码，即用一个与词典大小\\n相同的向量来表示每个词。每个词向量的分量只有一\\n个为1，其他全为0，为1的位置就对应着该词在词典\\n中的位置\"}], \"final\": \"[1,0,0,0]\"}"
+        }
+      }
+    ],
+    "created": 1794228582,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 132,
+      "prompt_tokens": 297,
+      "total_tokens": 429,
+      "prompt_tokens_details": {
+        "cached_tokens": 108
+      }
+    },
+    "id": "chatcmpl-2BabAzlJZgukuGwWljNi4lqAim2lIIgi",
+    "timings": {
+      "cache_n": 108,
+      "prompt_n": 189,
+      "prompt_ms": 299.808,
+      "prompt_per_token_ms": 1.5862857142857143,
+      "prompt_per_second": 630.4034582132565,
+      "predicted_n": 132,
+      "predicted_ms": 3718.518,
+      "predicted_per_token_ms": 28.38563358778626,
+      "predicted_per_second": 35.22908857776136
+    }
+  },
+  "completed_at": "2026-11-09T12:49:42.224866+00:00",
+  "elapsed_s": 6.752802499977406
+}

@@ -1,0 +1,154 @@
+{
+  "id": "721bb98aa4aff485a84604edb44ed9a9325456e351a8a2cf136ef7e668a59a88",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你在为NLP课程设计评测题。只依据给出的真实课件片段。输出自足、自然、能脱离这份输入直接提问的中文题干。不要提到单元、编号、上文、原文或页码。避免复述概念的标题作为完整得分点。每题给简明答案和必要得分点，每项写实际支持结论的片段编号、独立的事实表述和一段证据与答案中逐字共有的有辨识度的术语。原理题必须解释过程、机制或原因，比较题明确比较对象和维度，避免隐含的优劣结论。跨章题必须同时使用不同课件的两个片段。优先让第一步识别出的概念决定第二步要查的事实，保留明确的桥接概念。纯比较可归跨章，但不算多跳。每项关键事实分别引用对应片段；一段能独立回答就不要写成跨章题。数值公式题必须基于清晰的原文数字、带单位的量或可辨识的公式解释，不能从 OCR 猜测图形内容。缺少可靠依据时可少出题或返回空列表。每个指定类别和页的配额见任务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"最多两题，须综合两个不同PDF。第一题优先做桥接。bridge写可在证据中找到的桥接术语，无桥接时写空串。\", \"categories\": [\"cross_chapter\"], \"sources\": {\"P1\": \"lec11 大语言模型训练.pdf\", \"P2\": \"lec10 Transformer.pdf\"}, \"fragments\": {\"P1-1\": \"ChatGPT的诞生\\n大规模预训练语言模型\\n2022年11月ChatGPT（ChatGenerative Pre-trainedTransformer）自发\\n布起就引起了极大的关注，5天内注册用户超100万，在系统推出仅两个\\n月后，月活跃用户估计已达1亿，并与Bing深度搜索结合构造了对话式\", \"P1-4\": \"布起就引起了极大的关注，5天内注册用户超100万，在系统推出仅两个\\n月后，月活跃用户估计已达1亿，并与Bing深度搜索结合构造了对话式\\n项目\\n内容\\n搜索新范式。\", \"P1-7\": \"内容\\n搜索新范式。\\n发布\\n2022-11-30，OpenAl以研究预览形式上线\\nGPT-3.5系列（InstructGPT路线的延续+代\", \"P1-10\": \"2022-11-30，OpenAl以研究预览形式上线\\nGPT-3.5系列（InstructGPT路线的延续+代\\n底座\\n码模型Codex的能力合并）\\n官方口径：InstructGPT同款RLHF；后来确\", \"P1-13\": \"码模型Codex的能力合并）\\n官方口径：InstructGPT同款RLHF；后来确\\n训练技术\\n认用到了REACT式数据合成与Web规模检\\n索增强（据OpenAl官方回顾及后续研究）\", \"P1-16\": \"认用到了REACT式数据合成与Web规模检\\n索增强（据OpenAl官方回顾及后续研究）\\n上线2个月用户破1亿，被普遍认为是消费\\n传播\\n级应用历史上增长最快的产品之一\", \"P1-19\": \"传播\\n级应用历史上增长最快的产品之一\\n让大模型\\\"从ML圈的技术名词变成全社会\\n影响\\n的产品概念\", \"P2-1\": \"Transformer应用\\n生成式预训练语言模型GPT\\nScaled Dot-Product Attention\\n文本预测\\n任务分类器\", \"P2-4\": \"文本预测\\n任务分类器\\nMatMul\\n层归一化\\nTransformerBlock\", \"P2-7\": \"层归一化\\nTransformerBlock\\nSoftMax\\n全连接层\\n12x\", \"P2-10\": \"全连接层\\n12x\\nMask (opt.)\\n层归一化\\nTransformer Block\", \"P2-13\": \"层归一化\\nTransformer Block\\nScale\\nTransformer Block\\n多头\", \"P2-16\": \"Transformer Block\\n多头\\n自注意力\\nMatMul\\n词向量层\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1600,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "questions": {
+              "type": "array",
+              "maxItems": 2,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "answer": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "cross_chapter"
+                    ]
+                  },
+                  "bridge": {
+                    "type": "string"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "unit_id": {
+                          "type": "string",
+                          "enum": [
+                            "P1-1",
+                            "P1-4",
+                            "P1-7",
+                            "P1-10",
+                            "P1-13",
+                            "P1-16",
+                            "P1-19",
+                            "P2-1",
+                            "P2-4",
+                            "P2-7",
+                            "P2-10",
+                            "P2-13",
+                            "P2-16"
+                          ]
+                        },
+                        "claim": {
+                          "type": "string"
+                        },
+                        "keyword": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "unit_id",
+                        "claim",
+                        "keyword"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "question",
+                  "answer",
+                  "type",
+                  "bridge",
+                  "points"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "questions"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T13:57:16.004401+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"questions\": [\n  {\n    \"question\": \"在Transformer模型中，哪一组件负责实现自注意力机制，并且该机制在生成文本时用于捕捉词与词之间的关系？\",\n    \"answer\": \"自注意力（Self-Attention）\",\n    \"type\": \"cross_chapter\",\n    \"bridge\": \"TransformerBlock\",\n    \"points\": [\n      {\n        \"unit_id\": \"P2-16\",\n        \"claim\": \"自注意力（Self-Attention）是Transformer模型中用于捕捉词与词之间关系的关键组件。\",\n        \"keyword\": \"自注意力\"\n      },\n      {\n        \"unit_id\": \"P2-10\",\n        \"claim\": \"自注意力机制在生成文本时用于捕捉词与词之间的关系，是Transformer模型的核心功能之一。\",\n        \"keyword\": \"自注意力\"\n      }\n    ]\n  },\n  {\n    \"question\": \"ChatGPT在2022年11月发布后，其用户增长速度被评价为历史上最快的消费级应用之一，这一现象主要归因于什么技术的结合？\",\n    \"answer\": \"InstructGPT与Codex能力的结合\",\n    \"type\": \"cross_chapter\",\n    \"bridge\": \"InstructGPT\",\n    \"points\": [\n      {\n        \"unit_id\": \"P1-10\",\n        \"claim\": \"InstructGPT与Codex能力的结合是ChatGPT用户快速增长的重要原因。\",\n        \"keyword\": \"InstructGPT\"\n      },\n      {\n        \"unit_id\": \"P1-13\",\n        \"claim\": \"ChatGPT的用户增长速度被评价为历史上最快的消费级应用之一，主要归因于InstructGPT与Codex能力的结合。\",\n        \"keyword\": \"InstructGPT\"\n      }\n    ]\n  }\n]}"
+        }
+      }
+    ],
+    "created": 1794146246,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 392,
+      "prompt_tokens": 939,
+      "total_tokens": 1331,
+      "prompt_tokens_details": {
+        "cached_tokens": 345
+      }
+    },
+    "id": "chatcmpl-0Jia8gxAl6acBaUp0tCP8f2tAv27w965",
+    "timings": {
+      "cache_n": 345,
+      "prompt_n": 594,
+      "prompt_ms": 837.845,
+      "prompt_per_token_ms": 1.410513468013468,
+      "prompt_per_second": 708.961681456594,
+      "predicted_n": 392,
+      "predicted_ms": 9044.151,
+      "predicted_per_token_ms": 23.130820971867006,
+      "predicted_per_second": 43.232360892691865
+    }
+  },
+  "completed_at": "2026-11-08T13:57:26.174844+00:00",
+  "elapsed_s": 10.171204799989937
+}

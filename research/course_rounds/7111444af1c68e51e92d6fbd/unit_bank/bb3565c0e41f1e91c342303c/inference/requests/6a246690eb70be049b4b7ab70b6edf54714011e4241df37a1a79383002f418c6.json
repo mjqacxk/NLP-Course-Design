@@ -1,0 +1,144 @@
+{
+  "id": "6a246690eb70be049b4b7ab70b6edf54714011e4241df37a1a79383002f418c6",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核问题自足性、参考答案每个事实和选中单元的支持关系。不能仅因为词相同就判支持。无因果依据时不得支持原因解释。图表数字或角色关系不明时判不支持。每项简短说明。自主Silver标签。"
+      },
+      {
+        "role": "user",
+        "content": "{\"questions\": {\"first\": {\"question\": \"GPT-6 Astra在哪些领域表现出色？\", \"answer\": \"GPT-6 Astra在计算机使用、浏览体验、软件工程、网络安全、科学领域以及专业工作方面都处于领先地位。\", \"type\": \"definition\", \"unit_id\": \"S1-6\", \"keyword\": \"科学领域\"}, \"second\": {\"question\": \"NLP的行业应用涵盖哪些技术？\", \"answer\": \"NLP的行业应用涵盖的技术和应用\", \"type\": \"definition\", \"unit_id\": \"S2-0\", \"keyword\": \"技术\"}, \"roles\": {\"supported\": true, \"unit_id\": \"S1-6\", \"first_question\": \"GPT-6 Astra在哪些领域表现出色？\", \"first_value\": \"科学领域\", \"second_question\": \"NLP的行业应用涵盖哪些技术？\", \"second_value\": \"技术\"}}, \"evidence\": {\"first\": \"学领域以及专业工作方面都处于领先地位\\nPage7\", \"second\": \"NLP的行业应用\\n涵盖的技术和应用\\n应用技术\", \"roles\": \"学领域以及专业工作方面都处于领先地位\\nPage7\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 640,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "roles": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second",
+            "roles"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:25:37.657269+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"答案中明确提到'科学领域'，与单元ID S1-6中的'学领域以及专业工作方面都处于领先地位'对应，且页码支持。\"}, \"second\": {\"supported\": false, \"clear\": true, \"reason\": \"答案中'涵盖的技术和应用'未明确指向'技术'这一关键词，且缺乏具体技术名称或明确支持关系，无法确认与单元ID S2-0的直接关联。\"}, \"roles\": {\"supported\": true, \"clear\": true, \"reason\": \"单元ID S1-6中的'学领域以及专业工作方面都处于领先地位'与'科学领域'对应，且页码支持，符合角色定义。\"}}"
+        }
+      }
+    ],
+    "created": 1794126343,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 165,
+      "prompt_tokens": 329,
+      "total_tokens": 494,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-dtuy6YpGUpIM3ewbWQ95JsIOutHGVfOs",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 326,
+      "prompt_ms": 643.932,
+      "prompt_per_token_ms": 1.9752515337423313,
+      "prompt_per_second": 506.26463663865127,
+      "predicted_n": 165,
+      "predicted_ms": 4834.755,
+      "predicted_per_token_ms": 29.480213414634147,
+      "predicted_per_second": 33.92105701323025
+    }
+  },
+  "completed_at": "2026-11-08T08:25:43.960694+00:00",
+  "elapsed_s": 6.303415600006701
+}

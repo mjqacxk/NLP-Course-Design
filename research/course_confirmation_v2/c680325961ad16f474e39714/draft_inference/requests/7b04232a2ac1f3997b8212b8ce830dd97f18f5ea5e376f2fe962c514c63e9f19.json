@@ -1,0 +1,88 @@
+{
+  "id": "7b04232a2ac1f3997b8212b8ce830dd97f18f5ea5e376f2fe962c514c63e9f19",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核NLP课程短答题。只批准技术相关、题干独立明确且参考片段直接答全的题。拒绝人物履历、时效性数据、离题例子、损坏OCR、孤立标题、语义不完整或问原理却只给例子的答案。语言不同可以批准，答案必须有确定含义。只返回批准的页码。"
+      },
+      {
+        "role": "user",
+        "content": "[{\"page\": 42, \"question\": \"如何计算马尔可夫模型中状态序列“t-i-p”的生成概率？\", \"answer\": \"p(t, i, p)= p(Si=t)x p(S2=i| St=t)x p(S,=p| S,=i)\"}]"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 120,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "approved_pages": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "approved_pages"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T11:48:22.934758+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"approved_pages\": [42]}"
+        }
+      }
+    ],
+    "created": 1794224904,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 9,
+      "prompt_tokens": 160,
+      "total_tokens": 169,
+      "prompt_tokens_details": {
+        "cached_tokens": 89
+      }
+    },
+    "id": "chatcmpl-TTa4OdVU3YrxNclL8Z7JELBeraqaX3rn",
+    "timings": {
+      "cache_n": 89,
+      "prompt_n": 71,
+      "prompt_ms": 310.518,
+      "prompt_per_token_ms": 4.373492957746478,
+      "prompt_per_second": 228.65019097121586,
+      "predicted_n": 9,
+      "predicted_ms": 356.656,
+      "predicted_per_token_ms": 44.582,
+      "predicted_per_second": 22.430577363061325
+    }
+  },
+  "completed_at": "2026-11-09T11:48:24.824960+00:00",
+  "elapsed_s": 1.890197900007479
+}

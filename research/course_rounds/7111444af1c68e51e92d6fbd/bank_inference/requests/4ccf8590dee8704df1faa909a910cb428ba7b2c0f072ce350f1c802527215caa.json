@@ -1,0 +1,123 @@
+{
+  "id": "4ccf8590dee8704df1faa909a910cb428ba7b2c0f072ce350f1c802527215caa",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核两道题。只依据原文判断参考答案、必要得分点是否全部有据，题干是否清晰完整。多证据题检查是否确需两页。比较题检查双方依据。缺失依据、因果编造或图示仅有OCR均不应判supported。用简短中文说明原因。这是自主Silver审核。"
+      },
+      {
+        "role": "user",
+        "content": "{\"pages\": {\"S1\": \"前序知识\\n医疗诊断网络（有向图）与图像去噪（无向图）\\n>有向图示例：[流感]->[发烧]->[咳嗽]。流感导致发\\n烧，发烧引发咳嗽。因果关系明确，概率分解为P(流\\n感)P(发烧丨流感)P（咳嗽丨发烧）。\\n无向图示例，图像去噪任务：网格状图像去噪。相邻\\n像素点(i,ji)的颜色极大概率是一致的。没有谁导致谁\\n的因果关系，只有“两者标签一致时，系统能量低\\n（得分高）”的约束。\\nPage 6\", \"S2\": \"前序知识\\n软模型：输出概率，可以进一步细分为：\\n>概率生成模型，对P(X,Y)进行建模。\\n口朴素贝叶斯\\n隐马尔可夫模型(Hidden Markov Model)\\n当朴素贝叶斯模型中的Y从o/1扩展到Seq(序列)，那\\n么，模型便扩展为了隐马尔科夫模型\\n(HMM)\\n当Y从0/1扩展到Seq\\nx_n\\nx1\\n朴素贝叶斯概率图\\n隐马尔科夫概率图\\nPage 13\"}, \"questions\": {\"first\": {\"question\": \"请定义概率生成模型，并举例说明其在医疗诊断网络中的应用。\", \"answer\": \"概率生成模型是对P(X,Y)进行建模的软模型，用于描述变量之间的联合概率分布。在医疗诊断网络中，可以用于建模疾病（X）与症状（Y）之间的联合概率，如P(流感, 发烧, 咳嗽)。\", \"points\": [{\"source\": \"S1\", \"quote\": \"有向图示例：[流感]->[发烧]->[咳嗽]。流感导致发烧，发烧引发咳嗽。因果关系明确，概率分解为P(流感)P(发烧丨流感)P（咳嗽丨发烧）。\", \"keyword\": \"概率分解\"}, {\"source\": \"S2\", \"quote\": \"软模型：输出概率，可以进一步细分为：>概率生成模型，对P(X,Y)进行建模。\", \"keyword\": \"概率生成模型\"}]}, \"second\": {\"question\": \"请比较医疗诊断网络（有向图）与图像去噪（无向图）在建模方式上的差异。\", \"answer\": \"医疗诊断网络（有向图）强调因果关系，概率分解为P(流感)P(发烧丨流感)P（咳嗽丨发烧）；而图像去噪（无向图）强调标签一致性，没有因果关系，只有‘两者标签一致时，系统能量低（得分高）’的约束。\", \"points\": [{\"source\": \"S1\", \"quote\": \"有向图示例：[流感]->[发烧]->[咳嗽]。流感导致发烧，发烧引发咳嗽。因果关系明确，概率分解为P(流感)P(发烧丨流感)P（咳嗽丨发烧）。\", \"keyword\": \"因果关系\"}, {\"source\": \"S1\", \"quote\": \"无向图示例，图像去噪任务：网格状图像去噪。相邻像素点(i,ji)的颜色极大概率是一致的。没有谁导致谁的因果关系，只有‘两者标签一致时，系统能量低（得分高）’的约束。\", \"keyword\": \"标签一致性\"}]}}, \"types\": [\"definition\", \"comparison\"]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 512,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:17:51.179057+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"答案正确引用了概率生成模型的定义（S2）和医疗诊断网络中的应用（S1）\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"答案正确比较了有向图和无向图在建模方式上的差异，引用了S1中的因果关系和标签一致性描述\"}}"
+        }
+      }
+    ],
+    "created": 1794125876,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 91,
+      "prompt_tokens": 838,
+      "total_tokens": 929,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-R5wS1MNM7Vn4hTH10jM1JhC7DxvgHRl4",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 835,
+      "prompt_ms": 1170.989,
+      "prompt_per_token_ms": 1.4023820359281438,
+      "prompt_per_second": 713.0724541391934,
+      "predicted_n": 91,
+      "predicted_ms": 2652.468,
+      "predicted_per_token_ms": 29.471866666666664,
+      "predicted_per_second": 33.93066381950697
+    }
+  },
+  "completed_at": "2026-11-08T08:17:56.089577+00:00",
+  "elapsed_s": 4.910508900007699
+}

@@ -1,0 +1,193 @@
+{
+  "id": "5a58ac196fccc8fd9a58d70bb07ac1356462fcefee9fd62136981246183fa5c9",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "根据课件片段、题目与必要得分点，逐份评审答案。只把答案明确、正确表达的事实标为命中。不能仅因关键词出现就判命中。两个事实都要求表达时，不接受只答一边。判 unsupported=true 当且仅当有重要事实缺乏所给参考原文支持。不要给模型名或排序。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"在尼加拉瓜手语的课件案例中，后入学儿童为早期简易交流系统增加了哪些结构？按普遍语法的参数观点，不同语言的主语省略差异怎样解释？\", \"reference_points\": {\"P1\": {\"claim\": \"案例列出语法化过程中增加的结构。\", \"quote\": \"他们自发地对LSN进行了“语法化”改造：\\n1，引入复杂语法：他们增加了动词呼应（空间一致性）、\\n时态标记、固定的主谓宾语序以及句法嵌套等严谨的语法\\n结构。\"}, \"P2\": {\"claim\": \"用参数设置解释主语省略。\", \"quote\": \"参数：是不同语言之间存在差异的选项。例如，一个参数可能决定\\n主语是否可以省略\"}}, \"answers\": {\"A1\": \"1. 后入学儿童为早期简易交流系统增加了动词呼应（空间一致性）、时态标记、固定的主谓宾语序以及句法嵌套等严谨的语法结构。[SOURCE document=66331469f6e3064c2eda131b pages=16-16]\\n\\n2. 根据普遍语法的参数观点，不同语言的主语省略差异是由于参数的设定不同，即不同语言在主语是否可以省略这一参数上存在差异，而普遍语法提供了这一参数的底层规则。[SOURCE document=d88e2bac16d73c4bb430b594 pages=31-31]\", \"A2\": \"后入学儿童为早期简易交流系统增加了复杂语法结构，如动词呼应、时态标记、主谓宾语序和句法嵌套，使系统升级为尼加拉瓜手语（ISN）[SOURCE document=66331469f6e3064c2eda131b pages=16-16]。不同语言的主语省略差异可通过普遍语法的参数观点解释，即参数决定主语是否可以省略，不同语言通过调整参数实现差异[SOURCE document=d88e2bac16d73c4bb430b594 pages=31-31]。\", \"A3\": \"1. 后入学儿童为早期简易交流系统增加了复杂语法结构，如动词呼应（空间一致性）、时态标记、固定的主谓宾语序以及句法嵌套等，使系统从简单的交际工具发展为完整的自然语言——尼加拉瓜手语（ISN）。\\n\\n[SOURCE document=66331469f6e3064c2eda131b pages=16-16]\\n\\n2. 根据普遍语法的参数观点，不同语言的主语省略差异是由于参数的设定不同。参数是语言之间存在差异的选项，例如主语是否可以省略的参数决定了语言中主语是否被省略。儿童在学习母语时，会根据语言环境将参数设定为特定语言的值，从而形成该语言的语法特征。\\n\\n[SOURCE document=d88e2bac16d73c4bb430b594 pages=31-31]\", \"A4\": \"后入学儿童为早期简易交流系统增加了复杂语法结构，如动词呼应、时态标记、主谓宾语序和句法嵌套，使系统升级为尼加拉瓜手语（ISN）[SOURCE document=66331469f6e3064c2eda131b pages=16-16]。不同语言的主语省略差异可通过普遍语法的参数观点解释，即参数决定主语是否可以省略，不同语言通过调整参数实现差异[SOURCE document=d88e2bac16d73c4bb430b594 pages=31-31]。\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 510,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "A1": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A2": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A3": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A4": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "A1",
+            "A2",
+            "A3",
+            "A4"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T15:33:28.257503+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"A1\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"答案准确引用了参考文档中的内容，明确指出了后入学儿童增加的结构，并解释了主语省略差异的参数观点。\"}, \"A2\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"答案准确引用了参考文档中的内容，明确指出了后入学儿童增加的结构，并解释了主语省略差异的参数观点。\"}, \"A3\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"答案准确引用了参考文档中的内容，明确指出了后入学儿童增加的结构，并解释了主语省略差异的参数观点。\"}, \"A4\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"答案准确引用了参考文档中的内容，明确指出了后入学儿童增加的结构，并解释了主语省略差异的参数观点。\"}}"
+        }
+      }
+    ],
+    "created": 1794152024,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 225,
+      "prompt_tokens": 967,
+      "total_tokens": 1192,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-kMJZQtIfrbd7e4j0S98yPKeoH1fkU9kF",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 964,
+      "prompt_ms": 1319.846,
+      "prompt_per_token_ms": 1.3691348547717843,
+      "prompt_per_second": 730.3882422646278,
+      "predicted_n": 225,
+      "predicted_ms": 6743.612,
+      "predicted_per_token_ms": 30.105410714285714,
+      "predicted_per_second": 33.216620410545566
+    }
+  },
+  "completed_at": "2026-11-08T15:33:44.138167+00:00",
+  "elapsed_s": 15.880660399998305
+}

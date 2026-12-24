@@ -1,0 +1,96 @@
+{
+  "id": "b71a86f7f68aa06faf5e4e84c6dc75f165d694fae176b4d11543486fd553219b",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "根据提供的课程原文回答题目。对计算题使用课件给定的量，可根据题设计算。answer填写简短结果，citations填写实际使用的证据ID。缺少必要信息时，answer填写空字符串，citations填写空数组。不得用模型记忆补全缺失的课件信息。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"在课件分别给出的 GPT-3 Azure 估算和 DeepSeek-V3 H800 估算中，后者的名义训练开销比前者多多少万美元？只比较课件列出的两个数字。\", \"evidence\": [{\"id\": \"E1\", \"text\": \"参数量\\nWu Dao 2\\n1T\\nGLaM\\nSwitch\\nMT-NLG\\nPaLM\\nMinerva\\nGopher\\nGPT-3\\npherCiteT\\nJurassic-1\\n100B\\nChatGPT\\nFlamingo\\nSparrow\\nAnthropicAsst.\\nTuring-NLG\\nGPT-NeOX-2OB\\n10B\\nMegatron-TuringNLG530B（微软+NVIDIA，202I-10，\\n当时世界第二强）证明了GPT-3的效果可以复现，同时\\n1B\\n给出了一个刺眼的成本估算：按Azure价格，训练530B\\n约需1080万美元，而GPT-3175B约460万美元。规模\\n路线的账第一次被公开算出来。\\n100M\\nDistilBERT\\nGC-ViT\\nAlphafold\\n2019\\n2020\\n2021\\n2018\\n2022\\n2023\\n: 30\"}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "answer": {
+              "type": "string"
+            },
+            "citations": {
+              "type": "array",
+              "maxItems": 1,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "E1"
+                ]
+              }
+            }
+          },
+          "required": [
+            "answer",
+            "citations"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-07T16:13:56.320186+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"answer\": \"220\", \"citations\": [\"E1\"]}"
+        }
+      }
+    ],
+    "created": 1794068037,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 17,
+      "prompt_tokens": 388,
+      "total_tokens": 405,
+      "prompt_tokens_details": {
+        "cached_tokens": 377
+      }
+    },
+    "id": "chatcmpl-qTVH5hJdoi7NlNhyhJxDP33DQiH92FtW",
+    "timings": {
+      "cache_n": 377,
+      "prompt_n": 11,
+      "prompt_ms": 234.977,
+      "prompt_per_token_ms": 21.361545454545453,
+      "prompt_per_second": 46.81309234520825,
+      "predicted_n": 17,
+      "predicted_ms": 454.027,
+      "predicted_per_token_ms": 28.3766875,
+      "predicted_per_second": 35.24019496637865
+    }
+  },
+  "completed_at": "2026-11-07T16:13:57.219226+00:00",
+  "elapsed_s": 0.8990356999856886
+}

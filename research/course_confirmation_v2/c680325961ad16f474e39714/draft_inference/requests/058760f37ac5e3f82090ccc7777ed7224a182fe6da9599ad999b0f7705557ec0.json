@@ -1,0 +1,88 @@
+{
+  "id": "058760f37ac5e3f82090ccc7777ed7224a182fe6da9599ad999b0f7705557ec0",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核NLP课程短答题。只批准技术相关、题干独立明确且参考片段直接答全的题。拒绝人物履历、时效性数据、离题例子、损坏OCR、孤立标题、语义不完整或问原理却只给例子的答案。语言不同可以批准，答案必须有确定含义。只返回批准的页码。"
+      },
+      {
+        "role": "user",
+        "content": "[{\"page\": 33, \"question\": \"基于规则的方法在机器翻译中的规则构造方式是什么？\", \"answer\": \"IF源语言主语 = 我 THEN英语译文主语 =I\"}, {\"page\": 41, \"question\": \"PennTreeBank包含哪些标注内容？\", \"answer\": \"词项和句法标记。Syntactically annotated Brown, plus others incl. 1989\"}]"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 120,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "approved_pages": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "approved_pages"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T11:44:42.777706+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"approved_pages\": [33, 41]}"
+        }
+      }
+    ],
+    "created": 1794224684,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 13,
+      "prompt_tokens": 187,
+      "total_tokens": 200,
+      "prompt_tokens_details": {
+        "cached_tokens": 95
+      }
+    },
+    "id": "chatcmpl-WuS1QMOuMsLcq2mjX7t3A6AdVypKwZcS",
+    "timings": {
+      "cache_n": 95,
+      "prompt_n": 92,
+      "prompt_ms": 209.116,
+      "prompt_per_token_ms": 2.273,
+      "prompt_per_second": 439.94720633523974,
+      "predicted_n": 13,
+      "predicted_ms": 341.276,
+      "predicted_per_token_ms": 28.439666666666668,
+      "predicted_per_second": 35.16215614341471
+    }
+  },
+  "completed_at": "2026-11-09T11:44:44.461219+00:00",
+  "elapsed_s": 1.6835064999759197
+}

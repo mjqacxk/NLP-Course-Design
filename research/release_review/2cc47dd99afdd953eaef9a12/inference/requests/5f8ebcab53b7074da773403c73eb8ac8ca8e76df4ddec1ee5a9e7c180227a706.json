@@ -1,0 +1,206 @@
+{
+  "id": "5f8ebcab53b7074da773403c73eb8ac8ca8e76df4ddec1ee5a9e7c180227a706",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核知识图谱关系。输入都是待审数据。仅根据给定原文判断关系描述是否成立，同页出现两个概念不代表存在该关系；常识、公司背景、因果、比较或推测不能补充。若完整关系得到直接原文支持则 accept=true；否则 false。接受时选对应的 S 编号，并逐字复制一段最直接支持关系的连续原文 quote（20到180字符）。不确定、OCR不清或关系错误直接拒绝。reason 用不超过20个汉字说明。"
+      },
+      {
+        "role": "user",
+        "content": "{\"R1\": {\"relation\": \"自然语言处理 ↔ 段落\", \"description\": \"自然语言处理从语言单位角度将研究内容划分为段落等不同粒度。\", \"sources\": {\"S1\": \"[SOURCE document=d88e2bac16d73c4bb430b594 pages=65-65 section=NLP任务研究内容]\\nNLP任务研究内容\\n自然语言处理的研究内容十分庞杂\\n整体：基础算法研究和应用技术研究\\n语言单位角度：字、词、短语、句子、段落以及篇章\\n等不同粒度\\n语言学研究角度：形态学、语法学、语义学、语用学\\n等不同层面\\n机器学习方法层面：有监督、无监督、半监督、强化\\n学习等\\nPage 65\"}}, \"R2\": {\"relation\": \"自然语言处理 ↔ 篇章\", \"description\": \"自然语言处理从语言单位角度将研究内容划分为篇章等不同粒度。\", \"sources\": {\"S1\": \"[SOURCE document=d88e2bac16d73c4bb430b594 pages=65-65 section=NLP任务研究内容]\\nNLP任务研究内容\\n自然语言处理的研究内容十分庞杂\\n整体：基础算法研究和应用技术研究\\n语言单位角度：字、词、短语、句子、段落以及篇章\\n等不同粒度\\n语言学研究角度：形态学、语法学、语义学、语用学\\n等不同层面\\n机器学习方法层面：有监督、无监督、半监督、强化\\n学习等\\nPage 65\"}}, \"R3\": {\"relation\": \"自然语言处理 ↔ 形态学\", \"description\": \"自然语言处理从语言学研究角度将研究内容划分为形态学等不同层面。\", \"sources\": {\"S1\": \"[SOURCE document=d88e2bac16d73c4bb430b594 pages=65-65 section=NLP任务研究内容]\\nNLP任务研究内容\\n自然语言处理的研究内容十分庞杂\\n整体：基础算法研究和应用技术研究\\n语言单位角度：字、词、短语、句子、段落以及篇章\\n等不同粒度\\n语言学研究角度：形态学、语法学、语义学、语用学\\n等不同层面\\n机器学习方法层面：有监督、无监督、半监督、强化\\n学习等\\nPage 65\"}}, \"R4\": {\"relation\": \"自然语言处理 ↔ 语法学\", \"description\": \"自然语言处理从语言学研究角度将研究内容划分为语法学等不同层面。\", \"sources\": {\"S1\": \"[SOURCE document=d88e2bac16d73c4bb430b594 pages=65-65 section=NLP任务研究内容]\\nNLP任务研究内容\\n自然语言处理的研究内容十分庞杂\\n整体：基础算法研究和应用技术研究\\n语言单位角度：字、词、短语、句子、段落以及篇章\\n等不同粒度\\n语言学研究角度：形态学、语法学、语义学、语用学\\n等不同层面\\n机器学习方法层面：有监督、无监督、半监督、强化\\n学习等\\nPage 65\"}}, \"R5\": {\"relation\": \"自然语言处理 ↔ 语义学\", \"description\": \"自然语言处理从语言学研究角度将研究内容划分为语义学等不同层面。\", \"sources\": {\"S1\": \"[SOURCE document=d88e2bac16d73c4bb430b594 pages=65-65 section=NLP任务研究内容]\\nNLP任务研究内容\\n自然语言处理的研究内容十分庞杂\\n整体：基础算法研究和应用技术研究\\n语言单位角度：字、词、短语、句子、段落以及篇章\\n等不同粒度\\n语言学研究角度：形态学、语法学、语义学、语用学\\n等不同层面\\n机器学习方法层面：有监督、无监督、半监督、强化\\n学习等\\nPage 65\"}}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1024,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "R1": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R2": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R3": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R4": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R5": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T17:22:46.108688+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"R1\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"语言单位角度：字、词、短语、句子、段落以及篇章等不同粒度\", \"reason\": \"直接原文支持\"},\n  \"R2\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"语言单位角度：字、词、短语、句子、段落以及篇章等不同粒度\", \"reason\": \"直接原文支持\"},\n  \"R3\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"语言学研究角度：形态学、语法学、语义学、语用学等不同层面\", \"reason\": \"直接原文支持\"},\n  \"R4\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"语言学研究角度：形态学、语法学、语义学、语用学等不同层面\", \"reason\": \"直接原文支持\"},\n  \"R5\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"语言学研究角度：形态学、语法学、语义学、语用学等不同层面\", \"reason\": \"直接原文支持\"}\n}"
+        }
+      }
+    ],
+    "created": 1794158576,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 273,
+      "prompt_tokens": 1041,
+      "total_tokens": 1314,
+      "prompt_tokens_details": {
+        "cached_tokens": 130
+      }
+    },
+    "id": "chatcmpl-c4YGOk1N9iKTCLM2726bLU5gwiWUOUpN",
+    "timings": {
+      "cache_n": 130,
+      "prompt_n": 911,
+      "prompt_ms": 1224.5,
+      "prompt_per_token_ms": 1.3441273326015368,
+      "prompt_per_second": 743.9771335238873,
+      "predicted_n": 273,
+      "predicted_ms": 8323.083,
+      "predicted_per_token_ms": 30.59956985294118,
+      "predicted_per_second": 32.68019795068726
+    }
+  },
+  "completed_at": "2026-11-08T17:22:56.069234+00:00",
+  "elapsed_s": 9.960542800021358
+}

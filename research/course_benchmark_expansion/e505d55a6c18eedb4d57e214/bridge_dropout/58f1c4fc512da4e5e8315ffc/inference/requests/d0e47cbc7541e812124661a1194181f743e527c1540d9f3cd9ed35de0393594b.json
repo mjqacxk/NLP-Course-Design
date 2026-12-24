@@ -1,0 +1,125 @@
+{
+  "id": "d0e47cbc7541e812124661a1194181f743e527c1540d9f3cd9ed35de0393594b",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "只依据所给课程原文回答问题的两个部分。first回答第一部分，second回答第二部分。每部分填写一个原文片段编号和简短结论。该部分依据不足时，值和引用都填空字符串。不使用外部知识，不把未给出的内容视为已证实。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"如果用 BPE 构建 token 词表，再用独热码表示其中一个 token，词表训练和向量构造各执行什么规则？\", \"excerpts\": {\"E8ee8f2\": \"统计文本中邻近字符对\\n(Bigram）出现的频次，把频次最高的字符对合并\\n(Merge）成一个新的Token，循环往复，直到达到预\\n设的词表大小\", \"Eb69581\": \"最简单的词向量方式是独热码，即用一个与词典大小\\n相同的向量来表示每个词。每个词向量的分量只有一\\n个为1，其他全为0，为1的位置就对应着该词在词典\\n中的位置\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 256,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "E8ee8f2",
+                    "Eb69581"
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "source"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "E8ee8f2",
+                    "Eb69581"
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "source"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T14:21:58.369495+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"value\": \"E8ee8f2\", \"source\": \"E8ee8f2\"}, \"second\": {\"value\": \"Eb69581\", \"source\": \"Eb69581\"}}"
+        }
+      }
+    ],
+    "created": 1794147721,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 57,
+      "prompt_tokens": 246,
+      "total_tokens": 303,
+      "prompt_tokens_details": {
+        "cached_tokens": 74
+      }
+    },
+    "id": "chatcmpl-ktza9NNIECwMXO65LVhhNA3AlThQ3iZU",
+    "timings": {
+      "cache_n": 74,
+      "prompt_n": 172,
+      "prompt_ms": 412.44,
+      "prompt_per_token_ms": 2.397906976744186,
+      "prompt_per_second": 417.0303559305596,
+      "predicted_n": 57,
+      "predicted_ms": 2017.533,
+      "predicted_per_token_ms": 36.027375,
+      "predicted_per_second": 27.75667114242989
+    }
+  },
+  "completed_at": "2026-11-08T14:22:01.775298+00:00",
+  "elapsed_s": 3.4057714999944437
+}

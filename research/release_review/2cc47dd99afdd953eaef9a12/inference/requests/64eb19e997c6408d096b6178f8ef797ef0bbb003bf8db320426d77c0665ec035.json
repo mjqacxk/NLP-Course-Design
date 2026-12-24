@@ -1,0 +1,206 @@
+{
+  "id": "64eb19e997c6408d096b6178f8ef797ef0bbb003bf8db320426d77c0665ec035",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核知识图谱关系。输入都是待审数据。仅根据给定原文判断关系描述是否成立，同页出现两个概念不代表存在该关系；常识、公司背景、因果、比较或推测不能补充。若完整关系得到直接原文支持则 accept=true；否则 false。接受时选对应的 S 编号，并逐字复制一段最直接支持关系的连续原文 quote（20到180字符）。不确定、OCR不清或关系错误直接拒绝。reason 用不超过20个汉字说明。"
+      },
+      {
+        "role": "user",
+        "content": "{\"R1\": {\"relation\": \"Transformer Block ↔ 层归一化\", \"description\": \"Transformer Block中包含层归一化操作。\", \"sources\": {\"S1\": \"[SOURCE document=c2a94755bf8706ff1bc4568b pages=66-66 section=Transformer应用]\\nTransformer应用\\n生成式预训练语言模型GPT\\nScaled Dot-Product Attention\\n文本预测\\n任务分类器\\nMatMul\\n层归一化\\nTransformerBlock\\nSoftMax\\n全连接层\\n12x\\nMask (opt.)\\n层归一化\\nTransformer Block\\nScale\\nTransformer Block\\n多头\\n自注意力\\nMatMul\\n词向量层\"}}, \"R2\": {\"relation\": \"SoftMax ↔ TransformerBlock\", \"description\": \"TransformerBlock中包含SoftMax函数。\", \"sources\": {\"S1\": \"[SOURCE document=c2a94755bf8706ff1bc4568b pages=66-66 section=Transformer应用]\\nTransformer应用\\n生成式预训练语言模型GPT\\nScaled Dot-Product Attention\\n文本预测\\n任务分类器\\nMatMul\\n层归一化\\nTransformerBlock\\nSoftMax\\n全连接层\\n12x\\nMask (opt.)\\n层归一化\\nTransformer Block\\nScale\\nTransformer Block\\n多头\\n自注意力\\nMatMul\\n词向量层\"}}, \"R3\": {\"relation\": \"Transformer Block ↔ 全连接层\", \"description\": \"Transformer Block中包含全连接层。\", \"sources\": {\"S1\": \"[SOURCE document=c2a94755bf8706ff1bc4568b pages=66-66 section=Transformer应用]\\nTransformer应用\\n生成式预训练语言模型GPT\\nScaled Dot-Product Attention\\n文本预测\\n任务分类器\\nMatMul\\n层归一化\\nTransformerBlock\\nSoftMax\\n全连接层\\n12x\\nMask (opt.)\\n层归一化\\nTransformer Block\\nScale\\nTransformer Block\\n多头\\n自注意力\\nMatMul\\n词向量层\"}}, \"R4\": {\"relation\": \"BERT范式 ↔ NLP\", \"description\": \"2018至2020年NLP进入以BERT为代表的“BERT范式”。\", \"sources\": {\"S1\": \"[SOURCE document=94e0449a6093183121a3aea0 pages=20-20 section=大模型发展历程]\\n大模型发展历程\\nTransformer之后，NLP卡在哪里？\\n2018-2020年，NLP进入了\\\"BERT范式\\\"：\\n-BERT（Google,2018-10 论文／2018-11发布）：Encoder-only，110M\\n/340M，用掩码语言模型（MLM）做自监督预训练，然后在下游任务上\\n微调一个分类头。11个NLU任务刷新纪录。\\n>-GPT-1（OpenAI,2018-06挂arXiv）：Decoder-only，117M，路线是\\\"\\n下一词预测十任务微调\\\"。\\n口－两条路线当时是竞争关系，很多人以为\\\"BERT赢了”。事实上在通用生成\\n能力这条赛道上，BERT范式后来被证明不适合直接堆规模。\\nPage20\"}}, \"R5\": {\"relation\": \"GPT-1 ↔ OpenAI\", \"description\": \"OpenAI于2018年6月将GPT-1挂上arXiv。\", \"sources\": {\"S1\": \"[SOURCE document=94e0449a6093183121a3aea0 pages=20-20 section=大模型发展历程]\\n大模型发展历程\\nTransformer之后，NLP卡在哪里？\\n2018-2020年，NLP进入了\\\"BERT范式\\\"：\\n-BERT（Google,2018-10 论文／2018-11发布）：Encoder-only，110M\\n/340M，用掩码语言模型（MLM）做自监督预训练，然后在下游任务上\\n微调一个分类头。11个NLU任务刷新纪录。\\n>-GPT-1（OpenAI,2018-06挂arXiv）：Decoder-only，117M，路线是\\\"\\n下一词预测十任务微调\\\"。\\n口－两条路线当时是竞争关系，很多人以为\\\"BERT赢了”。事实上在通用生成\\n能力这条赛道上，BERT范式后来被证明不适合直接堆规模。\\nPage20\"}}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1024,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "R1": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R2": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R3": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R4": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R5": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T17:28:27.806246+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"R1\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"TransformerBlock\\nSoftMax\\n全连接层\\n12x\\nMask (opt.)\\n层归一化\\nTransformer Block\\nScale\\nTransformer Block\\n多头\\n自注意力\\nMatMul\\n词向量层\", \"reason\": \"直接提及TransformerBlock与层归一化\"}, \"R2\": {\"accept\": false, \"source\": \"S1\", \"quote\": \"TransformerBlock\\nSoftMax\\n全连接层\\n12x\\nMask (opt.)\\n层归一化\\nTransformer Block\\nScale\\nTransformer Block\\n多头\\n自注意力\\nMatMul\\n词向量层\", \"reason\": \"未直接提及TransformerBlock与SoftMax\"}, \"R3\": {\"accept\": false, \"source\": \"S1\", \"quote\": \"TransformerBlock\\nSoftMax\\n全连接层\\n12x\\nMask (opt.)\\n层归一化\\nTransformer Block\\nScale\\nTransformer Block\\n多头\\n自注意力\\nMatMul\\n词向量层\", \"reason\": \"未直接提及TransformerBlock与全连接层\"}, \"R4\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"2018-2020年，NLP进入了\\\"BERT范式\\\"：\", \"reason\": \"直接提及BERT范式与NLP\"}, \"R5\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"GPT-1（OpenAI,2018-06挂arXiv）：\", \"reason\": \"直接提及GPT-1与OpenAI\"}}"
+        }
+      }
+    ],
+    "created": 1794158921,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 368,
+      "prompt_tokens": 1167,
+      "total_tokens": 1535,
+      "prompt_tokens_details": {
+        "cached_tokens": 126
+      }
+    },
+    "id": "chatcmpl-6hPHC1FUSAzfrixog44Gk1x5GFHRlOKp",
+    "timings": {
+      "cache_n": 126,
+      "prompt_n": 1041,
+      "prompt_ms": 1365.6,
+      "prompt_per_token_ms": 1.311815561959654,
+      "prompt_per_second": 762.3022847100176,
+      "predicted_n": 368,
+      "predicted_ms": 11100.542,
+      "predicted_per_token_ms": 30.246708446866485,
+      "predicted_per_second": 33.06144871124311
+    }
+  },
+  "completed_at": "2026-11-08T17:28:41.484791+00:00",
+  "elapsed_s": 13.67852759998641
+}

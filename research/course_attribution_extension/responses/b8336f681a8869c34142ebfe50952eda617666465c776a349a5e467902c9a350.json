@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 240,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按顺序分别简答两个问题；每项末尾用[P1]这样的编号注明直接支持该项的课件。证据不足请说明。"
+   },
+   {
+    "role": "user",
+    "content": "（1）整句情感分类和目标情感分析对同一句评价不同品牌的句子分别输出什么？\n（2）中文分词的困难主要来自哪三个方面？\n[P1] 情感分析介绍\nSentiment analysis (opinion mining)\nTask\nInput\nOutput\nSentiment\nThis is a film well worth seeing.\npositive\n(A)\nclassification\nIt's too slowly paced to be a thriller.\nnegative\n[IOS: positive ,\nTargeted\n[IOS] is much better than [Android]\n(B)\nAndroid: negative}\nsentiment\n[Amazon:neutral,\nDoes [Amazon] support [Alipay]?\nAlipay: neutral)\nThe USB receiver is small and\nfits inside the mouse when not\n[USB receiver:\nAspect-\nin use. Batteries are easy to install.\npositive,\n(C) oriented\nIt is shorter than a normal mouse,\nBattery: positive,\nsentiment\nwhich is going to take some getting\nSize: negative}\nused to. I wish it were the same\nsize as a normal mouse.\n[Opinionholder:Tim\nMore\nOpinion target: Mary\nFine-grainedTim blamed Mary for\nOpinion ecpression:\n(D)\nsentiment\nnot buying the watch.\nnot buying the watch\nclassification\nSentiment polarity:\nnegative}\nPage 93\n[P2] 中文分词\n中文分词的困难主要来自三个方面：分词规范、\n歧义切分和未登录词识别。\n汉语中对词的界定：\n例如：“二字或三字词，以及结合紧密、使用稳定的二字或\n三字词组，一律为分词单位。\n如何定量计算？\n汉语中对词的具体界定目前还没有定论，大部分规定\n都是通过举例和定性描述来体现的。\nPage 17\n[P3] 中文分词\n北京大学计算语言学研究所《北京大学语料库加\n工规范》\n(1）人名（nr）：汉族方式的“姓”和“名”单独切分，，“姓标注为nrf“名标注为nrg。例如：\n李/nrf明/nrg，欧阳/nrf洪涛/nrg;\n(2）地名（ns)：国名不论长短，作为一个切分单位，地名后有“省”、“市”等单字的现代行政区\n划名称时，不切分开，如果地名后的行政区划有两个以上的汉字，则将地名同行政区划名称\n切开。例如：中华人民共和国/ns，上海市/ns，[深圳/ns特区/n]ns;\n(3）机构名（nt)：一般是短语型的，较长，且含有地名或人名等专名，按照参考文献[47]给出的\n规范需要先切分，再组合，加方括号标注为nt。例如：[中国/ns中文/n信息/n学会/n]nt，【复\n旦/ns 大学/n]nt;\n(4）数词与数量词组：基数、序数、小数、分数、百分数一律不予切分，约数，前加副词、形容词\n或后加“来、多、左右”等助数词的应予切分。例如：一百二十三/m，约/d一百/m多/m万/m;\n(5）时间词：年月日时分秒，按年、月、日、时、分、秒切分，“牛年、虎年等一律不予切分，标\n注为t。例如：2021年/t9月/t16日/t，牛年/t;\n(6）成语习语：四个字的成语或习用语为一个切分单位，除标注其词类标记i或1外，还要求根\n据其在句子中的功能进一步标注子类，超过四个字的成语或习用语，一般不予切分，不分子\n类。例如：胸有成竹/iv，近水楼台先得月/i;\nPage 18\n[P4] RNN文本分类\n√句子分类（sentenceclassification）\n例如，短文本情感分类\npositive\n如何计算\n句子编码？\n句子编码\n更好的办法：\n注意力权重\noverall\nenjoyed--the----\n-movie\ntot\nPage55"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"a1\": \"整句情感分类对‘这是一部值得一看的电影’这样的句子输出的是整体情感倾向，即‘positive’。而目标情感分析则会识别出具体的评价对象（如‘电影’）并给出该对象的情感倾向，例如‘电影’被评价为‘positive’。[P1]\",\n  \"a2\": \"中文分词的困难主要来自分词规范、歧义切分和未登录词识别三个方面。[P2]\"\n}"
+    }
+   }
+  ],
+  "created": 1796146190,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 110,
+   "prompt_tokens": 944,
+   "total_tokens": 1054,
+   "prompt_tokens_details": {
+    "cached_tokens": 42
+   }
+  },
+  "id": "chatcmpl-bRSIXHpQAGQK8ClrysQo3p2RD91NKmtU",
+  "timings": {
+   "cache_n": 42,
+   "prompt_n": 902,
+   "prompt_ms": 619.291,
+   "prompt_per_token_ms": 0.6865753880266076,
+   "prompt_per_second": 1456.504292812264,
+   "predicted_n": 110,
+   "predicted_ms": 1828.008,
+   "predicted_per_token_ms": 16.770715596330277,
+   "predicted_per_second": 59.627747799790804
+  }
+ }
+}

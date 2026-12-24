@@ -1,0 +1,12 @@
+{
+  "schema":"large-local-reader-and-evidence-v1",
+  "dataset":{"repository":"hotpotqa/hotpot_qa","revision":"1908d6afbbead072334abe2965f91bd2709910ab","config":"distractor","split":"train","total":90447},
+  "sampling":{"range":{"start":3500,"stop":11500},"target_per_type":250,"minimum_per_type":200,"seed":"large-local-study-v1","balance":"comparison and bridge equal counts","exclude_any_prior_candidate_title":true,"no_filtering_by_model_score":true},
+  "primary_hypotheses":[{"candidate":"strong_reader","comparator":"original_reader","metric":"answer_f1"},{"candidate":"contextual_pairs","comparator":"strong_reader","metric":"answer_f1"}],
+  "decision":"Complete full primary cohort, source-cluster bootstrap 97.5% CI lower bound >0 for each of two primary claims (Bonferroni family alpha .05); no early stopping or retuning.",
+  "controls":["same Qwen3 model, retrieval pool, 900-token evidence and 192 output cap","exact_priority simple bug-fix control","balanced deterministic per-question method order"],
+  "secondary":{"model":"Qwen2.5-3B-Instruct Q4_K_M","per_type":40,"selection":"fixed hash before primary outcomes; only original vs strong reader; exploratory model replication"},
+  "diagnostics":{"empty_questions":30,"max_date_counterfactuals":10,"selection":"hash-fixed empty controls plus conservatively applicable original date comparisons; diagnostic only, no ordinary accuracy denominator"},
+  "max_local_requests":2400,"parallel":1,"cloud_inference":false,
+  "interpretation":"Larger source-disjoint public distractor reader replication and entity-evidence component test on local models; balanced project-heldout from public train, not official hidden test or proof of no pretraining exposure. Exact/typed title links are not an official LightRAG knowledge graph. No novel algorithm or full paper reproduction claim."
+}

@@ -1,0 +1,123 @@
+{
+  "id": "44a774561b5bd1e7ad103551d0e19ee1c88563269bac715960ae9b71f218521c",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核两道题。只依据原文判断参考答案、必要得分点是否全部有据，题干是否清晰完整。多证据题检查是否确需两页。比较题检查双方依据。缺失依据、因果编造或图示仅有OCR均不应判supported。用简短中文说明原因。这是自主Silver审核。"
+      },
+      {
+        "role": "user",
+        "content": "{\"pages\": {\"S1\": \"解决的问题\\n模型/论文\\n关键技术\\n2023-\\n从零验证可行性\\nLLM（7B/67B）\\nI.3T/2Ttokens，中文英文双语\\n08\\n2024-\\n数学推理不能只看\\n过程奖励模型（PRM）+步骤级奖励，配合MCTS做搜索；同时公开了\\nMath-V2\\n最终答案\\n训练”通用奖励模型”的经验\\n2024-\\nMoE训练时专家负\\nMoE论文（#-MoE）\\n细粒度专家+共享专家隔离；这两点直接成为V2V3架构基础\\n05\\n载不均、专家元余\\n2024-\\n★★DeepSeek-V2\\nMLA（Multi-headLatentAttention，多头潜在注意力）：把KV缓存压成\\n推理太贵\\n07\\n（236B总/2IB激活\\n低秩潜在向量，官方称KV缓存降约93%、吞吐提升5.76倍\\nAPl定价1/2元每百万tokens（输入/输出），是同期同级模型\\n2024-\\n把成本优势转成可\\nChat/价格\\n的1/100量级：直接触发2024年5-6月国产大模型降价潮（智谱、\\n07\\n用价格\\nMiniMax、字节、百度相继降价或免费）\\n2024-\\n多场景（代码/数学\\nV2.5\\n系统提示工程+数据配比调整\\n09\\n/推理）能力统一\\n2024-\\n★★★DeepSeek-V3\\n沿用MLA+细粒度MoE：无辅助损失的负载均衡策略；FP8混合精度\\n训练本身太贵\\n12-27\\n（671B总/37B激活\\n训练：DualPipe通信-计算重叠，MTP多token预测\\n2025-\\nV3全面开源（权重、\\n可复现性\\nMIT许可\\n10\\n技术报告、训练细节\", \"S2\": \"Transformer应用\\n生成式预训练语言模型GPT\\nGPT采用生成式预训练方法，单向意味着模型只能从左到右或从右到左\\n对文本序列建模，Transformer的结构保证了输入文本每个位置只能依\\n赖过去时刻的信息。\\nVi=v,+v,\\nh(L) = Transformer-Block(L) (h,\\nP(wilw1, ., wi-1) = Softmax(Weh(L) + bout)\\ncPT(w) = -log P(wilwo...wi-1; 0)\\ni=1\\nPage 12\"}, \"questions\": {\"first\": {\"question\": \"请定义什么是MoE训练中的‘细粒度专家’？\", \"answer\": \"细粒度专家是指在MoE训练中，每个专家模型负责处理特定的输入子空间，且专家之间有共享的隔离机制。\", \"points\": [{\"source\": \"S1\", \"quote\": \"细粒度专家+共享专家隔离；这两点直接成为V2V3架构基础\", \"keyword\": \"细粒度专家\"}]}, \"second\": {\"question\": \"请比较MoE训练中的‘细粒度专家’与‘共享专家隔离’在V2V3架构中的作用？\", \"answer\": \"细粒度专家负责处理特定的输入子空间，而共享专家隔离确保专家之间不干扰，两者共同构成了V2V3架构的基础。\", \"points\": [{\"source\": \"S1\", \"quote\": \"细粒度专家+共享专家隔离；这两点直接成为V2V3架构基础\", \"keyword\": \"细粒度专家\"}, {\"source\": \"S1\", \"quote\": \"细粒度专家+共享专家隔离；这两点直接成为V2V3架构基础\", \"keyword\": \"共享专家隔离\"}]}}, \"types\": [\"definition\", \"comparison\"]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 512,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:10:14.072218+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"原文明确提到‘细粒度专家’的定义，且直接指出其在V2V3架构中的基础作用。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"原文明确比较了‘细粒度专家’和‘共享专家隔离’在V2V3架构中的作用，两者共同构成基础。\"}}"
+        }
+      }
+    ],
+    "created": 1794125418,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 95,
+      "prompt_tokens": 963,
+      "total_tokens": 1058,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-VeOfyApJ0vh3SXn8y6R5QcyUWyMjkdpN",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 960,
+      "prompt_ms": 1314.172,
+      "prompt_per_token_ms": 1.3689291666666668,
+      "prompt_per_second": 730.4979865649245,
+      "predicted_n": 95,
+      "predicted_ms": 2869.965,
+      "predicted_per_token_ms": 30.531542553191493,
+      "predicted_per_second": 32.75301266740187
+    }
+  },
+  "completed_at": "2026-11-08T08:10:18.570226+00:00",
+  "elapsed_s": 4.49800089999917
+}

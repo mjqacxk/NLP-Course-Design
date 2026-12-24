@@ -1,0 +1,469 @@
+{
+  "id": "6e93422d1ffd6c0587b0ea049a3e8fe764d8e6379a96d44f3d393242fd6b68c2",
+  "request_key": "e4e6f13519625105bbe69e710704888897fb518dcce129773c5e6b093f4e2790",
+  "attempt": 1,
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "从NLP课件中抽取明确的知识关系。只使用提供的实体ID、关系类型和原文行号。每条关系必须由同一页的一段连续原文明示，subject和object都必须在该段出现。start/end是原文行号，包含首尾，最多20行。不要把同页出现视为语义关系。不要根据常识补充，不从问句、练习题或目录推断事实。关系方向必须准确。is_a=A属于B；part_of=A是B的组成部分；uses=A使用B；used_for=A用于任务B；predicts=A预测B；outputs=A输出B；takes_input=A接收B作为输入；mitigates=A缓解B；contrasts_with=原文对比A和B；represents=A表示B；evaluated_by=A用指标B评价；trained_by=A用方法B训练；extends=A扩展自B；stores=A存储B；requires=A依赖B。候选记忆和细胞状态不是LSTM的额外门；不要把缓解问题改成保证解决问题。JSON每个P编号对应该页的关系数组。逐页处理，只能用该页列出的实体ID。每页最多三条最重要的明示关系；无直接关系则该页返回空数组。"
+      },
+      {
+        "role": "user",
+        "content": "{\"entities\": [{\"id\": \"attention\", \"label\": \"注意力机制\"}, {\"id\": \"classification\", \"label\": \"分类\"}, {\"id\": \"context\", \"label\": \"上下文\"}, {\"id\": \"lstm\", \"label\": \"长短时记忆网络（LSTM）\"}, {\"id\": \"rnn\", \"label\": \"循环神经网络（RNN）\"}, {\"id\": \"self-attention\", \"label\": \"自注意力\"}, {\"id\": \"sentiment\", \"label\": \"情感分析\"}, {\"id\": \"text-classification\", \"label\": \"文本分类\"}, {\"id\": \"transformer\", \"label\": \"Transformer\"}], \"pages\": [{\"id\": \"P1\", \"concepts_present\": [\"classification\", \"rnn\", \"sentiment\", \"text-classification\"], \"lines\": {\"1\": \"RNN文本分类\", \"2\": \"句子分类（sentenceclassification）\", \"3\": \"，例如，短文本情感分类\", \"4\": \"positive\", \"5\": \"如何计算\", \"6\": \"句子编码？\", \"7\": \"句子编码\", \"8\": \"自自自自自自自\", \"9\": \"-------enjoyed--the----movie\", \"10\": \"overall\", \"11\": \"fot\", \"12\": \"Page5\"}}, {\"id\": \"P2\", \"concepts_present\": [\"classification\", \"rnn\", \"sentiment\", \"text-classification\"], \"lines\": {\"1\": \"RNN文本分类\", \"2\": \"句子分类（sentenceclassification）\", \"3\": \"，例如，短文本情感分类\", \"4\": \"positive\", \"5\": \"如何计算\", \"6\": \"句子编码？\", \"7\": \"0000\", \"8\": \"句子编码\", \"9\": \"最基础的办法\", \"10\": \"使用最后一个\", \"11\": \"隐层向量\", \"12\": \".-------enjoyed--the----movie\", \"13\": \"overall.\", \"14\": \"tot\", \"15\": \"Page6\"}}, {\"id\": \"P3\", \"concepts_present\": [\"classification\", \"rnn\", \"sentiment\", \"text-classification\"], \"lines\": {\"1\": \"RNN文本分类\", \"2\": \"句子分类（sentenceclassification）\", \"3\": \"，例如，短文本情感分类\", \"4\": \"positive\", \"5\": \"如何计算\", \"6\": \"句子编码？\", \"7\": \"句子编码\", \"8\": \"更好的办法：\", \"9\": \"按位取最大\", \"10\": \"各隐层向量均值\", \"11\": \"目目目目\", \"12\": \"overall\", \"13\": \"-movie\", \"14\": \"enjoyed--the---\", \"15\": \"tot\", \"16\": \"Page 7\"}}, {\"id\": \"P4\", \"concepts_present\": [\"attention\", \"classification\", \"rnn\", \"sentiment\", \"text-classification\"], \"lines\": {\"1\": \"RNN文本分类\", \"2\": \"句子分类（sentenceclassification）\", \"3\": \"，例如，短文本情感分类\", \"4\": \"positive\", \"5\": \"如何计算\", \"6\": \"句子编码？\", \"7\": \"句子编码\", \"8\": \"更好的办法：\", \"9\": \"注意力权重\", \"10\": \"overall\", \"11\": \"-movie\", \"12\": \"enjoyed--the---\", \"13\": \"tot\", \"14\": \"Page 8\"}}, {\"id\": \"P5\", \"concepts_present\": [\"attention\", \"context\", \"lstm\", \"rnn\", \"self-attention\"], \"lines\": {\"1\": \"Summary\", \"2\": \"With self-attention, RNN is less likely to forget.\", \"3\": \"Pay attention to the context relevant to the new input.\", \"4\": \"The\", \"5\": \"The\", \"6\": \"FBI\", \"7\": \"The\", \"8\": \"FBI\", \"9\": \"The\", \"10\": \"FBI\", \"11\": \"18\", \"12\": \"chasing\", \"13\": \"The\", \"14\": \"FBI\", \"15\": \"chasing\", \"16\": \"The\", \"17\": \"FBI\", \"18\": \"chasing\", \"19\": \"criminal\", \"20\": \"The\", \"21\": \"FBI\", \"22\": \"chasing\", \"23\": \"criminal\", \"24\": \"on\", \"25\": \"The\", \"26\": \"FBI\", \"27\": \"chasing\", \"28\": \"criminal\", \"29\": \"the\", \"30\": \"The\", \"31\": \"FBI\", \"32\": \"chasing\", \"33\": \"is\", \"34\": \"criminal\", \"35\": \"on\", \"36\": \"the\", \"37\": \"run\", \"38\": \"The\", \"39\": \"FBI\", \"40\": \"chasing\", \"41\": \"is\", \"42\": \"criminal\", \"43\": \"uo\", \"44\": \"the\", \"45\": \"Figure is from the paper\\\"Long Short-Term Memory-Networks forMachine Reading.\"}}, {\"id\": \"P6\", \"concepts_present\": [\"attention\", \"self-attention\", \"transformer\"], \"lines\": {\"1\": \"目录\", \"2\": \"自注意力机制(Self-attention\", \"3\": \"Transformer模型\", \"4\": \"Transformer应用\", \"5\": \"Page Il\"}}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 2304,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "P1": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "classification",
+                      "rnn",
+                      "sentiment",
+                      "text-classification"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "classification",
+                      "rnn",
+                      "sentiment",
+                      "text-classification"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P2": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "classification",
+                      "rnn",
+                      "sentiment",
+                      "text-classification"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "classification",
+                      "rnn",
+                      "sentiment",
+                      "text-classification"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P3": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "classification",
+                      "rnn",
+                      "sentiment",
+                      "text-classification"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "classification",
+                      "rnn",
+                      "sentiment",
+                      "text-classification"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P4": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "classification",
+                      "rnn",
+                      "sentiment",
+                      "text-classification"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "classification",
+                      "rnn",
+                      "sentiment",
+                      "text-classification"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P5": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "context",
+                      "lstm",
+                      "rnn",
+                      "self-attention"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "context",
+                      "lstm",
+                      "rnn",
+                      "self-attention"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P6": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "self-attention",
+                      "transformer"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "self-attention",
+                      "transformer"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-13T09:15:05.543994+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"P1\": [\n    {\n      \"subject\": \"rnn\",\n      \"predicate\": \"used_for\",\n      \"object\": \"text-classification\",\n      \"start\": 1,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"rnn\",\n      \"predicate\": \"used_for\",\n      \"object\": \"sentiment\",\n      \"start\": 3,\n      \"end\": 4\n    }\n  ],\n  \"P2\": [\n    {\n      \"subject\": \"rnn\",\n      \"predicate\": \"used_for\",\n      \"object\": \"text-classification\",\n      \"start\": 1,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"rnn\",\n      \"predicate\": \"used_for\",\n      \"object\": \"sentiment\",\n      \"start\": 3,\n      \"end\": 4\n    }\n  ],\n  \"P3\": [\n    {\n      \"subject\": \"rnn\",\n      \"predicate\": \"used_for\",\n      \"object\": \"text-classification\",\n      \"start\": 1,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"rnn\",\n      \"predicate\": \"used_for\",\n      \"object\": \"sentiment\",\n      \"start\": 3,\n      \"end\": 4\n    }\n  ],\n  \"P4\": [\n    {\n      \"subject\": \"rnn\",\n      \"predicate\": \"used_for\",\n      \"object\": \"text-classification\",\n      \"start\": 1,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"rnn\",\n      \"predicate\": \"used_for\",\n      \"object\": \"sentiment\",\n      \"start\": 3,\n      \"end\": 4\n    }\n  ],\n  \"P5\": [\n    {\n      \"subject\": \"self-attention\",\n      \"predicate\": \"extends\",\n      \"object\": \"rnn\",\n      \"start\": 2,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"self-attention\",\n      \"predicate\": \"mitigates\",\n      \"object\": \"context\",\n      \"start\": 3,\n      \"end\": 5\n    }\n  ],\n  \"P6\": [\n    {\n      \"subject\": \"self-attention\",\n      \"predicate\": \"represents\",\n      \"object\": \"transformer\",\n      \"start\": 2,\n      \"end\": 3\n    }\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794561322,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 519,
+      "prompt_tokens": 1507,
+      "total_tokens": 2026,
+      "prompt_tokens_details": {
+        "cached_tokens": 275
+      }
+    },
+    "id": "chatcmpl-jTfjdlBI41YWMy23kTt5xj4k2YGq3251",
+    "timings": {
+      "cache_n": 275,
+      "prompt_n": 1232,
+      "prompt_ms": 1650.625,
+      "prompt_per_token_ms": 1.3397930194805194,
+      "prompt_per_second": 746.3839454751987,
+      "predicted_n": 519,
+      "predicted_ms": 15052.944,
+      "predicted_per_token_ms": 29.05973745173745,
+      "predicted_per_second": 34.41187318573695
+    }
+  },
+  "completed_at": "2026-11-13T09:15:22.618394+00:00",
+  "elapsed_s": 17.07441450000624
+}

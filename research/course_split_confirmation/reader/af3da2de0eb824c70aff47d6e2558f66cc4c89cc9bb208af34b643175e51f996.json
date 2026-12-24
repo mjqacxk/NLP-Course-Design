@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 240,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按顺序分别简答两个问题；每项末尾用[P1]这样的编号注明直接支持该项的课件。证据不足请说明。"
+   },
+   {
+    "role": "user",
+    "content": "（1）在以 cat 为目标的掩码词预测示例中，交叉熵的两个参数 e 和 p 各表示什么？请写出损失表达式。\n（2）用课件的 LSTM 权重矩阵计数公式，隐藏维数为 8、输入维数为 4，忽略偏置共有多少参数？\n[P1] 语言模型评价\n困惑度（perplexity）\n1/T\nperplexity =\nPLm(αc(t+1)| α(t),..., ac(1))\nt=1\nT：单词数量\n基于语言模型中的逆概率计算\n等价于交叉摘损失的指数\n1/T\nexp\n= exp(J(0))\n(t)\nt=1\nt=1\n因此困惑度越低越好\nPage 56\n[P2] 知识回顾\n语言建模任务的数学表述\n一句话可表示为n个单词的序列:W=(W1,W2,..Wn），\n语言建模任务需要计算这句话出现的概率P(W)，等\n价地，给定上文预测下一个词P(WtlW1,.,Wt-1)。\n无损的计算方式：\nP(W1,..., Wn) = IIt=1 P(Wt I Wi,...,Wt-1)\n使用语言模型需要知道模型中所有的条件概率\n我们称之为模型的参数。假设词典大小为M，语\n言模型的参数空问大小是？\nPage 2\n[P3] 模型训练\n训练目标\n>输入语料：x(1), x(2),… x(T)\n每个时间步t，计算(t)\n损失函数\n每个时间步t，计算交叉又炳损失\nWEV\n整个训练集上的损失\nJ(0) = (0() =\nt=1\nt=1\nPage22\n[P4] Predict the masked word\n·e: one-hot vector of the masked word \"cat\".\n: p: output probability distribution at the masked position.\n· Loss = CrossEntropy(e,p)\n• Performing one gradient descent to update the model parameters.\nPage48"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"在以 cat 为目标的掩码词预测示例中，交叉熵的两个参数 e 和 p 分别表示什么？请写出损失表达式。\",\n\t\t  \"a2\": \"在以 cat 为目标的掩码词预测示例中，交叉熵的两个参数 e 和 p 分别表示什么？请写出损失表达式。\" }"
+    }
+   }
+  ],
+  "created": 1796133819,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 85,
+   "prompt_tokens": 498,
+   "total_tokens": 583,
+   "prompt_tokens_details": {
+    "cached_tokens": 115
+   }
+  },
+  "id": "chatcmpl-5VOOhO9WDUQJFL8Ak0vJAjhdp3FOL0zJ",
+  "timings": {
+   "cache_n": 115,
+   "prompt_n": 383,
+   "prompt_ms": 247.154,
+   "prompt_per_token_ms": 0.6453107049608355,
+   "prompt_per_second": 1549.6411144468632,
+   "predicted_n": 85,
+   "predicted_ms": 1351.15,
+   "predicted_per_token_ms": 16.08511904761905,
+   "predicted_per_second": 62.16926322021981
+  }
+ }
+}

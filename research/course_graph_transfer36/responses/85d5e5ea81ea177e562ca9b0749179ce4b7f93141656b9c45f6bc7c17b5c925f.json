@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 160,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按题目顺序用中文简短回答。每项最多30字，末尾附直接支持它的一处或多处页码如[P2]。资料不足写证据不足。"
+   },
+   {
+    "role": "user",
+    "content": "请分别回答：语言模型比较不同分词方案时选择哪种概率的方案？加 α 平滑里的 α 是哪类参数？\n[P1] 前序知识\n解决分类任务的模型可以分为硬模型和软模型\n软模型：基于概率分布/连续得分衡量不确定性，\n输出的是“概率或置信度”：\n>概率生成模型，对P(X,Y)进行建模。\n口逻辑回归模型：Sigmoid函数将线性输出转化为概率\n口朴素贝叶斯\nP(Xly = 1/0) = 1 [P(cily = 1/0)\nPage 3\n[P2] 前序知识\n解决分类任务的模型可以分为硬模型和软模型\n软模型：基于概率分布/连续得分衡量不确定性，\n输出的是“概率或置信度”：\n>概率生成模型，对P(X,Y)进行建模。\n口逻辑回归模型：Sigmoid函数将线性输出转化为概率\n口朴素贝叶斯\nP(Xly = 1/0) = 1 [P(cily = 1/0)\nPage 3\n[P3] 数据平滑\n加l法平滑(Laplace法则）\n基本思想：每一个词的出现的次数都加1。\n例如，\n>对于Unigram，设wl,w2,w3 三个词的概率分别为：\n1/3,0,2/3，加1后情况则为？\n2/6, 1/6, 3/6\n对于2-gram\ncount(wi-iwi) + 1\np(wilwi-1) =\ncount(wi-1) + |Vl\n其中，V为语料库对应的词典\nPage 30\n[P4] Unigram语言模型\n平滑（Add-αSmoothing），其中包含超参数α。\n超参数：\n在训练过程中不会被训练的，预先定义好的参数。\n可以被调整，通过经验性的调整可以提升模型效果。\nAdd-α smoothing: introduces a hyper-parameter α\n(#W ED) + α\nPage 37"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"选择概率最大的方案[P3]。\", \"a2\": \"α是加平滑中的超参数[P4]。\" }"
+    }
+   }
+  ],
+  "created": 1796131317,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 37,
+   "prompt_tokens": 500,
+   "total_tokens": 537,
+   "prompt_tokens_details": {
+    "cached_tokens": 47
+   }
+  },
+  "id": "chatcmpl-f5GaUi2h0xDgXkxLXCmMA8GJgyvxiyaL",
+  "timings": {
+   "cache_n": 47,
+   "prompt_n": 453,
+   "prompt_ms": 414.192,
+   "prompt_per_token_ms": 0.9143311258278146,
+   "prompt_per_second": 1093.695677367018,
+   "predicted_n": 37,
+   "predicted_ms": 736.367,
+   "predicted_per_token_ms": 20.454638888888887,
+   "predicted_per_second": 48.88866557029307
+  }
+ }
+}

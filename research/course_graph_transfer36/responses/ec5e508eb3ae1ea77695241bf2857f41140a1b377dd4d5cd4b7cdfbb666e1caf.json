@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 160,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按题目顺序用中文简短回答。每项最多30字，末尾附直接支持它的一处或多处页码如[P2]。资料不足写证据不足。"
+   },
+   {
+    "role": "user",
+    "content": "请分别回答：RDF 规范使用什么查询语言？全索引表针对 SPO 共有几种排列？\n[P1] 基于全索引的知识图谱存储\n，基于全索引的存储方式通过对关系型数据库建立多种索引的方式，达到查询效\n率优化的目的。\n全索引表的优化方法，首先会将SPO三元组里的每个元素集合映射为一个数字\nID集合，通过存储ID而不是字符串可以节省大量存储空间，如下表所示。然后，\n对三元组中主体、谓词、客体的各种排列情况都分别建立索引，这种组合一共\n有六种：SPO、POS、PSO、OSP、OPS、SOP，如下图所示。\nValue\nValue\nID\n利昂内尔·梅西\n1987-06-24\n12\n杰西·林加德\n巴黎圣日耳曼足球俱乐部\n13\n科比·布莱恩特\n金球奖\n14\n出生地\n英格兰\n15\nisA\n曼彻斯特联足球俱乐部\n16\n生日\n美国\n17\n效力\n篮球运动员\n18\n[0,5]\n荣誉\n洛杉矶湖人队\n19\n(5,p)\nNBA总决赛MVP\nsubClassof\n20\n英文名\n运动员\n21\n阿根廷\nBallon d'Or\n10\n22\n足球运动员\n23\no'd's\n11\nNBAFinalsMVP\nPage 23\n[P2] 基于全索引的知识图谱存储\n无论是基于谓词查询主体和客体，还是基于客体查询谓词和主体，六种索引\n都可以满足需求。\n全索引的方法应对简单的查询效率高，但是其索引的更新与维护同样代价高\n昂。同时，面对复杂一些的查询，全索引仍然不可避免要做多次自连接操作，\n效率低下。\nPage24\n[P3] 知识图谱的表示与存储\n属性图模型是图数据库Neo4J所引导的一种数据模型，使用Cypher作为查\n询语言。因为其性能较好，已经在工业界得到广泛应用。\n，RDF图模型严格地说并不是一个存储模型，而是一种规范定义的数据交换的\n格式标准，使用SPARQL查询语言。\n、其中，属性图数据库善于处理关联查询，而RDF图模型则提供更多的关联推\n理能力。\nneoZj\nPage 26\n[P4] 知识图谱的表示与存储\n知识图谱的存储需要综合考量查询性能、扩展性和存储成本等多种\n因素，使用者需要根据具体的应用场景和数据规模选择合适的存储\n方式。基于属性图的图数据库、基于RDF的存储系统和关系型数据\n库的特点可以总结如下表所示。\n基于属性图的图数据库\nRDF存储系统\n关系型数据库\n数据模型\n属性图\nRDF三元组\n关系数据模型\n查询语言\nCypher、Gremlin[652]\nSPARQL\nSQL\n应用场景\n多为工业界\n多为学术界\n工业界和学术界均有使用\n图遍历效率高；图的全局操作\n有标准的推理引擎；易于数据\n简单查询销量高；多跳查询会\n其他特点\n效率低\n发布\n产生连接操作，效率低\n对于简单查询，传统的关系型数据库在性能方面更有优势，但是在处王里多跳查询和建模复杂\n关系语义的任务上，基于图的知识图谱存储模式更加适配。属性图的图分析性能更强，比如\n涉及到子图匹配、图结构学习等任务。而RDF存储系统的关联推理能力更强，并且由于RDF\n作为一种据交换的格式标准，具有更好的理论基础。\nPage 30"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"a1\": \"SPARQL\",\n  \"a2\": \"6种\"\n}"
+    }
+   }
+  ],
+  "created": 1796131318,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 26,
+   "prompt_tokens": 880,
+   "total_tokens": 906,
+   "prompt_tokens_details": {
+    "cached_tokens": 51
+   }
+  },
+  "id": "chatcmpl-gI7sa31nPXif8SZwt07IMyd0hOtQMeTV",
+  "timings": {
+   "cache_n": 51,
+   "prompt_n": 829,
+   "prompt_ms": 630.201,
+   "prompt_per_token_ms": 0.7601942098914355,
+   "prompt_per_second": 1315.453323622146,
+   "predicted_n": 26,
+   "predicted_ms": 549.542,
+   "predicted_per_token_ms": 21.98168,
+   "predicted_per_second": 45.49242824024369
+  }
+ }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "977aaebde8b32405056302efdf81b98cc502f95263f260b583ea0ccde90d5cac",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "只依据课程原文回答两个子问题。first_answer与second_answer填人类可读的简短事实，不能填片段编号。first_citation与second_citation才填支持相应事实的编号。若某一部分缺证据，对应两个字段都留空。例如原文E7写“狗是哺乳动物”，若问题问狗属哪类动物，answer填“哺乳动物”，citation填“E7”。不得引用外部知识。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"某项词级任务给每个词分配句法标签。它叫什么？若需要带句法树的英文语料做进一步训练，课件介绍的是哪个资源？\", \"excerpts\": {\"E5cea4a\": \"PennTreeBank（宾州树库）\\n词项和句法标记。\\nSyntactically annotated Brown, plus others incl. 1989\\nWall Street Journal\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 256,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first_answer": {
+              "type": "string"
+            },
+            "second_answer": {
+              "type": "string"
+            },
+            "first_citation": {
+              "type": "string",
+              "enum": [
+                "",
+                "E5cea4a"
+              ]
+            },
+            "second_citation": {
+              "type": "string",
+              "enum": [
+                "",
+                "E5cea4a"
+              ]
+            }
+          },
+          "required": [
+            "first_answer",
+            "second_answer",
+            "first_citation",
+            "second_citation"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T14:23:09.593147+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first_answer\": \"PennTreeBank\", \"second_answer\": \"Brown语料\", \"first_citation\": \"E5cea4a\", \"second_citation\": \"E5cea4a\"}"
+        }
+      }
+    ],
+    "created": 1794147791,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 43,
+      "prompt_tokens": 206,
+      "total_tokens": 249,
+      "prompt_tokens_details": {
+        "cached_tokens": 151
+      }
+    },
+    "id": "chatcmpl-IFfGr7QttAfnADdAZaLqxhT95q3WR4W5",
+    "timings": {
+      "cache_n": 151,
+      "prompt_n": 55,
+      "prompt_ms": 228.807,
+      "prompt_per_token_ms": 4.160127272727273,
+      "prompt_per_second": 240.37726118519103,
+      "predicted_n": 43,
+      "predicted_ms": 1140.215,
+      "predicted_per_token_ms": 27.14797619047619,
+      "predicted_per_second": 36.83515828155217
+    }
+  },
+  "completed_at": "2026-11-08T14:23:11.989040+00:00",
+  "elapsed_s": 2.395873000001302
+}

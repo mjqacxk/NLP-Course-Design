@@ -1,0 +1,150 @@
+{
+  "id": "b549ba34ce11bf43a6d5af023589fec273e26d720e6c7a15af82a914133872ee",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你在为NLP课程设计评测题。只依据给出的真实课件片段。输出自足、自然、能脱离这份输入直接提问的中文题干。不要提到单元、编号、上文、原文或页码。避免复述概念的标题作为完整得分点。每题给简明答案和必要得分点，每项写实际支持结论的片段编号、独立的事实表述和一段证据与答案中逐字共有的有辨识度的术语。原理题必须解释过程、机制或原因，比较题明确比较对象和维度，避免隐含的优劣结论。跨章题必须同时使用不同课件的两个片段。优先让第一步识别出的概念决定第二步要查的事实，保留明确的桥接概念。纯比较可归跨章，但不算多跳。每项关键事实分别引用对应片段；一段能独立回答就不要写成跨章题。数值公式题必须基于清晰的原文数字、带单位的量或可辨识的公式解释，不能从 OCR 猜测图形内容。缺少可靠依据时可少出题或返回空列表。每个指定类别和页的配额见任务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"最多两题，须综合两个不同PDF。第一题优先做桥接。bridge写可在证据中找到的桥接术语，无桥接时写空串。\", \"categories\": [\"cross_chapter\"], \"sources\": {\"P1\": \"lec8 word2vec.pdf\", \"P2\": \"lec9 RNN&LSTM.pdf\"}, \"fragments\": {\"P1-1\": \"前馈神经网络\\n深层前馈神经网络\\n应用到nlp领域的NN通常深度不如CV领域\\nDeepNeuralNetwork\\n00\", \"P1-4\": \"DeepNeuralNetwork\\n00\\nOutput Layer\\nInputLayer\\nHiddenLayer1\", \"P1-7\": \"InputLayer\\nHiddenLayer1\\nHiddenLayer2HiddenLayer3\\nedges\\ncombinationsofedges\", \"P1-10\": \"edges\\ncombinationsofedges\\nobjectmodels\\nPage 22\", \"P2-1\": \"RNN文本分类\\nCode\\n网络结构\\n#LSTMmodelpreparation，构建模型\\nEMBEDDING_SIZE=128\", \"P2-4\": \"#LSTMmodelpreparation，构建模型\\nEMBEDDING_SIZE=128\\nHIDDENLAYER SIZE=64\\n#隐层大小\\nmodel=Sequentialo\", \"P2-7\": \"#隐层大小\\nmodel=Sequentialo\\n#Sequential序贯模型，net通过ADD加入\\nembLayer-Embedding(vocab_size,EMBEDDING_SIZE,input_length-MAX_SENTENCE_LENGTH)\\nmodel.add（embLayer）#词表向量，vocab_size:2002;\", \"P2-10\": \"embLayer-Embedding(vocab_size,EMBEDDING_SIZE,input_length-MAX_SENTENCE_LENGTH)\\nmodel.add（embLayer）#词表向量，vocab_size:2002;\\nlstmCel1=LSTM(HIDDENLAYER_SIZE,dropout=0.25,recurrent_dropout=0.25)\\nmodel.add(lstmCell)\\nmodel.add（Dense（1））#全连接层\", \"P2-13\": \"model.add(lstmCell)\\nmodel.add（Dense（1））#全连接层\\nmodel.add(Activation(\\\"sigmoid\\\"))\\nPage 57\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1600,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "questions": {
+              "type": "array",
+              "maxItems": 2,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "answer": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "cross_chapter"
+                    ]
+                  },
+                  "bridge": {
+                    "type": "string"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "unit_id": {
+                          "type": "string",
+                          "enum": [
+                            "P1-1",
+                            "P1-4",
+                            "P1-7",
+                            "P1-10",
+                            "P2-1",
+                            "P2-4",
+                            "P2-7",
+                            "P2-10",
+                            "P2-13"
+                          ]
+                        },
+                        "claim": {
+                          "type": "string"
+                        },
+                        "keyword": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "unit_id",
+                        "claim",
+                        "keyword"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "question",
+                  "answer",
+                  "type",
+                  "bridge",
+                  "points"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "questions"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T13:52:17.686307+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"questions\": [\n  {\n    \"question\": \"在深度学习中，词向量嵌入（Embedding）层如何与循环神经网络（RNN）结合使用？请说明其在文本分类中的作用。\",\n    \"answer\": \"词向量嵌入层将离散的词转化为连续的向量表示，供RNN处理。在文本分类中，嵌入层将词表中的词汇映射为低维向量，作为RNN输入，帮助模型捕捉词义和上下文信息。\",\n    \"type\": \"cross_chapter\",\n    \"bridge\": \"Embedding\",\n    \"points\": [\n      {\n        \"unit_id\": \"P2-7\",\n        \"claim\": \"词向量嵌入层将词汇表中的词汇映射为连续向量\",\n        \"keyword\": \"Embedding\"\n      },\n      {\n        \"unit_id\": \"P2-10\",\n        \"claim\": \"嵌入层将词表中的词汇转化为低维向量，作为RNN输入\",\n        \"keyword\": \"Embedding\"\n      }\n    ]\n  },\n  {\n    \"question\": \"请比较前馈神经网络（DNN）与循环神经网络（RNN）在处理序列数据时的差异。\",\n    \"answer\": \"前馈神经网络（DNN）处理序列数据时需要将序列展开为向量，而循环神经网络（RNN）能够逐个处理序列元素，保留状态信息。DNN在处理长序列时效率较低，而RNN更适合处理时序数据。\",\n    \"type\": \"cross_chapter\",\n    \"bridge\": \"DeepNeuralNetwork\",\n    \"points\": [\n      {\n        \"unit_id\": \"P1-1\",\n        \"claim\": \"DNN在NLP中通常深度不如CV领域\",\n        \"keyword\": \"DeepNeuralNetwork\"\n      },\n      {\n        \"unit_id\": \"P2-1\",\n        \"claim\": \"RNN能够逐个处理序列元素，保留状态信息\",\n        \"keyword\": \"RNN\"\n      }\n    ]\n  }\n]}"
+        }
+      }
+    ],
+    "created": 1794145948,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 442,
+      "prompt_tokens": 758,
+      "total_tokens": 1200,
+      "prompt_tokens_details": {
+        "cached_tokens": 314
+      }
+    },
+    "id": "chatcmpl-oO6AAAB5xvJm1RrPFQQrr46lHkGa4D8w",
+    "timings": {
+      "cache_n": 314,
+      "prompt_n": 444,
+      "prompt_ms": 621.019,
+      "prompt_per_token_ms": 1.3986914414414415,
+      "prompt_per_second": 714.9539708124872,
+      "predicted_n": 442,
+      "predicted_ms": 9743.437,
+      "predicted_per_token_ms": 22.093961451247164,
+      "predicted_per_second": 45.26123584521561
+    }
+  },
+  "completed_at": "2026-11-08T13:52:28.277963+00:00",
+  "elapsed_s": 10.591669999994338
+}

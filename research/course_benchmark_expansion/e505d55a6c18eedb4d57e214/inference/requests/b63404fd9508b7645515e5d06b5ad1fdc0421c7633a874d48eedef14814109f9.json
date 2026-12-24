@@ -1,0 +1,157 @@
+{
+  "id": "b63404fd9508b7645515e5d06b5ad1fdc0421c7633a874d48eedef14814109f9",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你在为NLP课程设计评测题。只依据给出的真实课件片段。输出自足、自然、能脱离这份输入直接提问的中文题干。不要提到单元、编号、上文、原文或页码。避免复述概念的标题作为完整得分点。每题给简明答案和必要得分点，每项写实际支持结论的片段编号、独立的事实表述和一段证据与答案中逐字共有的有辨识度的术语。原理题必须解释过程、机制或原因，比较题明确比较对象和维度，避免隐含的优劣结论。跨章题必须同时使用不同课件的两个片段。优先让第一步识别出的概念决定第二步要查的事实，保留明确的桥接概念。纯比较可归跨章，但不算多跳。每项关键事实分别引用对应片段；一段能独立回答就不要写成跨章题。数值公式题必须基于清晰的原文数字、带单位的量或可辨识的公式解释，不能从 OCR 猜测图形内容。缺少可靠依据时可少出题或返回空列表。每个指定类别和页的配额见任务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"最多四题，每页最多一题。优先出原理和对照，至少两种题型。找不到可自足的问题可以略过该页。\", \"categories\": [\"definition\", \"principle\", \"comparison\"], \"sources\": {\"P1\": \"lec4 Word Analysis.pdf\", \"P2\": \"lec8 word2vec.pdf\", \"P3\": \"lec2 Introduction to NLP_2.pdf\", \"P4\": \"lec12 大语言模型的未来发展.pdf\"}, \"fragments\": {\"P1-1\": \"语言及世界\\n前期思想：\\n《逻辑哲学论》\\n(Tractatus Logico-\\nPhilosophicus)\", \"P1-4\": \"(Tractatus Logico-\\nPhilosophicus)\\n核心观点：图像论（Picture Theory ofMeaning）\\n维特根斯坦前期认为：语言是现实的图像。一个命题\\n之所以有意义，是因为它的结构与现实世界中的事实\", \"P1-7\": \"维特根斯坦前期认为：语言是现实的图像。一个命题\\n之所以有意义，是因为它的结构与现实世界中的事实\\n（StateofAffairs）存在逻辑上的对应关系。\\n一句话总结：\\n“语言的界限意味着我的世界的界限。\", \"P1-10\": \"一句话总结：\\n“语言的界限意味着我的世界的界限。\\n他在序言中写道：“本书所讨论问题的真理性，在我\\n看来是无可质疑和明确无误的。因此，我认为问题在\\n本质上已经得到了最终的解决。\", \"P1-13\": \"看来是无可质疑和明确无误的。因此，我认为问题在\\n本质上已经得到了最终的解决。\\nPage 35\", \"P2-1\": \"前馈神经网络\\n深层前馈神经网络\\n应用到nlp领域的NN通常深度不如CV领域\\nDeepNeuralNetwork\\n00\", \"P2-4\": \"DeepNeuralNetwork\\n00\\nOutput Layer\\nInputLayer\\nHiddenLayer1\", \"P2-7\": \"InputLayer\\nHiddenLayer1\\nHiddenLayer2HiddenLayer3\\nedges\\ncombinationsofedges\", \"P2-10\": \"edges\\ncombinationsofedges\\nobjectmodels\\nPage 22\", \"P3-1\": \"语言的起源\\n(ISN）\\n尼加拉瓜手语\\n诞生事件\\n1977年，尼加拉瓜（拉丁美洲国家）正处于美苏冷战\", \"P3-4\": \"诞生事件\\n1977年，尼加拉瓜（拉丁美洲国家）正处于美苏冷战\\n对抗的前线，深陷内战漩涡之中。美战结束，新政府在首\\n都马那瓜成立了第一所特殊教育中心，随后又开设了职业\\n学校（西班牙语和唇语）。数百名来自不同家庭的聋哑儿\", \"P3-7\": \"都马那瓜成立了第一所特殊教育中心，随后又开设了职业\\n学校（西班牙语和唇语）。数百名来自不同家庭的聋哑儿\\n童第一次聚集在一起。\\n尼加拉瓜手语\\nPage14\", \"P4-1\": \"知识图谱的获取与构建\\n构建知识图谱最简单直接的方式是使用人工直接构建，但是人工的覆\\n盖面往往有限，而且专家的认知也不尽相同，难以用统一的标准精准\\n地刻画专家知识，使得基于人工构建的知识图谱具有高度的不确定性，\\n不准确性。如何构建大规模、高质量的知识图谱，实现海量知识的准\", \"P4-4\": \"地刻画专家知识，使得基于人工构建的知识图谱具有高度的不确定性，\\n不准确性。如何构建大规模、高质量的知识图谱，实现海量知识的准\\n确抽取和有效聚合，是知识图谱领域最重要的问题之一。\\n众包模式\\n数据监测\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1600,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "questions": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "answer": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "definition",
+                      "principle",
+                      "comparison"
+                    ]
+                  },
+                  "bridge": {
+                    "type": "string"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "unit_id": {
+                          "type": "string",
+                          "enum": [
+                            "P1-1",
+                            "P1-4",
+                            "P1-7",
+                            "P1-10",
+                            "P1-13",
+                            "P2-1",
+                            "P2-4",
+                            "P2-7",
+                            "P2-10",
+                            "P3-1",
+                            "P3-4",
+                            "P3-7",
+                            "P4-1",
+                            "P4-4"
+                          ]
+                        },
+                        "claim": {
+                          "type": "string"
+                        },
+                        "keyword": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "unit_id",
+                        "claim",
+                        "keyword"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "question",
+                  "answer",
+                  "type",
+                  "bridge",
+                  "points"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "questions"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T13:40:11.323657+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"questions\": [\n    {\n      \"question\": \"维特根斯坦在《逻辑哲学论》中提出的核心观点是什么？\",\n      \"answer\": \"维特根斯坦在《逻辑哲学论》中提出的核心观点是图像论，即语言是现实的图像，一个命题之所以有意义，是因为它的结构与现实世界中的事实（State of Affairs）存在逻辑上的对应关系。\",\n      \"type\": \"principle\",\n      \"bridge\": \"P1-4\",\n      \"points\": [\n        {\n          \"unit_id\": \"P1-4\",\n          \"claim\": \"图像论（Picture Theory of Meaning）\",\n          \"keyword\": \"图像论\"\n        },\n        {\n          \"unit_id\": \"P1-7\",\n          \"claim\": \"语言是现实的图像。一个命题之所以有意义，是因为它的结构与现实世界中的事实（State of Affairs）存在逻辑上的对应关系。\",\n          \"keyword\": \"State of Affairs\"\n        }\n      ]\n    },\n    {\n      \"question\": \"尼加拉瓜手语是如何诞生的？\",\n      \"answer\": \"尼加拉瓜手语是在1977年，当尼加拉瓜正处于美苏冷战对抗的前线，深陷内战漩涡之中时诞生的。当时新政府在首都马那瓜成立了第一所特殊教育中心，随后又开设了职业学校（西班牙语和唇语），数百名聋哑儿童第一次聚集在一起，从而形成了尼加拉瓜手语。\",\n      \"type\": \"definition\",\n      \"bridge\": \"P3-4\",\n      \"points\": [\n        {\n          \"unit_id\": \"P3-1\",\n          \"claim\": \"尼加拉瓜手语（ Nicaraguan Sign Language ）\",\n          \"keyword\": \"尼加拉瓜手语\"\n        },\n        {\n          \"unit_id\": \"P3-4\",\n          \"claim\": \"1977年，尼加拉瓜（拉丁美洲国家）正处于美苏冷战对抗的前线，深陷内战漩涡之中。\",\n          \"keyword\": \"美苏冷战\"\n        },\n        {\n          \"unit_id\": \"P3-7\",\n          \"claim\": \"数百名来自不同家庭的聋哑儿童第一次聚集在一起。\",\n          \"keyword\": \"聋哑儿童\"\n        }\n      ]\n    },\n    {\n      \"question\": \"深度神经网络在NLP领域的应用特点是什么？\",\n      \"answer\": \"深度神经网络在NLP领域的应用特点是应用到NLP领域的NN通常深度不如CV领域，即深度神经网络在NLP中通常不如在计算机视觉领域那样深。\",\n      \"type\": \"principle\",\n      \"bridge\": \"P2-1\",\n      \"points\": [\n        {\n          \"unit_id\": \"P2-1\",\n          \"claim\": \"前馈神经网络\",\n          \"keyword\": \"前馈神经网络\"\n        },\n        {\n          \"unit_id\": \"P2-7\",\n          \"claim\": \"应用到NLP领域的NN通常深度不如CV领域\",\n          \"keyword\": \"深度不如CV领域\"\n        }\n      ]\n    },\n    {\n      \"question\": \"知识图谱构建中，人工构建的局限性是什么？\",\n      \"answer\": \"知识图谱构建中，人工构建的局限性在于覆盖面有限，专家的认知不尽相同，难以用统一的标准精准地刻画专家知识，导致基于人工构建的知识图谱具有高度的不确定性和不准确性。\",\n      \"type\": \"definition\",\n      \"bridge\": \"P4-1\",\n      \"points\": [\n        {\n          \"unit_id\": \"P4-1\",\n          \"claim\": \"构建知识图谱最简单直接的方式是使用人工直接构建\",\n          \"keyword\": \"人工直接构建\"\n        },\n        {\n          \"unit_id\": \"P4-4\",\n          \"claim\": \"基于人工构建的知识图谱具有高度的不确定性和不准确性\",\n          \"keyword\": \"不确定性和不准确性\"\n        }\n      ]\n    }\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794145229,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 864,
+      "prompt_tokens": 1098,
+      "total_tokens": 1962,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-Dxt5PW7v5exNsNkfeHbQNpstqtwU0rrZ",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 1095,
+      "prompt_ms": 1349.138,
+      "prompt_per_token_ms": 1.2320894977168948,
+      "prompt_per_second": 811.6293514822057,
+      "predicted_n": 864,
+      "predicted_ms": 17025.868,
+      "predicted_per_token_ms": 19.72869988412514,
+      "predicted_per_second": 50.68757727946675
+    }
+  },
+  "completed_at": "2026-11-08T13:40:29.938771+00:00",
+  "elapsed_s": 18.615108099998906
+}

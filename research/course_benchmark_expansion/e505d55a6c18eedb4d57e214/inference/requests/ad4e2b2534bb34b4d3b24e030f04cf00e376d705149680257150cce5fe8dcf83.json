@@ -1,0 +1,158 @@
+{
+  "id": "ad4e2b2534bb34b4d3b24e030f04cf00e376d705149680257150cce5fe8dcf83",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你在为NLP课程设计评测题。只依据给出的真实课件片段。输出自足、自然、能脱离这份输入直接提问的中文题干。不要提到单元、编号、上文、原文或页码。避免复述概念的标题作为完整得分点。每题给简明答案和必要得分点，每项写实际支持结论的片段编号、独立的事实表述和一段证据与答案中逐字共有的有辨识度的术语。原理题必须解释过程、机制或原因，比较题明确比较对象和维度，避免隐含的优劣结论。跨章题必须同时使用不同课件的两个片段。优先让第一步识别出的概念决定第二步要查的事实，保留明确的桥接概念。纯比较可归跨章，但不算多跳。每项关键事实分别引用对应片段；一段能独立回答就不要写成跨章题。数值公式题必须基于清晰的原文数字、带单位的量或可辨识的公式解释，不能从 OCR 猜测图形内容。缺少可靠依据时可少出题或返回空列表。每个指定类别和页的配额见任务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"最多四题，每页最多一题。优先出原理和对照，至少两种题型。找不到可自足的问题可以略过该页。\", \"categories\": [\"definition\", \"principle\", \"comparison\"], \"sources\": {\"P1\": \"lec1 Introduction to NLP_1.pdf\", \"P2\": \"lec1 Introduction to NLP_1.pdf\", \"P3\": \"lec1 Introduction to NLP_1.pdf\", \"P4\": \"lec1 Introduction to NLP_1.pdf\"}, \"fragments\": {\"P1-1\": \"NLP基础任务：句法分析\\n(sentence-level)\\n Syntatic Parsing (Dependency Parsing)\\n Building the dependency tree of a sentence\\nex: I saw the man with a telescope\", \"P1-4\": \"Building the dependency tree of a sentence\\nex: I saw the man with a telescope\\ndependencies\\nroot (ROOT-0 , saw-2 )\\nnsubj (saw-2, I-1)\", \"P1-7\": \"root (ROOT-0 , saw-2 )\\nnsubj (saw-2, I-1)\\ndet ( man-4 , the-3 )\\ndobj ( saw-2 , man-4 )\\ncase (telescope-7 , with-5)\", \"P1-10\": \"dobj ( saw-2 , man-4 )\\ncase (telescope-7 , with-5)\\ndet (telescope-7 , a-6)\\nnmod ( saw-2 , telescope-7)\\n-nmod\", \"P1-13\": \"nmod ( saw-2 , telescope-7)\\n-nmod\\ndobj.\\ncase\\n+nsubj\", \"P2-1\": \"自然语言\\n自然界存在着各种各样的交流。\\n自然界存在大量的交流，狐獴互相吹\\n口哨提醒有捕猎者靠近，海豚摇摆身体，\\n指明食物方向。在进化树上越接近人类，\", \"P2-4\": \"口哨提醒有捕猎者靠近，海豚摇摆身体，\\n指明食物方向。在进化树上越接近人类，\\n他们的交流会变的越复杂。猴子有各种咆\\n哮和呼叫的方式。\\n交流和语言之间是否只有“量”的区别，没有“质”的不同？\", \"P2-7\": \"哮和呼叫的方式。\\n交流和语言之间是否只有“量”的区别，没有“质”的不同？\\nPage 22\", \"P3-1\": \"影响和贡献\\n从生成语法开始，语言研究的对象开始转向人脑/心\\n智。一\\n乔姆斯基革命\\n论乔姆斯基的语法理论正确与否，它无疑是\", \"P3-4\": \"乔姆斯基革命\\n论乔姆斯基的语法理论正确与否，它无疑是\\n当前最有生命力、最有影响的语法理论。任何不\\n想落后于语言学发展形势的语言学家都不敢忽视\\n乔姆斯基的理论建树。\", \"P3-7\": \"想落后于语言学发展形势的语言学家都不敢忽视\\n乔姆斯基的理论建树。\\n（约翰·莱昂斯）\\nPage 33\", \"P4-1\": \"自然语言\\nNaturalLanguage（自然语言）\\n说话是人类最复杂、最高端的行为之一\\n说话是人类已知的最复杂最高端的\\n行为之一，说话的动作涉及到70块肌\", \"P4-4\": \"说话是人类已知的最复杂最高端的\\n行为之一，说话的动作涉及到70块肌\\n肉和5亿脑细胞的共同活动。然而，如\\n此复杂的任务，一个两岁的小孩子可\\n以轻松的做到。\", \"P4-7\": \"此复杂的任务，一个两岁的小孩子可\\n以轻松的做到。\\n通常情况下，到了十个月以后，\\n有的宝宝就会发出一些简单的音节，\\n之后，他们的大脑就会不断涌进很多\", \"P4-10\": \"有的宝宝就会发出一些简单的音节，\\n之后，他们的大脑就会不断涌进很多\\n新的词汇，家长可以在这个阶段培养\\n孩子的语言能力。\\n语言是不是人类特有的东西？\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1600,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "questions": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "answer": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "definition",
+                      "principle",
+                      "comparison"
+                    ]
+                  },
+                  "bridge": {
+                    "type": "string"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "unit_id": {
+                          "type": "string",
+                          "enum": [
+                            "P1-1",
+                            "P1-4",
+                            "P1-7",
+                            "P1-10",
+                            "P1-13",
+                            "P2-1",
+                            "P2-4",
+                            "P2-7",
+                            "P3-1",
+                            "P3-4",
+                            "P3-7",
+                            "P4-1",
+                            "P4-4",
+                            "P4-7",
+                            "P4-10"
+                          ]
+                        },
+                        "claim": {
+                          "type": "string"
+                        },
+                        "keyword": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "unit_id",
+                        "claim",
+                        "keyword"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "question",
+                  "answer",
+                  "type",
+                  "bridge",
+                  "points"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "questions"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T13:45:21.952056+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"questions\": [\n    {\n        \"question\": \"什么是句法分析？请举例说明。\",\n        \"answer\": \"句法分析是用于构建句子依赖树的任务，例如句子'I saw the man with a telescope'的句法分析会识别出各个词语之间的依赖关系。\",\n        \"type\": \"principle\",\n        \"bridge\": \"NLP基础任务：句法分析\",\n        \"points\": [\n            {\n                \"unit_id\": \"P1-1\",\n                \"claim\": \"句法分析是NLP中的基础任务之一，用于构建句子的依赖树。\",\n                \"keyword\": \"句法分析\"\n            },\n            {\n                \"unit_id\": \"P1-4\",\n                \"claim\": \"句法分析通过识别句子中词语之间的依赖关系来构建依赖树。\",\n                \"keyword\": \"dependency parsing\"\n            },\n            {\n                \"unit_id\": \"P1-7\",\n                \"claim\": \"句法分析的具体例子包括识别句子中各个词语的依赖关系，如'saw'是句子的根。\",\n                \"keyword\": \"dependency tree\"\n            }\n        ]\n    },\n    {\n        \"question\": \"自然语言与动物交流有何异同？\",\n        \"answer\": \"自然语言与动物交流都涉及信息传递，但自然语言具有更复杂的结构和符号系统，而动物交流则更依赖于简单的信号。\",\n        \"type\": \"comparison\",\n        \"bridge\": \"自然语言\",\n        \"points\": [\n            {\n                \"unit_id\": \"P2-1\",\n                \"claim\": \"自然语言涉及复杂的交流方式，如狐獴的口哨和海豚的身体语言。\",\n                \"keyword\": \"自然语言\"\n            },\n            {\n                \"unit_id\": \"P2-4\",\n                \"claim\": \"动物交流方式简单，如狐獴的口哨提醒捕猎者靠近，而人类交流则更复杂。\",\n                \"keyword\": \"动物交流\"\n            },\n            {\n                \"unit_id\": \"P2-7\",\n                \"claim\": \"动物交流与自然语言的差异在于前者缺乏复杂的符号系统，而后者具有更丰富的结构。\",\n                \"keyword\": \"交流\"\n            }\n        ]\n    },\n    {\n        \"question\": \"乔姆斯基革命对语言学有何影响？\",\n        \"answer\": \"乔姆斯基革命推动了语言学从研究语言现象转向研究人类心智，其理论至今仍是语言学的主流。\",\n        \"type\": \"principle\",\n        \"bridge\": \"乔姆斯基革命\",\n        \"points\": [\n            {\n                \"unit_id\": \"P3-1\",\n                \"claim\": \"乔姆斯基革命标志着语言研究从语言现象转向人类心智的研究。\",\n                \"keyword\": \"乔姆斯基革命\"\n            },\n            {\n                \"unit_id\": \"P3-4\",\n                \"claim\": \"乔姆斯基的理论至今仍是语言学中最具有影响力和生命力的理论。\",\n                \"keyword\": \"语法理论\"\n            },\n            {\n                \"unit_id\": \"P3-7\",\n                \"claim\": \"乔姆斯基的理论对语言学发展有深远影响，语言学家必须关注其理论建树。\",\n                \"keyword\": \"语言学发展\"\n            }\n        ]\n    }\n]}"
+        }
+      }
+    ],
+    "created": 1794145537,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 687,
+      "prompt_tokens": 1177,
+      "total_tokens": 1864,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-RXSRFNtSX2U24q0XKFfxp0uDgainUIJo",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 1174,
+      "prompt_ms": 1447.07,
+      "prompt_per_token_ms": 1.2325979557069846,
+      "prompt_per_second": 811.2945469120361,
+      "predicted_n": 687,
+      "predicted_ms": 13987.144,
+      "predicted_per_token_ms": 20.389422740524783,
+      "predicted_per_second": 49.04503735716169
+    }
+  },
+  "completed_at": "2026-11-08T13:45:37.639125+00:00",
+  "elapsed_s": 15.687063799996395
+}

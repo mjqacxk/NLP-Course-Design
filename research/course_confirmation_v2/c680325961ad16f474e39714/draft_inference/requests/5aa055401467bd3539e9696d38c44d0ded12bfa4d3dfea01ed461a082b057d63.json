@@ -1,0 +1,88 @@
+{
+  "id": "5aa055401467bd3539e9696d38c44d0ded12bfa4d3dfea01ed461a082b057d63",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核NLP课程短答题。只批准技术相关、题干独立明确且参考片段直接答全的题。拒绝人物履历、时效性数据、离题例子、损坏OCR、孤立标题、语义不完整或问原理却只给例子的答案。语言不同可以批准，答案必须有确定含义。只返回批准的页码。"
+      },
+      {
+        "role": "user",
+        "content": "[{\"page\": 91, \"question\": \"BiLSTM+CRF模型中，B-Person和I-Person的标签如何分布？\", \"answer\": \"B-Person\\nI-Person\\nB-Organization\\n更详细结构\"}, {\"page\": 86, \"question\": \"命名识别在2017苹果秋季新品发布会上的应用有哪些？\", \"answer\": \"命名识别识别的应用\\n从无结构的文本中获取实体知识\"}, {\"page\": 77, \"question\": \"LSTM模型中，forget gate的作用是什么？\", \"answer\": \"· LSTM uses a \\\"conveyor belt\\\" to get longer memory than SimpleRNN.\"}]"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 120,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "approved_pages": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "approved_pages"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T11:52:36.752148+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"approved_pages\": [91, 86, 77]}"
+        }
+      }
+    ],
+    "created": 1794225158,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 17,
+      "prompt_tokens": 236,
+      "total_tokens": 253,
+      "prompt_tokens_details": {
+        "cached_tokens": 88
+      }
+    },
+    "id": "chatcmpl-kgDbJ5N6pVtAAcPrpczVu4W1vpa98BZW",
+    "timings": {
+      "cache_n": 88,
+      "prompt_n": 148,
+      "prompt_ms": 410.076,
+      "prompt_per_token_ms": 2.770783783783784,
+      "prompt_per_second": 360.90870960504884,
+      "predicted_n": 17,
+      "predicted_ms": 513.314,
+      "predicted_per_token_ms": 32.082125,
+      "predicted_per_second": 31.17000510408834
+    }
+  },
+  "completed_at": "2026-11-09T11:52:38.915261+00:00",
+  "elapsed_s": 2.163138900010381
+}

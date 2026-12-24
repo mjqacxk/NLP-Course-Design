@@ -1,0 +1,133 @@
+{
+  "id": "487c90861c6f2f261c99e85a948b6438c57678bb05fa56b633c5320b631ae367",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是NLP课程学习助手，只使用提供的课件原文。按顺序分开处理两个小问。每小问先找一个能明确证明答案的原文片段，逐字抄到quote，给出对应的唯一source编号，再写简短answer。尽量只复制足够支持答案的一到两句，保留原来的措辞和数字，不做总结或翻译。证据不能证明该小问时，source和quote都写空字符串，answer只写“证据不足”。不要从模型记忆补齐，不要因为一个小问缺证据而拒绝另一个有证据的小问。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"RNN 课件说当前时刻会接收上一时刻的什么信息；Transformer 课件指出，单靠 Self-attention 缺少哪类信息？\", \"evidence\": [{\"id\": \"C1\", \"text\": \"[SOURCE document=e3f2faa98075ed9e45cd0882 pages=18-18 section=RNN模型架构]\\nRNN模型架构\\nRNN架构\\n循环神经网络（Recurrent Neural Network,RNN）常\\n用于处理序列结构的数据，其特点是上一时刻的模型\\n隐藏层状态会作为当前时刻模型的输入，每一时刻的\\n隐藏层状态都会维护所有过去词的信息。\\n循环神经网络语言模型不再基于马尔可夫假设，每个\\n时刻的单词都会考虑到过去所有时刻的单词，词之间\\n的依赖通过隐藏层状态来获取，这刚好解决了语言模\\n型需要动态依赖的问题\\nPage18\"}, {\"id\": \"C2\", \"text\": \"[SOURCE document=c2a94755bf8706ff1bc4568b pages=33-33 section=Transformer模型]\\nTransformer模型\\nSelf-attention的缺点\\n没有位置信息\\nki\\nsin(wk ·t),\\nifi=2k)\\nPt\\ncos(wk · t),\\nifi=2k+1\\nPage 33\"}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 400,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "p1": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "C1",
+                    "C2"
+                  ]
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "source",
+                "quote",
+                "answer"
+              ],
+              "additionalProperties": false
+            },
+            "p2": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "C1",
+                    "C2"
+                  ]
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "source",
+                "quote",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "p1",
+            "p2"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-07T14:53:37.163713+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"p1\": {\"source\": \"C1\", \"quote\": \"上一时刻的模型隐藏层状态会作为当前时刻模型的输入\", \"answer\": \"当前时刻会接收上一时刻的模型隐藏层状态\"}, \"p2\": {\"source\": \"C2\", \"quote\": \"没有位置信息\", \"answer\": \"单靠 Self-attention 缺少位置信息\"}}"
+        }
+      }
+    ],
+    "created": 1794063221,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 83,
+      "prompt_tokens": 444,
+      "total_tokens": 527,
+      "prompt_tokens_details": {
+        "cached_tokens": 131
+      }
+    },
+    "id": "chatcmpl-TJaJwoQ3WHLcTj2Lmf4ynh1RLTYkPbli",
+    "timings": {
+      "cache_n": 131,
+      "prompt_n": 313,
+      "prompt_ms": 454.382,
+      "prompt_per_token_ms": 1.4516996805111821,
+      "prompt_per_second": 688.8477096363853,
+      "predicted_n": 83,
+      "predicted_ms": 2441.638,
+      "predicted_per_token_ms": 29.776073170731706,
+      "predicted_per_second": 33.584012044373495
+    }
+  },
+  "completed_at": "2026-11-07T14:53:41.167649+00:00",
+  "elapsed_s": 4.003918200003682
+}

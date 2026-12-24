@@ -1,0 +1,110 @@
+{
+  "id": "f7e05d8c35c1a53aecc80a90b46ae6550462a1f659b02d5884cbd07bc9aecfb5",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "逐字段核对课件。选择能够直接证明该字段值的原文片段编号。必须核对主体、字段名称、方向和单位。选项出现于原文仅代表字符串存在，与当前字段无关、来源对象不同、只在页码中出现、或无法确定时输出 NONE。例如问尺寸时，含数量但无尺寸关系的片段应选 NONE。每个 field_id 恰好返回一个选项编号，不要抄写文本，也不要凭常识补全。"
+      },
+      {
+        "role": "user",
+        "content": "{\"pages\": [{\"text\": \"GloVe模型\\n由于中心词和上下文词在文本中可以随时交换角色，因此\\n我们的建模公式应该满足对称性\\nF(wI wk)\\n令分子分母相等，\\nXik\\nF(w,Wk) = Pik =\\nXi\\n上式中，F=exp，两边取对数可得：\\nw, wk = log(Pik) = log(Xik) - log(X;) .\\nProceedings of the 2014Conference on Empirical Methods in Natural Language Processing (EMNLP),pages 1532-1543,\\nPage 43\\nOctober25-29,2014,Doha,Qatar.2014AssociationforComputationalLinguistics\", \"fields\": [{\"field_id\": \"10-2-0\", \"question\": \"对称性\", \"options\": [{\"id\": \"S1\", \"text\": \"中心词和上下文词在文本中可以随时交换角色\", \"context\": \"GloVe模型\\n由于中心词和上下文词在文本中可以随时交换角色，因此\\n我们的建模公式应该满足对称性\\nF(wI wk)\\n令分子分母相等，\\nXik\\nF(w,Wk) = Pik =\\nXi\\n上式\"}, {\"id\": \"S2\", \"text\": \"建模公式应该满足对称性\", \"context\": \"GloVe模型\\n由于中心词和上下文词在文本中可以随时交换角色，因此\\n我们的建模公式应该满足对称性\\nF(wI wk)\\n令分子分母相等，\\nXik\\nF(w,Wk) = Pik =\\nXi\\n上式中，F=exp，两边取对数可得：\\nw\"}]}, {\"field_id\": \"10-2-1\", \"question\": \"对称性\", \"options\": [{\"id\": \"S1\", \"text\": \"中心词和上下文词在文本中可以随时交换角色\", \"context\": \"GloVe模型\\n由于中心词和上下文词在文本中可以随时交换角色，因此\\n我们的建模公式应该满足对称性\\nF(wI wk)\\n令分子分母相等，\\nXik\\nF(w,Wk) = Pik =\\nXi\\n上式\"}, {\"id\": \"S2\", \"text\": \"建模公式应该满足对称性\", \"context\": \"GloVe模型\\n由于中心词和上下文词在文本中可以随时交换角色，因此\\n我们的建模公式应该满足对称性\\nF(wI wk)\\n令分子分母相等，\\nXik\\nF(w,Wk) = Pik =\\nXi\\n上式中，F=exp，两边取对数可得：\\nw\"}]}]}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 640,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "field_id": {
+                    "type": "string",
+                    "enum": [
+                      "10-2-0",
+                      "10-2-1"
+                    ]
+                  },
+                  "choice": {
+                    "type": "string",
+                    "enum": [
+                      "NONE",
+                      "S1",
+                      "S2"
+                    ]
+                  }
+                },
+                "required": [
+                  "field_id",
+                  "choice"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "fields"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T09:08:07.892351+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"fields\": [{\"field_id\": \"10-2-0\", \"choice\": \"S1\"}, {\"field_id\": \"10-2-1\", \"choice\": \"S2\"}]}"
+        }
+      }
+    ],
+    "created": 1794128890,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 44,
+      "prompt_tokens": 742,
+      "total_tokens": 786,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-sC1LOqVbxwaX1dJWG9cNvSP4nU2myxRT",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 739,
+      "prompt_ms": 1066.284,
+      "prompt_per_token_ms": 1.442874154262517,
+      "prompt_per_second": 693.061135682426,
+      "predicted_n": 44,
+      "predicted_ms": 1324.297,
+      "predicted_per_token_ms": 30.797604651162793,
+      "predicted_per_second": 32.47005769853742
+    }
+  },
+  "completed_at": "2026-11-08T09:08:10.679341+00:00",
+  "elapsed_s": 2.786993599991547
+}

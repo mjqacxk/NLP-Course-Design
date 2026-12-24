@@ -1,0 +1,89 @@
+{
+  "id": "c15281dcae53d30afb470b0aad9c3810ddad81530cf46dc2b4b072f555d1f43b",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer the question using only the passage and its numbered numeric spans. Identify quantities that belong to the entities and attributes asked about. Write a brief calculation in calculation, then the final numeric answer alone in answer. Do not repeat the question. If information is insufficient, return an empty answer."
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"How many more passing touchdowns did the Patriots have than rushing touchdowns?\", \"evidence\": [{\"id\": \"P1\", \"text\": \"The Patriots rebounded from their opening week loss by establishing an early insurmountable lead against the New Orleans Saints in their week 2 matchup. Brandin Cooks returned to the Bayou while the controversy surrounded Saints running backs Adrian Peterson and Mark Ingram (at this point Kamara wasn't part of the argument) over touches. Peterson would later be shipped to the Cardinals in an ironic turn of events for Chris Johnson. Tom Brady completed three first-quarter touchdown passes to Rex Burkhead, Rob Gronkowski, and Chris Hogan. The three touchdowns marked a personal record for Brady, who had never in his career had so many scores in the first quarter of any game. Mike Gillislee added a running touchdown in the second quarter, and the Patriots played a conservative second half to seal the 36-20 victory. Grownkowski injured his groin in the third quarter, causing him to leave the game.\"}], \"numeric_spans\": [{\"id\": \"N1\", \"source\": \"P1\", \"start\": 142, \"end\": 143, \"literal\": \"2\", \"value\": \"2\", \"unit\": \"\", \"context\": \"insurmountable lead against the New Orleans Saints in their week 2 matchup. Brandin Cooks returned to the Bayou while the controversy surrounded Saints\"}, {\"id\": \"N2\", \"source\": \"P1\", \"start\": 456, \"end\": 461, \"literal\": \"three\", \"value\": \"3\", \"unit\": \"\", \"context\": \" an ironic turn of events for Chris Johnson. Tom Brady completed three first-quarter touchdown passes to Rex Burkhead, Rob Gronkowski, and Chris Hogan. The\"}, {\"id\": \"N3\", \"source\": \"P1\", \"start\": 547, \"end\": 552, \"literal\": \"three\", \"value\": \"3\", \"unit\": \"\", \"context\": \"own passes to Rex Burkhead, Rob Gronkowski, and Chris Hogan. The three touchdowns marked a personal record for Brady, who had never in his career had so ma\"}, {\"id\": \"N4\", \"source\": \"P1\", \"start\": 808, \"end\": 810, \"literal\": \"36\", \"value\": \"36\", \"unit\": \"\", \"context\": \", and the Patriots played a conservative second half to seal the 36-20 victory. Grownkowski injured his groin in the third quarter, causing him to leave\"}, {\"id\": \"N5\", \"source\": \"P1\", \"start\": 811, \"end\": 813, \"literal\": \"20\", \"value\": \"20\", \"unit\": \"\", \"context\": \"nd the Patriots played a conservative second half to seal the 36-20 victory. Grownkowski injured his groin in the third quarter, causing him to leave th\"}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "calculation": {
+              "type": "string"
+            },
+            "answer": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "calculation",
+            "answer"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-07T17:59:59.924996+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"calculation\": \"The number of passing touchdowns is 3 (from N2), and the number of rushing touchdowns is 1 (implied by the context of 'Mike Gillislee added a running touchdown in the second quarter'). The difference is 3 - 1 = 2.\", \"answer\": \"2\"}"
+        }
+      }
+    ],
+    "created": 1794074403,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 67,
+      "prompt_tokens": 721,
+      "total_tokens": 788,
+      "prompt_tokens_details": {
+        "cached_tokens": 71
+      }
+    },
+    "id": "chatcmpl-Jzu3HyFcTaA81s71FybgQALHDjgNR3yR",
+    "timings": {
+      "cache_n": 71,
+      "prompt_n": 650,
+      "prompt_ms": 1003.95,
+      "prompt_per_token_ms": 1.5445384615384616,
+      "prompt_per_second": 647.4426017231933,
+      "predicted_n": 67,
+      "predicted_ms": 1844.669,
+      "predicted_per_token_ms": 27.949530303030304,
+      "predicted_per_second": 35.778776571840254
+    }
+  },
+  "completed_at": "2026-11-07T18:00:03.192211+00:00",
+  "elapsed_s": 3.267222499998752
+}

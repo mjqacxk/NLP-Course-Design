@@ -1,0 +1,159 @@
+{
+  "id": "69a21e20f0e3b10924d90acd",
+  "spec": {
+    "config": {
+      "schema": "autonomous-public-local-v1",
+      "dataset": {
+        "repository": "hotpotqa/hotpot_qa",
+        "revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+        "config": "distractor",
+        "split": "validation",
+        "total": 7405
+      },
+      "sampling": {
+        "validation": {
+          "start": 3000,
+          "stop": 4500,
+          "count": 100
+        },
+        "test": {
+          "start": 4500,
+          "stop": 6500,
+          "count": 200
+        },
+        "seed": "autonomous-local-v1",
+        "exclude_any_previous_candidate_title": true,
+        "exclude_any_validation_candidate_title_from_test": true,
+        "within_split_source_overlap": "retained and clustered in uncertainty estimates"
+      },
+      "methods": [
+        "title_bm25",
+        "facet_bridge",
+        "attribute_evidence",
+        "oracle_support"
+      ],
+      "primary": {
+        "candidate": "attribute_evidence",
+        "comparator": "facet_bridge",
+        "retrieval_metric": "joint_supporting_paragraph_hit_at_2",
+        "qa_metric": "answer_f1",
+        "scope": "sentence-evidence component, not full LightRAG or fullwiki"
+      },
+      "local_generation": {
+        "model": "qwen3-4b-q4km",
+        "context_tokens": 8192,
+        "output_tokens": 192,
+        "temperature": 0,
+        "seed": 20261106,
+        "thinking": false,
+        "concurrency": 1,
+        "token_cap": 900,
+        "validation_qa": {
+          "bridge": 6,
+          "comparison": 6
+        },
+        "test_qa": {
+          "bridge": 12,
+          "comparison": 12
+        },
+        "course_judges": 2,
+        "paid_requests": 0
+      },
+      "qa_selection": "Deterministic question-ID hashing by type before retrieval outcomes. Official type labels used for cohort sampling and reporting only, not by evidence selection. Oracle is diagnostic and excluded from the primary method comparison.",
+      "uncertainty": {
+        "draws": 5000,
+        "seed": 20261106
+      },
+      "review_policy": {
+        "authorized_by": "user: 人工审核改为自主审核，可以自行搜索或生成验证集测试集，继续推进，算力就用本地的",
+        "public_reference": "dataset_publisher_human_annotations_with_automatic_integrity_checks",
+        "course_reference": "autonomous_silver_not_human_gold",
+        "course_split": "development_only",
+        "synthetic_test_questions": false,
+        "test_adaptation": false
+      },
+      "interpretation": "Prospectively frozen local open-model evidence selection/QA experiment. Public human source annotations remain publisher annotations; local model decisions are recorded as autonomous. No cloud inference, no claim of novel algorithm or original LightRAG paper reproduction."
+    },
+    "runtime": {
+      "runtime_repository": "ggml-org/llama.cpp",
+      "tag": "b12143",
+      "asset": "llama-b12143-bin-win-vulkan-x64.zip",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12143/llama-b12143-bin-win-vulkan-x64.zip",
+      "sha256": "293ab85762b3d2722fc55d6e6db906546971c2b4802de84ec5ca542397314340",
+      "bytes": 37683147,
+      "model": {
+        "repository": "Qwen/Qwen3-4B-GGUF",
+        "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+        "filename": "Qwen3-4B-Q4_K_M.gguf",
+        "bytes": 2497280256,
+        "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5"
+      },
+      "network_inference_allowed": false,
+      "backend": "Vulkan",
+      "gpu": "RTX 4060 Laptop 8GB"
+    },
+    "code_sha256": {
+      "research/autonomous_dataset.py": "765996ba52ec356179f7fd828c28612ff3545d7d0866caae0ef8a3eaef317f7e",
+      "research/local_evidence.py": "b8eeb696b8bb9fd7537cab14be42d246a9bf0d718d39e20d89cb3c7a8ba9ee01",
+      "research/local_qa_study.py": "7447e7cff75368db8207b57565eca671d168341302aa15ecdc20453e3660cfac",
+      "research/autonomous_course_review.py": "3f4b2bc8ed1c31d7c0799cb5e905bda581d358fd11ac39da374c140e5edd9d37",
+      "research/local_runtime.py": "bad8c18749dcfc5c00bc714d53e7e4403682ee27093f3af18eedb3d195a8203b",
+      "research/evidence_selector.py": "4ee497e658cc261cbbc90da7ebac292120120ae621973f17c870837732a6a2cc",
+      "research/evidence_selection_study.py": "70b3fff1a0871508adda99c065246a9e3ade5e7186582b0c241cf058c6f30eee",
+      "research/hotpot_qa_core.py": "368bcbaa3a01b7f5d54bd324b975627ff964da0891a921633f4e93f6c27fbdc9",
+      "research/hotpot_model_analysis.py": "74283d9b9807e67956e7c523514cbbd6bbdb7d6be27ed55e8f93edef72aeebf7",
+      "research/lexical_study.py": "1b8458385bd845d1d1bbe82969802ca20a70b2dbef750475d66899fc11106a62",
+      "research/public_benchmark.py": "e9bb1926cf897b39d5ef6591990c217a2b778c9fdd1c796a456e1144b8a6ef2f",
+      "research/paper_protocol.py": "a328c4ea36dee8cf35e14044575ece92d8aec4aab615eb7d80cea50cddd976a1",
+      "research/stage6/materials.json": "e1fdc5eeeb062f07922250c41b7e0633ec09258bf822629b6a07afeaaebba00a",
+      "research/rectification/question_audit.json": "ca5c651a5b09d3934f882884c882a47c6df0982908fd369e7ad5ae84575e8d7f",
+      "research/rectification/review_suggestions_v2.json": "eda9d25f8f082068a8af92e6e78a518b9c4018ca3e8e225b9f647258233c10b2",
+      "research/sources/HotpotQA-reference/hotpot_evaluate_v1.py": "d35fc91a6db21d791dbdda11daf3856e9359f5701d54e3eefba20d88fecc02c0",
+      "research/hotpot_model_pilot/evaluator-source.json": "ba546efa4ed1dd40c7ece5ce21156f429575455ce1f51d7fc9462a6f97bf6cf9"
+    },
+    "previous_source_sha256": {
+      "data/evidence_selection/c8cd822622d18ebec53db450/inputs/training-pages/0.body.json": "bc683ed0158533d25cb02579dffbcbc9a56b7f48a8c711670e45990aa7d41968",
+      "data/evidence_selection/c8cd822622d18ebec53db450/inputs/training-pages/100.body.json": "7b74ecc885b3be3e271faedf06b4a45721a3667e23507ec386374fdf3c78838f",
+      "data/evidence_selection/c8cd822622d18ebec53db450/inputs/training-pages/200.body.json": "b345dca206efdddd38cf67ca1e621ac07446555bce56e82b6e456bf8ace0d261",
+      "data/evidence_selection/c8cd822622d18ebec53db450/inputs/training-pages/300.body.json": "b2010f3e46df4cf0ff950a12c8b1da40840a5319308787a98e4adbceec93cba2",
+      "data/evidence_selection/c8cd822622d18ebec53db450/inputs/training-pages/400.body.json": "afb03d9e4e54dc254745a2ca067569bdaba703b31b91eba1614167588fbcf945",
+      "data/evidence_selection/c8cd822622d18ebec53db450/inputs/training-pages/500.body.json": "720d02613f9c883536f11fa694ff6bb2bcd855d7cc6d97d05b802a08c5d67354",
+      "data/evidence_selection/c8cd822622d18ebec53db450/inputs/training-pages/600.body.json": "5111794529a90352c06612d52237186868b6b784270089e497aa6010ee350ab7",
+      "data/evidence_selection/c8cd822622d18ebec53db450/inputs/training-pages/700.body.json": "ef8fbb17faa2107de6e4434a64a78806842e05f44aa30186a11157dfaee6a005",
+      "data/evidence_selection/c8cd822622d18ebec53db450/inputs/training-pages/800.body.json": "a780fffc03c0b8d33e97d19cc1638cfa0c491783c0d62781c71c1e7763b65aae",
+      "data/evidence_selection/c8cd822622d18ebec53db450/inputs/training-pages/900.body.json": "9c0f285e87fc7a03e3742e2e7c3d4f63a36be5e7d022eabdb14f9c1c01aab7a9",
+      "data/evidence_selection/c8cd822622d18ebec53db450/inputs/validation-pages/0.body.json": "d2d4806c1337dc8e60958ac06647c630716479695bac029336f0e8ae3ba2234b",
+      "data/evidence_selection/c8cd822622d18ebec53db450/inputs/validation-pages/100.body.json": "442a605c314ce2e4554b8b65e4e822ccee0d27918ad9734107e33046797ca79c",
+      "data/evidence_selection/c8cd822622d18ebec53db450/inputs/validation-pages/1000.body.json": "422efb78ed3f8c205fae0223b2a94b71d85045a5f7fad4792914f109efec009d",
+      "data/evidence_selection/c8cd822622d18ebec53db450/inputs/validation-pages/1100.body.json": "cb131a23ebad6a1951e3a5c8b5bf5cce085da480054fe0686c3baf31d0d64f60",
+      "data/evidence_selection/c8cd822622d18ebec53db450/inputs/validation-pages/1200.body.json": "2873db7f403246c41f45e5a9ca82dfb0e1a69927bf7513411943f855da9bdfc6",
+      "data/evidence_selection/c8cd822622d18ebec53db450/inputs/validation-pages/1300.body.json": "a9141287a87b601a2e03ba4e0ddfd69e8baf9214033f1991801c4269eb51658f",
+      "data/evidence_selection/c8cd822622d18ebec53db450/inputs/validation-pages/1400.body.json": "42c0aa5c70a3b1a06b9c706659295a45f9a2e92ef4d75f49e6712a6124673e2a",
+      "data/evidence_selection/c8cd822622d18ebec53db450/inputs/validation-pages/1500.body.json": "8c9138dcf66aace18e01e3ed60f272f2629c2cfc708bcd89df4de98d66282fd4",
+      "data/evidence_selection/c8cd822622d18ebec53db450/inputs/validation-pages/1600.body.json": "56cae749722e104546739c7cd287488b394a67b0dcf840b46a82658d1b5d3bf4",
+      "data/evidence_selection/c8cd822622d18ebec53db450/inputs/validation-pages/1700.body.json": "2ac4c144ae2cbefeafd225d1893be49f52554a92154cdce10affba50b489c0c7",
+      "data/evidence_selection/c8cd822622d18ebec53db450/inputs/validation-pages/1800.body.json": "850867b6f1d04e027a23f27253895580b7413c3bf19de65f8a5070b533cd76f4",
+      "data/evidence_selection/c8cd822622d18ebec53db450/inputs/validation-pages/1900.body.json": "9584b6d20a43904f35f320971b347b34982f94b44770e093644b53e65d6c4686",
+      "data/evidence_selection/c8cd822622d18ebec53db450/inputs/validation-pages/200.body.json": "576d3d3e67a2df3ed7b91cb4dcb962afc8787b1197855e43f5ae651f28a2d231",
+      "data/evidence_selection/c8cd822622d18ebec53db450/inputs/validation-pages/300.body.json": "8cb9add5c8fef5ca9d6f1465c7e126b9e26b5b07324a2bebc463d2282f75729e",
+      "data/evidence_selection/c8cd822622d18ebec53db450/inputs/validation-pages/400.body.json": "83646e9e4ffc30e7cad7b73b91ec7974b035b580dab6d181f467e43e36b70e3e",
+      "data/evidence_selection/c8cd822622d18ebec53db450/inputs/validation-pages/500.body.json": "5236429db4456260c23f9c322178a6ef390b612a7aa0050e434247ff69c62960",
+      "data/evidence_selection/c8cd822622d18ebec53db450/inputs/validation-pages/600.body.json": "bb0317bdbfd42353105f3fb5329726e5426360912738d7fbd854d6ea4da362dd",
+      "data/evidence_selection/c8cd822622d18ebec53db450/inputs/validation-pages/700.body.json": "fc3f50bb5d468eece4c2d7495a08ec7d71eea69e2f4760ef5e9dbd4a2823cc56",
+      "data/evidence_selection/c8cd822622d18ebec53db450/inputs/validation-pages/800.body.json": "b0010dfb6ae1f19b948dff7d00dbd428451f71c4e7e2f4e7f90e8de793aa9ab3",
+      "data/evidence_selection/c8cd822622d18ebec53db450/inputs/validation-pages/900.body.json": "4d4e237a1e7940ef16790b57e6ae0e8d1f5df1e77b8648decfc89102416adb3d",
+      "data/hotpot_model_pilots/fcf7d7f33ad62b1aed4a9518/inputs/2000.json": "e020001db9120551c7e846d6a544a823196dfbdd0da0d8d5834d37c6f9e7bedb",
+      "data/hotpot_model_pilots/fcf7d7f33ad62b1aed4a9518/inputs/2100.json": "b2126e8db2641a1994cfb005be64ec02331a89aaebbe3f943c4a362b1223a4a7",
+      "data/hotpot_model_pilots/fcf7d7f33ad62b1aed4a9518/inputs/2200.json": "30f29c10c7e1fff2fa7e19723c6e8a17ee7ed90083fd66a7c8c9b34af32d29b3",
+      "data/hotpot_model_pilots/fcf7d7f33ad62b1aed4a9518/inputs/2300.json": "d935fa1e9e0736ab380fa4e7030099fa9bf1c3d515d26c3cb314cfa30f8d09eb",
+      "data/hotpot_model_pilots/fcf7d7f33ad62b1aed4a9518/inputs/2400.json": "fb46449fc55d988e2014f498395c7e6f5eebe69df10edb00cc0a229a8f9c1433",
+      "data/hotpot_model_pilots/fcf7d7f33ad62b1aed4a9518/inputs/2500.json": "ce665f9cd729c2444e4509d8c135dadc84657656b4bf5c2c804e3ab2603e7d3c",
+      "data/hotpot_model_pilots/fcf7d7f33ad62b1aed4a9518/inputs/2600.json": "344cbfbc391a200d161517687132ed2c16d0e5160319eb88f1912fa886c08b84",
+      "data/hotpot_model_pilots/fcf7d7f33ad62b1aed4a9518/inputs/2700.json": "f2ced42fc7074db43b5630b7d41e486c0f2c951a4697ab53b23cce4cead98aa6",
+      "data/hotpot_model_pilots/fcf7d7f33ad62b1aed4a9518/inputs/2800.json": "2027d3be17e31302542e43777b1b5bb8584a7dcf7ec05879b8266a9bf358cc61",
+      "data/hotpot_model_pilots/fcf7d7f33ad62b1aed4a9518/inputs/2900.json": "64148544717bfb0ee24f2fed513d7b0c7d08aff154eba83e55c18a878fa3061c"
+    }
+  },
+  "frozen_at": "2026-11-06T03:11:03.611729+00:00",
+  "paid_api_requests": 0
+}

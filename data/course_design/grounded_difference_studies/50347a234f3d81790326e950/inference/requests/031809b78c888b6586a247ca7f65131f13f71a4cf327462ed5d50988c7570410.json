@@ -1,0 +1,89 @@
+{
+  "id": "031809b78c888b6586a247ca7f65131f13f71a4cf327462ed5d50988c7570410",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer the question using only the passage and its numbered numeric spans. Identify quantities that belong to the entities and attributes asked about. Write a brief calculation in calculation, then the final numeric answer alone in answer. Do not repeat the question. If information is insufficient, return an empty answer."
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"How many more men have the French lost?\", \"evidence\": [{\"id\": \"P1\", \"text\": \"The Germans lost 9,860 men, with 1,310 killed, 6,443 wounded and 2,107 missing. The French Army of Châlons suffered 122,000 casualties, including 3,220 killed, 14,811 wounded and 104,000 captured along with 558 guns. The French army lost a further 1,000 wagons and 6,000 horses to the Germans.\"}], \"numeric_spans\": [{\"id\": \"N1\", \"source\": \"P1\", \"start\": 17, \"end\": 22, \"literal\": \"9,860\", \"value\": \"9860\", \"unit\": \"\", \"context\": \"The Germans lost 9,860 men, with 1,310 killed, 6,443 wounded and 2,107 missing. The French Army of Châlons \"}, {\"id\": \"N2\", \"source\": \"P1\", \"start\": 33, \"end\": 38, \"literal\": \"1,310\", \"value\": \"1310\", \"unit\": \"\", \"context\": \"The Germans lost 9,860 men, with 1,310 killed, 6,443 wounded and 2,107 missing. The French Army of Châlons suffered 122,000\"}, {\"id\": \"N3\", \"source\": \"P1\", \"start\": 47, \"end\": 52, \"literal\": \"6,443\", \"value\": \"6443\", \"unit\": \"\", \"context\": \"The Germans lost 9,860 men, with 1,310 killed, 6,443 wounded and 2,107 missing. The French Army of Châlons suffered 122,000 casualties, i\"}, {\"id\": \"N4\", \"source\": \"P1\", \"start\": 65, \"end\": 70, \"literal\": \"2,107\", \"value\": \"2107\", \"unit\": \"\", \"context\": \"The Germans lost 9,860 men, with 1,310 killed, 6,443 wounded and 2,107 missing. The French Army of Châlons suffered 122,000 casualties, including 3,220 kil\"}, {\"id\": \"N5\", \"source\": \"P1\", \"start\": 116, \"end\": 123, \"literal\": \"122,000\", \"value\": \"122000\", \"unit\": \"\", \"context\": \"3 wounded and 2,107 missing. The French Army of Châlons suffered 122,000 casualties, including 3,220 killed, 14,811 wounded and 104,000 captured along with 5\"}, {\"id\": \"N6\", \"source\": \"P1\", \"start\": 146, \"end\": 151, \"literal\": \"3,220\", \"value\": \"3220\", \"unit\": \"\", \"context\": \"he French Army of Châlons suffered 122,000 casualties, including 3,220 killed, 14,811 wounded and 104,000 captured along with 558 guns. The French army los\"}, {\"id\": \"N7\", \"source\": \"P1\", \"start\": 160, \"end\": 166, \"literal\": \"14,811\", \"value\": \"14811\", \"unit\": \"\", \"context\": \" of Châlons suffered 122,000 casualties, including 3,220 killed, 14,811 wounded and 104,000 captured along with 558 guns. The French army lost a further 1,0\"}, {\"id\": \"N8\", \"source\": \"P1\", \"start\": 179, \"end\": 186, \"literal\": \"104,000\", \"value\": \"104000\", \"unit\": \"\", \"context\": \"d 122,000 casualties, including 3,220 killed, 14,811 wounded and 104,000 captured along with 558 guns. The French army lost a further 1,000 wagons and 6,000 \"}, {\"id\": \"N9\", \"source\": \"P1\", \"start\": 207, \"end\": 210, \"literal\": \"558\", \"value\": \"558\", \"unit\": \"\", \"context\": \"ing 3,220 killed, 14,811 wounded and 104,000 captured along with 558 guns. The French army lost a further 1,000 wagons and 6,000 horses to the Germans.\"}, {\"id\": \"N10\", \"source\": \"P1\", \"start\": 248, \"end\": 253, \"literal\": \"1,000\", \"value\": \"1000\", \"unit\": \"\", \"context\": \"000 captured along with 558 guns. The French army lost a further 1,000 wagons and 6,000 horses to the Germans.\"}, {\"id\": \"N11\", \"source\": \"P1\", \"start\": 265, \"end\": 270, \"literal\": \"6,000\", \"value\": \"6000\", \"unit\": \"\", \"context\": \"g with 558 guns. The French army lost a further 1,000 wagons and 6,000 horses to the Germans.\"}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "calculation": {
+              "type": "string"
+            },
+            "answer": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "calculation",
+            "answer"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-07T17:56:47.786385+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"calculation\": \"The number of men lost by the French is 122,000, and the number of men lost by the Germans is 9,860. The difference is 122,000 - 9,860.\", \"answer\": \"112140\"}"
+        }
+      }
+    ],
+    "created": 1794074212,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 71,
+      "prompt_tokens": 1462,
+      "total_tokens": 1533,
+      "prompt_tokens_details": {
+        "cached_tokens": 72
+      }
+    },
+    "id": "chatcmpl-xMEd5WT73CrfoYbMsqRUIdpqkZEpfUwS",
+    "timings": {
+      "cache_n": 72,
+      "prompt_n": 1390,
+      "prompt_ms": 1771.712,
+      "prompt_per_token_ms": 1.2746129496402878,
+      "prompt_per_second": 784.5518910522704,
+      "predicted_n": 71,
+      "predicted_ms": 2031.387,
+      "predicted_per_token_ms": 29.019814285714286,
+      "predicted_per_second": 34.459214320068014
+    }
+  },
+  "completed_at": "2026-11-07T17:56:52.074906+00:00",
+  "elapsed_s": 4.2885413999902084
+}

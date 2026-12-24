@@ -1,0 +1,457 @@
+{
+  "id": "60bd5306b9f6ae87b752b0d3af878b60ffb455d786630b4c9db7aec549a2a1ac",
+  "request_key": "8969d70dd1fd377ac2014f41197bef678b638e31615426917aeb4b3805ec6361",
+  "attempt": 1,
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "从NLP课件中抽取明确的知识关系。只使用提供的实体ID、关系类型和原文行号。每条关系必须由同一页的一段连续原文明示，subject和object都必须在该段出现。start/end是原文行号，包含首尾，最多20行。不要把同页出现视为语义关系。不要根据常识补充，不从问句、练习题或目录推断事实。关系方向必须准确。is_a=A属于B；part_of=A是B的组成部分；uses=A使用B；used_for=A用于任务B；predicts=A预测B；outputs=A输出B；takes_input=A接收B作为输入；mitigates=A缓解B；contrasts_with=原文对比A和B；represents=A表示B；evaluated_by=A用指标B评价；trained_by=A用方法B训练；extends=A扩展自B；stores=A存储B；requires=A依赖B。候选记忆和细胞状态不是LSTM的额外门；不要把缓解问题改成保证解决问题。JSON每个P编号对应该页的关系数组。逐页处理，只能用该页列出的实体ID。每页最多三条最重要的明示关系；无直接关系则该页返回空数组。"
+      },
+      {
+        "role": "user",
+        "content": "{\"entities\": [{\"id\": \"attention\", \"label\": \"注意力机制\"}, {\"id\": \"context\", \"label\": \"上下文\"}, {\"id\": \"query\", \"label\": \"查询向量（Query）\"}, {\"id\": \"self-attention\", \"label\": \"自注意力\"}, {\"id\": \"tanh\", \"label\": \"Tanh\"}, {\"id\": \"transformer\", \"label\": \"Transformer\"}], \"pages\": [{\"id\": \"P1\", \"concepts_present\": [\"attention\", \"context\", \"self-attention\", \"transformer\"], \"lines\": {\"1\": \"Transformer模型\", \"2\": \"Attentionisallyouneed\", \"3\": \"Self-attention+全连接网络=Transformer\", \"4\": \"FC\", \"5\": \"FC\", \"6\": \"FC\", \"7\": \"FC\", \"8\": \"with\", \"9\": \"context\", \"10\": \"Self-attention\", \"11\": \"Page18\"}}, {\"id\": \"P2\", \"concepts_present\": [\"attention\", \"transformer\"], \"lines\": {\"1\": \"Transformer模型\", \"2\": \"注意力的计算\", \"3\": \"b1\", \"4\": \"relevant?\", \"5\": \"Page 19\"}}, {\"id\": \"P3\", \"concepts_present\": [\"attention\", \"tanh\", \"transformer\"], \"lines\": {\"1\": \"Transformer模型\", \"2\": \"注意力计算方式\", \"3\": \"Dot-product\", \"4\": \".b= \", \"5\": \"tanh\", \"6\": \"Wq\", \"7\": \"Wk\", \"8\": \"Wq\", \"9\": \"Wk\", \"10\": \"Page 20\"}}, {\"id\": \"P4\", \"concepts_present\": [\"attention\", \"tanh\", \"transformer\"], \"lines\": {\"1\": \"Transformer模型\", \"2\": \"注意力计算方式\", \"3\": \"Dot-product\", \"4\": \"2.b= \", \"5\": \"tanh\", \"6\": \"Wq\", \"7\": \"Wk\", \"8\": \"bM\", \"9\": \"Wk\", \"10\": \"Page 21\"}}, {\"id\": \"P5\", \"concepts_present\": [\"attention\", \"query\", \"self-attention\", \"transformer\"], \"lines\": {\"1\": \"Transformer模型\", \"2\": \"Self-attention\", \"3\": \"α1,3 = ql. k3\", \"4\": \"α1,2 = ql . k2\", \"5\": \"α1,4 = q1. k4\", \"6\": \"α1,2\", \"7\": \"α1,3\", \"8\": \"α1,4\", \"9\": \"attentionscore\", \"10\": \"k2 key\", \"11\": \"query\", \"12\": \"k3\", \"13\": \"k4\", \"14\": \"α2\", \"15\": \"Q3\", \"16\": \"q1 = Wqa1\", \"17\": \"k2 = Wka2\", \"18\": \"k3 = Wka3\", \"19\": \"k4 = Wka4\", \"20\": \"Page 22\"}}, {\"id\": \"P6\", \"concepts_present\": [\"attention\", \"self-attention\", \"transformer\"], \"lines\": {\"1\": \"Transformer模型\", \"2\": \"Self-attention\", \"3\": \"ai; = exp(α1,i )/ Z\", \"4\": \"exp\", \"5\": \"Soft-max\", \"6\": \"α1,2\", \"7\": \"α1,1\", \"8\": \"α1,3\", \"9\": \"α1,4\", \"10\": \"k2\", \"11\": \"k4\", \"12\": \"al\", \"13\": \"q1 = Wqa1\", \"14\": \"k3 =Wka3\", \"15\": \"k2 = Wka²\", \"16\": \"k4 = Wka4\", \"17\": \"k1 = Wka1\", \"18\": \"Page 23\"}}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 2304,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "P1": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "context",
+                      "self-attention",
+                      "transformer"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "context",
+                      "self-attention",
+                      "transformer"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P2": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "transformer"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "transformer"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P3": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "tanh",
+                      "transformer"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "tanh",
+                      "transformer"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P4": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "tanh",
+                      "transformer"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "tanh",
+                      "transformer"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P5": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "query",
+                      "self-attention",
+                      "transformer"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "query",
+                      "self-attention",
+                      "transformer"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P6": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "self-attention",
+                      "transformer"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "self-attention",
+                      "transformer"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-13T09:15:41.008836+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"P1\": [\n    {\n      \"subject\": \"self-attention\",\n      \"predicate\": \"is_a\",\n      \"object\": \"attention\",\n      \"start\": 3,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"transformer\",\n      \"predicate\": \"uses\",\n      \"object\": \"self-attention\",\n      \"start\": 3,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"transformer\",\n      \"predicate\": \"uses\",\n      \"object\": \"context\",\n      \"start\": 9,\n      \"end\": 9\n    }\n  ],\n  \"P2\": [],\n  \"P3\": [\n    {\n      \"subject\": \"tanh\",\n      \"predicate\": \"used_for\",\n      \"object\": \"attention\",\n      \"start\": 5,\n      \"end\": 5\n    },\n    {\n      \"subject\": \"tanh\",\n      \"predicate\": \"used_for\",\n      \"object\": \"transformer\",\n      \"start\": 5,\n      \"end\": 5\n    }\n  ],\n  \"P4\": [\n    {\n      \"subject\": \"tanh\",\n      \"predicate\": \"used_for\",\n      \"object\": \"attention\",\n      \"start\": 5,\n      \"end\": 5\n    },\n    {\n      \"subject\": \"tanh\",\n      \"predicate\": \"used_for\",\n      \"object\": \"transformer\",\n      \"start\": 5,\n      \"end\": 5\n    }\n  ],\n  \"P5\": [\n    {\n      \"subject\": \"self-attention\",\n      \"predicate\": \"is_a\",\n      \"object\": \"attention\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"self-attention\",\n      \"predicate\": \"is_a\",\n      \"object\": \"transformer\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"query\",\n      \"predicate\": \"is_a\",\n      \"object\": \"attention\",\n      \"start\": 11,\n      \"end\": 11\n    }\n  ],\n  \"P6\": [\n    {\n      \"subject\": \"self-attention\",\n      \"predicate\": \"is_a\",\n      \"object\": \"attention\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"self-attention\",\n      \"predicate\": \"is_a\",\n      \"object\": \"transformer\",\n      \"start\": 2,\n      \"end\": 2\n    }\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794561359,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 551,
+      "prompt_tokens": 1179,
+      "total_tokens": 1730,
+      "prompt_tokens_details": {
+        "cached_tokens": 288
+      }
+    },
+    "id": "chatcmpl-VeyoIbDMJupxLj59e1xgqryofC4N8L2q",
+    "timings": {
+      "cache_n": 288,
+      "prompt_n": 891,
+      "prompt_ms": 1123.889,
+      "prompt_per_token_ms": 1.2613793490460157,
+      "prompt_per_second": 792.782917174205,
+      "predicted_n": 551,
+      "predicted_ms": 15722.657,
+      "predicted_per_token_ms": 28.586649090909088,
+      "predicted_per_second": 34.98136479095105
+    }
+  },
+  "completed_at": "2026-11-13T09:15:59.200190+00:00",
+  "elapsed_s": 18.19134689999919
+}

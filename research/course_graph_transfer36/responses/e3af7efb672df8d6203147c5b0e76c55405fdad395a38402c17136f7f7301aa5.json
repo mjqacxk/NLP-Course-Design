@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 160,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按题目顺序用中文简短回答。每项最多30字，末尾附直接支持它的一处或多处页码如[P2]。资料不足写证据不足。"
+   },
+   {
+    "role": "user",
+    "content": "请分别回答：图谱完全依靠人工构建时容易出现哪种覆盖问题？用语言模型给一条词序列打分时，单词概率以哪些词作为历史？\n[P1] 统计语言模型\n联合概率PS)计算\n根据链式法则\nP (WiW2...Wn(\n=P(wi)P(w2/wi)P(wW3/wiW2)...P(wn/wiW2...Wn-1)\n= P(w1)\nP(w;lwiW2 ..Wi-1)\ni=2\nWi可以是字、词、短语或词类等等，称为统计基元\n通常以“词”代之。\nW;的出现跟它前面出现的词有关，称为W;的历史\nPage 22\n[P2] 知识回顾\n语言建模任务的数学表述\n一句话可表示为n个单词的序列:W=(W1,W2,..Wn），\n语言建模任务需要计算这句话出现的概率P(W)，等\n价地，给定上文预测下一个词P(WtlW1,.,Wt-1)。\n无损的计算方式：\nP(W1,..., Wn) = IIt=1 P(Wt I Wi,...,Wt-1)\n使用语言模型需要知道模型中所有的条件概率\n我们称之为模型的参数。假设词典大小为M，语\n言模型的参数空问大小是？\nPage 2\n[P3] 语言模型回顾\nN-gram语言模型\n基于假设：x(t+1)\n的出现概率依赖于前面出现的n-1个\nn+2)\n假设\nP(α(t+1), a(t),..., a(t-n+2)\n条件概率\nP(α(t),...,aα(t-n+2))\nα(t)\n(t-n+2)\ncount(α(t+1),\n近似统计\ncount(α(t),...,a(t-n+2))\nPage 5\n[P4] 知识图谱的获取与构建\n构建知识图谱最简单直接的方式是使用人工直接构建，但是人工的覆\n盖面往往有限，而且专家的认知也不尽相同，难以用统一的标准精准\n地刻画专家知识，使得基于人工构建的知识图谱具有高度的不确定性，\n不准确性。如何构建大规模、高质量的知识图谱，实现海量知识的准\n确抽取和有效聚合，是知识图谱领域最重要的问题之一。\n众包模式\n数据监测\n普通模式\nPage 32"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"覆盖不全\", \"a2\": \"覆盖偏差\" }"
+    }
+   }
+  ],
+  "created": 1796128812,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 23,
+   "prompt_tokens": 590,
+   "total_tokens": 613,
+   "prompt_tokens_details": {
+    "cached_tokens": 51
+   }
+  },
+  "id": "chatcmpl-GP78VE9gpKNLjqSnXLjJmLLLKlnKP0sm",
+  "timings": {
+   "cache_n": 51,
+   "prompt_n": 539,
+   "prompt_ms": 448.217,
+   "prompt_per_token_ms": 0.8315714285714285,
+   "prompt_per_second": 1202.5425184676174,
+   "predicted_n": 23,
+   "predicted_ms": 542.016,
+   "predicted_per_token_ms": 24.637090909090908,
+   "predicted_per_second": 40.589207698665724
+  }
+ }
+}

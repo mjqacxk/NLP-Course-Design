@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 240,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按顺序分别简答两个问题；每项末尾用[P1]这样的编号注明直接支持该项的课件。证据不足请说明。"
+   },
+   {
+    "role": "user",
+    "content": "（1）成分句法分析的输出是哪种树？\n（2）逐字符 RNN 生成文本时，一旦从字符概率分布抽样得到新字符，下一轮送回网络的片段怎样更新？\n[P1] NLP研究方法\n一般技术线路\n这是一棵语法树\n应用\n语义分析\n这是一棵语法树\n分词\n机器翻译\n自动问答\n情感分析\n这是一棵语法树\n词性标注\n代词动词数词量词\n［这,是，语法树\n这是\n棵 语法 树\n语义分析\n代词动词数词量词名词动词\n知识库\nage126\n[P2] NLP研究方法\n一般技术线路\n这是一棵语法树\n应用\n语义分析\n这是一棵语法树\n分词\n机器翻译\n自动问答\n情感分析\n这是一棵语法树\n词性标注\n代词动词数词量词\n［这,是，语法树\n这是\n棵 语法 树\n语义分析\n代词动词数词量词名词动词\n知识库\nage104\n[P3] RNN-LM文本生成\nHow do wetrainsuchan RNN?\npredict thenext char\n: Cut text to segments (with overlap).\n. A segment is used as input text.\n.Its nextcharis usedaslabel.\n.Training data: (segment, next char) pairs\nIt is a multi-class classification problem.\n·#class=#unique chars.\nsequence (char-level)\n0.175\n0.150\n0.125\ninputtext\n0.100\n0.075\n0.050\n0.025\n0.000\nabcdefghi\nPage 43\n[P4] RNN-LM文本生成\n文本生成小结\n1.Propose a seed segment.\n2. Repeat the followings:\na)\nFeed the segment (with one-hot) to the neural network\nb)\nThe neural network outputs probabilities\nc)\nnext_char < Sample from theprobabilities.\nd)\nAppend next_chartothe segment.\nPage 49"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"成分句法分析的输出是语法树。\", \"a2\": \"逐字符 RNN 生成文本时，一旦从字符概率分布抽样得到新字符，下一轮送回网络的片段是将新字符添加到原有片段末尾。\" }"
+    }
+   }
+  ],
+  "created": 1796145692,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 68,
+   "prompt_tokens": 515,
+   "total_tokens": 583,
+   "prompt_tokens_details": {
+    "cached_tokens": 42
+   }
+  },
+  "id": "chatcmpl-9HJ8iA7hHgUFWcMZH6gtniJRvPRnK1OT",
+  "timings": {
+   "cache_n": 42,
+   "prompt_n": 473,
+   "prompt_ms": 389.719,
+   "prompt_per_token_ms": 0.8239302325581396,
+   "prompt_per_second": 1213.6949956250528,
+   "predicted_n": 68,
+   "predicted_ms": 1696.437,
+   "predicted_per_token_ms": 25.319955223880594,
+   "predicted_per_second": 39.4945406165982
+  }
+ }
+}

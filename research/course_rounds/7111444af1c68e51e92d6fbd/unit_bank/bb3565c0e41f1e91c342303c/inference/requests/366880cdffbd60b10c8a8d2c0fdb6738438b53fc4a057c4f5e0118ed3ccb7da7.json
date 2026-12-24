@@ -1,0 +1,144 @@
+{
+  "id": "366880cdffbd60b10c8a8d2c0fdb6738438b53fc4a057c4f5e0118ed3ccb7da7",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核问题自足性、参考答案每个事实和选中单元的支持关系。不能仅因为词相同就判支持。无因果依据时不得支持原因解释。图表数字或角色关系不明时判不支持。每项简短说明。自主Silver标签。"
+      },
+      {
+        "role": "user",
+        "content": "{\"questions\": {\"first\": {\"question\": \"语素与词的关系是什么？\", \"answer\": \"语素是语言中意义的最小单元，词由语素构成。\", \"type\": \"definition\", \"unit_id\": \"S1-3\", \"keyword\": \"语素，词\"}, \"second\": {\"question\": \"新词和旧词在语言中的表现形式有何不同？\", \"answer\": \"新词包括人名、地名、术语等，旧词可能有新用法和新句型。\", \"type\": \"definition\", \"unit_id\": \"S2-6\", \"keyword\": \"新词，旧词\"}, \"roles\": {\"supported\": true, \"unit_id\": \"S1-3\", \"first_question\": \"语素与词的关系是什么？\", \"first_value\": \"语素是语言中意义的最小单元，词由语素构成。\", \"second_question\": \"新词和旧词在语言中的表现形式有何不同？\", \"second_value\": \"新词包括人名、地名、术语等，旧词可能有新用法和新句型。\"}}, \"evidence\": {\"first\": \"语素是语言中意义的最小单元。\\n语素和词的区别是，它们是不同等级的语言单位，语\\n素比词要低一等级。换言之，语素构成词，词由语素\", \"second\": \"旧词新意\\n苹果、奔腾、同志、小姐、老虎、苍蝇等\\n新用法新句型\", \"roles\": \"语素是语言中意义的最小单元。\\n语素和词的区别是，它们是不同等级的语言单位，语\\n素比词要低一等级。换言之，语素构成词，词由语素\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 640,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "roles": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second",
+            "roles"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:33:33.257044+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"语素作为意义的最小单元，与词的构成关系在证据中明确说明，符合定义性问题的解答标准。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"新词与旧词的区分在证据中通过举例说明其表现形式的不同，虽未直接定义，但符合问题的语境和逻辑。\"}, \"roles\": {\"supported\": true, \"clear\": true, \"reason\": \"语素与词的关系在证据中被明确指出，且与问题中的定义性回答一致，支持其关联性。\"}}"
+        }
+      }
+    ],
+    "created": 1794126819,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 142,
+      "prompt_tokens": 458,
+      "total_tokens": 600,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-Ez2uJfbixQk5fBllyWXK1OWpr7uAJoXi",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 455,
+      "prompt_ms": 767.723,
+      "prompt_per_token_ms": 1.6873032967032966,
+      "prompt_per_second": 592.6616761514244,
+      "predicted_n": 142,
+      "predicted_ms": 4364.036,
+      "predicted_per_token_ms": 30.950609929078016,
+      "predicted_per_second": 32.30954098453817
+    }
+  },
+  "completed_at": "2026-11-08T08:33:39.460383+00:00",
+  "elapsed_s": 6.203321499982849
+}

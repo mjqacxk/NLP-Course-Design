@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 160,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按题目顺序用中文简短回答。每项最多30字，末尾附直接支持它的一处或多处页码如[P2]。资料不足写证据不足。"
+   },
+   {
+    "role": "user",
+    "content": "请分别回答：BPE 训练选哪类相邻字符对合并？独热编码给合并后词表的每个词分配多少个非零分量？\n[P1] 英语Tokenizer介绍\nBPE\n（Byte-PairEncoding）字节对编码算法\n原本是数据压缩算法\n（把经常连续出现的字节组合合\n并为一个新符号）。\n贪心策略：从字符开始，统计文本中邻近字符对\n(Bigram）出现的频次，把频次最高的字符对合并\n(Merge）成一个新的Token，循环往复，直到达到预\n设的词表大小。\nPage 25\n[P2] 英语Tokenizer介绍\nBPE\nE（Byte-PairEncoding）字节对编码算法\n假设我们的训练语料库只有以下单词（后跟词频）：\n\"1ow\"：5次\n‧\"lower\"：2次\n\"newest\"：6次\n口\"widest\"：3次\nStepl:基础词表与初始化（词尾加结束符</w>)\nl o w</w>(5),low er</w>\n(2),newest\n</w> (6), w i d e s t </w>(3)\n初始词表：{l，o，w，e，r，n，s，t，i，d，</w>)\nPage 26\n[P3] 英语Tokenizer介绍\nBPE\nE（Byte-Pair Encoding）‘\n字节对编码算法\n迭代合并\n(Merge)\n统计最高频连续字符对：e Ｓ 出现了 6 ＋ 3 = 9 次，合并\n为 es。\n再统计：es t 出现了 6 ＋ 3 = 9次 ，合并为 est。\n再统计：est </w>出现了9次，合并为 est</w>。\n再统计：l o 出现了 $5 ＋ 2 = 7$ 次 $\\rightarrow$ 合\n并为 lo，再到 low..:\n口直到达到预设词表大小\nPage 27\n[P4] 英语Tokenizer介绍\n（Byte-Pair Encoding）‘\nBPE\n字节对编码算法\n推理阶段\n口如果推理时遇到新词\n\"lowest\":\n先拆为:l o w e s t </w>\n匹配已学到的规则：[low］+[est</w>］完美切分!\nWordPiece分词算法：\n比较维度\nBPE算法\nWordPiece算法\n合并依据\nCount(AB)\nCount(AB)\n（谁绝对次数多\n（互信息最\nCount(A)×Count(B)\n选谁)\n高)\n对常用词偏好\n极度偏向高频单个字符（如字母\n倾向于合并强关联组合，惩罚高\ne、t 与其他字母的组合)\n频但无特异性的字符\nPage 28"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"相邻字符对中出现频次高的合并\", \"a2\": \"每个词分配1个非零分量\" }"
+    }
+   }
+  ],
+  "created": 1796131326,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 33,
+   "prompt_tokens": 682,
+   "total_tokens": 715,
+   "prompt_tokens_details": {
+    "cached_tokens": 509
+   }
+  },
+  "id": "chatcmpl-TzXvkm9rou0zKIbq6ui34w8FJgtNDN0L",
+  "timings": {
+   "cache_n": 509,
+   "prompt_n": 173,
+   "prompt_ms": 186.701,
+   "prompt_per_token_ms": 1.0791965317919074,
+   "prompt_per_second": 926.6152832604002,
+   "predicted_n": 33,
+   "predicted_ms": 678.915,
+   "predicted_per_token_ms": 21.21609375,
+   "predicted_per_second": 47.13403003321476
+  }
+ }
+}

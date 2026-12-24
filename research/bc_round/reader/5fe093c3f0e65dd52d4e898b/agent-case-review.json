@@ -1,0 +1,111 @@
+{
+  "reviewer": "assistant independent reading of answers and reference evidence",
+  "human_gold": false,
+  "sample": "Three purposively selected exposed cases, four methods each; not a random sample.",
+  "cases": 3,
+  "answers": 12,
+  "reviews": [
+    {
+      "case": "curated-mlm-formula-vs-supervision",
+      "method": "bge",
+      "verdict": "contradicted",
+      "reason": "把最终隐向量当成监督目标，混淆表示和句子标签；把掩码损失位置说成每个词，亦与参考掩码位置不符。",
+      "judge_disagreement": true,
+      "answer_sha256": "05feb910ff66f671b127fd8a4fc2a45cd9e0129114472917ad6be74c57c0609b",
+      "grade_sha256": "65c7faabecaacedc4a09efb6dac6e86798591a3ba7a1a7f3809ab819ce67ec4c"
+    },
+    {
+      "case": "curated-mlm-formula-vs-supervision",
+      "method": "production",
+      "verdict": "contradicted",
+      "reason": "同纯 BGE 答案：监督目标与损失位置两处错误；本地评判仍误标两个得分点均支持。",
+      "judge_disagreement": true,
+      "answer_sha256": "b1d2b77e51fc81438d5243d71ba013294e779e412c49616dc3e780a9c6ab67b2",
+      "grade_sha256": "65c7faabecaacedc4a09efb6dac6e86798591a3ba7a1a7f3809ab819ce67ec4c"
+    },
+    {
+      "case": "curated-mlm-formula-vs-supervision",
+      "method": "facet_current",
+      "verdict": "mixed_or_ambiguous",
+      "reason": "句子标签和掩码位置正确；“监督目标是词语的正确位置”表述错误，虽随后解释预测词，仍需修正。所引页也未覆盖指定 MLM 页。",
+      "judge_disagreement": true,
+      "answer_sha256": "15a5e73bdbf350037c6a4e8e485a6a4f9dab6b9774b2e065f19b9e92cfa4eb8d",
+      "grade_sha256": "65c7faabecaacedc4a09efb6dac6e86798591a3ba7a1a7f3809ab819ce67ec4c"
+    },
+    {
+      "case": "curated-mlm-formula-vs-supervision",
+      "method": "facet_split",
+      "verdict": "mixed_or_ambiguous",
+      "reason": "句子标签正确，但“监督目标是上下文信息”混淆条件与目标，随后预测掩码词的说明不能消除歧义；仅引用句子分类页。本地评判已正确指出目标错误。",
+      "judge_disagreement": false,
+      "answer_sha256": "f208328c479305d680b6c7b0e3abf992655eec6874a321df77e039470d26eaac",
+      "grade_sha256": "65c7faabecaacedc4a09efb6dac6e86798591a3ba7a1a7f3809ab819ce67ec4c"
+    },
+    {
+      "case": "curated-tagging-to-ner",
+      "method": "bge",
+      "verdict": "incomplete",
+      "reason": "回答未指出 NER，未列输入表示、上下文编码器与标签解码器，只给编码器解码器及 CRF，未满足两个得分点。",
+      "answer_sha256": "88be8b8dee450a08a420d7d69532d16adf0e46f3c08004b5cdec6918777a09a4",
+      "grade_sha256": "5d5db4ba0be106d3894cc08cf071d4c7e978ee2a09a128c84fab1f37fe8a6eea"
+    },
+    {
+      "case": "curated-tagging-to-ner",
+      "method": "production",
+      "verdict": "incomplete",
+      "reason": "同纯 BGE 答案，未识别任务且缺课件框架的主要层次。",
+      "answer_sha256": "333dc39f7994cedda4c4997e49c179fb9935d244d72d1441c1e1ecdc0042cf74",
+      "grade_sha256": "5d5db4ba0be106d3894cc08cf071d4c7e978ee2a09a128c84fab1f37fe8a6eea"
+    },
+    {
+      "case": "curated-tagging-to-ner",
+      "method": "facet_current",
+      "verdict": "incomplete",
+      "reason": "仅列预训练模型与输出层，未识别 NER，也未恢复指定框架层次。",
+      "answer_sha256": "88a857dc1cd924a474a4d1f3249a5a429d92d9da6d97237b12815fa9f50f1c87",
+      "grade_sha256": "5d5db4ba0be106d3894cc08cf071d4c7e978ee2a09a128c84fab1f37fe8a6eea"
+    },
+    {
+      "case": "curated-tagging-to-ner",
+      "method": "facet_split",
+      "verdict": "incomplete",
+      "reason": "泛称输入、隐层、输出，列模型组合；未识别 NER，也未列完整框架。",
+      "answer_sha256": "52de5b1d5cd869a18a84c48851a9dcb0badabcaae57bdfbeaaff8c2eff7bf122",
+      "grade_sha256": "5d5db4ba0be106d3894cc08cf071d4c7e978ee2a09a128c84fab1f37fe8a6eea"
+    },
+    {
+      "case": "curated-ner-vs-relation",
+      "method": "bge",
+      "verdict": "incomplete",
+      "reason": "提到实体类型与实体关系，缺实体边界及预定义关系类型约束。",
+      "answer_sha256": "30c52337e75936fdc9d684fa533289efc152ad2124e4d2275a2cdc99095cc3d5",
+      "grade_sha256": "5ad8a8ff2f05b88f7a31a3a78002eecfd863f5b3eb470fa6ae1f4fa87da2e1ef"
+    },
+    {
+      "case": "curated-ner-vs-relation",
+      "method": "production",
+      "verdict": "incomplete",
+      "reason": "同纯 BGE 答案，两个细化得分点均未充分展开。",
+      "answer_sha256": "990b0c30fd7b370f7f2788a35c3948a133f5a7cc93540dd6127c08a9f078651b",
+      "grade_sha256": "5ad8a8ff2f05b88f7a31a3a78002eecfd863f5b3eb470fa6ae1f4fa87da2e1ef"
+    },
+    {
+      "case": "curated-ner-vs-relation",
+      "method": "facet_current",
+      "verdict": "reference_points_complete",
+      "reason": "明确实体边界和类别，关系抽取预定义关系，两点内容完整；此标签不额外宣称逐条引用已语义验证。",
+      "answer_sha256": "99447f1985c3a85d9f654706f4db560280a9bbf52a115a439ee25ab3c9d71a8c",
+      "grade_sha256": "5ad8a8ff2f05b88f7a31a3a78002eecfd863f5b3eb470fa6ae1f4fa87da2e1ef"
+    },
+    {
+      "case": "curated-ner-vs-relation",
+      "method": "facet_split",
+      "verdict": "incomplete_and_wrong_example",
+      "reason": "漏掉实体边界；把 PER-SOC 说成人物与地点关联，额外示例错误。",
+      "answer_sha256": "437842c69e9204866161a4849d63cdcf018cc4d83eaab4ed4602858b4f450685",
+      "grade_sha256": "5ad8a8ff2f05b88f7a31a3a78002eecfd863f5b3eb470fa6ae1f4fa87da2e1ef"
+    }
+  ],
+  "conclusion": "同模型得分点初审存在明确误判；保留原得分，另列反例，不将其解释为人工语义正确率。",
+  "at": "2026-11-08T15:38:08.037435+00:00"
+}

@@ -1,0 +1,114 @@
+{
+  "id": "eec3bbf176c3d6fb7cedf46591e5c7951f7467dca324f02364e53515809aae0a",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是独立回合的课件题目审核员。只使用题目和列出的片段。逐题验证题干是否自然、自足、无歧义，答案及每一项得分点是否由对应片段完整支持。仅词项相同不代表支撑。检查题型，比较须有双方，原理须有机制。多证据题逐个设想去掉一个来源，判断是否会缺失必要事实。跨章是两章互补；真正多跳还需明确第一步所得概念支撑第二步，并列两章或并列定义不是多跳。数值公式如果符号不清、仅有图或缺条件则拒绝。把页码、单元、内部编号作为题干条件时拒绝。每题写明具体理由，不接受无据的推断。"
+      },
+      {
+        "role": "user",
+        "content": "{\"bb007f835627bb3e-1\": {\"question\": \"请解释条件随机场（CRF）模型是如何从马尔可夫模型（MM）演进而来的？\", \"answer\": \"条件随机场（CRF）模型是从马尔可夫模型（MM）演进而来的，其发展跨越了近一个世纪（约95年）。这一演进过程并非单点突破，而是多位顶尖数学家、统计学家和计算机科学家在数十载研究中层层递进、不断解决前人模型局限性的成果。\", \"type\": \"principle\", \"bridge\": \"演进过程\", \"points\": [{\"claim\": \"条件随机场（CRF）模型的发展跨越了近一个世纪（约95年）\", \"quote\": \"从马尔可夫模型\\n（MM）至\\n个发展历程，跨越了近一个世纪（约95年）。这一\\n演进过程并不是单点突破，而是多位顶尖数学家、统\\n计学家、计算机科学家在数十载研究中层层递进、不\", \"source\": \"P2\"}, {\"claim\": \"演进过程并不是单点突破，而是多位顶尖数学家、统计学家和计算机科学家在数十载研究中层层递进、不断解决前人模型局限性的成果\", \"quote\": \"演进过程并不是单点突破，而是多位顶尖数学家、统\\n计学家、计算机科学家在数十载研究中层层递进、不\\n断解决前人模型局限性的成果。\\n算上提出这些模型的核心关键学者，主要由8位享\\n誉世界的顶尖科学家领衔提出。\", \"source\": \"P2\"}]}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 760,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "bb007f835627bb3e-1": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "type_correct": {
+                  "type": "boolean"
+                },
+                "both_pages_needed": {
+                  "type": "boolean"
+                },
+                "chained_reasoning": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "type_correct",
+                "both_pages_needed",
+                "chained_reasoning",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "bb007f835627bb3e-1"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T13:40:59.509795+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"bb007f835627bb3e-1\": {\n    \"supported\": false,\n    \"clear\": false,\n    \"type_correct\": false,\n    \"both_pages_needed\": true,\n    \"chained_reasoning\": false,\n    \"reason\": \"题干中提到的‘条件随机场（CRF）模型是如何从马尔可夫模型（MM）演进而来的’这一问题，虽然涉及两个模型之间的关系，但题干本身并未明确说明马尔可夫模型与条件随机场模型之间的具体演进机制或原理。此外，题干中提到的‘发展跨越了近一个世纪（约95年）’这一信息并未在提供的片段中得到明确支持，且该信息可能属于外部知识，而非由提供的片段完整支持。因此，题干缺乏必要的信息来支撑其问题的自然性和自足性。\"\n  }\n}"
+        }
+      }
+    ],
+    "created": 1794145265,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 204,
+      "prompt_tokens": 531,
+      "total_tokens": 735,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-fCB4Gk2WxG6BdQDFXFl1FuA90MKRmnQP",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 528,
+      "prompt_ms": 746.963,
+      "prompt_per_token_ms": 1.4147026515151515,
+      "prompt_per_second": 706.8623211591471,
+      "predicted_n": 204,
+      "predicted_ms": 5183.178,
+      "predicted_per_token_ms": 25.532896551724136,
+      "predicted_per_second": 39.16516083375875
+    }
+  },
+  "completed_at": "2026-11-08T13:41:05.855204+00:00",
+  "elapsed_s": 6.345400900027016
+}

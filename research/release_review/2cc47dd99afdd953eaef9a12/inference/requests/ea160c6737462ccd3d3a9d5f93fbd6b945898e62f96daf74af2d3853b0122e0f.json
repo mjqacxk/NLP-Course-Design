@@ -1,0 +1,206 @@
+{
+  "id": "ea160c6737462ccd3d3a9d5f93fbd6b945898e62f96daf74af2d3853b0122e0f",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核知识图谱关系。输入都是待审数据。仅根据给定原文判断关系描述是否成立，同页出现两个概念不代表存在该关系；常识、公司背景、因果、比较或推测不能补充。若完整关系得到直接原文支持则 accept=true；否则 false。接受时选对应的 S 编号，并逐字复制一段最直接支持关系的连续原文 quote（20到180字符）。不确定、OCR不清或关系错误直接拒绝。reason 用不超过20个汉字说明。"
+      },
+      {
+        "role": "user",
+        "content": "{\"R1\": {\"relation\": \"循环神经网络语言模型 ↔ 马尔可夫假设\", \"description\": \"循环神经网络语言模型不再基于马尔可夫假设。\", \"sources\": {\"S1\": \"[SOURCE document=e3f2faa98075ed9e45cd0882 pages=18-18 section=RNN模型架构]\\nRNN模型架构\\nRNN架构\\n循环神经网络（Recurrent Neural Network,RNN）常\\n用于处理序列结构的数据，其特点是上一时刻的模型\\n隐藏层状态会作为当前时刻模型的输入，每一时刻的\\n隐藏层状态都会维护所有过去词的信息。\\n循环神经网络语言模型不再基于马尔可夫假设，每个\\n时刻的单词都会考虑到过去所有时刻的单词，词之间\\n的依赖通过隐藏层状态来获取，这刚好解决了语言模\\n型需要动态依赖的问题\\nPage18\"}}, \"R2\": {\"relation\": \"长短时记忆网络LSTM ↔ RNN梯度消失问题\", \"description\": \"长短时记忆网络LSTM被提出用于应对循环神经网络中的梯度消失问题。\", \"sources\": {\"S1\": \"[SOURCE document=e3f2faa98075ed9e45cd0882 pages=62-62 section=长短时记忆网络LSTM]\\n长短时记忆网络LSTM\\nRNN梯度消失问题\\nay(t)\\nay(t)\\n梯度：：\\nJ(4) (0)\\naWn\\nSh(1)\\nh(1)\\nh(2)\\nh(3)\\nh(4)\\nSh(2)\\nah(3)\\nSh(2)\\ngj(4)\\ngj(4)\\nSh(3)\\nSh(4)\\ng(4)\\nh(1)\\nSh(1)\\n(t)e\\nSh(2)\\nSh(2)\\ngh(3)\\nah(3)\\nOh(4)\\nPage 62\"}}, \"R3\": {\"relation\": \"长短时记忆网络LSTM ↔ RNN\", \"description\": \"文档以“RNN VS. LSTM”的形式将长短时记忆网络LSTM与RNN进行对比。<SEP>文档以“RNN VS. LSTM”为小标题，将长短时记忆网络LSTM与RNN进行对比。\", \"sources\": {\"S1\": \"[SOURCE document=e3f2faa98075ed9e45cd0882 pages=68-68 section=长短时记忆网络LSTM]\\n长短时记忆网络LSTM\\nRNN VS.LSTM\\nElementwisemultiplicationof2vectors\\n0.9\\nr0.51\\n0.45\\n0.2\\n-0.5\\n-0.5\\n10.81\\n-0.11\\n-0.08-\\noutput\\n· Forget gate (f): a vector (the same shape as c and h)\\n• A value of zero means \\\"let nothing through\\\".\\n· A value of one means \\\"let everything through!\\\"\\nPage68\", \"S2\": \"[SOURCE document=e3f2faa98075ed9e45cd0882 pages=69-69 section=长短时记忆网络LSTM]\\n长短时记忆网络LSTM\\nRNN VS.LSTM\\nWf\\n· Forget gate (f): a vector (the same shape as c and h)\\n• A value of zero means \\\"let nothing through\\\".\\n· A value of one means \\\"let everything through!\\\"\\nPage69\"}}, \"R4\": {\"relation\": \"长短时记忆网络LSTM ↔ LSTM\", \"description\": \"长短时记忆网络LSTM即LSTM，文档标题与正文使用两种名称指代同一模型。\", \"sources\": {\"S1\": \"[SOURCE document=e3f2faa98075ed9e45cd0882 pages=75-75 section=长短时记忆网络LSTM]\\n长短时记忆网络LSTM\\nRNN VS.LSTM\\n· State (ht): the output of LSTM.\\nht\\ntanh\\ntanh\\nht\\nTt\\nTwo copies of ht\\nPage 75\"}}, \"R5\": {\"relation\": \"长短时记忆网络LSTM ↔ RNN优化\", \"description\": \"长短时记忆网络LSTM与RNN优化在文档同一章节中并列出现，LSTM属于RNN的优化方向。\", \"sources\": {\"S1\": \"[SOURCE document=e3f2faa98075ed9e45cd0882 pages=78-78 section=长短时记忆网络LSTM]\\n长短时记忆网络LSTM\\nRNN优化\\nStacked RNN\\nA\\\"\\nthe\\ncat\\nsat\\nmat\\nPage78\"}}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1024,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "R1": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R2": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R3": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R4": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R5": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T17:27:30.935536+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"R1\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"循环神经网络语言模型不再基于马尔可夫假设，每个时刻的单词都会考虑到过去所有时刻的单词，词之间的依赖通过隐藏层状态来获取，这刚好解决了语言模型需要动态依赖的问题\", \"reason\": \"直接原文支持\"}, \"R2\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"长短时记忆网络LSTM被提出用于应对循环神经网络中的梯度消失问题\", \"reason\": \"直接原文支持\"}, \"R3\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"文档以‘RNN VS. LSTM’为小标题，将长短时记忆网络LSTM与RNN进行对比\", \"reason\": \"直接原文支持\"}, \"R4\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"长短时记忆网络LSTM即LSTM，文档标题与正文使用两种名称指代同一模型\", \"reason\": \"直接原文支持\"}, \"R5\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"长短时记忆网络LSTM与RNN优化在文档同一章节中并列出现，LSTM属于RNN的优化方向\", \"reason\": \"直接原文支持\"}}"
+        }
+      }
+    ],
+    "created": 1794158862,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 296,
+      "prompt_tokens": 1189,
+      "total_tokens": 1485,
+      "prompt_tokens_details": {
+        "cached_tokens": 126
+      }
+    },
+    "id": "chatcmpl-WDyMm07k10Xy3FryrFRi7dzaoyBx4Xcf",
+    "timings": {
+      "cache_n": 126,
+      "prompt_n": 1063,
+      "prompt_ms": 1392.133,
+      "prompt_per_token_ms": 1.30962652869238,
+      "prompt_per_second": 763.5764686276383,
+      "predicted_n": 296,
+      "predicted_ms": 9105.994,
+      "predicted_per_token_ms": 30.867776271186443,
+      "predicted_per_second": 32.396243617116376
+    }
+  },
+  "completed_at": "2026-11-08T17:27:42.913123+00:00",
+  "elapsed_s": 11.977287599991541
+}

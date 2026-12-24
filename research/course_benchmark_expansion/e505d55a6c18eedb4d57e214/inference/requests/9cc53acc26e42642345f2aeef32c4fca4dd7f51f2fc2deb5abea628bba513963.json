@@ -1,0 +1,162 @@
+{
+  "id": "9cc53acc26e42642345f2aeef32c4fca4dd7f51f2fc2deb5abea628bba513963",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你在为NLP课程设计评测题。只依据给出的真实课件片段。输出自足、自然、能脱离这份输入直接提问的中文题干。不要提到单元、编号、上文、原文或页码。避免复述概念的标题作为完整得分点。每题给简明答案和必要得分点，每项写实际支持结论的片段编号、独立的事实表述和一段证据与答案中逐字共有的有辨识度的术语。原理题必须解释过程、机制或原因，比较题明确比较对象和维度，避免隐含的优劣结论。跨章题必须同时使用不同课件的两个片段。优先让第一步识别出的概念决定第二步要查的事实，保留明确的桥接概念。纯比较可归跨章，但不算多跳。每项关键事实分别引用对应片段；一段能独立回答就不要写成跨章题。数值公式题必须基于清晰的原文数字、带单位的量或可辨识的公式解释，不能从 OCR 猜测图形内容。缺少可靠依据时可少出题或返回空列表。每个指定类别和页的配额见任务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"最多四题，每页最多一题。优先出原理和对照，至少两种题型。找不到可自足的问题可以略过该页。\", \"categories\": [\"definition\", \"principle\", \"comparison\"], \"sources\": {\"P1\": \"lec1 Introduction to NLP_1.pdf\", \"P2\": \"lec2 Introduction to NLP_2.pdf\", \"P3\": \"lec2 Introduction to NLP_2.pdf\", \"P4\": \"lec2 Introduction to NLP_2.pdf\"}, \"fragments\": {\"P1-1\": \"NLP基础任务：句法分析\\n(sentence-level)\\n Syntatic Parsing (Combinatory categorical\\ngrammar\\nCCGderivation\", \"P1-4\": \"grammar\\nCCGderivation\\nwhich\\nMary\\nTom\", \"P1-13\": \"NP\\n(SINP)/NPNP/N\\nN(NPINP)/(S/NP)\\n(SINP)/NP\\nNP\", \"P1-22\": \"NP\\nSINP\\nLexical categories (e.g. NP, N, SINP)\\n Composition rules\\nPage 71\", \"P2-1\": \"：句法分析\\nNLP基础任务：\\n（句级）\\nGrammar formalisms for syntactic parsing:\\nConstituent\", \"P2-4\": \"Grammar formalisms for syntactic parsing:\\nConstituent\\ngrammars\\nCombinatory\\ncategorical\", \"P2-7\": \"Combinatory\\ncategorical\\nDependency\\ngrammar\\ngrammars\", \"P2-10\": \"grammar\\ngrammars\\n(CCG)\\nGrammar\\nformalisms\", \"P2-13\": \"Grammar\\nformalisms\\nLexical\\nTree adjoining\\nfunctional\", \"P2-16\": \"Tree adjoining\\nfunctional\\ngrammars\\ngrammars\\n(TAG)\", \"P2-19\": \"grammars\\n(TAG)\\nHead-driven\\n(LFG)\\nphrasestructure\", \"P2-22\": \"(LFG)\\nphrasestructure\\ngrammars\\n(HPSG)\\nPage 46\", \"P3-1\": \"语言的起源\\n拼凑出的“皮钦语\\n(LSN)\\n真正让这套简易系统发生质变的，是随后入学的低龄儿\\n童（部分仅4-6岁）。当这些处于语言发展关键期的小孩子\", \"P3-4\": \"真正让这套简易系统发生质变的，是随后入学的低龄儿\\n童（部分仅4-6岁）。当这些处于语言发展关键期的小孩子\\n接触到哥哥姐姐们使用的LSN时，他们的大脑并没有满足于\\n这种简陋的表达。他们自发地对LSN进行了“语法化”改造：\\n1，引入复杂语法：他们增加了动词呼应（空间一致性）、\", \"P3-7\": \"这种简陋的表达。他们自发地对LSN进行了“语法化”改造：\\n1，引入复杂语法：他们增加了动词呼应（空间一致性）、\\n时态标记、固定的主谓宾语序以及句法嵌套等严谨的语法\\n结构。\\n2，系统性升级：语言从一种简单的交际工具，迅速演变\", \"P3-10\": \"结构。\\n2，系统性升级：语言从一种简单的交际工具，迅速演变\\n成了一套具有完整语法体系的成熟自然语言，即尼加拉瓜\\n手语（ISN)\\n这个事件有力的证明了：\", \"P3-13\": \"手语（ISN)\\n这个事件有力的证明了：\\n在这个\\n语言是人类的本能。\\n语言需要社会互动。\", \"P4-1\": \"信息抽取任务\\n（实体）\\nNamed entity recognition\\n Identifying pre-defined entity types in a sentence\\nNamed Entity Recognition:\", \"P4-4\": \"Identifying pre-defined entity types in a sentence\\nNamed Entity Recognition:\\nIThe Coronavirus spread is accelerating in Wuhan\\nPage 59\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1600,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "questions": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "answer": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "definition",
+                      "principle",
+                      "comparison"
+                    ]
+                  },
+                  "bridge": {
+                    "type": "string"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "unit_id": {
+                          "type": "string",
+                          "enum": [
+                            "P1-1",
+                            "P1-4",
+                            "P1-13",
+                            "P1-22",
+                            "P2-1",
+                            "P2-4",
+                            "P2-7",
+                            "P2-10",
+                            "P2-13",
+                            "P2-16",
+                            "P2-19",
+                            "P2-22",
+                            "P3-1",
+                            "P3-4",
+                            "P3-7",
+                            "P3-10",
+                            "P3-13",
+                            "P4-1",
+                            "P4-4"
+                          ]
+                        },
+                        "claim": {
+                          "type": "string"
+                        },
+                        "keyword": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "unit_id",
+                        "claim",
+                        "keyword"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "question",
+                  "answer",
+                  "type",
+                  "bridge",
+                  "points"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "questions"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T13:44:17.536762+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"questions\": [\n  {\n    \"question\": \"什么是句法分析？它在NLP中的基础任务中扮演什么角色？\",\n    \"answer\": \"句法分析是NLP中的基础任务之一，用于解析句子的结构，识别句子中的成分和关系。它帮助理解句子的语法结构，是自然语言处理中的关键步骤。\",\n    \"type\": \"principle\",\n    \"bridge\": \"NLP基础任务：句法分析\",\n    \"points\": [\n      {\n        \"unit_id\": \"P1-1\",\n        \"claim\": \"句法分析是NLP中的基础任务之一，用于解析句子的结构。\",\n        \"keyword\": \"句法分析\"\n      },\n      {\n        \"unit_id\": \"P1-4\",\n        \"claim\": \"句法分析涉及对句子结构的解析，如识别句子成分和关系。\",\n        \"keyword\": \"Syntatic Parsing\"\n      }\n    ]\n  },\n  {\n    \"question\": \"比较句法分析中的几种语法形式，如组合范畴语法（CCG）和依存语法（Dependency Grammar）。\",\n    \"answer\": \"组合范畴语法（CCG）和依存语法（Dependency Grammar）都是用于句法分析的语法形式。CCG通过组合规则来构建句子结构，而Dependency Grammar则通过依存关系来表示句子成分之间的关系。\",\n    \"type\": \"comparison\",\n    \"bridge\": \"Grammar formalisms for syntactic parsing\",\n    \"points\": [\n      {\n        \"unit_id\": \"P2-4\",\n        \"claim\": \"组合范畴语法（CCG）是用于句法分析的一种语法形式，通过组合规则构建句子结构。\",\n        \"keyword\": \"Combinatory categorical grammar\"\n      },\n      {\n        \"unit_id\": \"P2-7\",\n        \"claim\": \"依存语法（Dependency Grammar）是另一种用于句法分析的语法形式，通过依存关系表示句子成分之间的关系。\",\n        \"keyword\": \"Dependency grammar\"\n      }\n    ]\n  },\n  {\n    \"question\": \"什么是语言的起源？它如何影响语言的发展？\",\n    \"answer\": \"语言的起源涉及人类如何发展出语言系统。语言的形成和演变受到社会互动和认知发展的影响，尤其是在儿童语言发展关键期，语言会经历从简单表达到复杂语法的转变。\",\n    \"type\": \"definition\",\n    \"bridge\": \"语言的起源\",\n    \"points\": [\n      {\n        \"unit_id\": \"P3-1\",\n        \"claim\": \"语言的起源涉及人类如何发展出语言系统，特别是通过社会互动和认知发展。\",\n        \"keyword\": \"语言的起源\"\n      },\n      {\n        \"unit_id\": \"P3-7\",\n        \"claim\": \"语言的发展受到社会互动和认知发展的影响，特别是在儿童语言发展关键期，语言会经历从简单表达到复杂语法的转变。\",\n        \"keyword\": \"语言发展关键期\"\n      }\n    ]\n  },\n  {\n    \"question\": \"信息抽取任务中的命名实体识别（NER）是什么？它在NLP中的作用是什么？\",\n    \"answer\": \"命名实体识别（NER）是信息抽取任务中的一个关键步骤，用于识别句子中的预定义实体类型，如人名、地名、组织名等。它在NLP中用于提取信息，支持进一步的自然语言处理任务。\",\n    \"type\": \"principle\",\n    \"bridge\": \"信息抽取任务\",\n    \"points\": [\n      {\n        \"unit_id\": \"P4-1\",\n        \"claim\": \"命名实体识别（NER）是信息抽取任务中的关键步骤，用于识别句子中的预定义实体类型。\",\n        \"keyword\": \"Named Entity Recognition\"\n      },\n      {\n        \"unit_id\": \"P4-4\",\n        \"claim\": \"命名实体识别（NER）用于提取信息，支持进一步的自然语言处理任务，如信息抽取。\",\n        \"keyword\": \"Named Entity Recognition\"\n      }\n    ]\n  }\n]}"
+        }
+      }
+    ],
+    "created": 1794145475,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 852,
+      "prompt_tokens": 1135,
+      "total_tokens": 1987,
+      "prompt_tokens_details": {
+        "cached_tokens": 345
+      }
+    },
+    "id": "chatcmpl-mLoRSXRSYpln0gs0TXp2o1lnreBwdhqi",
+    "timings": {
+      "cache_n": 345,
+      "prompt_n": 790,
+      "prompt_ms": 1074.13,
+      "prompt_per_token_ms": 1.3596582278481013,
+      "prompt_per_second": 735.4789457514453,
+      "predicted_n": 852,
+      "predicted_ms": 16873.521,
+      "predicted_per_token_ms": 19.827874265569918,
+      "predicted_per_second": 50.43404989391366
+    }
+  },
+  "completed_at": "2026-11-08T13:44:35.762066+00:00",
+  "elapsed_s": 18.225298400007887
+}

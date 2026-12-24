@@ -1,0 +1,129 @@
+{
+  "id": "0ad1e6c9e7ef0a9ab2383920ca5fa404a80c6e0c1b08a1fa20476d07d24bcdde",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "根据提供的课程原文回答题目，不得用模型记忆补全缺失的课件信息。先把解决题目必需的两项具体信息分别填入 first 和 second，每项用短语写入 fact，source 填支持它的原文ID。信息缺失时 source 和 fact 都写空字符串。然后按题设把这两项信息组合，进行必要的计算或规则应用，在 answer 填简短最终结果。注意区分课件原例和题设修改后的计数，区分窗口长度与步长，区分总向量数与保留数。必要信息缺失则 answer 写空字符串。有证据的一项仍应填写。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"按课件的 ELMo 表示计数，假设每个方向有 4 层。只保留预训练预测时实际读取的正反向输出和原始词向量，其余向量全部移除。需要移除几个向量？\", \"evidence\": [{\"id\": \"E2\", \"text\": \"RNN-LM文本生成\\n动态词向量算法ELMO\\n前向语言模型\\n斤向语亡模型\\n输出层\\n预训练\\nFAT\\nFAT\\nLSTM\\nLSTM \\nLSTM\\nLSTM\\nLSTM\\nLSTM\\n隐藏层\\nELMO\\nLSTM\\nLSTM\\nLSTM\\nLSTM\\nLSTM\\nLSTM\\n输入层\\nELMo使用了两个独立的编码器分别对前向和后向进行语言模型建模，在\\n进行预训练时，分别取最高层的正向和反向LSTM输出预测下一时刻的词。\\nPforward(wiw2..wn) = II P(wiw1:i-1; 0f)\\nPbackward(W1w2..Wn) =II P(wilwi+1:n;0b)\\nPage35\"}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "E2"
+                  ]
+                },
+                "fact": {
+                  "type": "string",
+                  "maxLength": 60
+                }
+              },
+              "required": [
+                "source",
+                "fact"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "E2"
+                  ]
+                },
+                "fact": {
+                  "type": "string",
+                  "maxLength": 60
+                }
+              },
+              "required": [
+                "source",
+                "fact"
+              ],
+              "additionalProperties": false
+            },
+            "answer": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "first",
+            "second",
+            "answer"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-07T16:50:30.731085+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"source\": \"E2\", \"fact\": \"ELMo使用了两个独立的编码器分别对前向和后向进行语言模型建模，在进行预训练时，分别取最高层的正向和反向LSTM输出预测\"}, \"second\": {\"source\": \"E2\", \"fact\": \"每个方向有 4 层\"}, \"answer\": \"16\"}"
+        }
+      }
+    ],
+    "created": 1794070233,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 86,
+      "prompt_tokens": 412,
+      "total_tokens": 498,
+      "prompt_tokens_details": {
+        "cached_tokens": 215
+      }
+    },
+    "id": "chatcmpl-XGjMD4582im3GHkiRExnJyJXIGiZM3Ss",
+    "timings": {
+      "cache_n": 215,
+      "prompt_n": 197,
+      "prompt_ms": 347.409,
+      "prompt_per_token_ms": 1.7634974619289339,
+      "prompt_per_second": 567.0549697906503,
+      "predicted_n": 86,
+      "predicted_ms": 2688.435,
+      "predicted_per_token_ms": 31.62864705882353,
+      "predicted_per_second": 31.616907234134356
+    }
+  },
+  "completed_at": "2026-11-07T16:50:33.977324+00:00",
+  "elapsed_s": 3.2462309000256937
+}

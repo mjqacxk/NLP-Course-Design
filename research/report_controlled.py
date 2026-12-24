@@ -6,7 +6,9 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from backend.answer_review import read_formal_run, resource_summary
 from backend.parsing import digest
 from backend.quality import fingerprint
 from research.controlled_experiments import task_summary, write
@@ -14,11 +16,13 @@ from research.import_judgments import merge
 from research.paired_analysis import paired_analysis
 
 
-def report(run, output, labels_path=None, figures=False):
-    campaign = json.loads((run / "manifest.json").read_text("utf-8"))
-    rows = [json.loads(p.read_text("utf-8")) for p in sorted((run / "tasks").glob("*.json"))]
-    if not rows:
-        raise ValueError("没有真实任务记录，不生成实验结果图")
+def report(run, output, labels_path=None, figures=False, *, root=ROOT):
+    run = run.resolve()
+    campaign, _, rows, _, _, _ = read_formal_run(root.resolve(), run)
+    if campaign.get("phase") != "rectification":
+        raise ValueError("此报告入口接收受控对比实验清单")
+    for row in rows:
+        row["rubric_score"] = None
     labels = (
         [json.loads(line) for line in labels_path.read_text("utf-8").splitlines() if line.strip()]
         if labels_path
@@ -33,6 +37,8 @@ def report(run, output, labels_path=None, figures=False):
     for row in scored:
         label = row.get("human_judgment")
         if label:
+            if row["status"] != "success" or not row.get("answer", "").strip():
+                raise ValueError("只有成功且含答案的任务可导入人工评分")
             row.update(
                 {
                     k: label.get(k)
@@ -58,7 +64,9 @@ def report(run, output, labels_path=None, figures=False):
     source["report_version"] = fingerprint(source)
     write(output / "provenance.json", source)
     summary = {
+        "methods": campaign["methods"],
         "reliability": task_summary(scored),
+        "resources": resource_summary(scored),
         "paired": paired_analysis(scored),
         "by_content_type": {
             kind: paired_analysis([r for r in scored if r.get("content_type") == kind])

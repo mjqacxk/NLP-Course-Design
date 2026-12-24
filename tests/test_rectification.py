@@ -41,6 +41,8 @@ def labels(content_type="definition"):
         split_basis="isolated test fixture",
         exposures={key: None for key in EXPOSURES},
         text_sufficiency="sufficient",
+        image_support="supported",
+        index_support="sufficient",
         classification_confirmed=True,
         point_evidence_groups={"p1": [[0]]},
     )
@@ -57,6 +59,62 @@ def prepared(tmp_path, monkeypatch):
     monkeypatch.setattr(module, "expansion_settings", lambda _: copy.copy(s))
     cfg, campaign, records = plan(s, store, frozen["version_hash"])
     return cfg, store, campaign, records
+
+
+def test_eight_method_manifest_drives_blind_scoring_and_exports(tmp_path, monkeypatch):
+    from backend.quality import fingerprint
+    from research.controlled_experiments import METHODS, write
+
+    settings, _, campaign, records = prepared(tmp_path, monkeypatch)
+    run = settings.root / "research/rectification/runs" / campaign["plan_hash"]
+    write(run / "manifest.json", campaign)
+    first = records[0]
+    for method in METHODS:
+        key = fingerprint([first["id"], method, 0])[:24]
+        write(run / "tasks" / (key + ".json"), {
+            "question_id": first["id"], "mode": method, "repeat": 0, "task_id": key,
+            "question": first["question"], "status": "success", "index_id": settings.index_id,
+            "answer": "Fixture answer", "citations": [], "elapsed_s": 123,
+        })
+    review = "/api/answer-review"
+    owner = {"reviewer": "isolated-fixture"}
+    with TestClient(create_app(settings)) as client:
+        run_info = client.get(review + "/runs").json()[0]
+        assert run_info["method_count"] == 8 and run_info["total_answers"] == len(records) * 8
+        view = client.post(review + "/sessions", json={**owner, "run_id": run.name}).json()
+        base = f"{review}/sessions/{view['id']}"
+        group = next(g for g in view["groups"] if g["question_id"] == first["id"])
+        assert [a["label"] for a in group["answers"]] == list("ABCDEFGH")
+        assert all("mode" not in a and "elapsed_s" not in a for a in group["answers"])
+        assert client.get(base, params=owner).json()["groups"] == view["groups"]
+        assert client.get(base + "/export/scored", params=owner).status_code == 400
+        assert client.post(base + "/reveal", json=owner).status_code == 400
+        for answer in group["answers"]:
+            response = client.post(base + "/answers/" + answer["id"], json={
+                **owner, "revision": 0, "answer_sha256": answer["answer_sha256"], "action": "submit",
+                "scores": {"points": {p["id"]: "correct" for p in group["scoring_points"]},
+                           "evidence_support": "unsupported", "citation_grade": "incorrect",
+                           "retrieval_sufficiency": "insufficient"},
+            })
+            assert response.status_code == 200, response.text
+        revealed = client.post(base + "/reveal", json=owner).json()
+        assert set(revealed["summary"]["modes"]) == set(METHODS)
+        exported = client.get(base + "/export/scored", params=owner)
+        rows = [json.loads(line) for line in exported.text.splitlines()]
+        assert len(rows) == len(records) * 8
+        assert {r["mode"] for r in rows if r["human_judgment"]} == set(METHODS)
+        assert sum(r["status"] == "not_run" for r in rows) == (len(records) - 1) * 8
+        stats = client.get(f"/api/research/formal/{run.name}").json()
+        assert stats["planned_methods"] == list(METHODS)
+        assert all(m["planned"] == len(records) and m["states"]["success"] == 1 for m in stats["methods"].values())
+        labels = tmp_path / "fixture-labels.jsonl"
+        labels.write_text(client.get(base + "/export/labels", params=owner).text, encoding="utf-8")
+
+    from research.report_controlled import report
+
+    summary = report(run, tmp_path / "fixture-report", labels, root=settings.root)
+    assert summary["methods"] == list(METHODS) and summary["human_labels"] == 8
+    assert all(m["states"]["not_run"] == len(records) - 1 for m in summary["reliability"].values())
 
 
 def test_same_corpus_bm25_bge_rrf_and_reload_reuse_exact_vectors(tmp_path):
@@ -126,7 +184,9 @@ def test_strict_multihop_rejects_just_cross_chapter_or_missing_dependence():
     value = labels().model_dump()
     value.update(evidence_types=["cross_chapter", "multi_hop"])
     with pytest.raises(ValueError, match="至少两步"):
-        validate_labels(value, [{}, {}], [{"id": "p1"}])
+        validate_labels(
+            value, [{"document_id": "d", "page": 1}, {"document_id": "d", "page": 2}], [{"id": "p1"}]
+        )
     value.update(
         reasoning_steps=[
             {
@@ -149,17 +209,19 @@ def test_strict_multihop_rejects_just_cross_chapter_or_missing_dependence():
         final_conclusion="D",
         human_necessity_confirmed=True,
     )
-    validate_labels(value, [{}, {}], [{"id": "p1"}])
+    validate_labels(value, [{"document_id": "d", "page": 1}, {"document_id": "d", "page": 2}], [{"id": "p1"}])
     value["reasoning_steps"][1]["depends_on"] = []
     with pytest.raises(ValueError, match="依赖"):
-        validate_labels(value, [{}, {}], [{"id": "p1"}])
+        validate_labels(
+            value, [{"document_id": "d", "page": 1}, {"document_id": "d", "page": 2}], [{"id": "p1"}]
+        )
 
 
 def test_unknown_exposure_cannot_be_certified_as_held_out():
     value = labels().model_dump()
     value["split"] = "held_out"
     with pytest.raises(ValueError, match="独立测试"):
-        validate_labels(value, [{}], [{"id": "p1"}])
+        validate_labels(value, [{"document_id": "d", "page": 1}], [{"id": "p1"}])
 
 
 def test_human_verification_status_cannot_freeze_as_gold(tmp_path):
@@ -299,7 +361,7 @@ def test_common_context_preserves_whole_graph_records_and_exact_token_cap():
 def test_missing_point_evidence_groups_cannot_be_approved():
     value = labels().model_dump()
     with pytest.raises(ValueError, match="每个有来源"):
-        validate_labels(value, [{}], [{"id": "p2", "evidence_indices": [0]}])
+        validate_labels(value, [{"document_id": "d", "page": 1}], [{"id": "p2", "evidence_indices": [0]}])
 
 
 def test_new_gold_plan_endpoint_uses_eight_method_protocol(tmp_path, monkeypatch):
@@ -382,10 +444,21 @@ async def test_all_eight_retrievers_use_real_official_core_or_text_index_and_one
             return await provider.embed(values)
 
     provider.llm_client, provider.embedding = Generator(), Embedding()
+    await original.close()
+    from research.corpus_snapshot import create_snapshot, load_snapshot, runtime_index
+
+    snapshot_folder, snapshot = create_snapshot(s, store, TextBaseline.build(s, store))
+    index = s.data_dir / "indexes" / s.index_id
+    original_files = {file: digest(file) for file in index.rglob("*") if file.is_file()}
     service = ControlledService.__new__(ControlledService)
     service.__dict__.update(original.__dict__)
+    service.instance = None
+    service.testing = False
+    service.s.research_working_dir = runtime_index(snapshot_folder, tmp_path / "fixture-run")
+    service.frozen_sources = {row["chunk_id"]: row for row in json.loads((snapshot_folder / "sources.json").read_text("utf-8"))}
     service.authorize = lambda action: None
     service.text = TextBaseline.build(s, store)
+    service.loaded_index = {"text_index_id": service.text.manifest["id"], "fixture": True}
     try:
         for method in METHODS:
             result = await service.query("Compare HMM and CRF sequence models", method)
@@ -395,5 +468,10 @@ async def test_all_eight_retrievers_use_real_official_core_or_text_index_and_one
             elif method in ["local", "global", "hybrid", "mix"]:
                 assert result["retrieval"]["data"]["entities"]
         assert calls == [SYSTEM] * 8
+        assert all(digest(file) == checksum for file, checksum in original_files.items())
+        assert load_snapshot(snapshot_folder) == snapshot
     finally:
         await service.close()
+    assert runtime_index(snapshot_folder, tmp_path / "fixture-run") == service.s.research_working_dir
+    assert load_snapshot(snapshot_folder) == snapshot
+    assert all(digest(file) == checksum for file, checksum in original_files.items())

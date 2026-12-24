@@ -1,0 +1,144 @@
+{
+  "id": "82171cf1994a7adca6346474ecd46251015e7fbd6f049c4fa83fba1e7268095e",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核问题自足性、参考答案每个事实和选中单元的支持关系。不能仅因为词相同就判支持。无因果依据时不得支持原因解释。图表数字或角色关系不明时判不支持。每项简短说明。自主Silver标签。"
+      },
+      {
+        "role": "user",
+        "content": "{\"questions\": {\"first\": {\"question\": \"在S1-6单元中，哪些模型属于生成式语言模型？\", \"answer\": \"Gopher, GPT-3\", \"type\": \"definition\", \"unit_id\": \"S1-6\", \"keyword\": \"Gopher, GPT-3\"}, \"second\": {\"question\": \"在S2-6单元中，语用学处理的是语言结构中哪些部分？\", \"answer\": \"形式体现的那些语境\", \"type\": \"definition\", \"unit_id\": \"S2-6\", \"keyword\": \"形式体现的那些语境\"}, \"roles\": {\"supported\": true, \"unit_id\": \"S2-6\", \"first_question\": \"在S2-6单元中，语用学处理的是语言结构中哪些部分？\", \"first_value\": \"形式体现的那些语境\", \"second_question\": \"在S2-9单元中，礼貌用语的例子是什么？\", \"second_value\": \"Give me the salt! / Could you please give me the salt?\"}}, \"evidence\": {\"first\": \"Minerva\\nGopher\\nGPT-3\", \"second\": \"从狭隘的语言学观点看，语用学处理的是语言结构\\n中有形式体现的那些语境。\\n例如：火，火，火！\", \"roles\": \"从狭隘的语言学观点看，语用学处理的是语言结构\\n中有形式体现的那些语境。\\n例如：火，火，火！\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 640,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "roles": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second",
+            "roles"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:26:08.445053+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"问题与答案在S1-6单元中直接对应，且答案明确指出了Gopher和GPT-3属于生成式语言模型。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"问题与答案在S2-6单元中直接对应，且答案明确指出语用学处理的是语言结构中形式体现的那些语境。\"}, \"roles\": {\"supported\": false, \"clear\": false, \"reason\": \"问题与答案在S2-6和S2-9单元中不直接对应，且答案未明确指出礼貌用语的例子。\"}}"
+        }
+      }
+    ],
+    "created": 1794126374,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 149,
+      "prompt_tokens": 395,
+      "total_tokens": 544,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-jU2keKqa55bI6WtdtAqOW2NhEf5TY315",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 392,
+      "prompt_ms": 678.197,
+      "prompt_per_token_ms": 1.730094387755102,
+      "prompt_per_second": 578.0031465783541,
+      "predicted_n": 149,
+      "predicted_ms": 4389.455,
+      "predicted_per_token_ms": 29.65847972972973,
+      "predicted_per_second": 33.717169899224395
+    }
+  },
+  "completed_at": "2026-11-08T08:26:14.601964+00:00",
+  "elapsed_s": 6.156874499982223
+}

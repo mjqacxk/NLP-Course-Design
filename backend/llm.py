@@ -188,7 +188,11 @@ class DeepSeekClient:
             raise LLMError("LLM 返回空白内容，请核对 JSON 指令或模型参数")
         if (
             self.strict
-            and any("Knowledge Graph Specialist" in message["content"] for message in body["messages"])
+            and any(message.get("role") == "system"
+                    and "Knowledge Graph Specialist" in message["content"]
+                    and "<|COMPLETE|>" in message["content"]
+                    and "<|#|>" in message["content"]
+                    for message in body["messages"])
             and not content.rstrip().endswith("<|COMPLETE|>")
         ):
             raise LLMError("官方实体关系抽取输出缺少完成标记，未作为成功抽取保存")

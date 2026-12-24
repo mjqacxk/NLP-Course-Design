@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 160,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按题目顺序用中文简短回答。每项最多30字，末尾附直接支持它的一处或多处页码如[P2]。资料不足写证据不足。"
+   },
+   {
+    "role": "user",
+    "content": "请分别回答：RNN 句子分类如何把短句补到固定长度？示例程序的嵌入维度是多少？\n[P1] RNN文本分类\n句子分类（sentenceclassification）\n例如，短文本情感分类\npositive\n如何计算\n句子编码？\n0000\n句子编码\n最基础的办法：\n使用最后一个\n隐层向量\n--------enjoyed--the----movie\noverall\ntot\nPage53\n[P2] RNN文本分类\n√句子分类（sentenceclassification）\n例如，短文本情感分类\npositive\n如何计算\n句子编码？\n句子编码\n更好的办法：\n按位取最大\n各隐层向量均值\n目目目目\noverall\nenjoyed--the---\n-movie\ntot\nPage 54\n[P3] RNN文本分类\nRNN进行文本分类任务\n统计语料中最长句子长度，设定RNN的输入长度\n√不够的需要PAD\n统计词典，确定输入one-hot的维度\n将所有句子及其标签存入矩阵\n搭建模型model=SequentialO，加网络层\n定义损失model.compile\n训练model.fit\n预测model.evaluate\nPage56\n[P4] RNN文本分类\nCode\n网络结构\n#LSTMmodelpreparation，构建模型\nEMBEDDING_SIZE=128\nHIDDENLAYER SIZE=64\n#隐层大小\nmodel=Sequentialo\n#Sequential序贯模型，net通过ADD加入\nembLayer-Embedding(vocab_size,EMBEDDING_SIZE,input_length-MAX_SENTENCE_LENGTH)\nmodel.add（embLayer）#词表向量，vocab_size:2002;\nlstmCel1=LSTM(HIDDENLAYER_SIZE,dropout=0.25,recurrent_dropout=0.25)\nmodel.add(lstmCell)\nmodel.add（Dense（1））#全连接层\nmodel.add(Activation(\"sigmoid\"))\nPage 57"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"RNN通过填充（PAD）将短句补到固定长度。[P3]\", \"a2\": \"示例程序的嵌入维度是128。[P4]\" }"
+    }
+   }
+  ],
+  "created": 1796131306,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 49,
+   "prompt_tokens": 470,
+   "total_tokens": 519,
+   "prompt_tokens_details": {
+    "cached_tokens": 305
+   }
+  },
+  "id": "chatcmpl-xMXb19xuZlDWnbWNoDjXWDwmcoi1Wv1C",
+  "timings": {
+   "cache_n": 305,
+   "prompt_n": 165,
+   "prompt_ms": 196.493,
+   "prompt_per_token_ms": 1.1908666666666667,
+   "prompt_per_second": 839.7245703409283,
+   "predicted_n": 49,
+   "predicted_ms": 969.418,
+   "predicted_per_token_ms": 20.196208333333335,
+   "predicted_per_second": 49.51424462925178
+  }
+ }
+}

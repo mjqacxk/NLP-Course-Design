@@ -1,0 +1,193 @@
+{
+  "id": "a0534cbfc96cc6094b0aa055de9dea0976c75a6c38dd0c92327bcea61225ccf5",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "根据课件片段、题目与必要得分点，逐份评审答案。只把答案明确、正确表达的事实标为命中。不能仅因关键词出现就判命中。两个事实都要求表达时，不接受只答一边。判 unsupported=true 当且仅当有重要事实缺乏所给参考原文支持。不要给模型名或排序。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"用极大似然估计硬币正面概率与估计朴素贝叶斯的类别先验时，分子和分母分别来自怎样的计数？\", \"reference_points\": {\"P1\": {\"claim\": \"正面概率估计使用正面次数与总投掷次数。\", \"quote\": \"似然函数指的是取到指定样本集时的概率大小。\\nP(D) = k(1 - 0)N-k\\n这个现象之所以会发生，是因为这个现象（与其他现\\n象相比）发生的\\n“可能性”最大，因此我们需要找到\\n使得似然函数最大的参数0。\\nMLE\\nP(head)\\nhead\\nP(tail)\\nktimes\\n\\\"K/N\\\"\\nN-k times\\n\\\"(N-k)/N\\\"\"}, \"P2\": {\"claim\": \"类别先验使用该类训练文档数与全部训练文档数。\", \"quote\": \"学习：估计朴素贝叶斯分类器的参数\\n预测：对测试文档进行分类\\ndocID\\nwords indocument\\nin c= China?\\ntraining set\\nChinese Beijing Chinese\\nyes\\nChinese Chinese Shanghai\\nyes\\nChinese Macao\\nyes\\nTokyoJapanChinese\\nno\\nChinese Chinese Chinese Tokyo Japan\\ntest set\"}}, \"answers\": {\"A1\": \"在极大似然估计硬币正面概率时，分子是正面出现的次数，分母是总试验次数；在估计朴素贝叶斯的类别先验时，分子是属于该类别的样本数，分母是总样本数。\\n\\n[SOURCE document=cef883af535b9e87897092bb pages=27-27] [SOURCE document=da04091fe83b6eab94525abb pages=27-27]\", \"A2\": \"1. 在估计硬币正面概率时，分子和分母分别来自抛掷硬币的正面次数和总次数。分子是正面出现的次数，分母是总抛掷次数。\\n\\n[SOURCE document=cef883af535b9e87897092bb pages=27-27]\\n\\n2. 在估计朴素贝叶斯的类别先验时，分子是属于该类别的样本数，分母是总样本数。例如，在示例中，类别'china'的先验概率是3/4，其中分子3是属于'china'的样本数，分母4是总样本数[SOURCE document=cef883af535b9e87897092bb pages=27-27]。\", \"A3\": \"1. 在估计硬币正面概率时，分子是正面出现的次数，分母是总试验次数。在估计朴素贝叶斯的类别先验时，分子是属于该类别的文档数目，分母是总文档数目。\\n\\n[SOURCE document=3f1edd12a1b250a72f6edccb pages=10-10] [SOURCE document=cef883af535b9e87897092bb pages=23-23]\\n\\n2. 在估计硬币正面概率时，分子和分母都来自同一组试验数据的计数；在估计朴素贝叶斯的类别先验时，分子来自类别c中的文档数目，分母来自所有文档的总数。\\n\\n[SOURCE document=cef883af535b9e87897092bb pages=23-23]\", \"A4\": \"在极大似然估计硬币正面概率时，分子是正面出现的次数，分母是总试验次数；在估计朴素贝叶斯的类别先验时，分子是属于该类别的样本数，分母是总样本数。\\n\\n[SOURCE document=cef883af535b9e87897092bb pages=27-27] [SOURCE document=da04091fe83b6eab94525abb pages=27-27]\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 510,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "A1": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A2": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A3": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A4": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "A1",
+            "A2",
+            "A3",
+            "A4"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T15:26:47.578235+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"A1\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"答案正确地描述了极大似然估计硬币正面概率时分子和分母的来源，以及朴素贝叶斯类别先验估计时分子和分母的来源，与参考点P1和P2中的信息一致。\"}, \"A2\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"答案正确地描述了极大似然估计硬币正面概率时分子和分母的来源，以及朴素贝叶斯类别先验估计时分子和分母的来源，与参考点P1和P2中的信息一致。\"}, \"A3\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"答案正确地描述了极大似然估计硬币正面概率时分子和分母的来源，以及朴素贝叶斯类别先验估计时分子和分母的来源，与参考点P1和P2中的信息一致。\"}, \"A4\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"答案正确地描述了极大似然估计硬币正面概率时分子和分母的来源，以及朴素贝叶斯类别先验估计时分子和分母的来源，与参考点P1和P2中的信息一致。\"}}"
+        }
+      }
+    ],
+    "created": 1794151624,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 305,
+      "prompt_tokens": 998,
+      "total_tokens": 1303,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-21QlCYXjt5yUam5H22sHiZwH5tmr1vZP",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 995,
+      "prompt_ms": 1240.278,
+      "prompt_per_token_ms": 1.2465105527638192,
+      "prompt_per_second": 802.2394979190149,
+      "predicted_n": 305,
+      "predicted_ms": 9062.764,
+      "predicted_per_token_ms": 29.811723684210524,
+      "predicted_per_second": 33.54385041914365
+    }
+  },
+  "completed_at": "2026-11-08T15:27:04.996966+00:00",
+  "elapsed_s": 17.41873650002526
+}

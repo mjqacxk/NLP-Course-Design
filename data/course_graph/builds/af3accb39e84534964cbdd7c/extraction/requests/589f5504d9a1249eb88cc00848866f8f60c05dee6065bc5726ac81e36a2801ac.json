@@ -1,0 +1,455 @@
+{
+  "id": "589f5504d9a1249eb88cc00848866f8f60c05dee6065bc5726ac81e36a2801ac",
+  "request_key": "1fb1d29d4e326394880e8439867845075031951c54a6ed184456079fd8ee1303",
+  "attempt": 1,
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "从NLP课件中抽取明确的知识关系。只使用提供的实体ID、关系类型和原文行号。每条关系必须由同一页的一段连续原文明示，subject和object都必须在该段出现。start/end是原文行号，包含首尾，最多20行。不要把同页出现视为语义关系。不要根据常识补充，不从问句、练习题或目录推断事实。关系方向必须准确。is_a=A属于B；part_of=A是B的组成部分；uses=A使用B；used_for=A用于任务B；predicts=A预测B；outputs=A输出B；takes_input=A接收B作为输入；mitigates=A缓解B；contrasts_with=原文对比A和B；represents=A表示B；evaluated_by=A用指标B评价；trained_by=A用方法B训练；extends=A扩展自B；stores=A存储B；requires=A依赖B。候选记忆和细胞状态不是LSTM的额外门；不要把缓解问题改成保证解决问题。JSON每个P编号对应该页的关系数组。逐页处理，只能用该页列出的实体ID。每页最多三条最重要的明示关系；无直接关系则该页返回空数组。"
+      },
+      {
+        "role": "user",
+        "content": "{\"entities\": [{\"id\": \"classification\", \"label\": \"分类\"}, {\"id\": \"conditional-probability\", \"label\": \"条件概率\"}, {\"id\": \"mle\", \"label\": \"极大似然估计\"}, {\"id\": \"naive-bayes\", \"label\": \"朴素贝叶斯\"}, {\"id\": \"prior\", \"label\": \"先验概率\"}, {\"id\": \"probability\", \"label\": \"概率\"}, {\"id\": \"smoothing\", \"label\": \"数据平滑\"}], \"pages\": [{\"id\": \"P1\", \"concepts_present\": [\"classification\", \"naive-bayes\"], \"lines\": {\"1\": \"NB分类举例\", \"2\": \"步骤！\", \"3\": \"学习：估计朴素贝叶斯分类器的参数\", \"4\": \"预测：对测试文档进行分类\", \"5\": \"docID\", \"6\": \"words indocument\", \"7\": \"in c= China?\", \"8\": \"training set\", \"9\": \"Chinese Beijing Chinese\", \"10\": \"yes\", \"11\": \"Chinese Chinese Shanghai\", \"12\": \"yes\", \"13\": \"Chinese Macao\", \"14\": \"yes\", \"15\": \"TokyoJapanChinese\", \"16\": \"no\", \"17\": \"Chinese Chinese Chinese Tokyo Japan\", \"18\": \"test set\", \"19\": \"P(tklc)\", \"20\": \"Cmap = argmax P(c)\", \"21\": \"1≤k≤n\", \"22\": \"Page 25\"}}, {\"id\": \"P2\", \"concepts_present\": [\"conditional-probability\", \"naive-bayes\", \"probability\"], \"lines\": {\"1\": \"= (011)d\", \"2\": \"count(tk, ) + 1\", \"3\": \"NB分类举例\", \"4\": \"Il + (0')uno 4313\", \"5\": \"参数估计（学习）\", \"6\": \"只跟训练集有关，lv|=6\", \"7\": \"V={Chinese, Beijing, Shanghai, Macao, Tokyo, Japan)\", \"8\": \"先验分布\", \"9\": \"P(c)=3/4, P(c)=1/4\", \"10\": \"条件概率\", \"11\": \"P(Chineselc) = (5 + 1)/(8 + 6) = 6/14 = 3/7\", \"12\": \"/l = (9 + 8)/( + 0) = (lueded = (oo)d\", \"13\": \"P(Chineselc) =(1+1)/(3+6) =2/9\", \"14\": \"P(Tokyol) = P(Japanl) =(1+1)/(3+6)=2/9\", \"15\": \"Page 26\"}}, {\"id\": \"P3\", \"concepts_present\": [\"classification\", \"conditional-probability\", \"naive-bayes\", \"prior\", \"probability\"], \"lines\": {\"1\": \"NB分类举例\", \"2\": \"Ivl=6\", \"3\": \"分类器模型\", \"4\": \"C=china\", \"5\": \"C!=china\", \"6\": \"先验概率\", \"7\": \"P(c)=3/4,\", \"8\": \"P(c)=1/4\", \"9\": \"P(Chinese|c)\", \"10\": \"3/7\", \"11\": \"P(Chinese|)\", \"12\": \"2/9\", \"13\": \"条件概率\", \"14\": \"P(Tokyolc)\", \"15\": \"1/14\", \"16\": \"P(Tokyol))\", \"17\": \"2/9\", \"18\": \"P(Japanlc)\", \"19\": \"P(Japan|c)\", \"20\": \"1/14\", \"21\": \"2/9\", \"22\": \"P(clds)\", \"23\": \"P(clds)\", \"24\": \"15\", \"25\": \"test set\", \"26\": \"ChineseChineseChineseTokyo Japan\", \"27\": \"Page 27\"}}, {\"id\": \"P4\", \"concepts_present\": [\"classification\", \"naive-bayes\"], \"lines\": {\"1\": \"NB分类举例\", \"2\": \"预测\", \"3\": \"μP(clds)α·()\", \"4\": \"~0.0003\", \"5\": \"14\", \"6\": \"14\", \"7\": \"~ 0.0001\", \"8\": \"因此，分类器将测试文档ds分到c=China类\", \"9\": \"Page 28\"}}, {\"id\": \"P5\", \"concepts_present\": [\"mle\", \"probability\", \"smoothing\"], \"lines\": {\"1\": \"模型平滑\", \"2\": \"MLE估计中的问题：零概率问题\", \"3\": \"举例，测试文档d=(x1,x2,…,xn),计算其类别为\", \"4\": \"c=China的概率\", \"5\": \"C=China\", \"6\": \"X2=AND\", \"7\": \"Xi=BEIJING\", \"8\": \"X3=TAIPEI\", \"9\": \"X4=JOIN\", \"10\": \"X5=WTO\", \"11\": \"P(tklc)\", \"12\": \"P(c)\", \"13\": \"参数来源于\", \"14\": \"P(cld) α\", \"15\": \"训练集\", \"16\": \"1<k≤n\", \"17\": \"P(TAIPEIChina)-P(JOIN|China)-P(WTO|China)\", \"18\": \"Page 30\"}}, {\"id\": \"P6\", \"concepts_present\": [\"mle\", \"probability\", \"smoothing\"], \"lines\": {\"1\": \"模型平滑\", \"2\": \"MLE估计中的问题：零概率问题\", \"3\": \"如果测试文档中的单词WTO在训练集中没有出现\", \"4\": \"那么就会有如下的零概率估计：\", \"5\": \"T china,WTO\", \"6\": \"0=\", \"7\": \"对于任意文档，P(Chinad)=O\", \"8\": \"一旦发生零概率，将无法判断类别\", \"9\": \"加1平滑\", \"10\": \"Page 31\"}}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 2304,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "P1": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "classification",
+                      "naive-bayes"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "classification",
+                      "naive-bayes"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P2": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "conditional-probability",
+                      "naive-bayes",
+                      "probability"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "conditional-probability",
+                      "naive-bayes",
+                      "probability"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P3": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "classification",
+                      "conditional-probability",
+                      "naive-bayes",
+                      "prior",
+                      "probability"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "classification",
+                      "conditional-probability",
+                      "naive-bayes",
+                      "prior",
+                      "probability"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P4": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "classification",
+                      "naive-bayes"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "classification",
+                      "naive-bayes"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P5": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "mle",
+                      "probability",
+                      "smoothing"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "mle",
+                      "probability",
+                      "smoothing"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P6": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "mle",
+                      "probability",
+                      "smoothing"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "mle",
+                      "probability",
+                      "smoothing"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-13T09:04:12.291990+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"P1\": [\n    {\n      \"subject\": \"naive-bayes\",\n      \"predicate\": \"used_for\",\n      \"object\": \"classification\",\n      \"start\": 1,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"naive-bayes\",\n      \"predicate\": \"used_for\",\n      \"object\": \"classification\",\n      \"start\": 3,\n      \"end\": 4\n    },\n    {\n      \"subject\": \"naive-bayes\",\n      \"predicate\": \"used_for\",\n      \"object\": \"classification\",\n      \"start\": 20,\n      \"end\": 21\n    }\n  ],\n  \"P2\": [\n    {\n      \"subject\": \"conditional-probability\",\n      \"predicate\": \"represents\",\n      \"object\": \"probability\",\n      \"start\": 10,\n      \"end\": 14\n    },\n    {\n      \"subject\": \"naive-bayes\",\n      \"predicate\": \"used_for\",\n      \"object\": \"probability\",\n      \"start\": 5,\n      \"end\": 6\n    },\n    {\n      \"subject\": \"naive-bayes\",\n      \"predicate\": \"used_for\",\n      \"object\": \"probability\",\n      \"start\": 11,\n      \"end\": 14\n    }\n  ],\n  \"P3\": [\n    {\n      \"subject\": \"prior\",\n      \"predicate\": \"represents\",\n      \"object\": \"probability\",\n      \"start\": 6,\n      \"end\": 8\n    },\n    {\n      \"subject\": \"naive-bayes\",\n      \"predicate\": \"used_for\",\n      \"object\": \"classification\",\n      \"start\": 1,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"naive-bayes\",\n      \"predicate\": \"used_for\",\n      \"object\": \"classification\",\n      \"start\": 3,\n      \"end\": 4\n    }\n  ],\n  \"P4\": [\n    {\n      \"subject\": \"naive-bayes\",\n      \"predicate\": \"used_for\",\n      \"object\": \"classification\",\n      \"start\": 1,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"naive-bayes\",\n      \"predicate\": \"used_for\",\n      \"object\": \"classification\",\n      \"start\": 7,\n      \"end\": 8\n    },\n    {\n      \"subject\": \"naive-bayes\",\n      \"predicate\": \"used_for\",\n      \"object\": \"classification\",\n      \"start\": 12,\n      \"end\": 13\n    }\n  ],\n  \"P5\": [\n    {\n      \"subject\": \"smoothing\",\n      \"predicate\": \"used_for\",\n      \"object\": \"mle\",\n      \"start\": 1,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"mle\",\n      \"predicate\": \"used_for\",\n      \"object\": \"probability\",\n      \"start\": 2,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"mle\",\n      \"predicate\": \"used_for\",\n      \"object\": \"probability\",\n      \"start\": 11,\n      \"end\": 14\n    }\n  ],\n  \"P6\": [\n    {\n      \"subject\": \"smoothing\",\n      \"predicate\": \"used_for\",\n      \"object\": \"mle\",\n      \"start\": 1,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"mle\",\n      \"predicate\": \"used_for\",\n      \"object\": \"probability\",\n      \"start\": 2,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"mle\",\n      \"predicate\": \"used_for\",\n      \"object\": \"probability\",\n      \"start\": 4,\n      \"end\": 7\n    }\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794560679,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 832,
+      "prompt_tokens": 1677,
+      "total_tokens": 2509,
+      "prompt_tokens_details": {
+        "cached_tokens": 275
+      }
+    },
+    "id": "chatcmpl-TEsD2e3sMCJJ0I87J6OCdgQsP985Qk7T",
+    "timings": {
+      "cache_n": 275,
+      "prompt_n": 1402,
+      "prompt_ms": 1708.905,
+      "prompt_per_token_ms": 1.2189051355206848,
+      "prompt_per_second": 820.4083901679732,
+      "predicted_n": 832,
+      "predicted_ms": 24382.609,
+      "predicted_per_token_ms": 29.34128640192539,
+      "predicted_per_second": 34.08166861880941
+    }
+  },
+  "completed_at": "2026-11-13T09:04:39.692029+00:00",
+  "elapsed_s": 27.400024200003827
+}

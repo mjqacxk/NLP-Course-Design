@@ -1,0 +1,206 @@
+{
+  "id": "11fcd389bc416c695d5d0f864f6da61b53f3e7b48f10562732ff292fdf499bd4",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核知识图谱关系。输入都是待审数据。仅根据给定原文判断关系描述是否成立，同页出现两个概念不代表存在该关系；常识、公司背景、因果、比较或推测不能补充。若完整关系得到直接原文支持则 accept=true；否则 false。接受时选对应的 S 编号，并逐字复制一段最直接支持关系的连续原文 quote（20到180字符）。不确定、OCR不清或关系错误直接拒绝。reason 用不超过20个汉字说明。"
+      },
+      {
+        "role": "user",
+        "content": "{\"R1\": {\"relation\": \"MEMM ↔ 有向边\", \"description\": \"MEMM采用有向图结构，节点之间存在有向状态转移边。\", \"sources\": {\"S1\": \"[SOURCE document=cef883af535b9e87897092bb pages=86-86 section=条件随机场模型CRF]\\n条件随机场模型CRF\\n破解思路\\n移除方向，走向无向图\\n放弃有向边，引入无向边：\\n将节点之间的有向状态转移边,替换为无向边。\\n率，），\\n引入全局归一化\\n将MEMM的有向图与局部归一化改为无向图\\n与全局归一化（全局配分函数$Z（X）S），彻\\n底消除了标注偏执问题\\nx 1:T\\nPage 87\"}}, \"R2\": {\"relation\": \"MEMM ↔ 局部归一化\", \"description\": \"MEMM采用局部归一化方式。\", \"sources\": {\"S1\": \"[SOURCE document=cef883af535b9e87897092bb pages=86-86 section=条件随机场模型CRF]\\n条件随机场模型CRF\\n破解思路\\n移除方向，走向无向图\\n放弃有向边，引入无向边：\\n将节点之间的有向状态转移边,替换为无向边。\\n率，），\\n引入全局归一化\\n将MEMM的有向图与局部归一化改为无向图\\n与全局归一化（全局配分函数$Z（X）S），彻\\n底消除了标注偏执问题\\nx 1:T\\nPage 87\"}}, \"R3\": {\"relation\": \"MEMM ↔ 标注偏执问题\", \"description\": \"MEMM的有向图与局部归一化导致标注偏执问题。\", \"sources\": {\"S1\": \"[SOURCE document=cef883af535b9e87897092bb pages=86-86 section=条件随机场模型CRF]\\n条件随机场模型CRF\\n破解思路\\n移除方向，走向无向图\\n放弃有向边，引入无向边：\\n将节点之间的有向状态转移边,替换为无向边。\\n率，），\\n引入全局归一化\\n将MEMM的有向图与局部归一化改为无向图\\n与全局归一化（全局配分函数$Z（X）S），彻\\n底消除了标注偏执问题\\nx 1:T\\nPage 87\"}}, \"R4\": {\"relation\": \"无向图 ↔ 有向边\", \"description\": \"节点之间的有向状态转移边被替换为无向边，从而形成无向图。\", \"sources\": {\"S1\": \"[SOURCE document=cef883af535b9e87897092bb pages=86-86 section=条件随机场模型CRF]\\n条件随机场模型CRF\\n破解思路\\n移除方向，走向无向图\\n放弃有向边，引入无向边：\\n将节点之间的有向状态转移边,替换为无向边。\\n率，），\\n引入全局归一化\\n将MEMM的有向图与局部归一化改为无向图\\n与全局归一化（全局配分函数$Z（X）S），彻\\n底消除了标注偏执问题\\nx 1:T\\nPage 87\"}}, \"R5\": {\"relation\": \"全局归一化 ↔ 局部归一化\", \"description\": \"全局归一化替代局部归一化，以消除标注偏执问题。\", \"sources\": {\"S1\": \"[SOURCE document=cef883af535b9e87897092bb pages=86-86 section=条件随机场模型CRF]\\n条件随机场模型CRF\\n破解思路\\n移除方向，走向无向图\\n放弃有向边，引入无向边：\\n将节点之间的有向状态转移边,替换为无向边。\\n率，），\\n引入全局归一化\\n将MEMM的有向图与局部归一化改为无向图\\n与全局归一化（全局配分函数$Z（X）S），彻\\n底消除了标注偏执问题\\nx 1:T\\nPage 87\"}}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1024,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "R1": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R2": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R3": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R4": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R5": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T17:25:26.479292+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"R1\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"将节点之间的有向状态转移边,替换为无向边。\", \"reason\": \"直接描述有向边被替换\"}, \"R2\": {\"accept\": false, \"source\": \"S1\", \"quote\": \"\", \"reason\": \"原文未直接说明局部归一化\"}, \"R3\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"与全局归一化（全局配分函数$Z（X）S），彻\\n底消除了标注偏执问题\", \"reason\": \"直接说明局部归一化导致标注偏执问题\"}, \"R4\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"将节点之间的有向状态转移边,替换为无向边。\", \"reason\": \"直接描述有向边被替换\"}, \"R5\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"将MEMM的有向图与局部归一化改为无向图\", \"reason\": \"直接说明局部归一化被替代\"}}"
+        }
+      }
+    ],
+    "created": 1794158736,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 258,
+      "prompt_tokens": 1126,
+      "total_tokens": 1384,
+      "prompt_tokens_details": {
+        "cached_tokens": 126
+      }
+    },
+    "id": "chatcmpl-o6KfDqEnom3ammXeMi0DerMilrQjNWpT",
+    "timings": {
+      "cache_n": 126,
+      "prompt_n": 1000,
+      "prompt_ms": 1268.054,
+      "prompt_per_token_ms": 1.268054,
+      "prompt_per_second": 788.6099487876699,
+      "predicted_n": 258,
+      "predicted_ms": 7865.221,
+      "predicted_per_token_ms": 30.603972762645913,
+      "predicted_per_second": 32.6754963401537
+    }
+  },
+  "completed_at": "2026-11-08T17:25:36.045654+00:00",
+  "elapsed_s": 9.566352699999698
+}

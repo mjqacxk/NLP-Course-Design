@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 160,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按题目顺序用中文简短回答。每项最多30字，末尾附直接支持它的一处或多处页码如[P2]。资料不足写证据不足。"
+   },
+   {
+    "role": "user",
+    "content": "请分别回答：独热表示的向量维度由什么决定？RNN 短文本分类代码中的嵌入维度为多少？\n[P1] 分布式词向量概述\n最简单的词向量方式是独热码，即用一个与词典大小\n相同的向量来表示每个词。每个词向量的分量只有一\n个为1，其他全为0，为1的位置就对应着该词在词典\n中的位置\n\"话筒\"=[0001000000000000...]\n\"麦克\"=[0000000010000000..]\n离散型向量表示文本的问题\n特征词多，向量维度大(IV|= 20,000～ 50,000)\n稀疏 (most elements are zero)\nPage 34\n[P2] RNN文本分类\n句子分类（sentenceclassification）\n例如，短文本情感分类\npositive\n如何计算\n句子编码？\n0000\n句子编码\n最基础的办法：\n使用最后一个\n隐层向量\n--------enjoyed--the----movie\noverall\ntot\nPage53\n[P3] RNN文本分类\nCode\n网络结构\n#LSTMmodelpreparation，构建模型\nEMBEDDING_SIZE=128\nHIDDENLAYER SIZE=64\n#隐层大小\nmodel=Sequentialo\n#Sequential序贯模型，net通过ADD加入\nembLayer-Embedding(vocab_size,EMBEDDING_SIZE,input_length-MAX_SENTENCE_LENGTH)\nmodel.add（embLayer）#词表向量，vocab_size:2002;\nlstmCel1=LSTM(HIDDENLAYER_SIZE,dropout=0.25,recurrent_dropout=0.25)\nmodel.add(lstmCell)\nmodel.add（Dense（1））#全连接层\nmodel.add(Activation(\"sigmoid\"))\nPage 57\n[P4] RNN文本分类\n句子分类（sentenceclassification）\n，例如，短文本情感分类\npositive\n如何计算\n句子编码？\n0000\n句子编码\n最基础的办法\n使用最后一个\n隐层向量\n.-------enjoyed--the----movie\noverall.\ntot\nPage6"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"a1\": \"词典大小\",\n  \"a2\": \"128\"\n}"
+    }
+   }
+  ],
+  "created": 1796131333,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 30,
+   "prompt_tokens": 549,
+   "total_tokens": 579,
+   "prompt_tokens_details": {
+    "cached_tokens": 51
+   }
+  },
+  "id": "chatcmpl-049oYRP94yAcGGAEGE7N6hSIyKd4Tr9M",
+  "timings": {
+   "cache_n": 51,
+   "prompt_n": 498,
+   "prompt_ms": 355.614,
+   "prompt_per_token_ms": 0.7140843373493976,
+   "prompt_per_second": 1400.3948101030894,
+   "predicted_n": 30,
+   "predicted_ms": 636.91,
+   "predicted_per_token_ms": 21.962413793103448,
+   "predicted_per_second": 45.53233580882699
+  }
+ }
+}

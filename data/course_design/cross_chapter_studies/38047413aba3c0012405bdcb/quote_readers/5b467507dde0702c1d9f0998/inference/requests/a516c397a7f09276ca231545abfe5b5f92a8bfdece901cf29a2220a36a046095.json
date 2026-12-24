@@ -1,0 +1,133 @@
+{
+  "id": "a516c397a7f09276ca231545abfe5b5f92a8bfdece901cf29a2220a36a046095",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是NLP课程学习助手，只使用提供的课件原文。按顺序分开处理两个小问。每小问先找一个能明确证明答案的原文片段，逐字抄到quote，给出对应的唯一source编号，再写简短answer。尽量只复制足够支持答案的一到两句，保留原来的措辞和数字，不做总结或翻译。证据不能证明该小问时，source和quote都写空字符串，answer只写“证据不足”。不要从模型记忆补齐，不要因为一个小问缺证据而拒绝另一个有证据的小问。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"用 HMM 求最可能隐藏序列时，课件列出哪个解码算法；换成 CRF 时，课件给出的线性链情形要求 X 和 Y 满足什么结构条件？\", \"evidence\": [{\"id\": \"C1\", \"text\": \"[SOURCE document=da04091fe83b6eab94525abb pages=58-58 section=马尔科夫模型]\\n目录\\n马尔科夫模型\\n马尔科夫模型举例\\n隐马尔科夫模型HMM\\n最大炳马尔科夫模型MEMM\\nHMM的三个问题和算法\\nEvaluation:前向算法，后向算法\\nLearning:Baum_Welch算法\\nDecoding:viterbi算法\\nPage 58\"}, {\"id\": \"C2\", \"text\": \"[SOURCE document=cef883af535b9e87897092bb pages=89-89 section=条件随机场模型CRF]\\n条件随机场模型CRF\\n条件随机场\\n（CRF）是马尔可夫随机场的特例\\n它假设马尔可夫随机场中只有X和Y两种变量，X一\\n般是给定的，而Y一般是在给定X条件下的输出。\\n当X和Y有相同结构时，\\nX = (C1, &2,..., T), Y = (y1, y2,..., yT)\\nX和Y有相同结构的CRF就构成了线性链条件随机场。\\nY t-1\\nYT\\nP(YIX)\\nEwrfk(ut-1, yt,X,t)\\nz(X)\\nexp\\nt=1\\nx_1:T\\nPage 90\"}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 400,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "p1": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "C1",
+                    "C2"
+                  ]
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "source",
+                "quote",
+                "answer"
+              ],
+              "additionalProperties": false
+            },
+            "p2": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "C1",
+                    "C2"
+                  ]
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "source",
+                "quote",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "p1",
+            "p2"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-07T14:51:59.175081+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"p1\": {\"source\": \"C1\", \"quote\": \"Decoding:viterbi算法\", \"answer\": \"viterbi算法\"}, \"p2\": {\"source\": \"C2\", \"quote\": \"当X和Y有相同结构时，X = (C1, &2,..., T), Y = (y1, y2,..., yT)\", \"answer\": \"X和Y有相同结构\"}}"
+        }
+      }
+    ],
+    "created": 1794063123,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 92,
+      "prompt_tokens": 529,
+      "total_tokens": 621,
+      "prompt_tokens_details": {
+        "cached_tokens": 131
+      }
+    },
+    "id": "chatcmpl-BMqYdVEiOkJR3CvIe1NXDqu88NAHz2x5",
+    "timings": {
+      "cache_n": 131,
+      "prompt_n": 398,
+      "prompt_ms": 598.33,
+      "prompt_per_token_ms": 1.5033417085427137,
+      "prompt_per_second": 665.1847642605251,
+      "predicted_n": 92,
+      "predicted_ms": 2686.508,
+      "predicted_per_token_ms": 29.52206593406593,
+      "predicted_per_second": 33.872968180254816
+    }
+  },
+  "completed_at": "2026-11-07T14:52:03.475274+00:00",
+  "elapsed_s": 4.300183999992441
+}

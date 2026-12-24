@@ -1,0 +1,459 @@
+{
+  "id": "b732347e9233fa4f5df86eb56edbce22584f588cb0dbb73d0bc8066560faef0a",
+  "request_key": "600b6aa9b0ba021c21cadbfd36b0d4d4bd80f834827abc48a5ddc11275985b10",
+  "attempt": 1,
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "从NLP课件中抽取明确的知识关系。只使用提供的实体ID、关系类型和原文行号。每条关系必须由同一页的一段连续原文明示，subject和object都必须在该段出现。start/end是原文行号，包含首尾，最多20行。不要把同页出现视为语义关系。不要根据常识补充，不从问句、练习题或目录推断事实。关系方向必须准确。is_a=A属于B；part_of=A是B的组成部分；uses=A使用B；used_for=A用于任务B；predicts=A预测B；outputs=A输出B；takes_input=A接收B作为输入；mitigates=A缓解B；contrasts_with=原文对比A和B；represents=A表示B；evaluated_by=A用指标B评价；trained_by=A用方法B训练；extends=A扩展自B；stores=A存储B；requires=A依赖B。候选记忆和细胞状态不是LSTM的额外门；不要把缓解问题改成保证解决问题。JSON每个P编号对应该页的关系数组。逐页处理，只能用该页列出的实体ID。每页最多三条最重要的明示关系；无直接关系则该页返回空数组。"
+      },
+      {
+        "role": "user",
+        "content": "{\"entities\": [{\"id\": \"bigram\", \"label\": \"Bigram\"}, {\"id\": \"chinese-segmentation\", \"label\": \"中文分词\"}, {\"id\": \"lm\", \"label\": \"语言模型\"}, {\"id\": \"ngram\", \"label\": \"N-gram语言模型\"}, {\"id\": \"probabilistic-lm\", \"label\": \"概率语言模型\"}, {\"id\": \"probability\", \"label\": \"概率\"}, {\"id\": \"smoothing\", \"label\": \"数据平滑\"}, {\"id\": \"trigram\", \"label\": \"Trigram\"}, {\"id\": \"unigram\", \"label\": \"Unigram\"}], \"pages\": [{\"id\": \"P1\", \"concepts_present\": [\"lm\", \"smoothing\", \"unigram\"], \"lines\": {\"1\": \"Unigram语言模型\", \"2\": \"平滑（Add-αSmoothing），其中包含超参数α。\", \"3\": \"超参数：\", \"4\": \"在训练过程中不会被训练的，预先定义好的参数。\", \"5\": \"可以被调整，通过经验性的调整可以提升模型效果。\", \"6\": \"Add-α smoothing: introduces a hyper-parameter α\", \"7\": \"(#W ED) + α\", \"8\": \"Page 37\"}}, {\"id\": \"P2\", \"concepts_present\": [\"lm\", \"smoothing\", \"unigram\"], \"lines\": {\"1\": \"Unigram\", \"2\": \"n语言模型\", \"3\": \"(add-10 smoothing)\", \"4\": \"不同平滑方法的效果\", \"5\": \"P(the)\", \"6\": \"0.0004\", \"7\": \"P(the)\", \"8\": \"0.0003\", \"9\": \"(m)d\", \"10\": \"P(taught)\", \"11\": \"P(taught)\", \"12\": \"0.0002\", \"13\": \"P(calculus)-le-7\", \"14\": \"0.0001\", \"15\": \"P(calculus)=o\", \"16\": \"0.0000\", \"17\": \"pue\", \"18\": \"pue\", \"19\": \"(a)\", \"20\": \"(b)smoothed\", \"21\": \"(a) Unigram distributions. (b) Unigram distributions with add-10 smoothing.\", \"22\": \"Page 38\"}}, {\"id\": \"P3\", \"concepts_present\": [\"bigram\", \"lm\", \"probabilistic-lm\", \"probability\", \"trigram\", \"unigram\"], \"lines\": {\"1\": \"概率语言模型\", \"2\": \"不同语言模型的效果\", \"3\": \"Model\", \"4\": \"Samples\", \"5\": \"out this like there Against me you, made?\", \"6\": \"he Cupid to thou too thee My he tricks that heart one thing\", \"7\": \"Unigram\", \"8\": \"face as not fear she on face Athens. let Good and and,\", \"9\": \"kiss affection a PRINCE ?\", \"10\": \"All my sometime like himself, -What's master.\", \"11\": \"As much good news? tell you foolish thought.\", \"12\": \"Bigram\", \"13\": \"Can it like a man whom there but it is eaten up Lancaster\", \"14\": \"and it, sir? Away! why\", \"15\": \"Where is the lady of the house of York.\", \"16\": \"My servant, Ariel, thy blood and made to understand you,\", \"17\": \"hear me speak a word, Mortimer! We should have had\", \"18\": \"Trigram\", \"19\": \"such faults; makes him to this woman to bear him home.\", \"20\": \"Those that betray them do it secretly, alone,\", \"21\": \"and I will believe thou hast done!\", \"22\": \"Page42\"}}, {\"id\": \"P4\", \"concepts_present\": [\"lm\", \"ngram\", \"probability\"], \"lines\": {\"1\": \"N-grami\", \"2\": \"语言模型\", \"3\": \"应用1：音字转换问题\", \"4\": \"输 入 Pinyin-hua zhong nong ye da xue,\", \"5\": \"可能的汉字串CString：\", \"6\": \"sl=话中弄也大学?\", \"7\": \"s2=化中农也大学?\", \"8\": \"s3=华中农业大学?\", \"9\": \"利用LM的解决思路：\", \"10\": \">计算P(CString|Pinyin)，取概率最大的CString\", \"11\": \"Page 43\"}}, {\"id\": \"P5\", \"concepts_present\": [\"lm\", \"ngram\"], \"lines\": {\"1\": \"N-grami\", \"2\": \"语言模型\", \"3\": \"应用1：音字转换问题\", \"4\": \"模型\", \"5\": \"CString = arg max p(CString I Pinyin)\", \"6\": \"CString\", \"7\": \"p(Pinyin | CString)× p(CString)\", \"8\": \"= argmax\", \"9\": \"p(Pinyin)\", \"10\": \"CString\", \"11\": \"对所有的CString,\", \"12\": \"p(Pinyin)是相同的\", \"13\": \"= arg max p(Pinyin I CString) × p(CString)\", \"14\": \"CString\", \"15\": \"对于上述汉字串，\", \"16\": \"= arg max p(CString)\", \"17\": \"拼音是确定的\", \"18\": \"CString\", \"19\": \"Page 44\"}}, {\"id\": \"P6\", \"concepts_present\": [\"chinese-segmentation\", \"lm\", \"ngram\"], \"lines\": {\"1\": \"N-grami\", \"2\": \"语言模型\", \"3\": \"应用2-汉语分词问题\", \"4\": \"text=‘他是研究生物的\", \"5\": \"可能的分词结果\", \"6\": \"segl=‘他|是|研究生|物|的\", \"7\": \"seg2=‘他|是|研究|生物|的\\\"\", \"8\": \"Seg = arg max p(Seg I Text)\", \"9\": \"Seg\", \"10\": \"p(Text I Seg) × p(Seg)\", \"11\": \"= argmax\", \"12\": \"p(Text)\", \"13\": \"Seg\", \"14\": \"= arg max p(Text I Seg)× p(Seg)\", \"15\": \"Seg\", \"16\": \"=. arg max p(Seg)\", \"17\": \"Seg\", \"18\": \"Page 45\"}}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 2304,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "P1": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "lm",
+                      "smoothing",
+                      "unigram"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "lm",
+                      "smoothing",
+                      "unigram"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P2": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "lm",
+                      "smoothing",
+                      "unigram"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "lm",
+                      "smoothing",
+                      "unigram"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P3": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "bigram",
+                      "lm",
+                      "probabilistic-lm",
+                      "probability",
+                      "trigram",
+                      "unigram"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "bigram",
+                      "lm",
+                      "probabilistic-lm",
+                      "probability",
+                      "trigram",
+                      "unigram"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P4": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "lm",
+                      "ngram",
+                      "probability"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "lm",
+                      "ngram",
+                      "probability"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P5": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "lm",
+                      "ngram"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "lm",
+                      "ngram"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P6": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "chinese-segmentation",
+                      "lm",
+                      "ngram"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "chinese-segmentation",
+                      "lm",
+                      "ngram"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-13T09:08:27.095303+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"P1\": [\n    {\n      \"subject\": \"unigram\",\n      \"predicate\": \"is_a\",\n      \"object\": \"unigram\",\n      \"start\": 1,\n      \"end\": 1\n    },\n    {\n      \"subject\": \"smoothing\",\n      \"predicate\": \"uses\",\n      \"object\": \"unigram\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"smoothing\",\n      \"predicate\": \"is_a\",\n      \"object\": \"smoothing\",\n      \"start\": 3,\n      \"end\": 3\n    }\n  ],\n  \"P2\": [],\n  \"P3\": [],\n  \"P4\": [\n    {\n      \"subject\": \"ngram\",\n      \"predicate\": \"is_a\",\n      \"object\": \"ngram\",\n      \"start\": 1,\n      \"end\": 1\n    },\n    {\n      \"subject\": \"lm\",\n      \"predicate\": \"uses\",\n      \"object\": \"ngram\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"probability\",\n      \"predicate\": \"used_for\",\n      \"object\": \"ngram\",\n      \"start\": 4,\n      \"end\": 4\n    }\n  ],\n  \"P5\": [],\n  \"P6\": [\n    {\n      \"subject\": \"chinese-segmentation\",\n      \"predicate\": \"is_a\",\n      \"object\": \"chinese-segmentation\",\n      \"start\": 1,\n      \"end\": 1\n    },\n    {\n      \"subject\": \"lm\",\n      \"predicate\": \"uses\",\n      \"object\": \"chinese-segmentation\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"ngram\",\n      \"predicate\": \"is_a\",\n      \"object\": \"ngram\",\n      \"start\": 2,\n      \"end\": 2\n    }\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794560922,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 426,
+      "prompt_tokens": 1730,
+      "total_tokens": 2156,
+      "prompt_tokens_details": {
+        "cached_tokens": 275
+      }
+    },
+    "id": "chatcmpl-ZVLaPMT6GKFckkUbUIjKwqEGkKq0wxkC",
+    "timings": {
+      "cache_n": 275,
+      "prompt_n": 1455,
+      "prompt_ms": 1888.874,
+      "prompt_per_token_ms": 1.2981951890034364,
+      "prompt_per_second": 770.3001894250226,
+      "predicted_n": 426,
+      "predicted_ms": 12713.131,
+      "predicted_per_token_ms": 29.913249411764703,
+      "predicted_per_second": 33.430002412466294
+    }
+  },
+  "completed_at": "2026-11-13T09:08:42.885082+00:00",
+  "elapsed_s": 15.789775599994755
+}

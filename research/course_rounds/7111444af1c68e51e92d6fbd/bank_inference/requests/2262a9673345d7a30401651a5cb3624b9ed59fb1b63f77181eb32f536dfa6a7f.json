@@ -1,0 +1,123 @@
+{
+  "id": "2262a9673345d7a30401651a5cb3624b9ed59fb1b63f77181eb32f536dfa6a7f",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核两道题。只依据原文判断参考答案、必要得分点是否全部有据，题干是否清晰完整。多证据题检查是否确需两页。比较题检查双方依据。缺失依据、因果编造或图示仅有OCR均不应判supported。用简短中文说明原因。这是自主Silver审核。"
+      },
+      {
+        "role": "user",
+        "content": "{\"pages\": {\"S1\": \"基于属性表的知识图谱存储\\n，为了解决基于三元组的知识图谱存储查询效率过低问题，还可以按\\n照属性表（PropertyTables）的方式存储知识图谱。属性表根据实体\\n类型对三元组进行分类，不同类别的三元组存储于不同的表中。\\n例如，针对上一节中的三元组存储表案例转换为属性表后，其结构\\n如下表所示。将运动员、类型、生日、出生地、荣誉等信息合并到\\n一张表中进行保存。对于上例中用户查询“获得金球奖的足球运动\\n员出生地”，只需要检索“荣誉”对应的属性表就可以完成。\\n出生地\\n效力\\n主体\\n生日\\nisA\\n荣誉\\n足球运动员\\n阿根廷\\n利昂内尔·梅西\\n巴黎圣日耳曼足球俱乐部\\n1987-06-24\\n金球奖\\n杰西·林加德\\n足球运动员\\n英格兰\\n曼彻斯特联足球俱乐部\\n篮球运动员\\n美国\\n科比·布莱恩特\\n洛杉矶湖人队\\nNBA总决赛MVP\\n主体\\n英文名\\n主体\\nsubClassof\\n金球奖\\n足球运动员\\nBallon d'Or\\n运动员\\n篮球运动员\\nNBA总决赛MVP\\nNBAFinalsMVP\\n运动员\\nPage 19\", \"S2\": \"课程考核\\n课程大作业\\n程序与游戏:\\nVibecoding与\\\"单人成军\\\"（2025概念提出，2026成潮）：Karpathy\\n2025年提出这个词；到2026年，\\\"一个人十自然语言描述产出可玩小\\n游戏、可上线产品已成日常，新华网2026-06专门报道\\\"人人皆可创造\\\"十，\\nGitHub上甚至出现了14.7万star的vibecoding作品展仓库。\\n音视频：\\n郭德纲说英语（2024）：一段\\\"郭德纲用流利英语说相声、口型声调完全\\n吻合\\\"的视频全球viral\\nPage 47\"}, \"questions\": {\"first\": {\"question\": \"什么是属性表（PropertyTables）在知识图谱中的作用？\", \"answer\": \"属性表用于按实体类型分类存储三元组，提高查询效率。\", \"points\": [{\"source\": \"S1\", \"quote\": \"基于属性表的知识图谱存储，为了解决基于三元组的知识图谱存储查询效率过低问题，还可以按照属性表（PropertyTables）的方式存储知识图谱。\", \"keyword\": \"属性表\"}, {\"source\": \"S1\", \"quote\": \"将运动员、类型、生日、出生地、荣誉等信息合并到一张表中进行保存。\", \"keyword\": \"属性表\"}]}, \"second\": {\"question\": \"属性表与传统三元组存储方式相比有何优势？\", \"answer\": \"属性表通过分类存储提高查询效率，而传统方式查询效率较低。\", \"points\": [{\"source\": \"S1\", \"quote\": \"为了解决基于三元组的知识图谱存储查询效率过低问题，还可以按照属性表（PropertyTables）的方式存储知识图谱。\", \"keyword\": \"属性表\"}, {\"source\": \"S1\", \"quote\": \"将运动员、类型、生日、出生地、荣誉等信息合并到一张表中进行保存。\", \"keyword\": \"属性表\"}]}}, \"types\": [\"definition\", \"comparison\"]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 512,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:11:00.307727+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"题干明确询问属性表在知识图谱中的作用，答案直接引用了原文中关于属性表用于按实体类型分类存储三元组以提高查询效率的描述。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"题干询问属性表与传统三元组存储方式的对比优势，答案正确指出了属性表通过分类存储提高查询效率，而传统方式效率较低，这与原文中提到的属性表解决查询效率低问题的描述一致。\"}}"
+        }
+      }
+    ],
+    "created": 1794125466,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 129,
+      "prompt_tokens": 847,
+      "total_tokens": 976,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-FjaEDILZRB75P5hvxOQuwhRr9HngrB8g",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 844,
+      "prompt_ms": 1203.484,
+      "prompt_per_token_ms": 1.4259289099526065,
+      "prompt_per_second": 701.297233698163,
+      "predicted_n": 129,
+      "predicted_ms": 3747.805,
+      "predicted_per_token_ms": 29.2797265625,
+      "predicted_per_second": 34.15332441255615
+    }
+  },
+  "completed_at": "2026-11-08T08:11:06.204658+00:00",
+  "elapsed_s": 5.89698029999272
+}

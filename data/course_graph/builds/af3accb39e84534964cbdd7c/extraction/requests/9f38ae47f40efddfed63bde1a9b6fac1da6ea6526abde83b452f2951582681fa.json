@@ -1,0 +1,479 @@
+{
+  "id": "9f38ae47f40efddfed63bde1a9b6fac1da6ea6526abde83b452f2951582681fa",
+  "request_key": "bbc123ae6fe659d0c6c1b7fbeb830a96c2dcc6ff0b409c5a5709b17563df3af0",
+  "attempt": 1,
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "从NLP课件中抽取明确的知识关系。只使用提供的实体ID、关系类型和原文行号。每条关系必须由同一页的一段连续原文明示，subject和object都必须在该段出现。start/end是原文行号，包含首尾，最多20行。不要把同页出现视为语义关系。不要根据常识补充，不从问句、练习题或目录推断事实。关系方向必须准确。is_a=A属于B；part_of=A是B的组成部分；uses=A使用B；used_for=A用于任务B；predicts=A预测B；outputs=A输出B；takes_input=A接收B作为输入；mitigates=A缓解B；contrasts_with=原文对比A和B；represents=A表示B；evaluated_by=A用指标B评价；trained_by=A用方法B训练；extends=A扩展自B；stores=A存储B；requires=A依赖B。候选记忆和细胞状态不是LSTM的额外门；不要把缓解问题改成保证解决问题。JSON每个P编号对应该页的关系数组。逐页处理，只能用该页列出的实体ID。每页最多三条最重要的明示关系；无直接关系则该页返回空数组。"
+      },
+      {
+        "role": "user",
+        "content": "{\"entities\": [{\"id\": \"backoff\", \"label\": \"回退平滑（Back-off）\"}, {\"id\": \"bigram\", \"label\": \"Bigram\"}, {\"id\": \"context\", \"label\": \"上下文\"}, {\"id\": \"corpus\", \"label\": \"语料库\"}, {\"id\": \"good-turing\", \"label\": \"Good-Turing平滑\"}, {\"id\": \"laplace\", \"label\": \"拉普拉斯平滑\"}, {\"id\": \"likelihood\", \"label\": \"似然\"}, {\"id\": \"lm\", \"label\": \"语言模型\"}, {\"id\": \"mle\", \"label\": \"极大似然估计\"}, {\"id\": \"ngram\", \"label\": \"N-gram语言模型\"}, {\"id\": \"oov\", \"label\": \"未登录词\"}, {\"id\": \"probabilistic-lm\", \"label\": \"概率语言模型\"}, {\"id\": \"probability\", \"label\": \"概率\"}, {\"id\": \"smoothing\", \"label\": \"数据平滑\"}, {\"id\": \"sparsity\", \"label\": \"数据稀疏\"}, {\"id\": \"training-data\", \"label\": \"训练数据\"}, {\"id\": \"unigram\", \"label\": \"Unigram\"}], \"pages\": [{\"id\": \"P1\", \"concepts_present\": [\"bigram\", \"likelihood\", \"mle\", \"probability\", \"smoothing\", \"unigram\"], \"lines\": {\"1\": \"数据平滑\", \"2\": \"数据平滑的基本思想\", \"3\": \"调整最大似然估计的概率值，使零概率增值，使非零\", \"4\": \"概率下调；消除零概率，改进模型的整体正确率。\", \"5\": \"c(wi)\", \"6\": \"Unigram\", \"7\": \"p(wi) =\", \"8\": \"Icorpus\", \"9\": \"Bigram\", \"10\": \"p(wilwi-1) =\", \"11\": \"c(Wi-1)\", \"12\": \"Page 29\"}}, {\"id\": \"P2\", \"concepts_present\": [\"corpus\", \"laplace\", \"probability\", \"smoothing\", \"unigram\"], \"lines\": {\"1\": \"数据平滑\", \"2\": \"加l法平滑(Laplace法则）\", \"3\": \"基本思想：每一个词的出现的次数都加1。\", \"4\": \"例如，\", \"5\": \">对于Unigram，设wl,w2,w3 三个词的概率分别为：\", \"6\": \"1/3,0,2/3，加1后情况则为？\", \"7\": \"2/6, 1/6, 3/6\", \"8\": \"对于2-gram\", \"9\": \"count(wi-iwi) + 1\", \"10\": \"p(wilwi-1) =\", \"11\": \"count(wi-1) + |Vl\", \"12\": \"其中，V为语料库对应的词典\", \"13\": \"Page 30\"}}, {\"id\": \"P3\", \"concepts_present\": [\"bigram\", \"laplace\", \"probability\", \"smoothing\"], \"lines\": {\"1\": \"数据平滑\", \"2\": \"加l法平滑（Laplace法则）\", \"3\": \"例如，对于语料\", \"4\": \"<BOS>John read Moby Dick<EOS>\", \"5\": \"<BOS>Mary read a different book<EOS>\", \"6\": \"<BOS>She read a book by Cher<EOS>\", \"7\": \"平滑前的Bigram概率\", \"8\": \"p(Cherl<B0S>) = 0/3\", \"9\": \"p(read|Cher) = 0/1\", \"10\": \"p(a|read) = 2/3\", \"11\": \"p(bookla) = 1/2\", \"12\": \"p(<E0S>|book)= 1/2\", \"13\": \"Page 31\"}}, {\"id\": \"P4\", \"concepts_present\": [\"laplace\", \"smoothing\"], \"lines\": {\"1\": \"数据平滑\", \"2\": \"加l法平滑（Laplace法则）\", \"3\": \"词典：(Vl=11\", \"4\": \"count(wi-1wi)+1\", \"5\": \"平滑：p(WilWi-1)\", \"6\": \"count(wi-1) +|Vl\", \"7\": \"平滑后的2-gram模型\", \"8\": \"p(Cherl<B0S>) = (0+1)/(3+11) = 1/14\", \"9\": \"p(read|Cher) = (0+1)/(1+11) = 1/12\", \"10\": \"p(a|read) = (1+2)/(3+11) = 3/14\", \"11\": \"p(bookla) = (1+1)/(2+11) = 2/13\", \"12\": \"p(<E0S>|book)= (1+1)/(2+11) = 2/13\", \"13\": \"p(Cher read a book)\", \"14\": \"=~0.00003\", \"15\": \"Page 32\"}}, {\"id\": \"P5\", \"concepts_present\": [\"bigram\", \"probability\", \"training-data\"], \"lines\": {\"1\": \"参数估计\", \"2\": \"Bigram的模型参数估计\", \"3\": \"c(Wi-1)\", \"4\": \"给定训练语料：\", \"5\": \"“John read Moby Dick\\\"\", \"6\": \"“Mary read a different book\\\"\", \"7\": \"“She read a book by Cher\\\"\", \"8\": \"根据2元文法求句子的概率?\", \"9\": \"p(John read a book)=?\", \"10\": \"解答\", \"11\": \"p(John [BOS)=1/3, p(read I John)=1, p(a |read )=2/3\", \"12\": \"p(book |a)=1/2, p(EOS | book)=1/2\", \"13\": \"p(John read a book)=1/3 × 1 × 2/3 × 1/2 × 1/2= 0.06\", \"14\": \"Page 38\"}}, {\"id\": \"P6\", \"concepts_present\": [\"backoff\", \"context\", \"good-turing\", \"laplace\", \"lm\", \"ngram\", \"oov\", \"probabilistic-lm\", \"probability\", \"sparsity\"], \"lines\": {\"1\": \"概率语言模型\", \"2\": \"解决稀疏性问题的方法：\", \"3\": \"add-one smoothing: add one to the count of all words\", \"4\": \"add-α smoothing: add α to the count of all words\", \"5\": \"back-off: use lower order n-gram probabilities to\", \"6\": \"approximate high order n-gram probabilities\", \"7\": \" Good-Turing smoothing: make a rational guess of the\", \"8\": \"count of OOV words\", \"9\": \"Knesser-Ney smoothing: work with back-off, consider the\", \"10\": \"history context of lower order n-gram\", \"11\": \"Page 41\"}}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 2304,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "P1": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "bigram",
+                      "likelihood",
+                      "mle",
+                      "probability",
+                      "smoothing",
+                      "unigram"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "bigram",
+                      "likelihood",
+                      "mle",
+                      "probability",
+                      "smoothing",
+                      "unigram"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P2": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "corpus",
+                      "laplace",
+                      "probability",
+                      "smoothing",
+                      "unigram"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "corpus",
+                      "laplace",
+                      "probability",
+                      "smoothing",
+                      "unigram"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P3": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "bigram",
+                      "laplace",
+                      "probability",
+                      "smoothing"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "bigram",
+                      "laplace",
+                      "probability",
+                      "smoothing"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P4": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "laplace",
+                      "smoothing"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "laplace",
+                      "smoothing"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P5": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "bigram",
+                      "probability",
+                      "training-data"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "bigram",
+                      "probability",
+                      "training-data"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P6": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "backoff",
+                      "context",
+                      "good-turing",
+                      "laplace",
+                      "lm",
+                      "ngram",
+                      "oov",
+                      "probabilistic-lm",
+                      "probability",
+                      "sparsity"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "backoff",
+                      "context",
+                      "good-turing",
+                      "laplace",
+                      "lm",
+                      "ngram",
+                      "oov",
+                      "probabilistic-lm",
+                      "probability",
+                      "sparsity"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-13T09:08:10.753950+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"P1\": [\n    {\n      \"subject\": \"smoothing\",\n      \"predicate\": \"used_for\",\n      \"object\": \"probability\",\n      \"start\": 1,\n      \"end\": 4\n    },\n    {\n      \"subject\": \"smoothing\",\n      \"predicate\": \"used_for\",\n      \"object\": \"likelihood\",\n      \"start\": 1,\n      \"end\": 4\n    },\n    {\n      \"subject\": \"smoothing\",\n      \"predicate\": \"used_for\",\n      \"object\": \"mle\",\n      \"start\": 3,\n      \"end\": 4\n    }\n  ],\n  \"P2\": [\n    {\n      \"subject\": \"laplace\",\n      \"predicate\": \"is_a\",\n      \"object\": \"smoothing\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"laplace\",\n      \"predicate\": \"used_for\",\n      \"object\": \"unigram\",\n      \"start\": 5,\n      \"end\": 6\n    },\n    {\n      \"subject\": \"laplace\",\n      \"predicate\": \"used_for\",\n      \"object\": \"smoothing\",\n      \"start\": 2,\n      \"end\": 12\n    }\n  ],\n  \"P3\": [\n    {\n      \"subject\": \"laplace\",\n      \"predicate\": \"is_a\",\n      \"object\": \"smoothing\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"laplace\",\n      \"predicate\": \"used_for\",\n      \"object\": \"bigram\",\n      \"start\": 3,\n      \"end\": 12\n    },\n    {\n      \"subject\": \"laplace\",\n      \"predicate\": \"used_for\",\n      \"object\": \"probability\",\n      \"start\": 3,\n      \"end\": 12\n    }\n  ],\n  \"P4\": [\n    {\n      \"subject\": \"laplace\",\n      \"predicate\": \"is_a\",\n      \"object\": \"smoothing\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"laplace\",\n      \"predicate\": \"used_for\",\n      \"object\": \"smoothing\",\n      \"start\": 2,\n      \"end\": 12\n    },\n    {\n      \"subject\": \"laplace\",\n      \"predicate\": \"used_for\",\n      \"object\": \"smoothing\",\n      \"start\": 4,\n      \"end\": 12\n    }\n  ],\n  \"P5\": [\n    {\n      \"subject\": \"bigram\",\n      \"predicate\": \"is_a\",\n      \"object\": \"probability\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"bigram\",\n      \"predicate\": \"used_for\",\n      \"object\": \"training-data\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"bigram\",\n      \"predicate\": \"used_for\",\n      \"object\": \"probability\",\n      \"start\": 2,\n      \"end\": 12\n    }\n  ],\n  \"P6\": [\n    {\n      \"subject\": \"backoff\",\n      \"predicate\": \"is_a\",\n      \"object\": \"probabilistic-lm\",\n      \"start\": 5,\n      \"end\": 5\n    },\n    {\n      \"subject\": \"backoff\",\n      \"predicate\": \"used_for\",\n      \"object\": \"context\",\n      \"start\": 5,\n      \"end\": 10\n    },\n    {\n      \"subject\": \"good-turing\",\n      \"predicate\": \"is_a\",\n      \"object\": \"probabilistic-lm\",\n      \"start\": 7,\n      \"end\": 7\n    }\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794560907,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 815,
+      "prompt_tokens": 1896,
+      "total_tokens": 2711,
+      "prompt_tokens_details": {
+        "cached_tokens": 275
+      }
+    },
+    "id": "chatcmpl-XCUxikiB07xlZZajy5glmGNOtpGdgoRu",
+    "timings": {
+      "cache_n": 275,
+      "prompt_n": 1621,
+      "prompt_ms": 923.19,
+      "prompt_per_token_ms": 0.5695188155459593,
+      "prompt_per_second": 1755.8682394739978,
+      "predicted_n": 815,
+      "predicted_ms": 14110.374,
+      "predicted_per_token_ms": 17.334611793611792,
+      "predicted_per_second": 57.68805277592217
+    }
+  },
+  "completed_at": "2026-11-13T09:08:27.027663+00:00",
+  "elapsed_s": 16.273750899999868
+}

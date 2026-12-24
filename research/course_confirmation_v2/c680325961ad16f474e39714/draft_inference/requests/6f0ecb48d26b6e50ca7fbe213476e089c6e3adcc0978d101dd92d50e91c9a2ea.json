@@ -1,0 +1,88 @@
+{
+  "id": "6f0ecb48d26b6e50ca7fbe213476e089c6e3adcc0978d101dd92d50e91c9a2ea",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核NLP课程短答题。只批准技术相关、题干独立明确且参考片段直接答全的题。拒绝人物履历、时效性数据、离题例子、损坏OCR、孤立标题、语义不完整或问原理却只给例子的答案。语言不同可以批准，答案必须有确定含义。只返回批准的页码。"
+      },
+      {
+        "role": "user",
+        "content": "[{\"page\": 49, \"question\": \"如何计算第3天天气的概率分布？\", \"answer\": \"p2(sun)=pi (sun)*p(sun|sun)+p1(cloud)* p(sun|cloud)+pi(rain) *p(sun|rain)\"}]"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 120,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "approved_pages": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "approved_pages"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T11:48:33.301028+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"approved_pages\": [49]}"
+        }
+      }
+    ],
+    "created": 1794224915,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 9,
+      "prompt_tokens": 157,
+      "total_tokens": 166,
+      "prompt_tokens_details": {
+        "cached_tokens": 100
+      }
+    },
+    "id": "chatcmpl-CfPXxWRikXkcLZOu1nICxFNw3U96dq4h",
+    "timings": {
+      "cache_n": 100,
+      "prompt_n": 57,
+      "prompt_ms": 244.854,
+      "prompt_per_token_ms": 4.295684210526316,
+      "prompt_per_second": 232.79178612560952,
+      "predicted_n": 9,
+      "predicted_ms": 343.302,
+      "predicted_per_token_ms": 42.91275,
+      "predicted_per_second": 23.303097564243725
+    }
+  },
+  "completed_at": "2026-11-09T11:48:35.046864+00:00",
+  "elapsed_s": 1.7458322999882512
+}

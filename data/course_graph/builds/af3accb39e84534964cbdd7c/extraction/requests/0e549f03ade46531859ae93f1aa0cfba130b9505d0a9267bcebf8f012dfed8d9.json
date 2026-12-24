@@ -1,0 +1,465 @@
+{
+  "id": "0e549f03ade46531859ae93f1aa0cfba130b9505d0a9267bcebf8f012dfed8d9",
+  "request_key": "7e6bc5cad6213aa416f8898d071af24068f10b4f565117fa5e8a99182ec85cdb",
+  "attempt": 1,
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "从NLP课件中抽取明确的知识关系。只使用提供的实体ID、关系类型和原文行号。每条关系必须由同一页的一段连续原文明示，subject和object都必须在该段出现。start/end是原文行号，包含首尾，最多20行。不要把同页出现视为语义关系。不要根据常识补充，不从问句、练习题或目录推断事实。关系方向必须准确。is_a=A属于B；part_of=A是B的组成部分；uses=A使用B；used_for=A用于任务B；predicts=A预测B；outputs=A输出B；takes_input=A接收B作为输入；mitigates=A缓解B；contrasts_with=原文对比A和B；represents=A表示B；evaluated_by=A用指标B评价；trained_by=A用方法B训练；extends=A扩展自B；stores=A存储B；requires=A依赖B。候选记忆和细胞状态不是LSTM的额外门；不要把缓解问题改成保证解决问题。JSON每个P编号对应该页的关系数组。逐页处理，只能用该页列出的实体ID。每页最多三条最重要的明示关系；无直接关系则该页返回空数组。"
+      },
+      {
+        "role": "user",
+        "content": "{\"entities\": [{\"id\": \"backward\", \"label\": \"后向算法\"}, {\"id\": \"baum-welch\", \"label\": \"Baum-Welch算法\"}, {\"id\": \"chinese-segmentation\", \"label\": \"中文分词\"}, {\"id\": \"crf\", \"label\": \"条件随机场（CRF）\"}, {\"id\": \"decoding\", \"label\": \"解码\"}, {\"id\": \"forward\", \"label\": \"前向算法\"}, {\"id\": \"hidden-state\", \"label\": \"隐状态\"}, {\"id\": \"hmm\", \"label\": \"隐马尔可夫模型（HMM）\"}, {\"id\": \"markov\", \"label\": \"马尔可夫模型\"}, {\"id\": \"observation\", \"label\": \"观测序列\"}, {\"id\": \"probability\", \"label\": \"概率\"}, {\"id\": \"random-field\", \"label\": \"随机场\"}, {\"id\": \"viterbi\", \"label\": \"维特比算法（Viterbi）\"}], \"pages\": [{\"id\": \"P1\", \"concepts_present\": [\"crf\", \"random-field\"], \"lines\": {\"1\": \"条件随机场模型CRF\", \"2\": \"马尔可夫随机场是随机场的特例，它假设随机场中某\", \"3\": \"一个位置的赋值仅与和它相临位置的赋值有关，与其\", \"4\": \"他相临位置无关。\", \"5\": \"条件随机场（CRF）是马尔可夫随机场的特例，它假设\", \"6\": \"马尔可夫随机场中只有X和Y两种变量，X一般是给定\", \"7\": \"的，而Y一般是在给定X条件下的输出\", \"8\": \"限定为条件分布P（YX）\", \"9\": \"马尔可夫随机场（MRF）\", \"10\": \"条件随机场（CRF)\", \"11\": \"限定结构为一维链条\", \"12\": \"条件随机场（CRF)\", \"13\": \"线性链CRF\", \"14\": \"Page 67\"}}, {\"id\": \"P2\", \"concepts_present\": [\"crf\", \"random-field\"], \"lines\": {\"1\": \"条件随机场模型CRF\", \"2\": \"条件随机场\", \"3\": \"（CRF）是马尔可夫随机场的特例\", \"4\": \"它假设马尔可夫随机场中只有X和Y两种变量，X一\", \"5\": \"般是给定的，而Y一般是在给定X条件下的输出。\", \"6\": \"当X和Y有相同结构时，\", \"7\": \"X = (C1,&2,...,T), Y = (y1,y2,...,T)\", \"8\": \"X和Y有相同结构的CRF就构成了线性链条件随机场。\", \"9\": \"Y t-1\", \"10\": \"YT\", \"11\": \"x_1:T\", \"12\": \"Page 68\"}}, {\"id\": \"P3\", \"concepts_present\": [\"backward\", \"forward\", \"hmm\", \"observation\", \"probability\"], \"lines\": {\"1\": \"HMIM的三个问题\", \"2\": \"问题1：评估问题\", \"3\": \"求p(Olμ) = ?\", \"4\": \"给定模型μ=(A,B,π)，计算其产生观察序列O=\", \"5\": \"0102 ...0π的概率p(Olμ)\", \"6\": \"例如，给定μ=（A,B,π)，求P(dry, damp,soggy)=?\", \"7\": \"算法：前向算法，后向算法\", \"8\": \"bik\", \"9\": \"Page 70\"}}, {\"id\": \"P4\", \"concepts_present\": [\"baum-welch\", \"hmm\", \"observation\"], \"lines\": {\"1\": \"HMM的三个问题\", \"2\": \"问题2：参数估计/学习\", \"3\": \"= argmax p(Olμ)\", \"4\": \"给定一个观察序列0=0102.0T，估计模型参数μ\", \"5\": \"使得p(Ol)最大?\", \"6\": \"解决：Baum-Welch算法\", \"7\": \"bik\", \"8\": \"Page 71\"}}, {\"id\": \"P5\", \"concepts_present\": [\"chinese-segmentation\", \"decoding\", \"hidden-state\", \"hmm\", \"observation\", \"viterbi\"], \"lines\": {\"1\": \"HMM的三个问题\", \"2\": \"问题3：解码(decoding)/预测问题\", \"3\": \"=argmax p)Q|0, μ(\", \"4\": \"给定模型μ=(A,B,π)和观察序列O=0102OT，求即\", \"5\": \"使p(QI0,μ)最大(最优)的隐藏状态序列Q=q192..qT\", \"6\": \"解决：Viterbi算法\", \"7\": \"例如中文分词：武汉/是/英雄的/城市\", \"8\": \"口每个字是观察序列\", \"9\": \"口每个字的标记是隐藏序列，{S,B,M,E}\", \"10\": \"Page 72\"}}, {\"id\": \"P6\", \"concepts_present\": [\"backward\", \"forward\", \"hmm\", \"markov\", \"viterbi\"], \"lines\": {\"1\": \"目录\", \"2\": \"马尔科夫模型\", \"3\": \"Markov模型举例\", \"4\": \"隐马尔科夫模型HMM\", \"5\": \"HMM的三个问题和算法\", \"6\": \"前向算法，后向算法\", \"7\": \"Baum_Welch算法\", \"8\": \"viterbi算法\", \"9\": \"HMM的python实现\", \"10\": \"Page 73\"}}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 2304,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "P1": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "crf",
+                      "random-field"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "crf",
+                      "random-field"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P2": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "crf",
+                      "random-field"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "crf",
+                      "random-field"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P3": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "backward",
+                      "forward",
+                      "hmm",
+                      "observation",
+                      "probability"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "backward",
+                      "forward",
+                      "hmm",
+                      "observation",
+                      "probability"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P4": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "baum-welch",
+                      "hmm",
+                      "observation"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "baum-welch",
+                      "hmm",
+                      "observation"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P5": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "chinese-segmentation",
+                      "decoding",
+                      "hidden-state",
+                      "hmm",
+                      "observation",
+                      "viterbi"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "chinese-segmentation",
+                      "decoding",
+                      "hidden-state",
+                      "hmm",
+                      "observation",
+                      "viterbi"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P6": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "backward",
+                      "forward",
+                      "hmm",
+                      "markov",
+                      "viterbi"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "backward",
+                      "forward",
+                      "hmm",
+                      "markov",
+                      "viterbi"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-13T09:06:23.904037+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"P1\": [\n    {\n      \"subject\": \"crf\",\n      \"predicate\": \"is_a\",\n      \"object\": \"random-field\",\n      \"start\": 5,\n      \"end\": 8\n    },\n    {\n      \"subject\": \"crf\",\n      \"predicate\": \"part_of\",\n      \"object\": \"random-field\",\n      \"start\": 5,\n      \"end\": 8\n    },\n    {\n      \"subject\": \"crf\",\n      \"predicate\": \"part_of\",\n      \"object\": \"random-field\",\n      \"start\": 11,\n      \"end\": 12\n    }\n  ],\n  \"P2\": [\n    {\n      \"subject\": \"crf\",\n      \"predicate\": \"is_a\",\n      \"object\": \"random-field\",\n      \"start\": 3,\n      \"end\": 5\n    },\n    {\n      \"subject\": \"crf\",\n      \"predicate\": \"part_of\",\n      \"object\": \"random-field\",\n      \"start\": 3,\n      \"end\": 5\n    },\n    {\n      \"subject\": \"crf\",\n      \"predicate\": \"part_of\",\n      \"object\": \"random-field\",\n      \"start\": 8,\n      \"end\": 10\n    }\n  ],\n  \"P3\": [],\n  \"P4\": [],\n  \"P5\": [\n    {\n      \"subject\": \"viterbi\",\n      \"predicate\": \"used_for\",\n      \"object\": \"decoding\",\n      \"start\": 6,\n      \"end\": 8\n    },\n    {\n      \"subject\": \"viterbi\",\n      \"predicate\": \"used_for\",\n      \"object\": \"chinese-segmentation\",\n      \"start\": 7,\n      \"end\": 10\n    },\n    {\n      \"subject\": \"hmm\",\n      \"predicate\": \"uses\",\n      \"object\": \"hidden-state\",\n      \"start\": 2,\n      \"end\": 5\n    }\n  ],\n  \"P6\": [\n    {\n      \"subject\": \"markov\",\n      \"predicate\": \"is_a\",\n      \"object\": \"hmm\",\n      \"start\": 2,\n      \"end\": 4\n    },\n    {\n      \"subject\": \"markov\",\n      \"predicate\": \"part_of\",\n      \"object\": \"hmm\",\n      \"start\": 2,\n      \"end\": 4\n    },\n    {\n      \"subject\": \"hmm\",\n      \"predicate\": \"uses\",\n      \"object\": \"viterbi\",\n      \"start\": 7,\n      \"end\": 8\n    }\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794560795,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 559,
+      "prompt_tokens": 1577,
+      "total_tokens": 2136,
+      "prompt_tokens_details": {
+        "cached_tokens": 275
+      }
+    },
+    "id": "chatcmpl-cSiy4vdZY9aZvJsaCtMK7YsxiBCEFIvd",
+    "timings": {
+      "cache_n": 275,
+      "prompt_n": 1302,
+      "prompt_ms": 805.653,
+      "prompt_per_token_ms": 0.6187811059907834,
+      "prompt_per_second": 1616.0803720708543,
+      "predicted_n": 559,
+      "predicted_ms": 8896.753,
+      "predicted_per_token_ms": 15.944001792114696,
+      "predicted_per_second": 62.7195112643905
+    }
+  },
+  "completed_at": "2026-11-13T09:06:35.054904+00:00",
+  "elapsed_s": 11.15085469999758
+}

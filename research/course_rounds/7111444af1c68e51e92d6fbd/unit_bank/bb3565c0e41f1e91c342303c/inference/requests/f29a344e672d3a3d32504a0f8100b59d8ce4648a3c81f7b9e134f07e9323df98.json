@@ -1,0 +1,144 @@
+{
+  "id": "f29a344e672d3a3d32504a0f8100b59d8ce4648a3c81f7b9e134f07e9323df98",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核问题自足性、参考答案每个事实和选中单元的支持关系。不能仅因为词相同就判支持。无因果依据时不得支持原因解释。图表数字或角色关系不明时判不支持。每项简短说明。自主Silver标签。"
+      },
+      {
+        "role": "user",
+        "content": "{\"questions\": {\"first\": {\"question\": \"在S1的单元中，哪两个会议名称是直接描述会议全称的？\", \"answer\": \"ACL: Association for Computational Linguistics 和 CONLL: The SIGNLL Conference on Computational Natural Language Learning\", \"type\": \"definition\", \"unit_id\": \"S1-0\", \"keyword\": \"ACL, CONLL\"}, \"second\": {\"question\": \"在S2的单元中，未登录词（OOV）问题对哪种分词方法的影响被明确提及？\", \"answer\": \"基于词典的分词方法\", \"type\": \"definition\", \"unit_id\": \"S2-6\", \"keyword\": \"未登录词, 基于词典的分词方法\"}, \"roles\": {\"supported\": true, \"unit_id\": \"S2-6\", \"first_question\": \"未登录词（OOV）问题\", \"first_value\": \"未登录词\", \"second_question\": \"基于词典的分词方法\", \"second_value\": \"基于词典的分词方法\"}}, \"evidence\": {\"first\": \"NLP的著名会议\\n会议列表\\nACL: Association for Computational Linguistics\", \"second\": \"(Out Of Vocabulary，OOV）又称生词\\n(Unknown Words），是指在训练语料中没有出现或者词\\n典当中没有，但是在测试数据中出现的词。未登录词问题\", \"roles\": \"(Out Of Vocabulary，OOV）又称生词\\n(Unknown Words），是指在训练语料中没有出现或者词\\n典当中没有，但是在测试数据中出现的词。未登录词问题\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 640,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "roles": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second",
+            "roles"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:32:40.892251+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"ACL 和 CONLL 的定义直接对应其全称，且在证据中明确给出全称解释。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"未登录词问题与基于词典的分词方法之间的关系在证据中明确提及，且关键词匹配。\"}, \"roles\": {\"supported\": true, \"clear\": true, \"reason\": \"未登录词问题和基于词典的分词方法在证据中被明确关联，且符合单元内容。\"}}"
+        }
+      }
+    ],
+    "created": 1794126766,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 127,
+      "prompt_tokens": 419,
+      "total_tokens": 546,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-G3jlpjwupWGIhgRfeNFhtJODIVJbUUgC",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 416,
+      "prompt_ms": 716.722,
+      "prompt_per_token_ms": 1.722889423076923,
+      "prompt_per_second": 580.4203024324634,
+      "predicted_n": 127,
+      "predicted_ms": 3858.12,
+      "predicted_per_token_ms": 30.619999999999997,
+      "predicted_per_second": 32.65839320705422
+    }
+  },
+  "completed_at": "2026-11-08T08:32:46.492614+00:00",
+  "elapsed_s": 5.600340299977688
+}

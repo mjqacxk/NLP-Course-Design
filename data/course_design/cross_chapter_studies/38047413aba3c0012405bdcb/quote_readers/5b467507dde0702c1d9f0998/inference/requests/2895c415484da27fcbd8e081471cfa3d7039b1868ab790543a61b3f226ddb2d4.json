@@ -1,0 +1,131 @@
+{
+  "id": "2895c415484da27fcbd8e081471cfa3d7039b1868ab790543a61b3f226ddb2d4",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是NLP课程学习助手，只使用提供的课件原文。按顺序分开处理两个小问。每小问先找一个能明确证明答案的原文片段，逐字抄到quote，给出对应的唯一source编号，再写简短answer。尽量只复制足够支持答案的一到两句，保留原来的措辞和数字，不做总结或翻译。证据不能证明该小问时，source和quote都写空字符串，answer只写“证据不足”。不要从模型记忆补齐，不要因为一个小问缺证据而拒绝另一个有证据的小问。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"BERT 在 Transformer 课件中除掩码语言模型外还有哪项预训练任务；GPT-1 在大模型训练课件中适配四个下游任务时，每个任务新增什么部件？\", \"evidence\": [{\"id\": \"C1\", \"text\": \"[SOURCE document=c2a94755bf8706ff1bc4568b pages=43-43 section=Transformer的应用]\\nTransformer的应用\\nBERT\\n结构：Transformer的编码器\\nAdd&Norm\\nFeed\\n预训练任务：掩码语言模型（maskedlanguage\\nForward\\nmoedel），上下句检测(nextsentenceprediction)\\nNx\\nAdd&Norm\\nMulti-Head\\nAttention\\nPositional\\nEncoding\\nInput\\nEmbedding\\n1.Devlin,Chang, Lee,and Toutanova.BERT:Pre-training of deep bidirectional transformersforlanguage\\nunderstanding.InACL,2019.\\nInputs\"}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 400,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "p1": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "C1"
+                  ]
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "source",
+                "quote",
+                "answer"
+              ],
+              "additionalProperties": false
+            },
+            "p2": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "C1"
+                  ]
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "source",
+                "quote",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "p1",
+            "p2"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-07T14:54:30.348988+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"p1\": {\"source\": \"C1\", \"quote\": \"预训练任务：掩码语言模型（maskedlanguage model），上下句检测(nextsentenceprediction)\", \"answer\": \"BERT在Transformer课件中除掩码语言模型外还有上下句检测预训练任务。\"}, \"p2\": {\"source\": \"\", \"quote\": \"\", \"answer\": \"证据不足\"}}"
+        }
+      }
+    ],
+    "created": 1794063273,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 80,
+      "prompt_tokens": 340,
+      "total_tokens": 420,
+      "prompt_tokens_details": {
+        "cached_tokens": 329
+      }
+    },
+    "id": "chatcmpl-ujekUOZIzi2WmxKjtByG75SAua9RzCJO",
+    "timings": {
+      "cache_n": 329,
+      "prompt_n": 11,
+      "prompt_ms": 222.454,
+      "prompt_per_token_ms": 20.22309090909091,
+      "prompt_per_second": 49.448425292420005,
+      "predicted_n": 80,
+      "predicted_ms": 2359.568,
+      "predicted_per_token_ms": 29.86794936708861,
+      "predicted_per_second": 33.48070494259966
+    }
+  },
+  "completed_at": "2026-11-07T14:54:33.294223+00:00",
+  "elapsed_s": 2.9452304000151344
+}

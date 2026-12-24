@@ -1,0 +1,88 @@
+{
+  "id": "5b986c2e7a0a0a5315831b6d2b1cdab242a6191ddde50c996a5365f4537f0087",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核NLP课程短答题。只批准技术相关、题干独立明确且参考片段直接答全的题。拒绝人物履历、时效性数据、离题例子、损坏OCR、孤立标题、语义不完整或问原理却只给例子的答案。语言不同可以批准，答案必须有确定含义。只返回批准的页码。"
+      },
+      {
+        "role": "user",
+        "content": "[{\"page\": 45, \"question\": \"天气变化可以被建模为哪种类型的模型？\", \"answer\": \"例如：天气变化可看成markov模型：\"}, {\"page\": 13, \"question\": \"隐马尔可夫模型是如何从朴素贝叶斯模型扩展而来的？\", \"answer\": \"当Y从0/1扩展到Seq\"}, {\"page\": 74, \"question\": \"隐马尔可夫模型中，隐藏状态的初始状态序列元是什么？\", \"answer\": \"③隐藏状态初始状态序列元：\"}]"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 120,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "approved_pages": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "approved_pages"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T11:48:40.935729+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"approved_pages\": [45, 13, 74]}"
+        }
+      }
+    ],
+    "created": 1794224922,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 17,
+      "prompt_tokens": 219,
+      "total_tokens": 236,
+      "prompt_tokens_details": {
+        "cached_tokens": 89
+      }
+    },
+    "id": "chatcmpl-DKpm6ZPXBVr97giCvxWuWk0cRQwpu4r9",
+    "timings": {
+      "cache_n": 89,
+      "prompt_n": 130,
+      "prompt_ms": 238.15,
+      "prompt_per_token_ms": 1.831923076923077,
+      "prompt_per_second": 545.8744488767583,
+      "predicted_n": 17,
+      "predicted_ms": 501.721,
+      "predicted_per_token_ms": 31.3575625,
+      "predicted_per_second": 31.890233815208052
+    }
+  },
+  "completed_at": "2026-11-09T11:48:42.806686+00:00",
+  "elapsed_s": 1.8709468000452034
+}

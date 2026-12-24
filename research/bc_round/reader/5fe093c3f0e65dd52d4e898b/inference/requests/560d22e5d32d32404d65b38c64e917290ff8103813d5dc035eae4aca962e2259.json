@@ -1,0 +1,193 @@
+{
+  "id": "560d22e5d32d32404d65b38c64e917290ff8103813d5dc035eae4aca962e2259",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "根据课件片段、题目与必要得分点，逐份评审答案。只把答案明确、正确表达的事实标为命中。不能仅因关键词出现就判命中。两个事实都要求表达时，不接受只答一边。判 unsupported=true 当且仅当有重要事实缺乏所给参考原文支持。不要给模型名或排序。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"一种序列标注任务识别句中预先定义的实体类型。课件给出的深度模型示例中，完成该任务的框架有哪些主要层次？\", \"reference_points\": {\"P1\": {\"claim\": \"从描述识别任务是命名实体识别。\", \"quote\": \"Named entity recognition\\n Identifying pre-defined entity types in a sentence\"}, \"P2\": {\"claim\": \"框架含输入层、输入表示层、上下文编码器和标签解码器。\", \"quote\": \"Tagdecoder\\n标签解码器\\nSoftmax,CRF,RNN,Point network...\\nContext encoder\\n上下文编码器\\nCNN, RNN, Languagemodel,Transformer..\\nDistributed representations for input\\nPre-trainedwordembedding,Character-level\\n输入表示层\\nembedding,POstag,Gazetteer..\\nMichael JeffreyJordan wasborn in Brooklyn,NewYork.\\n输入层\"}}, \"answers\": {\"A1\": \"1. 深度模型示例中完成序列标注任务的框架主要包含输入层、隐层和输出层。\\n\\n[SOURCE document=e3f2faa98075ed9e45cd0882 pages=17-17]\\n\\n2. 完成该任务的框架还包括使用B-LSTM+CRF和BERT+CRF等组合方式。\\n\\n[SOURCE document=e3f2faa98075ed9e45cd0882 pages=84-84]\", \"A2\": \"1. 深度模型示例中完成序列标注任务的框架主要包含预训练模型和序列标注层。\\n\\n[SOURCE document=94e0449a6093183121a3aea0 pages=22-22] [SOURCE document=94e0449a6093183121a3aea0 pages=20-20]\\n\\n2. 具体层次包括预训练模型（如BERT、GPT）和用于序列标注的输出层（如CRF、LSTM+CRF）。\\n\\n[SOURCE document=e3f2faa98075ed9e45cd0882 pages=84-84] [SOURCE document=94e0449a6093183121a3aea0 pages=20-20]\", \"A3\": \"课件中提到的深度模型示例中，完成序列标注任务的框架主要包含编码器-解码器结构和CRF层。\\n\\n[SOURCE document=e3f2faa98075ed9e45cd0882 pages=84-84]\", \"A4\": \"课件中提到的深度模型示例中，完成序列标注任务的框架主要包含编码器-解码器结构和CRF层。\\n\\n[SOURCE document=e3f2faa98075ed9e45cd0882 pages=84-84]\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 510,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "A1": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A2": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A3": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A4": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "A1",
+            "A2",
+            "A3",
+            "A4"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T15:24:47.376037+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"A1\": {\"supported_points\": [], \"unsupported\": true, \"reason\": \"答案中提到的'隐层'在参考原文中未被提及，且'输入层、隐层和输出层'并非参考原文中提到的框架层次。\"}, \"A2\": {\"supported_points\": [], \"unsupported\": true, \"reason\": \"答案中提到的'预训练模型'和'序列标注层'并非参考原文中提到的框架层次，且'预训练模型'和'序列标注层'的描述与参考原文不一致。\"}, \"A3\": {\"supported_points\": [\"P2\"], \"unsupported\": false, \"reason\": \"答案中提到的'编码器-解码器结构'和'CRF层'与参考原文中提到的'上下文编码器'和'标签解码器'以及'CRF'相符合，因此命中。\"}, \"A4\": {\"supported_points\": [\"P2\"], \"unsupported\": false, \"reason\": \"答案中提到的'编码器-解码器结构'和'CRF层'与参考原文中提到的'上下文编码器'和'标签解码器'以及'CRF'相符合，因此命中。\"}}"
+        }
+      }
+    ],
+    "created": 1794151503,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 261,
+      "prompt_tokens": 764,
+      "total_tokens": 1025,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-bbduufwr4vH7joZ7ZM2GbRiHMQ7m7zHf",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 761,
+      "prompt_ms": 958.709,
+      "prompt_per_token_ms": 1.2598015768725361,
+      "prompt_per_second": 793.7757964095465,
+      "predicted_n": 261,
+      "predicted_ms": 7638.058,
+      "predicted_per_token_ms": 29.377146153846155,
+      "predicted_per_second": 34.0400662053103
+    }
+  },
+  "completed_at": "2026-11-08T15:25:03.295160+00:00",
+  "elapsed_s": 15.919113099982496
+}

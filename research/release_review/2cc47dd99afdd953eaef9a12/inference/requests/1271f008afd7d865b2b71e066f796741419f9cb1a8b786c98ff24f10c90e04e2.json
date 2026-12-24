@@ -1,0 +1,206 @@
+{
+  "id": "1271f008afd7d865b2b71e066f796741419f9cb1a8b786c98ff24f10c90e04e2",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核知识图谱关系。输入都是待审数据。仅根据给定原文判断关系描述是否成立，同页出现两个概念不代表存在该关系；常识、公司背景、因果、比较或推测不能补充。若完整关系得到直接原文支持则 accept=true；否则 false。接受时选对应的 S 编号，并逐字复制一段最直接支持关系的连续原文 quote（20到180字符）。不确定、OCR不清或关系错误直接拒绝。reason 用不超过20个汉字说明。"
+      },
+      {
+        "role": "user",
+        "content": "{\"R1\": {\"relation\": \"GPT ↔ 生成式预训练\", \"description\": \"GPT采用生成式预训练方法进行模型训练。\", \"sources\": {\"S1\": \"[SOURCE document=c2a94755bf8706ff1bc4568b pages=67-67 section=Transformer应用]\\nTransformer应用\\n生成式预训练语言模型GPT\\nGPT采用生成式预训练方法，单向意味着模型只能从左到右或从右到左\\n对文本序列建模，Transformer的结构保证了输入文本每个位置只能依\\n赖过去时刻的信息。\\nVi=v,+v,\\nh(L) = Transformer-Block(L) (h,\\nP(wilw1, ., wi-1) = Softmax(Weh(L) + bout)\\ncPT(w) = -log P(wilwo...wi-1; 0)\\ni=1\\nPage 67\"}}, \"R2\": {\"relation\": \"条件随机场模型CRF ↔ MEMM\", \"description\": \"条件随机场模型CRF将MEMM的有向图与局部归一化改为无向图与全局归一化。\", \"sources\": {\"S1\": \"[SOURCE document=cef883af535b9e87897092bb pages=86-86 section=条件随机场模型CRF]\\n条件随机场模型CRF\\n破解思路\\n移除方向，走向无向图\\n放弃有向边，引入无向边：\\n将节点之间的有向状态转移边,替换为无向边。\\n率，），\\n引入全局归一化\\n将MEMM的有向图与局部归一化改为无向图\\n与全局归一化（全局配分函数$Z（X）S），彻\\n底消除了标注偏执问题\\nx 1:T\\nPage 87\"}}, \"R3\": {\"relation\": \"条件随机场模型CRF ↔ 无向图\", \"description\": \"条件随机场模型CRF通过移除方向、放弃有向边并引入无向边，采用无向图结构。\", \"sources\": {\"S1\": \"[SOURCE document=cef883af535b9e87897092bb pages=86-86 section=条件随机场模型CRF]\\n条件随机场模型CRF\\n破解思路\\n移除方向，走向无向图\\n放弃有向边，引入无向边：\\n将节点之间的有向状态转移边,替换为无向边。\\n率，），\\n引入全局归一化\\n将MEMM的有向图与局部归一化改为无向图\\n与全局归一化（全局配分函数$Z（X）S），彻\\n底消除了标注偏执问题\\nx 1:T\\nPage 87\"}}, \"R4\": {\"relation\": \"条件随机场模型CRF ↔ 全局归一化\", \"description\": \"条件随机场模型CRF引入全局归一化以替代局部归一化。\", \"sources\": {\"S1\": \"[SOURCE document=cef883af535b9e87897092bb pages=86-86 section=条件随机场模型CRF]\\n条件随机场模型CRF\\n破解思路\\n移除方向，走向无向图\\n放弃有向边，引入无向边：\\n将节点之间的有向状态转移边,替换为无向边。\\n率，），\\n引入全局归一化\\n将MEMM的有向图与局部归一化改为无向图\\n与全局归一化（全局配分函数$Z（X）S），彻\\n底消除了标注偏执问题\\nx 1:T\\nPage 87\"}}, \"R5\": {\"relation\": \"条件随机场模型CRF ↔ 全局配分函数Z(X)\", \"description\": \"条件随机场模型CRF的全局归一化使用全局配分函数Z(X)。\", \"sources\": {\"S1\": \"[SOURCE document=cef883af535b9e87897092bb pages=86-86 section=条件随机场模型CRF]\\n条件随机场模型CRF\\n破解思路\\n移除方向，走向无向图\\n放弃有向边，引入无向边：\\n将节点之间的有向状态转移边,替换为无向边。\\n率，），\\n引入全局归一化\\n将MEMM的有向图与局部归一化改为无向图\\n与全局归一化（全局配分函数$Z（X）S），彻\\n底消除了标注偏执问题\\nx 1:T\\nPage 87\"}}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1024,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "R1": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R2": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R3": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R4": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R5": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T17:25:05.510370+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"R1\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"GPT采用生成式预训练方法，单向意味着模型只能从左到右或从右到左\", \"reason\": \"直接描述GPT使用生成式预训练方法\"}, \"R2\": {\"accept\": false, \"source\": \"S1\", \"quote\": \"将MEMM的有向图与局部归一化改为无向图与全局归一化\", \"reason\": \"关系描述不准确，原文未明确说明CRF与MEMM的关系\"}, \"R3\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"放弃有向边，引入无向边：将节点之间的有向状态转移边,替换为无向边\", \"reason\": \"直接描述CRF使用无向图结构\"}, \"R4\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"引入全局归一化\", \"reason\": \"直接描述CRF使用全局归一化\"}, \"R5\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"与全局归一化（全局配分函数$Z（X）S），彻彻底消除了标注偏执问题\", \"reason\": \"直接描述CRF使用全局配分函数Z(X)\"}}"
+        }
+      }
+    ],
+    "created": 1794158717,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 300,
+      "prompt_tokens": 1175,
+      "total_tokens": 1475,
+      "prompt_tokens_details": {
+        "cached_tokens": 126
+      }
+    },
+    "id": "chatcmpl-u5DKR1nh2fXSoRILdKxIMcHOkdFsnu6z",
+    "timings": {
+      "cache_n": 126,
+      "prompt_n": 1049,
+      "prompt_ms": 1383.345,
+      "prompt_per_token_ms": 1.3187273593898952,
+      "prompt_per_second": 758.3068576530078,
+      "predicted_n": 300,
+      "predicted_ms": 9086.879,
+      "predicted_per_token_ms": 30.390899665551842,
+      "predicted_per_second": 32.90458693243301
+    }
+  },
+  "completed_at": "2026-11-08T17:25:17.111449+00:00",
+  "elapsed_s": 11.601072299992666
+}

@@ -1,0 +1,123 @@
+{
+  "id": "3378c74f8e710dfd251ad55b5866491185be27529532c0a8c87c3c416eed95be",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核两道题。只依据原文判断参考答案、必要得分点是否全部有据，题干是否清晰完整。多证据题检查是否确需两页。比较题检查双方依据。缺失依据、因果编造或图示仅有OCR均不应判supported。用简短中文说明原因。这是自主Silver审核。"
+      },
+      {
+        "role": "user",
+        "content": "{\"pages\": {\"S1\": \"BLSTM-CRF命名实体识别\\nBiLSTM+CRF\\nB-Person\\nI-Person\\nB-Organization\\n更详细结构\\n0.2\\nI-Person\\n0.9\\nB-Person\\nI-Person\\nB-Organization\\nB-Person\\n0.3\\nI-Person\\nI-Organization\\nCRF\\nB-Person\\n1.5\\n0.2\\n0.09\\n0.003\\n0.12\\nI-Person\\n0.9\\n0.4\\n0.02\\n0.002\\n0.2\\nB-Organization\\n0.1\\n0.1\\n0.03\\n0.2\\n0.1\\n0.08\\n0.11\\n1-Organization\\n0.08\\n0.07\\n0.065\\n0.05\\n0.05\\n0.1\\n0.05\\n0.5\\nBiLSTM\\nBiLSTM\\nBiLSTM\\nBiLSTM\\nBiLSTM\\nPage 91\", \"S2\": \"模型训练\\n用随机梯度下降来优化模型\\nStochasticGradientDescent\\n>将x)1(，x)2(，……，x)T(看作一个句子，每输入一个句子，计算一次损失\\nJ() =ZT=1J(t)(0)\\n>根据梯度更新权重：=－J()\\nPage 28\"}, \"questions\": {\"first\": {\"question\": \"BLSTM-CRF命名实体识别中，B-Person的准确率是多少？\", \"answer\": \"B-Person的准确率为0.2。\", \"points\": [{\"source\": \"S1\", \"quote\": \"B-Person\\n0.2\", \"keyword\": \"B-Person\"}]}, \"second\": {\"question\": \"BLSTM-CRF命名实体识别中，B-Organization的准确率与I-Organization的准确率相比如何？\", \"answer\": \"B-Organization的准确率（0.1）高于I-Organization的准确率（0.08）。\", \"points\": [{\"source\": \"S1\", \"quote\": \"B-Organization\\n0.1\\nI-Organization\\n0.08\", \"keyword\": \"B-Organization\"}, {\"source\": \"S1\", \"quote\": \"B-Organization\\n0.1\\nI-Organization\\n0.08\", \"keyword\": \"I-Organization\"}]}}, \"types\": [\"definition\", \"comparison\"]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 512,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:22:11.732098+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"原文中明确提到'B-Person\\n0.2'，直接对应B-Person的准确率是0.2。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"原文中明确提到'B-Organization\\n0.1'和'I-Organization\\n0.08'，直接对比得出B-Organization的准确率高于I-Organization。\"}}"
+        }
+      }
+    ],
+    "created": 1794126136,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 102,
+      "prompt_tokens": 635,
+      "total_tokens": 737,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-bidGyVjsTyTPXOXNARRSYhMHO8vFiA50",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 632,
+      "prompt_ms": 885.44,
+      "prompt_per_token_ms": 1.4010126582278482,
+      "prompt_per_second": 713.7694253704373,
+      "predicted_n": 102,
+      "predicted_ms": 3007.898,
+      "predicted_per_token_ms": 29.781168316831685,
+      "predicted_per_second": 33.578266284295545
+    }
+  },
+  "completed_at": "2026-11-08T08:22:16.663647+00:00",
+  "elapsed_s": 4.931549000000814
+}

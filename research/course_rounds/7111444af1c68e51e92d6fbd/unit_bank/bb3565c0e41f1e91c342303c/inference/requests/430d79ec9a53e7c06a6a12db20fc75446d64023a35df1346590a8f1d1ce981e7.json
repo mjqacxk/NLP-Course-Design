@@ -1,0 +1,144 @@
+{
+  "id": "430d79ec9a53e7c06a6a12db20fc75446d64023a35df1346590a8f1d1ce981e7",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核问题自足性、参考答案每个事实和选中单元的支持关系。不能仅因为词相同就判支持。无因果依据时不得支持原因解释。图表数字或角色关系不明时判不支持。每项简短说明。自主Silver标签。"
+      },
+      {
+        "role": "user",
+        "content": "{\"questions\": {\"first\": {\"question\": \"在S1-0单元中，哪一关键词直接表明了模型设计的核心原则？\", \"answer\": \"BASED\", \"type\": \"definition\", \"unit_id\": \"S1-0\", \"keyword\": \"BASED\"}, \"second\": {\"question\": \"在S1-18单元中，哪一关键词明确指出了算法设计的输入来源？\", \"answer\": \"INPUT\", \"type\": \"definition\", \"unit_id\": \"S1-18\", \"keyword\": \"INPUT\"}, \"roles\": {\"supported\": true, \"unit_id\": \"S1-0\", \"first_question\": \"BASED\", \"first_value\": \"BASED\", \"second_question\": \"INPUT\", \"second_value\": \"INPUT\"}}, \"evidence\": {\"first\": \"ACCURATE\\nBASED\\nMODELS SIMPLY\", \"second\": \"HOWEVER\\nINPUT\\nALGORITHMS\", \"roles\": \"ACCURATE\\nBASED\\nMODELS SIMPLY\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 640,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "roles": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second",
+            "roles"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:27:00.521851+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"关键词'BASED'在S1-0单元中直接出现在'ACCURATE\\nBASED\\nMODELS SIMPLY'中，明确表明了模型设计的核心原则。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"关键词'INPUT'在S1-18单元中直接出现在'HOWEVER\\nINPUT\\nALGORITHMS'中，明确指出了算法设计的输入来源。\"}, \"roles\": {\"supported\": true, \"clear\": true, \"reason\": \"关键词'BASED'和'INPUT'分别在S1-0和S1-18单元中被明确提及，与问题中的单元ID对应，支持关系成立。\"}}"
+        }
+      }
+    ],
+    "created": 1794126427,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 166,
+      "prompt_tokens": 290,
+      "total_tokens": 456,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-ZNHGO7j3ThCowZiDTVUpkt4XSAKM02YI",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 287,
+      "prompt_ms": 574.855,
+      "prompt_per_token_ms": 2.002979094076655,
+      "prompt_per_second": 499.25633420601713,
+      "predicted_n": 166,
+      "predicted_ms": 5032.956,
+      "predicted_per_token_ms": 30.502763636363635,
+      "predicted_per_second": 32.783914661681926
+    }
+  },
+  "completed_at": "2026-11-08T08:27:07.209604+00:00",
+  "elapsed_s": 6.6878104000061285
+}

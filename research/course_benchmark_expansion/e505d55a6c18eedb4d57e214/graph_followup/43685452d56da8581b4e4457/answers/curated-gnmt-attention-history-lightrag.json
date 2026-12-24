@@ -1,0 +1,450 @@
+{
+  "answer": "GNMT系统原本使用的是LSTM编码器-解码器结构。早期的GNMT中，注意力机制是后来加上的模块。循环主干的两个技术限制是：1. 循环结构必须按时间步一个接一个算，训练没法并行，堆再多GPU也吃不满；2. 长距离依赖还要绕很长的路。\n\n课件来源 [SOURCE document=c2a94755bf8706ff1bc4568b pages=13-13]",
+  "citations": [
+    {
+      "index_id": "88cd4d771166d7de",
+      "chunk_id": "chunk-9a93686494fd84b0b4cea4acafe854ba",
+      "document_id": "c2a94755bf8706ff1bc4568b",
+      "page_start": 13,
+      "page_end": 13,
+      "title": "Transformer模型",
+      "text": "[SOURCE document=c2a94755bf8706ff1bc4568b pages=13-13 section=Transformer模型]\nTransformer模型\nAttentionisallyouneed\n>Google2016年上线的神经机器翻译系统GNMT：LSTM编码器-解码器，\n注意力是后加上的“外挂”。痛点很具体一一循环结构必须按时间步一\n个接一个算，训练没法并行，堆再多GPU也吃不满；长距离依赖还要绕\n很长的路。\n储备有两块：一是Bahdanau等人2014年已经证明注意力作为辅助机\n制有效；二是Jakob Uszkoreit（Google Research）从2016年起一直在\n想一个更激进的方案一一干脆扔掉RNN，让序列内部自注意力（self-\nattention）自己完成建模。\n2017年5月Facebook发了卷积版seq2seg（Gehring等人的fairseq论\n文），证明不用循环结构也能打赢LSTM。这相当于告诉Google的团队：\n循环不是必须的，那注意力为什么不行？\nPage 13",
+      "name": "lec10 Transformer.pdf",
+      "url": "/api/documents/c2a94755bf8706ff1bc4568b/file#page=13"
+    }
+  ],
+  "evidence": [
+    {
+      "index_id": "88cd4d771166d7de",
+      "chunk_id": "chunk-9a93686494fd84b0b4cea4acafe854ba",
+      "document_id": "c2a94755bf8706ff1bc4568b",
+      "page_start": 13,
+      "page_end": 13,
+      "title": "Transformer模型",
+      "text": "[SOURCE document=c2a94755bf8706ff1bc4568b pages=13-13 section=Transformer模型]\nTransformer模型\nAttentionisallyouneed\n>Google2016年上线的神经机器翻译系统GNMT：LSTM编码器-解码器，\n注意力是后加上的“外挂”。痛点很具体一一循环结构必须按时间步一\n个接一个算，训练没法并行，堆再多GPU也吃不满；长距离依赖还要绕\n很长的路。\n储备有两块：一是Bahdanau等人2014年已经证明注意力作为辅助机\n制有效；二是Jakob Uszkoreit（Google Research）从2016年起一直在\n想一个更激进的方案一一干脆扔掉RNN，让序列内部自注意力（self-\nattention）自己完成建模。\n2017年5月Facebook发了卷积版seq2seg（Gehring等人的fairseq论\n文），证明不用循环结构也能打赢LSTM。这相当于告诉Google的团队：\n循环不是必须的，那注意力为什么不行？\nPage 13",
+      "name": "lec10 Transformer.pdf",
+      "url": "/api/documents/c2a94755bf8706ff1bc4568b/file#page=13"
+    },
+    {
+      "index_id": "88cd4d771166d7de",
+      "chunk_id": "chunk-812493acf6b701a0501ca9061f13b1b2",
+      "document_id": "3f1edd12a1b250a72f6edccb",
+      "page_start": 25,
+      "page_end": 25,
+      "title": "统计语言模型",
+      "text": "[SOURCE document=3f1edd12a1b250a72f6edccb pages=25-25 section=统计语言模型]\n统计语言模型\n模型参数估计\n设词典大小为M，试估计N元模型要估计的参数(概\n率)空间大小。\n对于序列中第i个词，理论上词典中每一个词都可能\n出现在1~i-1的位置上，第i个词则有M(i-1)种历史情\n 估计的参数数目为：M＋M² ＋...＋ MN=(M(N+1)-\nM)/(M－1)，假定M=1000，N=4，则需要估计约\n1012=1万亿个参数，参数空间巨大！\nP (W1W2 ...Wr\n=P(w1)P(W2/W1)P(W3/WiW2) ...P(Wn/W1W2 ...Wn-1\nPage 25",
+      "name": "lec7 Language Model.pdf",
+      "url": "/api/documents/3f1edd12a1b250a72f6edccb/file#page=25"
+    },
+    {
+      "index_id": "88cd4d771166d7de",
+      "chunk_id": "chunk-09d653aa5deb3fa28754a19a96f8095f",
+      "document_id": "94e0449a6093183121a3aea0",
+      "page_start": 22,
+      "page_end": 22,
+      "title": "大模型的第一性原理",
+      "text": "[SOURCE document=94e0449a6093183121a3aea0 pages=22-22 section=大模型的第一性原理]\n大模型的第一性原理\nGPT-1到GPT-3，OpenAI的三次赌注\nGPT-1（2018-06）：把\"预训练+微调\"变成NLP的标准流程\n项目\n内容\nImproving Language Understanding by Generative Pre-\n论文\nTraining（Radford等）\n架构\nDecoder-onlyTransformer，12层，512维，16头\n参数量\n1.17亿\nBooksCorpus（英文书籍，约7ooo本），训练目标：\n预训练语料\n标准语言模型\n在4个任务上各加一个线性输出层做有监督微调，再\n下游活配\nGPT-I现在看起来微不足道，但\"GenerativePre-Training\n这七个字定义了之后所有工作的骨架。\nPage 22",
+      "name": "lec11 大语言模型训练.pdf",
+      "url": "/api/documents/94e0449a6093183121a3aea0/file#page=22"
+    },
+    {
+      "index_id": "88cd4d771166d7de",
+      "chunk_id": "chunk-098036bbd96e7942f24bdd8d2f9e6694",
+      "document_id": "94e0449a6093183121a3aea0",
+      "page_start": 20,
+      "page_end": 20,
+      "title": "大模型发展历程",
+      "text": "[SOURCE document=94e0449a6093183121a3aea0 pages=20-20 section=大模型发展历程]\n大模型发展历程\nTransformer之后，NLP卡在哪里？\n2018-2020年，NLP进入了\"BERT范式\"：\n-BERT（Google,2018-10 论文／2018-11发布）：Encoder-only，110M\n/340M，用掩码语言模型（MLM）做自监督预训练，然后在下游任务上\n微调一个分类头。11个NLU任务刷新纪录。\n>-GPT-1（OpenAI,2018-06挂arXiv）：Decoder-only，117M，路线是\"\n下一词预测十任务微调\"。\n口－两条路线当时是竞争关系，很多人以为\"BERT赢了”。事实上在通用生成\n能力这条赛道上，BERT范式后来被证明不适合直接堆规模。\nPage20",
+      "name": "lec11 大语言模型训练.pdf",
+      "url": "/api/documents/94e0449a6093183121a3aea0/file#page=20"
+    }
+  ],
+  "raw_retrieval": {
+    "status": "success",
+    "message": "Query processed successfully",
+    "data": {
+      "entities": [
+        {
+          "entity_name": "LSTM编码器-解码器",
+          "entity_type": "method",
+          "description": "GNMT采用的循环神经网络结构，必须按时间步逐个计算，训练无法并行，且长距离依赖路径较长。",
+          "source_id": "chunk-9a93686494fd84b0b4cea4acafe854ba",
+          "file_path": "unknown_source",
+          "created_at": 1794027248
+        },
+        {
+          "entity_name": "NLP",
+          "entity_type": "concept",
+          "description": "自然语言处理领域，2018至2020年进入“BERT范式”阶段。",
+          "source_id": "chunk-098036bbd96e7942f24bdd8d2f9e6694",
+          "file_path": "unknown_source",
+          "created_at": 1793377760
+        },
+        {
+          "entity_name": "GPT",
+          "entity_type": "concept",
+          "description": "采用生成式预训练方法的语言模型，采用单向建模方式，只能从左到右或从右到左对文本序列建模。",
+          "source_id": "chunk-8a50fbc1c1814d35e878e02c72e35135",
+          "file_path": "unknown_source",
+          "created_at": 1794027248
+        },
+        {
+          "entity_name": "Transformer",
+          "entity_type": "concept",
+          "description": "一种基于注意力机制的深度学习模型架构，其编码器结构被BERT采用。<SEP>一种神经网络架构，是大模型发展历程中的重要基础，其之后NLP领域的发展成为讨论焦点。<SEP>一种基于自注意力机制的神经网络结构，其结构保证输入文本每个位置只能依赖过去时刻的信息，用于对文本序列建模。",
+          "source_id": "chunk-bd26b68607f349217d13eafd2d51e2a3<SEP>chunk-098036bbd96e7942f24bdd8d2f9e6694<SEP>chunk-8a50fbc1c1814d35e878e02c72e35135",
+          "file_path": "unknown_source",
+          "created_at": 1793384515
+        },
+        {
+          "entity_name": "GNMT",
+          "entity_type": "artifact",
+          "description": "Google于2016年上线的神经机器翻译系统，采用LSTM编码器-解码器结构，注意力机制为后加的外挂组件。",
+          "source_id": "chunk-9a93686494fd84b0b4cea4acafe854ba",
+          "file_path": "unknown_source",
+          "created_at": 1794027248
+        },
+        {
+          "entity_name": "Self-Attention",
+          "entity_type": "concept",
+          "description": "一种注意力机制，是构成Transformer模型的核心组件之一，可结合上下文信息。<SEP>Transformer模型中的自注意力机制，输入文本指出其缺点是没有位置信息。<SEP>Transformer模型中的自注意力机制，通过查询与键的点积计算注意力分数。<SEP>Transformer模型中的自注意力机制，输入文本以符号和公式形式展示了其多头(以2个头为例)的计算过程。",
+          "source_id": "chunk-8ebf157d7e63eb3a8202f24198c22b4b<SEP>chunk-58b03e7620206c3c37e721f311f9c518<SEP>chunk-d52b7033631db2e4ca112c5a89bb9d6d<SEP>chunk-24582cb40b894be1ec8f09d3b39bbb11",
+          "file_path": "unknown_source",
+          "created_at": 1793384515
+        },
+        {
+          "entity_name": "Decoder-only Transformer",
+          "entity_type": "artifact",
+          "description": "GPT-1采用的架构，12层，512维，16头。",
+          "source_id": "chunk-09d653aa5deb3fa28754a19a96f8095f",
+          "file_path": "unknown_source",
+          "created_at": 1794027248
+        },
+        {
+          "entity_name": "Transformer模型",
+          "entity_type": "concept",
+          "description": "一种基于自注意力机制与全连接网络构建的模型架构，由Self-attention与全连接网络组合而成。<SEP>一种基于自注意力机制的深度学习模型，输入文本中作为章节主题出现。<SEP>一种基于自注意力机制的神经网络架构，由Google团队提出，用于替代循环结构进行序列建模。<SEP>一种基于自注意力机制的神经网络模型，输入文本中作为章节标题出现，涉及自注意力计算过程。<SEP>一种基于自注意力机制的神经网络模型，输入文本中作为章节标题出现，并展示了其自注意力计算相关的符号与公式。",
+          "source_id": "chunk-8ebf157d7e63eb3a8202f24198c22b4b<SEP>chunk-58b03e7620206c3c37e721f311f9c518<SEP>chunk-9a93686494fd84b0b4cea4acafe854ba<SEP>chunk-d52b7033631db2e4ca112c5a89bb9d6d<SEP>chunk-24582cb40b894be1ec8f09d3b39bbb11",
+          "file_path": "unknown_source",
+          "created_at": 1793384515
+        },
+        {
+          "entity_name": "RNN梯度消失问题",
+          "entity_type": "concept",
+          "description": "循环神经网络训练中梯度在反向传播过程中逐渐消失的问题，是文档讨论的主题之一。",
+          "source_id": "chunk-179579051797fa0094dbf850fc0df06e",
+          "file_path": "unknown_source",
+          "created_at": 1794027248
+        },
+        {
+          "entity_name": "GPT-1",
+          "entity_type": "artifact",
+          "description": "由OpenAI于2018年6月挂上arXiv的模型，采用Decoder-only结构，参数量117M，路线为“下一词预测+任务微调”。<SEP>2018年6月发布的模型，将“预训练+微调”变成NLP的标准流程。<SEP>2018年发布的语言模型，拥有1亿参数。",
+          "source_id": "chunk-098036bbd96e7942f24bdd8d2f9e6694<SEP>chunk-09d653aa5deb3fa28754a19a96f8095f<SEP>chunk-45a8ad6ec581fa73e429493359f3939f",
+          "file_path": "unknown_source",
+          "created_at": 1793384314
+        }
+      ],
+      "relationships": [
+        {
+          "src_id": "BERT",
+          "tgt_id": "GPT-1",
+          "description": "GPT-1与BERT两条路线当时是竞争关系。",
+          "keywords": "竞争",
+          "weight": 1.0,
+          "source_id": "chunk-098036bbd96e7942f24bdd8d2f9e6694",
+          "file_path": "unknown_source",
+          "created_at": 1793377760
+        },
+        {
+          "src_id": "NLP",
+          "tgt_id": "Transformer",
+          "description": "Transformer之后，NLP领域的发展成为讨论焦点。",
+          "keywords": "基础,影响",
+          "weight": 1.0,
+          "source_id": "chunk-098036bbd96e7942f24bdd8d2f9e6694",
+          "file_path": "unknown_source",
+          "created_at": 1793377760
+        },
+        {
+          "src_id": "GPT-1",
+          "tgt_id": "大规模预训练语言模型",
+          "description": "GPT-1属于大规模预训练语言模型。",
+          "keywords": "属于类别",
+          "weight": 1.0,
+          "source_id": "chunk-45a8ad6ec581fa73e429493359f3939f",
+          "file_path": "unknown_source",
+          "created_at": 1793384314
+        },
+        {
+          "src_id": "Self-Attention",
+          "tgt_id": "Transformer模型",
+          "description": "Self-attention是构成Transformer模型的核心组件之一。<SEP>Self-Attention是Transformer模型中的注意力机制。<SEP>Transformer模型采用自注意力机制进行信息处理。<SEP>Transformer模型以自注意力机制为核心组成部分，输入文本在Transformer模型章节下展示自注意力内容。",
+          "keywords": "包含,机制,构建,核心机制,组成,组成部分",
+          "weight": 4.0,
+          "source_id": "chunk-8ebf157d7e63eb3a8202f24198c22b4b<SEP>chunk-58b03e7620206c3c37e721f311f9c518<SEP>chunk-d52b7033631db2e4ca112c5a89bb9d6d<SEP>chunk-24582cb40b894be1ec8f09d3b39bbb11",
+          "file_path": "unknown_source",
+          "created_at": 1793384515
+        },
+        {
+          "src_id": "GPT-1",
+          "tgt_id": "OpenAI",
+          "description": "OpenAI于2018年6月将GPT-1挂上arXiv。<SEP>OpenAI于2018年6月发布GPT-1。",
+          "keywords": "发布,开发,研发",
+          "weight": 2.0,
+          "source_id": "chunk-098036bbd96e7942f24bdd8d2f9e6694<SEP>chunk-09d653aa5deb3fa28754a19a96f8095f",
+          "file_path": "unknown_source",
+          "created_at": 1793384314
+        },
+        {
+          "src_id": "GPT-1",
+          "tgt_id": "预训练+微调",
+          "description": "GPT-1把“预训练+微调”变成NLP的标准流程。",
+          "keywords": "推广,确立",
+          "weight": 1.0,
+          "source_id": "chunk-09d653aa5deb3fa28754a19a96f8095f",
+          "file_path": "unknown_source",
+          "created_at": 1793384314
+        },
+        {
+          "src_id": "GPT-1",
+          "tgt_id": "有监督微调",
+          "description": "GPT-1在4个任务上各加一个线性输出层做有监督微调。",
+          "keywords": "下游适配",
+          "weight": 1.0,
+          "source_id": "chunk-09d653aa5deb3fa28754a19a96f8095f",
+          "file_path": "unknown_source",
+          "created_at": 1793384314
+        },
+        {
+          "src_id": "LSTM编码器-解码器",
+          "tgt_id": "卷积版Seq2seq",
+          "description": "卷积版seq2seq证明不用循环结构也能胜过LSTM，暗示循环并非必须。",
+          "keywords": "对比,替代",
+          "weight": 1.0,
+          "source_id": "chunk-9a93686494fd84b0b4cea4acafe854ba",
+          "file_path": "unknown_source",
+          "created_at": 1793384459
+        },
+        {
+          "src_id": "GPT-1",
+          "tgt_id": "Improving Language Understanding by Generative Pre-Training",
+          "description": "GPT-1对应Radford等人撰写的该论文。",
+          "keywords": "关联论文",
+          "weight": 1.0,
+          "source_id": "chunk-09d653aa5deb3fa28754a19a96f8095f",
+          "file_path": "unknown_source",
+          "created_at": 1793384314
+        },
+        {
+          "src_id": "BERT",
+          "tgt_id": "掩码语言模型",
+          "description": "BERT将掩码语言模型作为其预训练任务之一。<SEP>BERT使用掩码语言模型(MLM)进行自监督预训练。",
+          "keywords": "采用,预训练任务",
+          "weight": 2.0,
+          "source_id": "chunk-bd26b68607f349217d13eafd2d51e2a3<SEP>chunk-098036bbd96e7942f24bdd8d2f9e6694",
+          "file_path": "unknown_source",
+          "created_at": 1793377760
+        },
+        {
+          "src_id": "Decoder-only Transformer",
+          "tgt_id": "GPT-1",
+          "description": "GPT-1采用Decoder-only Transformer架构，12层，512维，16头。",
+          "keywords": "采用架构",
+          "weight": 1.0,
+          "source_id": "chunk-09d653aa5deb3fa28754a19a96f8095f",
+          "file_path": "unknown_source",
+          "created_at": 1793384314
+        },
+        {
+          "src_id": "Positional Encoding",
+          "tgt_id": "Transformer的编码器",
+          "description": "Transformer的编码器包含Positional Encoding组件。",
+          "keywords": "包含组件",
+          "weight": 1.0,
+          "source_id": "chunk-bd26b68607f349217d13eafd2d51e2a3",
+          "file_path": "unknown_source",
+          "created_at": 1793377661
+        },
+        {
+          "src_id": "Input Embedding",
+          "tgt_id": "Transformer的编码器",
+          "description": "Transformer的编码器包含Input Embedding组件。",
+          "keywords": "包含组件",
+          "weight": 1.0,
+          "source_id": "chunk-bd26b68607f349217d13eafd2d51e2a3",
+          "file_path": "unknown_source",
+          "created_at": 1793377661
+        },
+        {
+          "src_id": "BooksCorpus",
+          "tgt_id": "GPT-1",
+          "description": "GPT-1使用BooksCorpus作为预训练语料。",
+          "keywords": "预训练语料",
+          "weight": 1.0,
+          "source_id": "chunk-09d653aa5deb3fa28754a19a96f8095f",
+          "file_path": "unknown_source",
+          "created_at": 1793384314
+        },
+        {
+          "src_id": "InstructGPT",
+          "tgt_id": "类人反馈",
+          "description": "InstructGPT结合类人反馈进行对齐训练。",
+          "keywords": "采用方法",
+          "weight": 1.0,
+          "source_id": "chunk-45a8ad6ec581fa73e429493359f3939f",
+          "file_path": "unknown_source",
+          "created_at": 1793384314
+        },
+        {
+          "src_id": "GPT-1",
+          "tgt_id": "标准语言模型",
+          "description": "GPT-1的预训练目标为标准语言模型。",
+          "keywords": "训练目标",
+          "weight": 1.0,
+          "source_id": "chunk-09d653aa5deb3fa28754a19a96f8095f",
+          "file_path": "unknown_source",
+          "created_at": 1793384314
+        },
+        {
+          "src_id": "N元模型",
+          "tgt_id": "统计语言模型",
+          "description": "N元模型是统计语言模型的一种具体形式。",
+          "keywords": "包含,子类型",
+          "weight": 1.0,
+          "source_id": "chunk-812493acf6b701a0501ca9061f13b1b2",
+          "file_path": "unknown_source",
+          "created_at": 1793384124
+        },
+        {
+          "src_id": "GPT-1",
+          "tgt_id": "Generative Pre-Training",
+          "description": "GPT-1体现了“Generative Pre-Training”这一概念。",
+          "keywords": "体现概念",
+          "weight": 1.0,
+          "source_id": "chunk-09d653aa5deb3fa28754a19a96f8095f",
+          "file_path": "unknown_source",
+          "created_at": 1793384314
+        }
+      ],
+      "chunks": [
+        {
+          "reference_id": "",
+          "content": "[SOURCE document=c2a94755bf8706ff1bc4568b pages=13-13 section=Transformer模型]\nTransformer模型\nAttentionisallyouneed\n>Google2016年上线的神经机器翻译系统GNMT：LSTM编码器-解码器，\n注意力是后加上的“外挂”。痛点很具体一一循环结构必须按时间步一\n个接一个算，训练没法并行，堆再多GPU也吃不满；长距离依赖还要绕\n很长的路。\n储备有两块：一是Bahdanau等人2014年已经证明注意力作为辅助机\n制有效；二是Jakob Uszkoreit（Google Research）从2016年起一直在\n想一个更激进的方案一一干脆扔掉RNN，让序列内部自注意力（self-\nattention）自己完成建模。\n2017年5月Facebook发了卷积版seq2seg（Gehring等人的fairseq论\n文），证明不用循环结构也能打赢LSTM。这相当于告诉Google的团队：\n循环不是必须的，那注意力为什么不行？\nPage 13",
+          "file_path": "unknown_source",
+          "chunk_id": "chunk-9a93686494fd84b0b4cea4acafe854ba"
+        },
+        {
+          "reference_id": "",
+          "content": "[SOURCE document=3f1edd12a1b250a72f6edccb pages=25-25 section=统计语言模型]\n统计语言模型\n模型参数估计\n设词典大小为M，试估计N元模型要估计的参数(概\n率)空间大小。\n对于序列中第i个词，理论上词典中每一个词都可能\n出现在1~i-1的位置上，第i个词则有M(i-1)种历史情\n 估计的参数数目为：M＋M² ＋...＋ MN=(M(N+1)-\nM)/(M－1)，假定M=1000，N=4，则需要估计约\n1012=1万亿个参数，参数空间巨大！\nP (W1W2 ...Wr\n=P(w1)P(W2/W1)P(W3/WiW2) ...P(Wn/W1W2 ...Wn-1\nPage 25",
+          "file_path": "unknown_source",
+          "chunk_id": "chunk-812493acf6b701a0501ca9061f13b1b2"
+        },
+        {
+          "reference_id": "",
+          "content": "[SOURCE document=94e0449a6093183121a3aea0 pages=22-22 section=大模型的第一性原理]\n大模型的第一性原理\nGPT-1到GPT-3，OpenAI的三次赌注\nGPT-1（2018-06）：把\"预训练+微调\"变成NLP的标准流程\n项目\n内容\nImproving Language Understanding by Generative Pre-\n论文\nTraining（Radford等）\n架构\nDecoder-onlyTransformer，12层，512维，16头\n参数量\n1.17亿\nBooksCorpus（英文书籍，约7ooo本），训练目标：\n预训练语料\n标准语言模型\n在4个任务上各加一个线性输出层做有监督微调，再\n下游活配\nGPT-I现在看起来微不足道，但\"GenerativePre-Training\n这七个字定义了之后所有工作的骨架。\nPage 22",
+          "file_path": "unknown_source",
+          "chunk_id": "chunk-09d653aa5deb3fa28754a19a96f8095f"
+        },
+        {
+          "reference_id": "",
+          "content": "[SOURCE document=94e0449a6093183121a3aea0 pages=20-20 section=大模型发展历程]\n大模型发展历程\nTransformer之后，NLP卡在哪里？\n2018-2020年，NLP进入了\"BERT范式\"：\n-BERT（Google,2018-10 论文／2018-11发布）：Encoder-only，110M\n/340M，用掩码语言模型（MLM）做自监督预训练，然后在下游任务上\n微调一个分类头。11个NLU任务刷新纪录。\n>-GPT-1（OpenAI,2018-06挂arXiv）：Decoder-only，117M，路线是\"\n下一词预测十任务微调\"。\n口－两条路线当时是竞争关系，很多人以为\"BERT赢了”。事实上在通用生成\n能力这条赛道上，BERT范式后来被证明不适合直接堆规模。\nPage20",
+          "file_path": "unknown_source",
+          "chunk_id": "chunk-098036bbd96e7942f24bdd8d2f9e6694"
+        },
+        {
+          "reference_id": "",
+          "content": "[SOURCE document=c2a94755bf8706ff1bc4568b pages=67-67 section=Transformer应用]\nTransformer应用\n生成式预训练语言模型GPT\nGPT采用生成式预训练方法，单向意味着模型只能从左到右或从右到左\n对文本序列建模，Transformer的结构保证了输入文本每个位置只能依\n赖过去时刻的信息。\nVi=v,+v,\nh(L) = Transformer-Block(L) (h,\nP(wilw1, ., wi-1) = Softmax(Weh(L) + bout)\ncPT(w) = -log P(wilwo...wi-1; 0)\ni=1\nPage 67",
+          "file_path": "unknown_source",
+          "chunk_id": "chunk-8a50fbc1c1814d35e878e02c72e35135"
+        },
+        {
+          "reference_id": "",
+          "content": "[SOURCE document=94e0449a6093183121a3aea0 pages=31-31 section=从 GPT-3到 ChatGPT：中间隔的不是规模，是\"听话\"]\n从 GPT-3到 ChatGPT：中间隔的不是规模，是\"听话\"\n大规模预训练语言模型\nGPT-3很强，但直接拿来对话体验很差。InstructGPT（2022-03，Aligning\nmodels tofollowuserintent）是解决这个问题的第一次系统性尝试。\nGPT-1\n2018年1亿参数\n语言模型\nGPT-2 2019年,15亿参数\n语言模型\nGPT-3.5\nInstructGPT\n2022年\nGPT-3\n1750亿参数\n2020年\n指令微调+类人反馈\ncode-davinci-002\n+text-davinci-002-\n+text-davinci-003-\n1750亿参数\ntext-davinci-001\ngpt-3.5-turbo\n语言模型\n2022年4月\n2022年5月\n2022年11月\n2023年3月\n语言模型+代码型\n语言模型+代码桢型\n语言模型+代码模型\n对话优化\ndavinci\n指令微调\n指令微调+有监督微调\n指令微调+有监智微调\nCodex\n优化运行成木\n+强化学习调整\n2020-2021年\n120亿参数\n代码模型\ncode-davinci-001\nPage 31",
+          "file_path": "unknown_source",
+          "chunk_id": "chunk-45a8ad6ec581fa73e429493359f3939f"
+        }
+      ],
+      "references": []
+    },
+    "metadata": {
+      "query_mode": "hybrid",
+      "keywords": {
+        "high_level": [
+          "NLP",
+          "sequence modeling",
+          "encoder-decoder architecture"
+        ],
+        "low_level": [
+          "GNMT",
+          "cyclic backbone",
+          "technical limitations"
+        ]
+      },
+      "processing_info": {
+        "total_entities_found": 26,
+        "total_relations_found": 30,
+        "entities_after_truncation": 10,
+        "relations_after_truncation": 18,
+        "merged_chunks_count": 12,
+        "final_chunks_count": 6
+      }
+    }
+  },
+  "raw_answer": "{\n  \"answer\": \"GNMT系统原本使用的是LSTM编码器-解码器结构。早期的GNMT中，注意力机制是后来加上的模块。循环主干的两个技术限制是：1. 循环结构必须按时间步一个接一个算，训练没法并行，堆再多GPU也吃不满；2. 长距离依赖还要绕很长的路。\",\n  \"citations\": [\"C1\"]\n}",
+  "parsed": {
+    "answer": "GNMT系统原本使用的是LSTM编码器-解码器结构。早期的GNMT中，注意力机制是后来加上的模块。循环主干的两个技术限制是：1. 循环结构必须按时间步一个接一个算，训练没法并行，堆再多GPU也吃不满；2. 长距离依赖还要绕很长的路。",
+    "citations": [
+      "C1"
+    ]
+  },
+  "answer_receipt": "a4b3f6bec47887e2f6e51b846efe45fc66026d627c1b704ef924e9b9cf7b4747.json",
+  "method": "lightrag",
+  "mode": "hybrid",
+  "index_id": "f9f7b4e0fcb402c3222b0b20",
+  "context": {
+    "context_tokens": 1108,
+    "budget": 2800,
+    "skipped_chunk_ids": [
+      "chunk-8a50fbc1c1814d35e878e02c72e35135",
+      "chunk-45a8ad6ec581fa73e429493359f3939f"
+    ]
+  },
+  "scope": {
+    "kind": "knowledge_graph",
+    "pages": 40,
+    "index_id": "f9f7b4e0fcb402c3222b0b20"
+  },
+  "usage_before": {
+    "requests": 89,
+    "input_tokens_charged": 50756,
+    "output_tokens_charged": 5705,
+    "states": {
+      "success": 89
+    },
+    "caps": {
+      "requests": 180,
+      "input_tokens": 1474560,
+      "output_tokens": 120000
+    },
+    "paid_api_requests": 0
+  },
+  "usage_after": {
+    "requests": 92,
+    "input_tokens_charged": 52668,
+    "output_tokens_charged": 5849,
+    "states": {
+      "success": 92
+    },
+    "caps": {
+      "requests": 180,
+      "input_tokens": 1474560,
+      "output_tokens": 120000
+    },
+    "paid_api_requests": 0
+  },
+  "elapsed_s": 5.498149599996395,
+  "model": "qwen3-4b-q4km",
+  "grounding": null,
+  "paid_api_requests": 0
+}

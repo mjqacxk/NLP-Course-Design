@@ -1,0 +1,110 @@
+{
+  "id": "94a0392943a2caf9fe220917dafa402177d1ae1e7258960cba9713c3a00855ba",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "逐字段核对课件。选择能够直接证明该字段值的原文片段编号。必须核对主体、字段名称、方向和单位。选项出现于原文仅代表字符串存在，与当前字段无关、来源对象不同、只在页码中出现、或无法确定时输出 NONE。例如问尺寸时，含数量但无尺寸关系的片段应选 NONE。每个 field_id 恰好返回一个选项编号，不要抄写文本，也不要凭常识补全。"
+      },
+      {
+        "role": "user",
+        "content": "{\"pages\": [{\"text\": \"\", \"fields\": [{\"field_id\": \"10-2-0\", \"question\": \"对称性\", \"options\": [{\"id\": \"S1\", \"text\": \"中心词和上下文词在文本中可以随时交换角色\", \"context\": \"\"}, {\"id\": \"S2\", \"text\": \"建模公式应该满足对称性\", \"context\": \"\"}]}, {\"field_id\": \"10-2-1\", \"question\": \"对称性\", \"options\": [{\"id\": \"S1\", \"text\": \"中心词和上下文词在文本中可以随时交换角色\", \"context\": \"\"}, {\"id\": \"S2\", \"text\": \"建模公式应该满足对称性\", \"context\": \"\"}]}]}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 640,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "field_id": {
+                    "type": "string",
+                    "enum": [
+                      "10-2-0",
+                      "10-2-1"
+                    ]
+                  },
+                  "choice": {
+                    "type": "string",
+                    "enum": [
+                      "NONE",
+                      "S1",
+                      "S2"
+                    ]
+                  }
+                },
+                "required": [
+                  "field_id",
+                  "choice"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "fields"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T09:08:20.274842+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"fields\": [{\"field_id\": \"10-2-0\", \"choice\": \"S1\"}, {\"field_id\": \"10-2-1\", \"choice\": \"S2\"}]}"
+        }
+      }
+    ],
+    "created": 1794128903,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 44,
+      "prompt_tokens": 289,
+      "total_tokens": 333,
+      "prompt_tokens_details": {
+        "cached_tokens": 4
+      }
+    },
+    "id": "chatcmpl-fZ6pxrE7X97ynbn3EmZ3SKAjHIq51gy6",
+    "timings": {
+      "cache_n": 4,
+      "prompt_n": 285,
+      "prompt_ms": 439.86,
+      "prompt_per_token_ms": 1.5433684210526317,
+      "prompt_per_second": 647.9334333651616,
+      "predicted_n": 44,
+      "predicted_ms": 1353.9,
+      "predicted_per_token_ms": 31.486046511627908,
+      "predicted_per_second": 31.760100450550258
+    }
+  },
+  "completed_at": "2026-11-08T09:08:23.423296+00:00",
+  "elapsed_s": 3.1484343000047375
+}

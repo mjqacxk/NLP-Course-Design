@@ -1,0 +1,149 @@
+{
+  "id": "2be754c2fc3f4008acde8a815d67970e1ac0ca126b532a166c85de1cfd188db4",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你在为NLP课程设计评测题。只依据给出的真实课件片段。输出自足、自然、能脱离这份输入直接提问的中文题干。不要提到单元、编号、上文、原文或页码。避免复述概念的标题作为完整得分点。每题给简明答案和必要得分点，每项写实际支持结论的片段编号、独立的事实表述和一段证据与答案中逐字共有的有辨识度的术语。原理题必须解释过程、机制或原因，比较题明确比较对象和维度，避免隐含的优劣结论。跨章题必须同时使用不同课件的两个片段。优先让第一步识别出的概念决定第二步要查的事实，保留明确的桥接概念。纯比较可归跨章，但不算多跳。每项关键事实分别引用对应片段；一段能独立回答就不要写成跨章题。数值公式题必须基于清晰的原文数字、带单位的量或可辨识的公式解释，不能从 OCR 猜测图形内容。缺少可靠依据时可少出题或返回空列表。每个指定类别和页的配额见任务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"最多两题，每页最多一题。答复必须给出有依据的数值、范围或比例。keyword带数字和相应单位或符号。\", \"categories\": [\"numeric_formula\"], \"sources\": {\"P1\": \"lec5 HMM.pdf\", \"P2\": \"lec10 Transformer.pdf\", \"P3\": \"lec5 HMM.pdf\"}, \"fragments\": {\"P1-1\": \"Viterbi算法\\nO={dry, damp, soggy}\\nb;(01)\\n(8t(1), 8t(2), 8t(3))\\nSeaweed\", \"P1-4\": \"(8t(1), 8t(2), 8t(3))\\nSeaweed\\ncloud\\nsun\\nrain\", \"P1-22\": \"0.25\\nb.125\\n0.625\\nWeather cloud\\n0.25\", \"P1-37\": \"0.35\\n0.501\\n02\\n8t+1(1) 8t+1(2) 8t+1(3)\\nPage 80\", \"P2-1\": \"Transformer应用\\n大规模预训练语言模型\\n表6.3OPT不同模型规模下的具体参数细节[307]\\n层数\\n参数规模\", \"P3-1\": \"马尔科夫模型\\n举例\\n>根据下图，计算markov模型状态序列“t-i-p\\n的生成\\n概率\", \"P3-13\": \"0.3\\n1.0\\n0.4\\nstart\\np(t, i, p)= p(Si=t)x p(S2=i| St=t)x p(S,=p| S,=i)\", \"P3-16\": \"start\\np(t, i, p)= p(Si=t)x p(S2=i| St=t)x p(S,=p| S,=i)\\n= 1.0×0.3×0.6\\n= 0.18\\nPage 42\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1600,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "questions": {
+              "type": "array",
+              "maxItems": 2,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "answer": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "numeric_formula"
+                    ]
+                  },
+                  "bridge": {
+                    "type": "string"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "unit_id": {
+                          "type": "string",
+                          "enum": [
+                            "P1-1",
+                            "P1-4",
+                            "P1-22",
+                            "P1-37",
+                            "P2-1",
+                            "P3-1",
+                            "P3-13",
+                            "P3-16"
+                          ]
+                        },
+                        "claim": {
+                          "type": "string"
+                        },
+                        "keyword": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "unit_id",
+                        "claim",
+                        "keyword"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "question",
+                  "answer",
+                  "type",
+                  "bridge",
+                  "points"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "questions"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T13:46:43.896122+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"questions\": [\n  {\n    \"question\": \"根据lec5 HMM.pdf中的信息，计算状态序列“t-i-p”在马尔科夫模型中的生成概率。\",\n    \"answer\": \"0.18\",\n    \"type\": \"numeric_formula\",\n    \"bridge\": \"马尔科夫模型\",\n    \"points\": [\n      {\n        \"unit_id\": \"P3-16\",\n        \"claim\": \"状态序列“t-i-p”的生成概率计算公式为p(Si=t)x p(S2=i| St=t)x p(S,=p| S,=i)\",\n        \"keyword\": \"p(Si=t)x p(S2=i| St=t)x p(S,=p| S,=i)\"\n      },\n      {\n        \"unit_id\": \"P3-13\",\n        \"claim\": \"p(Si=t)的值为1.0，p(S2=i| St=t)的值为0.3，p(S,=p| S,=i)的值为0.6\",\n        \"keyword\": \"p(Si=t)=1.0, p(S2=i| St=t)=0.3, p(S,=p| S,=i)=0.6\"\n      }\n    ]\n  },\n  {\n    \"question\": \"根据lec5 HMM.pdf中的信息，计算状态序列“t-i-p”在马尔科夫模型中的生成概率。\",\n    \"answer\": \"0.18\",\n    \"type\": \"numeric_formula\",\n    \"bridge\": \"马尔科夫模型\",\n    \"points\": [\n      {\n        \"unit_id\": \"P3-16\",\n        \"claim\": \"状态序列“t-i-p”的生成概率计算公式为p(Si=t)x p(S2=i| St=t)x p(S,=p| S,=i)\",\n        \"keyword\": \"p(Si=t)x p(S2=i| St=t)x p(S,=p| S,=i)\"\n      },\n      {\n        \"unit_id\": \"P3-13\",\n        \"claim\": \"p(Si=t)的值为1.0，p(S2=i| St=t)的值为0.3，p(S,=p| S,=i)的值为0.6\",\n        \"keyword\": \"p(Si=t)=1.0, p(S2=i| St=t)=0.3, p(S,=p| S,=i)=0.6\"\n      }\n    ]\n  }\n]}"
+        }
+      }
+    ],
+    "created": 1794145616,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 546,
+      "prompt_tokens": 716,
+      "total_tokens": 1262,
+      "prompt_tokens_details": {
+        "cached_tokens": 308
+      }
+    },
+    "id": "chatcmpl-PfuHleurY967UEPPxKJzRB3qCszSGYz0",
+    "timings": {
+      "cache_n": 308,
+      "prompt_n": 408,
+      "prompt_ms": 627.237,
+      "prompt_per_token_ms": 1.537345588235294,
+      "prompt_per_second": 650.4718312216914,
+      "predicted_n": 546,
+      "predicted_ms": 11825.332,
+      "predicted_per_token_ms": 21.697856880733944,
+      "predicted_per_second": 46.08750096826034
+    }
+  },
+  "completed_at": "2026-11-08T13:46:56.609943+00:00",
+  "elapsed_s": 12.713808700005757
+}

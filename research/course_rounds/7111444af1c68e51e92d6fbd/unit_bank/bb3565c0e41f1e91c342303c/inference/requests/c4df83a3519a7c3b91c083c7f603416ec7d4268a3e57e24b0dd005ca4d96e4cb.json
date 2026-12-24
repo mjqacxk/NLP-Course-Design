@@ -1,0 +1,144 @@
+{
+  "id": "c4df83a3519a7c3b91c083c7f603416ec7d4268a3e57e24b0dd005ca4d96e4cb",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核问题自足性、参考答案每个事实和选中单元的支持关系。不能仅因为词相同就判支持。无因果依据时不得支持原因解释。图表数字或角色关系不明时判不支持。每项简短说明。自主Silver标签。"
+      },
+      {
+        "role": "user",
+        "content": "{\"questions\": {\"first\": {\"question\": \"座头鲸的歌声在统计学上遵循什么规律，该规律此前被认为仅存在于人类语言中？\", \"answer\": \"座头鲸的歌声在统计学上遵循‘齐普夫定律’，这种统计规律此前被认为仅存在于人类语言中。\", \"type\": \"definition\", \"unit_id\": \"S1-6\", \"keyword\": \"齐普夫定律\"}, \"second\": {\"question\": \"图数据库如何优化关联查询？\", \"answer\": \"图数据库充分利用图的结构对数据进行建模，将一张图对应到一个邻接列表，再基于这个邻接列表建立索引，优化关联查询。\", \"type\": \"definition\", \"unit_id\": \"S2-6\", \"keyword\": \"图数据库\"}, \"roles\": {\"supported\": true, \"unit_id\": \"S1-6\", \"first_question\": \"座头鲸的歌声在统计学上遵循什么规律，该规律此前被认为仅存在于人类语言中？\", \"first_value\": \"齐普夫定律\", \"second_question\": \"图数据库如何优化关联查询？\", \"second_value\": \"图数据库\"}}, \"evidence\": {\"first\": \"存在的“齐普夫定律”，这种统计规律此前被认为仅存在\\n于人类语言中。\\nPage 9\", \"second\": \"图数据库则充分利用图的结构对数据进行建模，将一张图对应到一\\n个邻接列表，再基于这个邻接列表建立索引，优化关联查询。\\n>例如，查询“获得NBAFinals MVP荣誉的球员效力于哪个俱乐部”，只要依\", \"roles\": \"存在的“齐普夫定律”，这种统计规律此前被认为仅存在\\n于人类语言中。\\nPage 9\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 640,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "roles": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second",
+            "roles"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:30:40.626526+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"问题明确询问座头鲸歌声遵循的统计规律，且答案中明确指出该规律为‘齐普夫定律’，并说明其此前被认为仅存在于人类语言中，与证据中的描述一致。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"问题询问图数据库如何优化关联查询，答案中解释了图数据库通过建模图结构、使用邻接列表和索引来优化查询，与证据中的描述一致。\"}, \"roles\": {\"supported\": true, \"clear\": true, \"reason\": \"‘齐普夫定律’与‘图数据库’作为关键词，分别对应问题一和问题二，且在证据中均有明确提及，支持关系成立。\"}}"
+        }
+      }
+    ],
+    "created": 1794126648,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 173,
+      "prompt_tokens": 452,
+      "total_tokens": 625,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-zOt2kOOStwMXpb6nrFMjg4qzoir0yozF",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 449,
+      "prompt_ms": 755.03,
+      "prompt_per_token_ms": 1.6815812917594655,
+      "prompt_per_second": 594.6783571513715,
+      "predicted_n": 173,
+      "predicted_ms": 5886.189,
+      "predicted_per_token_ms": 34.222029069767444,
+      "predicted_per_second": 29.220944145694265
+    }
+  },
+  "completed_at": "2026-11-08T08:30:48.285236+00:00",
+  "elapsed_s": 7.6586272999993525
+}

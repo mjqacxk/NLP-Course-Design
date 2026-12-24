@@ -1,0 +1,125 @@
+{
+  "id": "70f26d08bebd0c86a4205f83bf265ea50b7cf73514bb5ecbb058842d37b1fb68",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer using only the passage and numbered numeric spans. Bind each operand to the correct entity, attribute and unit in the question, using its numeric span ID. Return the operation and operand IDs. select returns one quantity; sum, multiply, average, minimum and maximum aggregate quantities; subtract is first minus second; absolute_difference is their positive difference; divide is first/second; count counts selected distinct occurrences; percent_complement is 100 minus the selected sum. For more/fewer or a gap between quantities, normally select absolute_difference and exactly two IDs. Also write your final numeric answer alone in answer. Use abstain and an empty answer when necessary."
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"How many years is the difference between the longest and shortest prison sentence given to the mutineers?\", \"evidence\": [{\"id\": \"P1\", \"text\": \"On 23 February 1915, a Court of Inquiry was held, at first meeting in confidence but then in public sessions. It prepared a 450-page report dated 15 May 1915. Although extensive discord amongst both officers and men of the 5th Light Infantry was identified, the cause of the mutiny was not conclusively established. The focus of the report was on possible external German influences, plus internal regimental causes of the mutiny. More than 205 sepoys were tried by court-martial, and 47 were publicly executed, including Kassim Mansoor. Most soldiers killed were Muslims from the Hisar district and Rohtak district of current Haryana state of India. Nur Alam Shah was not put on trial, although he was exposed as an active Indian nationalist with links to Ghadar. Instead, he was detained and deported, as the British did not want to stir up trouble among their Muslim subjects. Sixty-four mutineers were transported for life, and 73 were given terms of imprisonment ranging from 7 to 20 years. The public executions by firing squad took place at Outram Prison, and were witnessed by an estimated 15,000 people. The Straits Times reported:\"}], \"numeric_spans\": [{\"id\": \"N1\", \"source\": \"P1\", \"start\": 3, \"end\": 5, \"literal\": \"23\", \"value\": \"23\", \"unit\": \"\", \"context\": \"On 23 February 1915, a Court of Inquiry was held, at first meeting in confidence but then \"}, {\"id\": \"N2\", \"source\": \"P1\", \"start\": 15, \"end\": 19, \"literal\": \"1915\", \"value\": \"1915\", \"unit\": \"\", \"context\": \"On 23 February 1915, a Court of Inquiry was held, at first meeting in confidence but then in public sess\"}, {\"id\": \"N3\", \"source\": \"P1\", \"start\": 124, \"end\": 127, \"literal\": \"450\", \"value\": \"450\", \"unit\": \"\", \"context\": \"meeting in confidence but then in public sessions. It prepared a 450-page report dated 15 May 1915. Although extensive discord amongst both officers and \"}, {\"id\": \"N4\", \"source\": \"P1\", \"start\": 146, \"end\": 148, \"literal\": \"15\", \"value\": \"15\", \"unit\": \"\", \"context\": \"but then in public sessions. It prepared a 450-page report dated 15 May 1915. Although extensive discord amongst both officers and men of the 5th Light \"}, {\"id\": \"N5\", \"source\": \"P1\", \"start\": 153, \"end\": 157, \"literal\": \"1915\", \"value\": \"1915\", \"unit\": \"\", \"context\": \"n in public sessions. It prepared a 450-page report dated 15 May 1915. Although extensive discord amongst both officers and men of the 5th Light Infantry \"}, {\"id\": \"N6\", \"source\": \"P1\", \"start\": 441, \"end\": 444, \"literal\": \"205\", \"value\": \"205\", \"unit\": \"\", \"context\": \"uences, plus internal regimental causes of the mutiny. More than 205 sepoys were tried by court-martial, and 47 were publicly executed, including Kassim \"}, {\"id\": \"N7\", \"source\": \"P1\", \"start\": 485, \"end\": 487, \"literal\": \"47\", \"value\": \"47\", \"unit\": \"\", \"context\": \"he mutiny. More than 205 sepoys were tried by court-martial, and 47 were publicly executed, including Kassim Mansoor. Most soldiers killed were Muslims \"}, {\"id\": \"N8\", \"source\": \"P1\", \"start\": 880, \"end\": 890, \"literal\": \"Sixty-four\", \"value\": \"64\", \"unit\": \"\", \"context\": \"ish did not want to stir up trouble among their Muslim subjects. Sixty-four mutineers were transported for life, and 73 were given terms of imprisonment ranging\"}, {\"id\": \"N9\", \"source\": \"P1\", \"start\": 932, \"end\": 934, \"literal\": \"73\", \"value\": \"73\", \"unit\": \"\", \"context\": \"im subjects. Sixty-four mutineers were transported for life, and 73 were given terms of imprisonment ranging from 7 to 20 years. The public executions b\"}, {\"id\": \"N10\", \"source\": \"P1\", \"start\": 981, \"end\": 982, \"literal\": \"7\", \"value\": \"7\", \"unit\": \"\", \"context\": \"d for life, and 73 were given terms of imprisonment ranging from 7 to 20 years. The public executions by firing squad took place at Outram Prison, and \"}, {\"id\": \"N11\", \"source\": \"P1\", \"start\": 986, \"end\": 988, \"literal\": \"20\", \"value\": \"20\", \"unit\": \"year\", \"context\": \" life, and 73 were given terms of imprisonment ranging from 7 to 20 years. The public executions by firing squad took place at Outram Prison, and were w\"}, {\"id\": \"N12\", \"source\": \"P1\", \"start\": 1098, \"end\": 1104, \"literal\": \"15,000\", \"value\": \"15000\", \"unit\": \"\", \"context\": \" took place at Outram Prison, and were witnessed by an estimated 15,000 people. The Straits Times reported:\"}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "type": "string",
+              "enum": [
+                "select",
+                "sum",
+                "subtract",
+                "absolute_difference",
+                "multiply",
+                "divide",
+                "average",
+                "minimum",
+                "maximum",
+                "count",
+                "percent_complement",
+                "abstain"
+              ]
+            },
+            "operands": {
+              "type": "array",
+              "maxItems": 8,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "N1",
+                  "N2",
+                  "N3",
+                  "N4",
+                  "N5",
+                  "N6",
+                  "N7",
+                  "N8",
+                  "N9",
+                  "N10",
+                  "N11",
+                  "N12"
+                ]
+              }
+            },
+            "answer": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation",
+            "operands",
+            "answer"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-07T17:15:36.608469+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"operation\": \"absolute_difference\", \"operands\": [\"N11\", \"N10\"], \"answer\": \"13\"}"
+        }
+      }
+    ],
+    "created": 1794071740,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 30,
+      "prompt_tokens": 1559,
+      "total_tokens": 1589,
+      "prompt_tokens_details": {
+        "cached_tokens": 4
+      }
+    },
+    "id": "chatcmpl-aed1r7hWJHxuPufZduLfpHno4eNZJJsv",
+    "timings": {
+      "cache_n": 4,
+      "prompt_n": 1555,
+      "prompt_ms": 2001.76,
+      "prompt_per_token_ms": 1.2873054662379422,
+      "prompt_per_second": 776.8164015666214,
+      "predicted_n": 30,
+      "predicted_ms": 1026.833,
+      "predicted_per_token_ms": 35.40803448275862,
+      "predicted_per_second": 28.24217764719287
+    }
+  },
+  "completed_at": "2026-11-07T17:15:40.849606+00:00",
+  "elapsed_s": 4.241106100002071
+}

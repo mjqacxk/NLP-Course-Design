@@ -1,0 +1,127 @@
+{
+  "id": "8085163f1a5bad6767a95fe021cf4aba669224f346a34b2395e9329a8c35d83d",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "根据提供的课程原文回答题目，不得用模型记忆补全缺失的课件信息。先把解决题目必需的两项具体信息分别填入 first 和 second，每项用短语写入 fact，source 填支持它的原文ID。信息缺失时 source 和 fact 都写空字符串。然后按题设把这两项信息组合，进行必要的计算或规则应用，在 answer 填简短最终结果。注意区分课件原例和题设修改后的计数，区分窗口长度与步长，区分总向量数与保留数。必要信息缺失则 answer 写空字符串。有证据的一项仍应填写。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"课程设计要支持多跳图遍历，并保存公司之间每一笔投资发生的时间。按知识图谱课件，适合这个需求的存储与查询方案如何配置，投资时间挂在哪个对象上？\", \"evidence\": []}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    ""
+                  ]
+                },
+                "fact": {
+                  "type": "string",
+                  "maxLength": 60
+                }
+              },
+              "required": [
+                "source",
+                "fact"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    ""
+                  ]
+                },
+                "fact": {
+                  "type": "string",
+                  "maxLength": 60
+                }
+              },
+              "required": [
+                "source",
+                "fact"
+              ],
+              "additionalProperties": false
+            },
+            "answer": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "first",
+            "second",
+            "answer"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-07T16:49:51.253934+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"source\": \"\",\"fact\": \"保存公司之间每一笔投资发生的时间\"}, \"second\": {\"source\": \"\",\"fact\": \"多跳图遍历\"}, \"answer\": \"投资时间应挂在投资关系对象上，以支持多跳图遍历和保存每一笔投资发生的时间。\"}"
+        }
+      }
+    ],
+    "created": 1794070193,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 67,
+      "prompt_tokens": 209,
+      "total_tokens": 276,
+      "prompt_tokens_details": {
+        "cached_tokens": 198
+      }
+    },
+    "id": "chatcmpl-6Ck2MKytC2QXY1Bz4EEMQqx42PDgnokb",
+    "timings": {
+      "cache_n": 198,
+      "prompt_n": 11,
+      "prompt_ms": 120.935,
+      "prompt_per_token_ms": 10.99409090909091,
+      "prompt_per_second": 90.95795261917559,
+      "predicted_n": 67,
+      "predicted_ms": 2113.079,
+      "predicted_per_token_ms": 32.016348484848486,
+      "predicted_per_second": 31.234042835123528
+    }
+  },
+  "completed_at": "2026-11-07T16:49:53.795220+00:00",
+  "elapsed_s": 2.5412719000014476
+}

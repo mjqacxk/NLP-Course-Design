@@ -1,113 +1,185 @@
-import React, {useEffect, useRef, useState} from 'react'
+import {PracticeAction} from './AnswerPractice'
+import {AnswerGraph} from './AnswerGraph'
+import React, {lazy, Suspense, useCallback, useEffect, useRef, useState} from 'react'
 import {createRoot} from 'react-dom/client'
-import {ArrowUp, ArrowUpRight, BookOpen, Check, ChevronLeft, ChevronRight, Copy, FileText, FlaskConical, GitBranch, Layers3, LoaderCircle, Menu, MessageSquare, Network, Plus, Search, Sparkles, Upload, X, ExternalLink, RotateCw, Archive, CheckCircle2, Circle, Clock3} from 'lucide-react'
-import ReactMarkdown from 'react-markdown'
-import remarkGfm from 'remark-gfm'
-import remarkMath from 'remark-math'
-import rehypeKatex from 'rehype-katex'
-import cytoscape from 'cytoscape'
-import 'katex/dist/katex.min.css'
+import {ArrowUp, ArrowUpRight, BookOpen, Check, Copy, FileText, GitBranch, Layers3, LoaderCircle, Network, Plus, History, Sparkles, X, Archive} from 'lucide-react'
+import './design-tokens.css'
+import {AnswerDiagnostics, AnswerProgress, type AnswerMetadata} from './AnswerDiagnostics'
 import './style.css'
-import {ExperimentResults} from './ExperimentResults'
-import {QualityWorkspace} from './QualityWorkspace'
-import {Stage5Workspace} from './Stage5Workspace'
-import {GoldReview} from './GoldReview'
-import {AnswerReview} from './AnswerReview'
+import {NavigationDisclosure, WorkspaceNav, navigation} from './WorkspaceNav'
+import {SourceViewer} from './SourceViewer'
+import {PageBoundary} from './PageBoundary'
+import {startVisiblePolling} from './visiblePolling'
+import {readCourseRequest,saveCourseRequest,clearCourseRequest} from './requestState'
 import {RetrievalControls, ModelStatus, type ModelState, type Retrieval} from './RetrievalControls'
+import './workspace.css'
+import {CommandPalette} from './CommandPalette'
+import type {CourseDocument} from './LibraryWorkspace'
+import './lab.css'
+import './masthead.css'
+import './night-theme.css'
 
-type Source = {score?:number; score_type?:string; document_id:string; page?:number; page_start:number; page_end:number; name:string; title:string; text:string; url:string}
-type Message = {role:string; content:string; metadata?:{citations?:Source[]; mode?:string}}
-type Doc = {kg_pages?:number[]; semantic_pages?:number[]; id:string; name:string; size:number; page_count:number; status:string; format?:string; error?:string; index:{status:string; completed:number; total:number; error?:string}}
+const GraphWorkspace=lazy(()=>import('./GraphWorkspace').then(module=>({default:module.GraphWorkspace})))
+const ResearchWorkspace=lazy(()=>import('./ResearchWorkspace').then(module=>({default:module.ResearchWorkspace})))
+const ReleaseReview=lazy(()=>import('./ReleaseReview').then(module=>({default:module.ReleaseReview})))
+const Markdown=lazy(()=>import('./MarkdownContent'))
+const LearningHistory=lazy(()=>import('./LearningHistory').then(module=>({default:module.LearningHistory})))
+const WorkbenchHome=lazy(()=>import('./WorkbenchHome').then(module=>({default:module.WorkbenchHome})))
+const LibraryWorkspace=lazy(()=>import('./LibraryWorkspace').then(module=>({default:module.LibraryWorkspace})))
+
+type Source = {printed_slide?:number;chunk_id?:string;score?:number; score_type?:string;matched_terms?:string[]; document_id:string; page?:number; page_start:number; page_end:number; name:string; title:string; text:string; url:string;excerpt?:string|null;ocr_sha256?:string;document_sha256?:string}
+type RetrievalScope = {document_ids?:string[];kind?:string; page_count?:number; pages?:number|unknown[]; id?:string; index_id?:string; version?:string;parts?:RetrievalScope[]}
+type Message = {role:string; content:string; metadata?:AnswerMetadata & {citations?:Source[]; mode?:string; scope?:RetrievalScope}}
+type Doc = CourseDocument
 type Stats = {documents:number; pages:number; indexed:number; model_ready:boolean; active_index:string}
-type Research = {gates?:{id:number; name:string; status:string; detail:string}[]; candidate_count?:number; reviewed_count?:number; tests?:{unit:number; mock:number}; runs?:unknown[]; summary?:string}
-const navigation = [{id:'chat',label:'智能问答',en:'Course Copilot',icon:MessageSquare},{id:'graph',label:'知识图谱',en:'Knowledge Graph',icon:Network},{id:'library',label:'课程知识库',en:'Course Library',icon:BookOpen},{id:'review',label:'金标准审核',en:'Gold Dataset Review',icon:CheckCircle2},{id:'grading',label:'答案盲审',en:'Blind Answer Review',icon:CheckCircle2},{id:'quality',label:'质量与评测',en:'Quality & Evidence',icon:CheckCircle2},{id:'baseline',label:'基线与审核',en:'Baseline Review',icon:CheckCircle2},{id:'research',label:'研究实验',en:'Research Lab',icon:FlaskConical}]
-const modeInfo:Record<string,string> = {naive:'文本向量检索',local:'实体与局部关联',global:'关系与全局主题',hybrid:'融合实体与关系',mix:'图谱与文本融合'}
-const stage:Record<string,string> = {uploaded:'已上传',needs_ocr:'待 OCR 解析',source_changed:'源文件已变更',parsing:'解析中',parsed:'解析完成',failed:'处理失败',interrupted:'已中断',not_indexed:'待构建索引',indexing:'构建索引中',ready:'可检索',removed:'已移除',stale:'待同步'}
-async function api<T>(url:string, init?:RequestInit):Promise<T> {const r=await fetch(url,{cache:'no-store',...init}); if(!r.ok){const body=await r.json().catch(()=>({detail:'请求失败'}));throw new Error(typeof body.detail==='string'?body.detail:'请求参数不正确')}return r.json()}
+class ApiError extends Error{constructor(message:string,public status:number){super(message)}}
+async function api<T>(url:string, init?:RequestInit):Promise<T> {const r=await fetch(url,{cache:'no-store',...init}); if(!r.ok){const body=await r.json().catch(()=>({detail:'请求失败'}));throw new ApiError(typeof body.detail==='string'?body.detail:'请求参数不正确',r.status)}return r.json()}
 const post=(url:string)=>api(url,{method:'POST'})
-function Markdown({text,sources,onSource}:{text:string;sources?:Source[];onSource?:(s:Source)=>void}) {
-  const rendered=text.replace(/\[SOURCE\s+document=([^\s\]]+)\s+pages=(\d+)-(\d+)[^\]]*\]/g,(original,id,start,end)=>{const source=sources?.find(s=>s.document_id===id&&s.page_start===Number(start)&&s.page_end===Number(end));return source?`[PDF 第 ${start} 页](${source.url})`:original}).replace(/^(-\s+\[\d+\]\s+)([0-9a-f]{24,64})\s*$/gm,(original,prefix,id)=>{const source=sources?.find(s=>s.document_id===id);return source?prefix+source.name:original})
-  return <ReactMarkdown remarkPlugins={[remarkGfm,remarkMath]} rehypePlugins={[rehypeKatex]} components={{
-    a:({href,children})=>{
-      const source=sources?.find(s=>s.url===href)
-      return source&&onSource?<button className="inline-source" onClick={()=>onSource(source)}>{children}</button>:<a href={href} target="_blank" rel="noreferrer">{children}</a>
-    }
-  }}>{rendered}</ReactMarkdown>
+function ScopeInfo({scope}:{scope?:RetrievalScope}) {
+  if (!scope) return null
+  const pages=scope.page_count??(Array.isArray(scope.pages)?scope.pages.length:scope.pages)
+  const label=scope.document_ids?.length?'所选 '+scope.document_ids.length+' 份课件':scope.kind==='course_fts'?'课程原文范围':scope.kind==='knowledge_graph'?'图谱问答范围':scope.kind==='course_text_qa'?'全课问答范围':'语义索引范围'
+  const version=scope.version||scope.id||scope.index_id
+  if(scope.kind==='course_text_qa_parts')return <p className="answer-scope">分项问答范围 · {scope.parts?.map((part,i)=>`第${i+1}项 ${part.page_count??part.pages??'—'} 页`).join(' · ')}{version&&<code title={version}>{version.slice(0,12)}</code>}</p>
+  return <p className="answer-scope">{label} · {pages??'未记录'} 页{version&&<code title={version}>{version.slice(0,12)}</code>}</p>
 }
+
 function App(){
-  const [page,setPage]=useState(navigation.some(n=>'#'+n.id===window.location.hash)?window.location.hash.slice(1):'chat'),[mobile,setMobile]=useState(false),[stats,setStats]=useState<Stats>(),[docs,setDocs]=useState<Doc[]>([])
-  const [mode,setMode]=useState('mix'),[retrieval,setRetrieval]=useState<Retrieval>('source'),[question,setQuestion]=useState(''),[messages,setMessages]=useState<Message[]>([]),[busy,setBusy]=useState(false)
-  const [conversation,setConversation]=useState<string>(),[history,setHistory]=useState<{id:string;title:string}[]>([]),[error,setError]=useState(''),[source,setSource]=useState<Source>(),[sourcePage,setSourcePage]=useState(1),[copied,setCopied]=useState<number>()
-  const [research,setResearch]=useState<Research>({}),[filter,setFilter]=useState(''),[action,setAction]=useState(''),[confirmArchive,setConfirmArchive]=useState<Doc>()
+  const [page,setPage]=useState(navigation.some(n=>'#'+n.id===window.location.hash)?window.location.hash.slice(1):'home'),[stats,setStats]=useState<Stats>(),[docs,setDocs]=useState<Doc[]>([])
+  const [documentIds,setDocumentIds]=useState<string[]>([])
+  const [graphVisited,setGraphVisited]=useState(page==='graph')
+  useEffect(()=>{if(page==='graph')setGraphVisited(true)},[page])
+  const [graphOrigin,setGraphOrigin]=useState<{concept:string;index:number}>()
+  const [commandOpen,setCommandOpen]=useState(false)
+  const [mode,setMode]=useState('mix'),[retrieval,setRetrieval]=useState<Retrieval>('course'),[question,setQuestion]=useState(''),[messages,setMessages]=useState<Message[]>([]),[busy,setBusy]=useState(false)
+  const [conversation,setConversation]=useState<string>(),[history,setHistory]=useState<{id:string;title:string}[]>([]),[error,setError]=useState(''),[source,setSource]=useState<Source>(),[copied,setCopied]=useState<number>()
+  const [action,setAction]=useState(''),[confirmArchive,setConfirmArchive]=useState<Doc>()
   const [models,setModels]=useState<ModelState>()
-  const [outline,setOutline]=useState<{page:number;title:string;printed?:number}[]>([])
-  const scroll=useRef<HTMLDivElement>(null),uploadRef=useRef<HTMLInputElement>(null),abort=useRef<AbortController|null>(null)
-  async function refresh(){try{const [s,d,h,r,m]=await Promise.all([api<Stats>('/api/stats'),api<Doc[]>('/api/documents'),api<{id:string;title:string}[]>('/api/conversations'),api<Research>('/api/research'),api<ModelState>('/api/models/status')]);setModels(m);setStats(s);setDocs(d.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true})));setHistory(h);setResearch(r)}catch(e){setError((e as Error).message)}}
-  useEffect(()=>{refresh();const t=setInterval(refresh,6000);return()=>clearInterval(t)},[])
+  const [courseMethod,setCourseMethod]=useState('fusion')
+  const [checkedAnswer,setCheckedAnswer]=useState(false),[progress,setProgress]=useState('')
+  const [pendingRun,setPendingRun]=useState(()=>readCourseRequest(localStorage)?.request_id||'')
+  const returnAnswer=useRef<number|null>(null)
+  const questionInput=useRef<HTMLTextAreaElement>(null)
+  const refreshing=useRef<Promise<void>|null>(null)
+  const followResponse=useRef(true)
+  const scroll=useRef<HTMLDivElement>(null),abort=useRef<AbortController|null>(null)
+  const refresh=useCallback(async(full=true)=>{
+    if(refreshing.current){await refreshing.current;if(!full)return}
+    const pending=(async()=>{
+      try{
+        await Promise.all([
+          api<Stats>('/api/stats').then(setStats),
+          api<ModelState>('/api/models/status').then(setModels),
+          full&&api<Doc[]>('/api/documents').then(d=>setDocs(d.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true})))),
+          full&&api<{id:string;title:string}[]>('/api/conversations').then(setHistory),
+        ])
+      }catch(e){setError((e as Error).message)}
+    })()
+    refreshing.current=pending
+    await pending
+    if(refreshing.current===pending)refreshing.current=null
+  },[])
+  useEffect(()=>{void refresh()},[refresh])
+  useEffect(()=>{const shortcut=(e:KeyboardEvent)=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(!source&&!confirmArchive)setCommandOpen(v=>!v)}};window.addEventListener('keydown',shortcut);return()=>window.removeEventListener('keydown',shortcut)},[source,confirmArchive])
+  useEffect(()=>{document.title=currentTitle(page)+' · NLP LAB'},[page])
+  const processing=docs.some(doc=>doc.status==='parsing'||doc.index.status==='indexing')
+  useEffect(()=>startVisiblePolling(()=>refresh(processing),processing?4000:30000),[refresh,processing])
+  useEffect(()=>{if(page==='library')void refresh()},[page,refresh])
   useEffect(()=>{const change=()=>{const id=window.location.hash.slice(1);if(navigation.some(n=>n.id===id))setPage(id)};window.addEventListener('hashchange',change);return()=>window.removeEventListener('hashchange',change)},[])
-  useEffect(()=>{window.history.replaceState(null,'','#'+page)},[page])
-  useEffect(()=>{scroll.current?.scrollIntoView({behavior:'smooth'})},[messages,busy])
+  useEffect(()=>{
+    if(window.location.hash!=='#'+page)window.history.replaceState(null,'','#'+page)
+  },[page])
+  useEffect(()=>{
+    if(page!=='chat'||!messages.length||!followResponse.current)return
+    const frame=requestAnimationFrame(()=>{const pane=scroll.current;if(pane)pane.scrollTo({top:pane.scrollHeight,behavior:'auto'})})
+    return()=>cancelAnimationFrame(frame)
+  },[messages,busy,page])
   useEffect(()=>{window.scrollTo({top:0,behavior:'auto'})},[page])
-  useEffect(()=>{document.body.style.overflow=(source||confirmArchive)?'hidden':'';return()=>{document.body.style.overflow=''}},[source,confirmArchive])
-  useEffect(()=>{if(!source){setOutline([]);return}let cancelled=false;api<{page:number;title:string;metadata:string}[]>(`/api/documents/${source.document_id}/pages`).then(rows=>{if(!cancelled)setOutline(rows.map(r=>({page:r.page,title:r.title,printed:JSON.parse(r.metadata).printed_slide_number}))) }).catch(()=>{});return()=>{cancelled=true}},[source?.document_id])
+  useEffect(()=>{document.body.style.overflow=confirmArchive?'hidden':'';return()=>{document.body.style.overflow=''}},[confirmArchive])
   useEffect(()=>()=>abort.current?.abort(),[])
-  const current=navigation.find(n=>n.id===page)!
-  function openSource(s:Source){setSource(s);setSourcePage(s.page_start||s.page||1)}
-  async function selectHistory(id:string){if(busy)return;try{const m=await api<Message[]>('/api/conversations/'+id);setMessages(m);setConversation(id);setPage('chat');setMobile(false)}catch(e){setError((e as Error).message)}}
-  async function send(text=question){if(!text.trim()||busy)return;setQuestion('');setError('');setBusy(true);setMessages(m=>[...m,{role:'user',content:text},{role:'assistant',content:''}]);abort.current=new AbortController()
-    try{const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:text,mode,conversation_id:conversation,retrieval,search_only:retrieval==='source'}),signal:abort.current.signal});if(!response.ok){const body=await response.json();throw new Error(body.detail)}
+  useEffect(()=>{if(models&&!models.services?.course_answer?.published&&retrieval==='course')setRetrieval('lightrag')},[models,retrieval])
+  const defaultRetrieval:Retrieval=models?.services?.course_answer?.published?'course':'lightrag'
+  const serviceReady=!!models&&(retrieval==='source'?models.services?.source.available!==false:retrieval==='semantic'?models.semantic_search_available:retrieval==='course'?models.services?.course_answer?.available===true:models.graph_query_available===true)
+  const openSource=useCallback((value:Source)=>setSource(value),[])
+  async function openDocument(doc:{id:string;name:string}){try{const p=await api<{page:number;title:string;text:string}[]>('/api/documents/'+doc.id+'/pages');if(p.length)openSource({document_id:doc.id,page_start:p[0].page,page_end:p[0].page,name:doc.name,title:p[0].title,text:p[0].text,url:`/api/documents/${doc.id}/file#page=${p[0].page}`});else setError('此课件暂无可浏览的页面，请先完成解析。')}catch(e){setError((e as Error).message)}}
+  async function selectHistory(id:string){if(busy)return false;try{const m=await api<Message[]>('/api/conversations/'+id);const last=m.slice().reverse().find(x=>x.metadata?.scope)?.metadata?.scope;setDocumentIds(last?.document_ids||last?.parts?.[0]?.document_ids||[]);setGraphOrigin(undefined);setMessages(m);setConversation(id);setPage('chat');return true}catch(e){setError((e as Error).message);return false}}
+  async function send(text=question){if(!text.trim()||busy||!serviceReady||(pendingRun&&(retrieval==='course'||retrieval==='lightrag')))return;followResponse.current=true;setQuestion('');setError('');setProgress('正在连接问答服务');setBusy(true);setMessages(m=>[...m,{role:'user',content:text},{role:'assistant',content:''}]);abort.current=new AbortController()
+    const body={document_ids:retrieval==='course'?documentIds:[],request_id:retrieval==='course'||(retrieval==='lightrag'&&models?.course_demo?.enabled)?crypto.randomUUID().replaceAll('-',''):undefined,question:text,mode,conversation_id:conversation,retrieval,course_method:courseMethod,answer_policy:retrieval==='lightrag'&&checkedAnswer?'evidence_checked':'standard',search_only:retrieval==='source'}
+    try{if(body.request_id){saveCourseRequest(localStorage,{...body,request_id:body.request_id});setPendingRun(body.request_id)}
+      const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:abort.current.signal});if(!response.ok){const value=await response.json();if(response.status>=400&&response.status<500){clearCourseRequest(localStorage);setPendingRun('');setQuestion(q=>q||text)}throw new ApiError(typeof value.detail==='string'?value.detail:'请求参数不正确',response.status)}
       const reader=response.body!.getReader(),decoder=new TextDecoder();let buffer='';
       while(true){const {done,value}=await reader.read();buffer+=decoder.decode(value,{stream:!done});let pos;while((pos=buffer.indexOf('\n\n'))!==-1){const block=buffer.slice(0,pos);buffer=buffer.slice(pos+2);const type=block.match(/^event: (.*)/m)?.[1],data=JSON.parse(block.match(/^data: (.*)/m)?.[1]||'{}');
         if(type==='start')setConversation(data.conversation_id)
-        if(type==='error')throw new Error(data.message)
+        if(type==='start'&&data.request_id)setPendingRun(data.request_id)
+        if(type==='done'&&data.request_id){setPendingRun('');clearCourseRequest(localStorage)}
+        if(type==='pending')setError(data.message)
+        if(type==='status')setProgress(data.message)
+        if(type==='error'){if(data.request_id){clearCourseRequest(localStorage);setPendingRun('');setQuestion(q=>q||text)}throw new Error(data.message)}
         if(type==='token')setMessages(m=>m.map((x,i)=>i===m.length-1?{...x,content:x.content+data.text}:x))
         if(type==='evidence'||type==='done')setMessages(m=>m.map((x,i)=>i===m.length-1?{...x,metadata:data}:x))
       }if(done)break}
-      await refresh()
-    }catch(e){if((e as Error).name!=='AbortError')setError((e as Error).message)}finally{setBusy(false)}
+      void refresh()
+    }catch(e){setError((e as Error).name==='AbortError'?'已停止等待，请求记录已保留。稍后点击恢复回答。':(e as Error).message)}finally{setBusy(false)}
   }
-  async function upload(files:FileList|null){if(!files?.length)return;setAction('upload');try{for(const file of Array.from(files)){const body=new FormData();body.append('file',file);const result=await api<{duplicate:boolean}>('/api/documents/upload',{method:'POST',body});if(result.duplicate)setError('该文件已在知识库中，已保留现有来源。')}await refresh()}catch(e){setError((e as Error).message)}finally{setAction('');if(uploadRef.current)uploadRef.current.value=''}}
+  async function recoverAnswer(){if(busy)return;const pending=readCourseRequest(localStorage);const clear=()=>{setPendingRun('');clearCourseRequest(localStorage)};try{const run=await api<{state:string;conversation_id:string;error?:string}>('/api/chat-runs/'+pendingRun);if(run.state==='completed'){if(await selectHistory(run.conversation_id)){clear();setError('')}}else if(run.state==='failed'||run.state==='interrupted'){setError(run.error||'任务未完成，请重新提问');setQuestion(q=>q||pending?.question||'');clear()}else setError('后台仍在处理，已保留请求；请稍后恢复。')}catch(e){if(e instanceof ApiError&&e.status===404){setQuestion(q=>q||pending?.question||'');clear();setError('原请求记录不存在，已恢复问题，可以重新发送。')}else setError((e as Error).message)}}
+  async function upload(files:FileList|null){if(!files?.length)return;setAction('upload');try{for(const file of Array.from(files)){const body=new FormData();body.append('file',file);const result=await api<{duplicate:boolean}>('/api/documents/upload',{method:'POST',body});if(result.duplicate)setError('该文件已在知识库中，已保留现有来源。')}await refresh()}catch(e){setError((e as Error).message)}finally{setAction('')}}
   async function documentAction(doc:Doc,verb:string){setAction(doc.id);setError('');try{await post(`/api/documents/${doc.id}/${verb}`);await refresh()}catch(e){setError((e as Error).message)}finally{setAction('');setConfirmArchive(undefined)}}
   async function copy(text:string,i:number){try{await navigator.clipboard.writeText(text);setCopied(i);setTimeout(()=>setCopied(undefined),1500)}catch{setError('浏览器未允许访问剪贴板')}}
+  function navigate(id:string){
+    if(window.location.hash!=='#'+id)window.location.hash=id
+    setPage(id)
+    setError('')
+  }
+  const status=!models?'loading':models.services?.course_answer?.available?'ready':'limited'
   return <div className="app">
-    {mobile&&<div className="scrim" onClick={()=>setMobile(false)}/>}
-    <aside className={'sidebar '+(mobile?'is-open':'')}>
-      <a className="brand" href="#" onClick={e=>{e.preventDefault();setPage('chat')}}><div className="brand-icon"><Network size={24}/></div><div>NLP <span>学习空间</span><small>CONNECT IDEAS. BUILD KNOWLEDGE.</small></div></a>
-      <div className="course-label">MY LEARNING WORKSPACE</div>
-      <nav>{navigation.map(n=><button key={n.id} className={page===n.id?'active':''} onClick={()=>{setPage(n.id);setMobile(false);setError('')}}><n.icon size={19}/><span>{n.label}</span>{page===n.id&&<span className="nav-dot"/>}</button>)}</nav>
-      <div className="history-heading">最近学习 <button aria-label="新建对话" onClick={()=>{if(!busy){setMessages([]);setConversation(undefined);setPage('chat')}}}><Plus size={16}/></button></div>
-      <div className="history-list">{history.slice(0,6).map(h=><button key={h.id} onClick={()=>selectHistory(h.id)}><MessageSquare size={14}/><span>{h.title}</span></button>)}{!history.length&&<p>从一个好问题开始</p>}</div>
-      <div className="course-card"><div className="book-icon"><BookOpen size={20}/></div><strong>自然语言处理</strong><p>{stats?.documents||0} 份课件 · {stats?.pages||0} 页课程内容</p><div className="mini-line"/><small>课程知识，触手可及。</small></div>
-      <div className="profile"><span className="avatar">N</span><div>我的课程<small>LightRAG Learning Studio</small></div><span className="online-dot"/></div>
-    </aside>
+    <WorkspaceNav page={page} onSearch={()=>setCommandOpen(true)} status={status}/>
     <main>
-      <header className="topbar"><div><button className="mobile-menu" aria-label="打开导航" onClick={()=>setMobile(true)}><Menu size={21}/></button><span>学习空间</span><ChevronRight size={14}/><strong>{current.label}</strong></div><div className="header-right"><span className="status-pill"><span/>{stats?.model_ready?'模型已配置':'课程资料已就绪'}</span><span className="header-mark">NLP / 2026</span></div></header>
       {error&&<div className="error-toast" role="alert">{error}<button aria-label="关闭通知" onClick={()=>setError('')}><X size={16}/></button></div>}
-      {page==='baseline'&&<Stage5Workspace onSource={openSource}/>}
-      <div hidden={page!=='review'}>{/* Keep pending autosaves alive when switching navigation. */}<GoldReview onSource={openSource}/></div>
-      <div hidden={page!=='grading'}><AnswerReview onSource={openSource} active={page==='grading'}/></div>
-      {page==='quality'&&<QualityWorkspace onSource={openSource}/>}
+      <PageBoundary><Suspense fallback={<div className="page-loading" role="status"><LoaderCircle className="spin" size={22}/><span>正在打开页面…</span></div>}>
+      {page==='home'&&<WorkbenchHome stats={stats} models={models} docs={docs} history={history} onNavigate={navigate} onDocument={d=>void openDocument(d)} onHistory={id=>void selectHistory(id)}/>}
+      {page==='learning'&&<LearningHistory onHistory={id=>void selectHistory(id)} onSource={openSource}/>}
+      {page==='chat'&&pendingRun&&!busy&&<div className="request-recovery" role="status">有已保存的后台请求<button onClick={()=>void recoverAnswer()}>恢复回答</button></div>}
+      {page==='baseline'&&<ReleaseReview onSource={openSource}/>}
+      {page==='review'&&<ReleaseReview view="questions" onSource={openSource}/>}
+      {page==='grading'&&<ReleaseReview view="answers" onSource={openSource}/>}
+      {page==='quality'&&<ReleaseReview view="archive" onSource={openSource}/>}
       {page==='chat'&&<section className={'chat-page '+(messages.length?'has-messages':'')}>
-        <div className="chat-tools"><div className="eyebrow"><span className="tiny-line"/>COURSE COPILOT</div><button className="text-button" disabled={busy} onClick={()=>{setMessages([]);setConversation(undefined)}}><Plus size={16}/>新对话</button></div>
-        {!messages.length&&<div className="welcome"><div className="welcome-symbol"><Sparkles size={30}/><span/></div><div className="welcome-tag">你的 NLP 学习伙伴</div><h1>让每个知识点，<br/><em>连成更深的理解。</em></h1><p>从课程原文出发，探索概念、比较方法、连接知识。</p><div className="suggestions">{[{label:'理解一个概念',q:'什么是隐马尔可夫模型？',icon:BookOpen},{label:'比较两种方法',q:'RNN 和 LSTM 有什么区别？',icon:Layers3},{label:'连接跨章节知识',q:'注意力机制与 Transformer 有什么关系？',icon:GitBranch}].map(item=><button key={item.label} onClick={()=>setQuestion(item.q)}><item.icon size={20}/><strong>{item.label}</strong><span>{item.q}</span><ArrowUpRight size={16}/></button>)}</div></div>}
-        {!!messages.length&&<div className="messages">{messages.map((m,i)=><article key={i} className={'message '+m.role}><div className="message-avatar">{m.role==='user'?'我':<Sparkles size={18}/>}</div><div className="message-body"><div className="message-heading">{m.role==='user'?'你':'NLP 学习助手'}{m.metadata?.mode&&<small>{m.metadata.mode==='source_search'?'课件原文':m.metadata.mode==='semantic_search'?'BGE-M3 语义检索':m.metadata.mode.toUpperCase()}</small>}</div><div className="markdown"><Markdown text={m.content} sources={m.metadata?.citations} onSource={openSource}/>{!m.content&&busy&&<LoaderCircle className="spin" size={18}/>}</div>{!!m.metadata?.citations?.length&&<div className="citations"><div className="source-label"><FileText size={14}/>课程证据 <span>{m.metadata.citations.length}</span></div>{m.metadata.citations.map((c,j)=><button key={j} className="citation" onClick={()=>openSource(c)}><span className="citation-number">{j+1}</span><div><strong>{c.name.replace('.pdf','')}</strong><small>第 {c.page_start||c.page} 页 · {c.title}</small><p>{c.text.replace(/^\[SOURCE[^\]]+\]\n/,'').slice(0,130)}</p>{m.metadata?.mode==='semantic_search'&&typeof c.score==='number'&&<span className="semantic-score" title="余弦相似度，不是概率或正确率">cos {c.score.toFixed(4)}</span>}</div><ArrowUpRight size={15}/></button>)}</div>}<button className="copy-button" aria-label="复制内容" onClick={()=>copy(m.content,i)}>{copied===i?<Check size={14}/>:<Copy size={14}/>}复制</button></div></article>)}<div ref={scroll}/></div>}
-        <div className="composer-wrap"><ModelStatus models={models}/><div className="composer"><textarea aria-label="输入课程问题" placeholder={retrieval==='source'?'搜索课件中的概念、方法或关键词…':retrieval==='semantic'?'用自然语言搜索课程概念，支持中英文表达…':'输入你的课程问题，Shift + Enter 换行…'} value={question} onChange={e=>setQuestion(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();send()}}}/><div className="composer-bottom"><RetrievalControls value={retrieval} onChange={setRetrieval} models={models} mode={mode} onMode={setMode}/><button className="send-button" aria-label="发送问题" disabled={busy||!question.trim()} onClick={()=>send()}>{busy?<LoaderCircle className="spin" size={19}/>:<ArrowUp size={21}/>}</button></div></div><div className="composer-caption"><span><FileText size={12}/>每一份理解，都有课程来源</span><span>Enter 发送</span></div></div>
+        <div className="chat-tools">
+          <h2>课程问答</h2>
+          <div className="chat-tools-actions">
+            {retrieval==='course'&&<NavigationDisclosure label={documentIds.length?'已选 '+documentIds.length+' 份课件':'全部课件'}>{()=> <div className="scope-picker"><button disabled={busy} onClick={()=>setDocumentIds([])}>使用全部课件</button>{docs.filter(d=>d.semantic_pages?.length).map(d=><label key={d.id}><input disabled={busy} type="checkbox" checked={documentIds.includes(d.id)} onChange={e=>setDocumentIds(ids=>e.target.checked?[...ids,d.id]:ids.filter(v=>v!==d.id))}/>{d.name}</label>)}</div>}</NavigationDisclosure>}
+            <NavigationDisclosure label="最近对话" icon={<History size={16}/>}>
+              {close=><div className="recent-chat-list">
+                {history.slice(0,5).map(item=><button key={item.id} disabled={busy} title={item.title}
+                  onClick={()=>{close();void selectHistory(item.id)}}>{item.title}</button>)}
+                {!history.length&&<p>暂无对话</p>}
+                <a href="#learning" onClick={close}>查看全部学习记录 <ArrowUpRight size={14}/></a>
+              </div>}
+            </NavigationDisclosure>
+            <button className="text-button" disabled={busy} onClick={()=>{setMessages([]);setConversation(undefined);setDocumentIds([]);setGraphOrigin(undefined);setRetrieval(defaultRetrieval)}}>
+              <Plus size={16}/>新对话
+            </button>
+          </div>
+        </div>
+        {!messages.length&&<div className="welcome"><h1>今天想学点什么？</h1></div>}
+        {!!messages.length&&<div className="messages" ref={scroll} onScroll={event=>{const pane=event.currentTarget;followResponse.current=pane.scrollHeight-pane.scrollTop-pane.clientHeight<100}}>{messages.map((m,i)=><article key={i} id={'answer-'+i} ref={el=>{if(el&&returnAnswer.current===i){returnAnswer.current=null;el.focus({preventScroll:true});el.scrollIntoView({block:'center'})}}} tabIndex={-1} className={'message '+m.role}><div className="message-avatar">{m.role==='user'?'我':<Sparkles size={18}/>}</div><div className="message-body"><div className="message-heading">{m.role==='user'?'你':m.metadata?.mode==='source_search'?'原文检索结果':m.metadata?.mode==='semantic_search'?'语义检索结果':'课程回答'}{m.metadata?.mode&&<small>{m.metadata.mode==='source_search'?'课件原文':m.metadata.mode==='semantic_search'?'BGE-M3 语义检索':m.metadata.mode==='course_text'?(m.metadata.scope?.document_ids?.length?'指定课件':'全课文本'):m.metadata.mode.toUpperCase()}</small>}</div><ScopeInfo scope={m.metadata?.scope}/><AnswerDiagnostics metadata={m.metadata}/><div className="markdown">{m.role==='user'||m.metadata?.mode==='source_search'||m.metadata?.mode==='semantic_search'?<p className="message-text">{m.content}</p>:m.content&&<Suspense fallback={<p className="message-text">{m.content.replace(/\[SOURCE[^\]]+\]/g,'[课件来源]')}</p>}><Markdown text={m.content} sources={m.metadata?.citations} onSource={openSource}/></Suspense>}{!m.content&&busy&&i===messages.length-1&&<AnswerProgress message={progress}/>}</div>{!!m.metadata?.citations?.length&&<details className="answer-citations" open={m.metadata.mode==='source_search'||m.metadata.mode==='semantic_search'}><summary>查看课件依据（{m.metadata.citations.length} 处）</summary><div className="citations">{m.metadata.citations.map((c,j)=><button key={j} className="citation" onClick={()=>openSource(c)}><span className="citation-number">{j+1}</span><div><strong>{c.name.replace(/\.pdf$/i,'')}</strong><small className="citation-page">PDF 第 {c.page_start||c.page} 页</small><small>{c.title}</small><p>{(c.excerpt||c.text).replace(/^\[SOURCE[^\]]+\]\n/,'').slice(0,130)}</p>{c.matched_terms&&<span className="lexical-score" title="先按主题词覆盖，再按 BM25 和有限标题加分排序。BM25 数值越小越靠前。">命中 {c.matched_terms.join(' · ')} · BM25 {c.score?.toFixed(4)}</span>}{m.metadata?.mode==='semantic_search'&&typeof c.score==='number'&&<span className="semantic-score" title="余弦相似度，不是概率或正确率">cos {c.score.toFixed(4)}</span>}<span className="citation-open-label">打开原页 <ArrowUpRight size={14}/></span></div></button>)}</div></details>}{m.role==='assistant'&&m.content&&!!m.metadata?.citations?.length&&<><AnswerGraph question={messages[i-1]?.content||''} answer={m.content} onSelect={concept=>{setGraphOrigin({concept,index:i});navigate('graph')}}/><PracticeAction question={messages[i-1]?.content||''} sources={m.metadata.citations}/></>}<button className="copy-button" aria-label="复制内容" onClick={()=>copy(m.content,i)}>{copied===i?<Check size={14}/>:<Copy size={14}/>}复制</button></div></article>)}</div>}
+        <div className="composer-wrap"><ModelStatus models={models} retrieval={retrieval}/><div className="composer"><textarea ref={questionInput} aria-label="输入课程问题" placeholder={retrieval==='source'?'搜索课件中的概念、方法或关键词…':retrieval==='semantic'?'用自然语言搜索课程概念，支持中英文表达…':'输入课程问题，生成带来源的解释…'} value={question} onChange={e=>setQuestion(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();send()}}}/><div className="composer-bottom"><RetrievalControls value={retrieval} onChange={setRetrieval} models={models} mode={mode} onMode={setMode} courseMethod={courseMethod} onCourseMethod={setCourseMethod} checked={checkedAnswer} onChecked={setCheckedAnswer}/>{busy&&pendingRun?<button className="text-button" onClick={()=>abort.current?.abort()}>停止等待</button>:<button className="send-button" aria-label="发送问题" disabled={busy||!question.trim()||!serviceReady||!!(pendingRun&&(retrieval==='course'||retrieval==='lightrag'))} onClick={()=>send()}>{busy?<LoaderCircle className="spin" size={19}/>:<ArrowUp size={21}/>}</button>}</div></div><div className="composer-caption"><span><FileText size={12}/>{(retrieval==='lightrag'||retrieval==='course')?'根据课件生成回答，点击引用可核对原页':retrieval==='source'?'当前只查课件片段，切换智能问答可获得解释':'当前按语义查找片段，切换智能问答可获得解释'}</span><span>Enter 发送 · Shift + Enter 换行</span></div></div>
+        {!messages.length&&<div className="suggestions">{[{label:'理解概念',q:'什么是隐马尔可夫模型？',icon:BookOpen},{label:'比较方法',q:'RNN 和 LSTM 有什么区别？',icon:Layers3},{label:'连接知识',q:'注意力机制与 Transformer 有什么关系？',icon:GitBranch}].map(item=><button key={item.label} onClick={()=>{setQuestion(item.q);questionInput.current?.focus()}}><item.icon size={18}/><span>{item.q}</span></button>)}</div>}
       </section>}
-      {page==='library'&&<section className="content-page"><div className="page-title"><div><div className="eyebrow">COURSE LIBRARY</div><h1>课程知识库<span>从这里，构建你的知识体系。</span></h1></div><button className="primary" disabled={!!action} onClick={()=>uploadRef.current?.click()}>{action==='upload'?<LoaderCircle className="spin" size={17}/>:<Upload size={17}/>}导入课件</button><input ref={uploadRef} hidden type="file" multiple accept=".pdf,.pptx" onChange={e=>upload(e.target.files)}/></div><div className="stats-grid"><Stat label="课程课件" value={stats?.documents||0} unit="份" icon={BookOpen}/><Stat label="课程内容" value={stats?.pages||0} unit="页" icon={FileText}/><Stat label="解析完成" value={docs.filter(d=>d.status==='parsed').length} unit="份" icon={CheckCircle2}/><Stat label="图谱可检索" value={stats?.indexed||0} unit="份" icon={Layers3}/></div><div className="section-heading"><h2>全部课件 <span>{docs.length}</span></h2><label className="search-field"><Search size={16}/><input aria-label="搜索课件" placeholder="搜索课件名称" value={filter} onChange={e=>setFilter(e.target.value)}/></label></div><div className="document-grid">{docs.filter(d=>d.name.toLowerCase().includes(filter.toLowerCase())).map((d,i)=><article className="document-card" key={d.id}><div className="document-top"><div className="file-icon"><FileText size={24}/></div><span className="chapter-tag">LECTURE {d.name.match(/lec(\d+)/i)?.[1]?.padStart(2,'0')||(i+1).toString().padStart(2,'0')}</span><button className="archive-button" title="移出知识库" aria-label={'移出 '+d.name} onClick={()=>setConfirmArchive(d)}><Archive size={16}/></button></div><h3>{d.name.replace(/^lec\d+\s*/i,'').replace(/\.(pdf|pptx)$/i,'')}</h3><p className="file-meta">{d.format===undefined?'课件':''} {d.page_count} 页 · {(d.size/1048576).toFixed(1)} MB</p><div className="document-status">{!!d.kg_pages?.length&&<span className="semantic-badge"><Network size={13}/>图谱试点 {d.kg_pages.length} 页</span>}{!!d.semantic_pages?.length&&<span className="semantic-badge"><Sparkles size={13}/>语义试点 {d.semantic_pages.length} 页</span>}<span className={d.status==='parsed'?'done':''}><CheckCircle2 size={13}/>{stage[d.status]||d.status}</span><span className={d.index.status==='ready'?'done':'pending'}><Layers3 size={13}/>{stage[d.index.status]||d.index.status}</span></div>{(d.error||d.index.error)&&<p className="task-error">{d.error||d.index.error}</p>}{d.index.status==='indexing'&&<progress value={d.index.completed} max={d.index.total||1}/>}<footer><button onClick={async()=>{try{const p=await api<{page:number;title:string;text:string}[]>('/api/documents/'+d.id+'/pages');if(p.length)openSource({document_id:d.id,page_start:1,page_end:1,name:d.name,title:p[0].title,text:p[0].text,url:`/api/documents/${d.id}/file#page=1`})}catch(e){setError((e as Error).message)}}}><BookOpen size={15}/>查看课件<ChevronRight size={14}/></button><button disabled={!!action||d.index.status==='indexing'||((!stats?.model_ready||!d.kg_pages?.length)&&d.status==='parsed')} title={d.status==='parsed'?(!d.kg_pages?.length?'此课件不在图谱试点范围':!stats?.model_ready?'试点调用尚未授权启用':'仅处理获批试点页'):''} onClick={()=>documentAction(d,d.status==='parsed'?'index':'parse')}><RotateCw size={14}/>{d.status==='parsed'?'构建试点':'重新解析'}</button></footer></article>)}</div></section>}
-      {page==='graph'&&<section className="content-page graph-page"><div className="page-title"><div><div className="eyebrow">KNOWLEDGE GRAPH</div><h1>让知识之间的联系，看得见。</h1><p>沿着实体与关系，发现新的学习路径。</p></div></div><ModelStatus models={models}/><Graph onSource={openSource} onQuestion={q=>{setPage('chat');setRetrieval('lightrag');setQuestion(q)}} onError={setError}/></section>}
-      {page==='research'&&<section className="content-page research-page"><div className="research-hero"><div><div className="eyebrow">RESEARCH LAB / EMNLP 2025</div><h1>从论文方法，到课程实践。</h1><p>LightRAG: Simple and Fast Retrieval-Augmented Generation</p><a href="https://aclanthology.org/2025.findings-emnlp.568/" target="_blank" rel="noreferrer">阅读研究论文<ArrowUpRight size={16}/></a><a href="/api/review" target="_blank" rel="noreferrer">审核候选题<ArrowUpRight size={16}/></a></div><div className="research-hero-icon"><FlaskConical size={80} strokeWidth={1}/></div></div><div className="stats-grid"><Stat label="真实课程语料" value={stats?.documents||0} unit="份" icon={BookOpen}/><Stat label="候选评测问题" value={research.candidate_count||0} unit="题" icon={MessageSquare}/><Stat label="人工审核问题" value={research.reviewed_count||0} unit="题" icon={CheckCircle2}/><Stat label="真实模型实验" value={research.runs?.length||0} unit="组" icon={FlaskConical}/></div><div className="research-columns"><article className="panel"><div className="section-heading"><h2>研究验收进度</h2><span className="light-tag">6 个阶段</span></div><div className="gates">{research.gates?.map(g=><div key={g.id} className={'gate '+(g.status==='passed'?'passed':'')}><span>{g.status==='passed'?<Check size={16}/>:<Circle size={15}/>}</span><div><strong>Gate {g.id} · {g.name}</strong><p>{g.detail}</p></div><small>{g.status==='passed'?'已通过':'待完成'}</small></div>)}</div></article><article className="panel"><div className="section-heading"><h2>检索模式对比</h2><span className="light-tag">实验设计</span></div><div className="method-list">{Object.entries(modeInfo).map(([k,v],i)=><div key={k}><span className={'method-mark mark-'+i}/><strong>{k.toUpperCase()}</strong><span>{v}</span></div>)}</div>{research.runs?.length?<ExperimentResults runs={research.runs}/>:<div className="empty-results"><FlaskConical size={27}/><strong>等待真实实验数据</strong><p>模型与人工审核评测集就绪后，展示质量、延迟和调用消耗。</p></div>}</article></div><div className="panel research-note"><div className="small-blue-icon"><GitBranch size={22}/></div><div><strong>方法复现与工程应用分别记录</strong><p>工程版本 v1.5.7；早期源码与论文配置另行存档。离线契约测试不计入真实模型实验。</p></div><a href="https://github.com/HKUDS/LightRAG/tree/v1.5.7" target="_blank" rel="noreferrer">官方源码<ExternalLink size={15}/></a></div></section>}
+      {page==='library'&&<LibraryWorkspace docs={docs} stats={stats} models={models} action={action} onUpload={upload} onOpen={d=>void openDocument(d)} onAction={(d,verb)=>void documentAction(d,verb)} onArchive={setConfirmArchive}/>}
+      {(graphVisited||page==='graph')&&<section hidden={page!=='graph'} style={page==='graph'?undefined:{display:'none'}} className="content-page graph-page"><GraphWorkspace key={graphOrigin?.concept||'all'} active={page==='graph'} initialConcept={graphOrigin?.concept} onReturn={graphOrigin?()=>{followResponse.current=false;navigate('chat');returnAnswer.current=graphOrigin.index}:undefined} semantic={models?.services?.semantic?.index??models?.index} courseDemo={models?.course_demo?.enabled} chapterAvailable={!!models?.chapter_graph} onSource={openSource} onQuestion={q=>{setPage('chat');setRetrieval('course');setQuestion(q)}}/></section>}
+      {page==='research'&&(models?<ResearchWorkspace onSource={openSource} onSemanticQuestion={q=>{setRetrieval('semantic');setQuestion(q);navigate('chat')}} courseDemo={models.course_demo?.enabled}/>:<div className="page-loading" role="status">正在读取研究工作区…</div>)}
+      </Suspense></PageBoundary>
     </main>
-    {source&&<div className="modal-backdrop" onClick={()=>setSource(undefined)}><section className="source-modal" role="dialog" aria-modal="true" aria-label="课件来源" onClick={e=>e.stopPropagation()}><header><div><span className="eyebrow">SOURCE EVIDENCE</span><h2>{source.name}</h2></div><button aria-label="关闭来源" onClick={()=>setSource(undefined)}><X size={22}/></button></header><div className="source-toolbar"><div><button aria-label="上一页" disabled={sourcePage<=1} onClick={()=>setSourcePage(p=>p-1)}><ChevronLeft size={17}/></button><select aria-label="课件页码与页内标题" value={sourcePage} onChange={e=>setSourcePage(Number(e.target.value))}>{outline.length?outline.map(o=><option key={o.page} value={o.page}>PDF 第 {o.page} 页{(o.printed&&o.printed!==o.page)?` / 幻灯片 ${o.printed}`:""} · {o.title}</option>):<option value={sourcePage}>PDF 第 {sourcePage} 页</option>}</select><button aria-label="下一页" disabled={sourcePage>=(docs.find(d=>d.id===source.document_id)?.page_count||source.page_end)} onClick={()=>setSourcePage(p=>p+1)}><ChevronRight size={17}/></button></div><a href={`/api/documents/${source.document_id}/file#page=${sourcePage}`} target="_blank" rel="noreferrer">打开原始课件<ExternalLink size={14}/></a></div>{source.name.toLowerCase().endsWith('.pdf')?<img className="page-preview" src={`/api/documents/${source.document_id}/pages/${sourcePage}/image`} alt={`${source.name} 第 ${sourcePage} 页`}/>:<div className="source-text"><Markdown text={source.text}/></div>}<details><summary>查看检索到的文字</summary><pre>{source.text}</pre></details></section></div>}
-    {confirmArchive&&<div className="modal-backdrop"><div className="confirm-modal" role="dialog" aria-modal="true" aria-label="移出知识库"><Archive size={30}/><h2>移出这份课件？</h2><p>{confirmArchive.name}</p><p>原始文件会保留。已构建的当前索引将同步移除该文档，其他索引版本需要同步后使用。</p><div><button onClick={()=>setConfirmArchive(undefined)}>取消</button><button className="primary" onClick={()=>documentAction(confirmArchive,'archive')}>移出知识库</button></div></div></div>}
+    <CommandPalette open={commandOpen} onClose={()=>setCommandOpen(false)} onNavigate={navigate} docs={docs} onDocument={id=>{const d=docs.find(d=>d.id===id);if(d)void openDocument(d)}}/>
+    <SourceViewer source={source} onClose={()=>setSource(undefined)} pageCount={docs.find(doc=>doc.id===source?.document_id)?.page_count}/>
+    {confirmArchive&&<ArchiveConfirmation document={confirmArchive} busy={!!action} onCancel={()=>setConfirmArchive(undefined)} onConfirm={()=>void documentAction(confirmArchive,'archive')}/>}
   </div>
 }
-function Stat({label,value,unit,icon:Icon}:{label:string;value:number;unit:string;icon:typeof BookOpen}){return <article className="stat-card"><div><span>{label}</span><Icon size={18}/></div><strong>{value.toLocaleString()}<small>{unit}</small></strong></article>}
-function Graph({onSource,onQuestion,onError}:{onSource:(s:Source)=>void;onQuestion:(q:string)=>void;onError:(s:string)=>void}){
- const ref=useRef<HTMLDivElement>(null),cy=useRef<cytoscape.Core|null>(null),[nodes,setNodes]=useState<any[]>([]),[edges,setEdges]=useState<any[]>([]),[selected,setSelected]=useState<any>(),[label,setLabel]=useState(''),[loading,setLoading]=useState(false),[statusMessage,setStatusMessage]=useState(''),[profile,setProfile]=useState('pilot')
- const requestSerial=useRef(0)
- async function load(search='*'){const serial=++requestSerial.current;setLoading(true);try{const g=await api<any>((profile==='expanded'?'/api/expanded/graph':'/api/graph')+'?limit=300&label='+encodeURIComponent(search));if(serial!==requestSerial.current)return;setNodes(g.nodes);setEdges(g.edges);setStatusMessage(g.message||'');setSelected(undefined)}catch(e){if(serial===requestSerial.current)onError((e as Error).message)}finally{if(serial===requestSerial.current)setLoading(false)}}
- useEffect(()=>{load()},[profile])
- useEffect(()=>{if(!ref.current||!nodes.length)return;cy.current=cytoscape({container:ref.current,elements:[...nodes.map(n=>({data:{id:n.id,label:n.labels?.[0]||n.id}})),...edges.map((e,i)=>({data:{id:'e'+i,source:e.source,target:e.target}}))],style:[{selector:'node',style:{'background-color':'#2563eb','label':'data(label)','color':'#1e3a5f','font-size':12,'text-valign':'bottom','text-margin-y':9,'width':28,'height':28,'border-width':5,'border-color':'#dbeafe'}},{selector:'edge',style:{'width':1.6,'line-color':'#bfcee3','curve-style':'bezier'}},{selector:'node:selected',style:{'background-color':'#06b6d4','border-color':'#cffafe'}}],layout:{name:'cose',animate:false,padding:55}});cy.current.on('tap','node',evt=>setSelected(nodes.find(n=>n.id===evt.target.id())));cy.current.on('tap','edge',evt=>{const e=edges[Number(evt.target.id().slice(1))];if(e)setSelected({id:e.source+' ↔ '+e.target,labels:[e.source+' ↔ '+e.target],properties:e.properties,sources:e.sources||[],kind:'relation'})});return()=>{cy.current?.destroy()}},[nodes,edges])
- return <div className="graph-panel"><div className="graph-toolbar"><select aria-label="可视化图谱版本" value={profile} onChange={e=>{setProfile(e.target.value);setSelected(undefined)}}><option value="pilot">原5页真实图谱</option><option value="expanded">独立40页真实图谱</option></select><form className="search-field" onSubmit={e=>{e.preventDefault();load(label||'*')}}><Search size={16}/><input aria-label="搜索知识实体" placeholder="搜索知识实体" value={label} onChange={e=>setLabel(e.target.value)}/><button>探索</button></form><div><span>{nodes.length} 个实体</span><span>{edges.length} 条关系</span><button className="text-button" onClick={()=>cy.current?.fit()}><Layers3 size={16}/>适应视图</button></div></div><div className="graph-canvas" ref={ref}/>{!nodes.length&&<div className="graph-empty"><div className="graph-empty-icon"><Network size={44}/></div><h2>{loading?'正在加载知识图谱':'知识，在连接中生长。'}</h2><p>{statusMessage||'完成课件索引后，在这里探索实体、关系与来源。'}</p><div className="empty-step"><span>导入课件</span><ChevronRight size={14}/><span>连接模型</span><ChevronRight size={14}/><span>构建知识图谱</span></div></div>}{selected&&<aside className="node-detail"><button className="node-close" aria-label="关闭实体详情" onClick={()=>setSelected(undefined)}><X size={16}/></button><span className="eyebrow">{selected.kind==='relation'?'KNOWLEDGE RELATION':'KNOWLEDGE ENTITY'}</span><h2>{selected.labels?.[0]||selected.id}</h2><p>{selected.properties?.description?.replaceAll('<SEP>','；')}</p><button className="primary" disabled={profile==='expanded'} title={profile==='expanded'?'40页生成问答需要单独授权，当前可核对图谱与来源':'围绕此概念提问'} onClick={()=>onQuestion(`请解释 ${selected.labels?.[0]||selected.id} 及其相关知识点`)}><Sparkles size={15}/>围绕此概念提问</button><button className="text-button" disabled={selected.kind==='relation'} onClick={()=>load(selected.labels?.[0]||selected.id)}><Network size={15}/>展开相邻节点</button><h3>课程来源</h3>{selected.sources?.map((s:Source,i:number)=><button className="node-source" key={i} onClick={()=>onSource(s)}>{s.name}<small>第 {s.page_start} 页</small></button>)}<h3>关联关系</h3>{edges.filter(e=>e.source===selected.id||e.target===selected.id).map((e,i)=><button key={i} className="relation" onClick={()=>setSelected({id:e.source+' ↔ '+e.target,labels:[e.source+' ↔ '+e.target],properties:e.properties,sources:e.sources||[],kind:'relation'})}>{String(e.properties?.description||e.type||'关联').replaceAll('<SEP>','；')}</button>)}</aside>}<div className="graph-legend"><span/>课程知识实体 <i/>知识关联<span className="graph-hint"><Clock3 size={13}/>最多显示 300 个节点</span></div></div>
+function ArchiveConfirmation({document:doc,busy,onCancel,onConfirm}:{document:Doc;busy:boolean;onCancel:()=>void;onConfirm:()=>void}){
+  const dialog=useRef<HTMLDialogElement>(null)
+  useEffect(()=>{const trigger=document.activeElement instanceof HTMLElement?document.activeElement:null;const element=dialog.current;element?.showModal();return()=>{element?.close();if(trigger?.isConnected)trigger.focus({preventScroll:true})}},[])
+  return <dialog ref={dialog} className="confirm-modal archive-dialog" aria-labelledby="archive-heading" onCancel={e=>{e.preventDefault();if(!busy)onCancel()}} onClick={e=>{if(e.target===dialog.current&&!busy)onCancel()}}><span className="archive-dialog-icon"><Archive size={24}/></span><span className="eyebrow">COURSE LIBRARY</span><h2 id="archive-heading">移出这份课件？</h2><p className="archive-document-name">{doc.name}</p><p>原始文件会保留。当前索引将移除此文档，其他索引版本需要同步后使用。</p><div><button autoFocus disabled={busy} className="secondary-link" onClick={onCancel}>取消</button><button className="primary" disabled={busy} onClick={onConfirm}>{busy?'正在移出…':'移出知识库'}</button></div></dialog>
 }
+function currentTitle(page:string){return navigation.find(n=>n.id===page)?.label||'研究工作台'}
 createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>)

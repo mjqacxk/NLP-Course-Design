@@ -1,0 +1,89 @@
+{
+  "id": "6092a18e51f8d2fb230cf8333355df57ccb384ef44a12f63fb2cca25f8f9cd37",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer the question using only the passage and its numbered numeric spans. Identify quantities that belong to the entities and attributes asked about. Write a brief calculation in calculation, then the final numeric answer alone in answer. Do not repeat the question. If information is insufficient, return an empty answer."
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"How many more men did Charles XII have in 1707 compared to 1700??\", \"evidence\": [{\"id\": \"P1\", \"text\": \"In 1700, Charles XII had a standing army of 77,000 men . By 1707 this number had swollen to at least 120,000 despite casualties. Russia was able to mobilize a larger army but could not put all of it into action simultaneously. The Russian mobilization system was ineffective and the expanding nation needed to be defended in many locations. A grand mobilization covering Russia's vast territories would have been unrealistic. Peter I tried to raise his army's morale to Swedish levels. Denmark contributed 20,000 men in their invasion of Holstein-Gottorp and more on other fronts. Poland and Saxony together could mobilize at least 100,000 men.\"}], \"numeric_spans\": [{\"id\": \"N1\", \"source\": \"P1\", \"start\": 3, \"end\": 7, \"literal\": \"1700\", \"value\": \"1700\", \"unit\": \"\", \"context\": \"In 1700, Charles XII had a standing army of 77,000 men . By 1707 this number had swollen to \"}, {\"id\": \"N2\", \"source\": \"P1\", \"start\": 44, \"end\": 50, \"literal\": \"77,000\", \"value\": \"77000\", \"unit\": \"\", \"context\": \"In 1700, Charles XII had a standing army of 77,000 men . By 1707 this number had swollen to at least 120,000 despite casualties. Russia\"}, {\"id\": \"N3\", \"source\": \"P1\", \"start\": 60, \"end\": 64, \"literal\": \"1707\", \"value\": \"1707\", \"unit\": \"\", \"context\": \"In 1700, Charles XII had a standing army of 77,000 men . By 1707 this number had swollen to at least 120,000 despite casualties. Russia was able to m\"}, {\"id\": \"N4\", \"source\": \"P1\", \"start\": 101, \"end\": 108, \"literal\": \"120,000\", \"value\": \"120000\", \"unit\": \"\", \"context\": \"army of 77,000 men . By 1707 this number had swollen to at least 120,000 despite casualties. Russia was able to mobilize a larger army but could not put all \"}, {\"id\": \"N5\", \"source\": \"P1\", \"start\": 506, \"end\": 512, \"literal\": \"20,000\", \"value\": \"20000\", \"unit\": \"\", \"context\": \"o raise his army's morale to Swedish levels. Denmark contributed 20,000 men in their invasion of Holstein-Gottorp and more on other fronts. Poland and Saxon\"}, {\"id\": \"N6\", \"source\": \"P1\", \"start\": 632, \"end\": 639, \"literal\": \"100,000\", \"value\": \"100000\", \"unit\": \"\", \"context\": \"other fronts. Poland and Saxony together could mobilize at least 100,000 men.\"}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "calculation": {
+              "type": "string"
+            },
+            "answer": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "calculation",
+            "answer"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-07T17:50:56.905846+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"calculation\": \"The number of men Charles XII had in 1700 was 77,000. By 1707, this number had increased to at least 120,000. The difference is 120,000 - 77,000 = 43,000.\", \"answer\": \"43000\"}"
+        }
+      }
+    ],
+    "created": 1794073861,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 89,
+      "prompt_tokens": 879,
+      "total_tokens": 968,
+      "prompt_tokens_details": {
+        "cached_tokens": 72
+      }
+    },
+    "id": "chatcmpl-Xk9fVW5Ty9PApXhnhF11iGJRrvBuIk5l",
+    "timings": {
+      "cache_n": 72,
+      "prompt_n": 807,
+      "prompt_ms": 1167.164,
+      "prompt_per_token_ms": 1.4462998760842627,
+      "prompt_per_second": 691.4195434403391,
+      "predicted_n": 89,
+      "predicted_ms": 2455.453,
+      "predicted_per_token_ms": 27.902874999999998,
+      "predicted_per_second": 35.838600861022385
+    }
+  },
+  "completed_at": "2026-11-07T17:51:01.021879+00:00",
+  "elapsed_s": 4.116037200001301
+}

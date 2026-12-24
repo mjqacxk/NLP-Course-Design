@@ -1,0 +1,105 @@
+{
+  "id": "12dc4e4d88b6179885373637699b9ee73e485831918c1c11cbffa497f50640f1",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "只依据课程原文回答两个子问题。first_answer与second_answer填人类可读的简短事实，不能填片段编号。first_citation与second_citation才填支持相应事实的编号。若某一部分缺证据，对应两个字段都留空。例如原文E7写“狗是哺乳动物”，若问题问狗属哪类动物，answer填“哺乳动物”，citation填“E7”。不得引用外部知识。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"某项词级任务给每个词分配句法标签。它叫什么？若需要带句法树的英文语料做进一步训练，课件介绍的是哪个资源？\", \"excerpts\": {\"Ea00465\": \"Part-of-speech tagging\\nBasic syntactic role that words play in a sentence\\nAssigning a syntactic tag to each word in a sentence\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 256,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first_answer": {
+              "type": "string"
+            },
+            "second_answer": {
+              "type": "string"
+            },
+            "first_citation": {
+              "type": "string",
+              "enum": [
+                "",
+                "Ea00465"
+              ]
+            },
+            "second_citation": {
+              "type": "string",
+              "enum": [
+                "",
+                "Ea00465"
+              ]
+            }
+          },
+          "required": [
+            "first_answer",
+            "second_answer",
+            "first_citation",
+            "second_citation"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T14:23:07.105559+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first_answer\": \"词性标注\", \"second_answer\": \"Treebank\", \"first_citation\": \"Ea00465\", \"second_citation\": \"Ea00465\"}"
+        }
+      }
+    ],
+    "created": 1794147789,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 46,
+      "prompt_tokens": 198,
+      "total_tokens": 244,
+      "prompt_tokens_details": {
+        "cached_tokens": 151
+      }
+    },
+    "id": "chatcmpl-TW6BtirChEr4gxgBqRiiv1w8G7PFQJcE",
+    "timings": {
+      "cache_n": 151,
+      "prompt_n": 47,
+      "prompt_ms": 231.612,
+      "prompt_per_token_ms": 4.927914893617021,
+      "prompt_per_second": 202.92558243959726,
+      "predicted_n": 46,
+      "predicted_ms": 1228.962,
+      "predicted_per_token_ms": 27.310266666666667,
+      "predicted_per_second": 36.616266410190065
+    }
+  },
+  "completed_at": "2026-11-08T14:23:09.531239+00:00",
+  "elapsed_s": 2.4256744000012986
+}

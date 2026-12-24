@@ -1,0 +1,150 @@
+{
+  "id": "72f744d65af59ffedc97a918b31f0f4b1e3d87d248bdb52cfe943c1d8884a81b",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你在为NLP课程设计评测题。只依据给出的真实课件片段。输出自足、自然、能脱离这份输入直接提问的中文题干。不要提到单元、编号、上文、原文或页码。避免复述概念的标题作为完整得分点。每题给简明答案和必要得分点，每项写实际支持结论的片段编号、独立的事实表述和一段证据与答案中逐字共有的有辨识度的术语。原理题必须解释过程、机制或原因，比较题明确比较对象和维度，避免隐含的优劣结论。跨章题必须同时使用不同课件的两个片段。优先让第一步识别出的概念决定第二步要查的事实，保留明确的桥接概念。纯比较可归跨章，但不算多跳。每项关键事实分别引用对应片段；一段能独立回答就不要写成跨章题。数值公式题必须基于清晰的原文数字、带单位的量或可辨识的公式解释，不能从 OCR 猜测图形内容。缺少可靠依据时可少出题或返回空列表。每个指定类别和页的配额见任务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"最多两题，须综合两个不同PDF。第一题优先做桥接。bridge写可在证据中找到的桥接术语，无桥接时写空串。\", \"categories\": [\"cross_chapter\"], \"sources\": {\"P1\": \"lec10 Transformer.pdf\", \"P2\": \"lec5 HMM.pdf\"}, \"fragments\": {\"P1-1\": \"Transformer应用\\n生成式预训练语言模型GPT\\nScaled Dot-Product Attention\\n文本预测\\n任务分类器\", \"P1-4\": \"文本预测\\n任务分类器\\nMatMul\\n层归一化\\nTransformerBlock\", \"P1-7\": \"层归一化\\nTransformerBlock\\nSoftMax\\n全连接层\\n12x\", \"P1-10\": \"全连接层\\n12x\\nMask (opt.)\\n层归一化\\nTransformer Block\", \"P1-13\": \"层归一化\\nTransformer Block\\nScale\\nTransformer Block\\n多头\", \"P1-16\": \"Transformer Block\\n多头\\n自注意力\\nMatMul\\n词向量层\", \"P2-1\": \"目录\\n马尔科夫模型\\n马尔科夫模型举例\\n隐马尔科夫模型HMM\\n最大炳马尔科夫模型MEMM\", \"P2-4\": \"隐马尔科夫模型HMM\\n最大炳马尔科夫模型MEMM\\nHMM的三个问题和算法\\nEvaluation:前向算法，后向算法\\nLearning:Baum_Welch算法\", \"P2-7\": \"Evaluation:前向算法，后向算法\\nLearning:Baum_Welch算法\\nDecoding:viterbi算法\\nPage 58\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1600,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "questions": {
+              "type": "array",
+              "maxItems": 2,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "answer": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "cross_chapter"
+                    ]
+                  },
+                  "bridge": {
+                    "type": "string"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "unit_id": {
+                          "type": "string",
+                          "enum": [
+                            "P1-1",
+                            "P1-4",
+                            "P1-7",
+                            "P1-10",
+                            "P1-13",
+                            "P1-16",
+                            "P2-1",
+                            "P2-4",
+                            "P2-7"
+                          ]
+                        },
+                        "claim": {
+                          "type": "string"
+                        },
+                        "keyword": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "unit_id",
+                        "claim",
+                        "keyword"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "question",
+                  "answer",
+                  "type",
+                  "bridge",
+                  "points"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "questions"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T13:57:49.096908+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"questions\": [\n  {\n    \"question\": \"在Transformer模型中，多头自注意力机制与隐马尔科夫模型（HMM）的解码过程有何异同？请说明两者的机制和应用场景。\",\n    \"answer\": \"Transformer模型中的多头自注意力机制通过并行计算多个注意力头，捕捉不同位置的语义关系，用于文本预测和任务分类。而HMM的解码过程使用Viterbi算法，寻找最可能的隐藏状态序列，用于序列标注任务。两者都处理序列数据，但前者基于注意力机制，后者基于状态转移概率。\",\n    \"type\": \"cross_chapter\",\n    \"bridge\": \"Transformer Block\",\n    \"points\": [\n      {\n        \"unit_id\": \"P1-16\",\n        \"claim\": \"Transformer模型使用多头自注意力机制进行文本预测\",\n        \"keyword\": \"多头自注意力\"\n      },\n      {\n        \"unit_id\": \"P2-7\",\n        \"claim\": \"HMM的解码过程使用Viterbi算法寻找最可能的隐藏状态序列\",\n        \"keyword\": \"viterbi算法\"\n      }\n    ]\n  },\n  {\n    \"question\": \"在Transformer模型中，层归一化与HMM的前向算法在处理序列数据时有何不同？请说明两者的数学原理和应用场景。\",\n    \"answer\": \"层归一化在Transformer中用于稳定神经网络的输出，通过标准化每个位置的特征值，提升模型收敛性。而HMM的前向算法通过递推计算序列的联合概率，用于评估隐状态序列的似然。两者都处理序列数据，但前者是神经网络的标准化步骤，后者是概率推断方法。\",\n    \"type\": \"cross_chapter\",\n    \"bridge\": \"层归一化\",\n    \"points\": [\n      {\n        \"unit_id\": \"P1-7\",\n        \"claim\": \"层归一化用于稳定神经网络的输出，提升模型收敛性\",\n        \"keyword\": \"层归一化\"\n      },\n      {\n        \"unit_id\": \"P2-4\",\n        \"claim\": \"前向算法通过递推计算序列的联合概率，用于评估隐状态序列的似然\",\n        \"keyword\": \"前向算法\"\n      }\n    ]\n  }\n]}"
+        }
+      }
+    ],
+    "created": 1794146280,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 493,
+      "prompt_tokens": 637,
+      "total_tokens": 1130,
+      "prompt_tokens_details": {
+        "cached_tokens": 341
+      }
+    },
+    "id": "chatcmpl-AGU6qfOGLqFfo694MGd1NOHitJCTWStU",
+    "timings": {
+      "cache_n": 341,
+      "prompt_n": 296,
+      "prompt_ms": 471.313,
+      "prompt_per_token_ms": 1.5922736486486486,
+      "prompt_per_second": 628.0327510592748,
+      "predicted_n": 493,
+      "predicted_ms": 10738.657,
+      "predicted_per_token_ms": 21.82653861788618,
+      "predicted_per_second": 45.81578497199418
+    }
+  },
+  "completed_at": "2026-11-08T13:58:00.588727+00:00",
+  "elapsed_s": 11.491812399995979
+}

@@ -1,0 +1,159 @@
+{
+  "id": "829f7d35f2a002710585e2b1af62695114a272b28053582f32f922d8ec2a38d8",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你在为NLP课程设计评测题。只依据给出的真实课件片段。输出自足、自然、能脱离这份输入直接提问的中文题干。不要提到单元、编号、上文、原文或页码。避免复述概念的标题作为完整得分点。每题给简明答案和必要得分点，每项写实际支持结论的片段编号、独立的事实表述和一段证据与答案中逐字共有的有辨识度的术语。原理题必须解释过程、机制或原因，比较题明确比较对象和维度，避免隐含的优劣结论。跨章题必须同时使用不同课件的两个片段。优先让第一步识别出的概念决定第二步要查的事实，保留明确的桥接概念。纯比较可归跨章，但不算多跳。每项关键事实分别引用对应片段；一段能独立回答就不要写成跨章题。数值公式题必须基于清晰的原文数字、带单位的量或可辨识的公式解释，不能从 OCR 猜测图形内容。缺少可靠依据时可少出题或返回空列表。每个指定类别和页的配额见任务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"最多四题，每页最多一题。优先出原理和对照，至少两种题型。找不到可自足的问题可以略过该页。\", \"categories\": [\"definition\", \"principle\", \"comparison\"], \"sources\": {\"P1\": \"lec10 Transformer.pdf\", \"P2\": \"lec10 Transformer.pdf\", \"P3\": \"lec10 Transformer.pdf\", \"P4\": \"lec6 HMM_CRF.pdf\"}, \"fragments\": {\"P1-1\": \"Transformer模型\\nAttentionisallyouneed\\n>Google2016年上线的神经机器翻译系统GNMT：LSTM编码器-解码器，\\n注意力是后加上的“外挂”。痛点很具体一一循环结构必须按时间步一\\n个接一个算，训练没法并行，堆再多GPU也吃不满；长距离依赖还要绕\", \"P1-4\": \"注意力是后加上的“外挂”。痛点很具体一一循环结构必须按时间步一\\n个接一个算，训练没法并行，堆再多GPU也吃不满；长距离依赖还要绕\\n很长的路。\\n储备有两块：一是Bahdanau等人2014年已经证明注意力作为辅助机\\n制有效；二是Jakob Uszkoreit（Google Research）从2016年起一直在\", \"P1-7\": \"储备有两块：一是Bahdanau等人2014年已经证明注意力作为辅助机\\n制有效；二是Jakob Uszkoreit（Google Research）从2016年起一直在\\n想一个更激进的方案一一干脆扔掉RNN，让序列内部自注意力（self-\\nattention）自己完成建模。\\n2017年5月Facebook发了卷积版seq2seg（Gehring等人的fairseq论\", \"P1-10\": \"attention）自己完成建模。\\n2017年5月Facebook发了卷积版seq2seg（Gehring等人的fairseq论\\n文），证明不用循环结构也能打赢LSTM。这相当于告诉Google的团队：\\n循环不是必须的，那注意力为什么不行？\\nPage 13\", \"P2-1\": \"Transformer模型\\nSelf-attention\\nbi1\\nbi\\nwo\", \"P2-7\": \"qi,1 = wq,1g\\nbi1\\nbzbM= zrb\\nbi2\\nqj.2kj.1\", \"P2-16\": \"ki2\\nvi,2\\ni= Wqαi\\na'\\n(2heads asexample)\", \"P3-1\": \"Transformer应用\\n生成式预训练语言模型GPT\\nScaled Dot-Product Attention\\n文本预测\\n任务分类器\", \"P3-4\": \"文本预测\\n任务分类器\\nMatMul\\n层归一化\\nTransformerBlock\", \"P3-7\": \"层归一化\\nTransformerBlock\\nSoftMax\\n全连接层\\n12x\", \"P3-10\": \"全连接层\\n12x\\nMask (opt.)\\n层归一化\\nTransformer Block\", \"P3-13\": \"层归一化\\nTransformer Block\\nScale\\nTransformer Block\\n多头\", \"P3-16\": \"Transformer Block\\n多头\\n自注意力\\nMatMul\\n词向量层\", \"P4-1\": \"条件随机场模型CRF\\n随机场是由若干个位置组成的整体，当给每一个位置\\n中按照某种分布（或者是某种概率）随机赋予一个值\\n之后，其全体就叫做随机场。\\n>假如我们有10个词形成的句子需要做词性标注。这10个\", \"P4-4\": \"之后，其全体就叫做随机场。\\n>假如我们有10个词形成的句子需要做词性标注。这10个\\n词每个词的词性可以在我们已知的词性集合（名词，动\\n词...)中去选择。当我们为每个词选择完词性后，这就\\n形成了一个随机场。\", \"P4-7\": \"词...)中去选择。当我们为每个词选择完词性后，这就\\n形成了一个随机场。\\nPage 88\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1600,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "questions": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "answer": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "definition",
+                      "principle",
+                      "comparison"
+                    ]
+                  },
+                  "bridge": {
+                    "type": "string"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "unit_id": {
+                          "type": "string",
+                          "enum": [
+                            "P1-1",
+                            "P1-4",
+                            "P1-7",
+                            "P1-10",
+                            "P2-1",
+                            "P2-7",
+                            "P2-16",
+                            "P3-1",
+                            "P3-4",
+                            "P3-7",
+                            "P3-10",
+                            "P3-13",
+                            "P3-16",
+                            "P4-1",
+                            "P4-4",
+                            "P4-7"
+                          ]
+                        },
+                        "claim": {
+                          "type": "string"
+                        },
+                        "keyword": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "unit_id",
+                        "claim",
+                        "keyword"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "question",
+                  "answer",
+                  "type",
+                  "bridge",
+                  "points"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "questions"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T13:59:19.849164+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"questions\": [\n  {\n    \"question\": \"Transformer模型中，为什么注意力机制被称作‘外挂’？请解释其背后的技术痛点。\",\n    \"answer\": \"注意力机制被称作‘外挂’是因为它是在传统循环结构（如LSTM）基础上添加的改进方案，用于解决训练效率低和长距离依赖问题。传统循环结构必须按时间步依次计算，导致训练无法并行，GPU利用率低；而长距离依赖需要绕很长的路，影响效率。\",\n    \"type\": \"principle\",\n    \"bridge\": \"P1-1\",\n    \"points\": [\n      {\n        \"unit_id\": \"P1-1\",\n        \"claim\": \"循环结构必须按时间步依次计算，训练无法并行\",\n        \"keyword\": \"循环结构\"\n      },\n      {\n        \"unit_id\": \"P1-1\",\n        \"claim\": \"长距离依赖需要绕很长的路\",\n        \"keyword\": \"长距离依赖\"\n      }\n    ]\n  },\n  {\n    \"question\": \"比较注意力机制与循环结构在处理序列数据时的优劣。\",\n    \"answer\": \"注意力机制允许序列内部自注意力完成建模，无需依赖循环结构，从而实现并行计算，提升训练效率；而循环结构必须按时间步依次计算，训练效率低，且长距离依赖处理效率差。\",\n    \"type\": \"comparison\",\n    \"bridge\": \"P1-10\",\n    \"points\": [\n      {\n        \"unit_id\": \"P1-10\",\n        \"claim\": \"循环不是必须的，那注意力为什么不行？\",\n        \"keyword\": \"循环不是必须的\"\n      },\n      {\n        \"unit_id\": \"P1-10\",\n        \"claim\": \"不用循环结构也能打赢LSTM\",\n        \"keyword\": \"不用循环结构\"\n      }\n    ]\n  },\n  {\n    \"question\": \"在Transformer模型中，自注意力机制是如何实现的？请描述其核心过程。\",\n    \"answer\": \"自注意力机制通过计算每个词与其他词之间的注意力权重，来捕捉序列中的长距离依赖。具体来说，它使用查询（Q）、键（K）、值（V）三者之间的相似度来生成注意力权重，然后加权求和得到输出。\",\n    \"type\": \"principle\",\n    \"bridge\": \"P2-7\",\n    \"points\": [\n      {\n        \"unit_id\": \"P2-7\",\n        \"claim\": \"qi,1 = wq,1g\",\n        \"keyword\": \"查询（Q）\"\n      },\n      {\n        \"unit_id\": \"P2-7\",\n        \"claim\": \"ki2\",\n        \"keyword\": \"键（K）\"\n      }\n    ]\n  },\n  {\n    \"question\": \"条件随机场（CRF）与Transformer模型在序列建模上的主要区别是什么？\",\n    \"answer\": \"CRF是一种基于概率的序列建模方法，通过定义状态之间的转移概率来建模序列，而Transformer模型则通过自注意力机制捕捉序列中的全局依赖关系，两者在建模方式和适用场景上存在显著差异。\",\n    \"type\": \"comparison\",\n    \"bridge\": \"P4-1\",\n    \"points\": [\n      {\n        \"unit_id\": \"P4-1\",\n        \"claim\": \"随机场是由若干个位置组成的整体\",\n        \"keyword\": \"随机场\"\n      },\n      {\n        \"unit_id\": \"P4-1\",\n        \"claim\": \"词性标注中每个词的词性选择形成随机场\",\n        \"keyword\": \"词性标注\"\n      }\n    ]\n  }\n]}"
+        }
+      }
+    ],
+    "created": 1794146377,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 787,
+      "prompt_tokens": 1185,
+      "total_tokens": 1972,
+      "prompt_tokens_details": {
+        "cached_tokens": 261
+      }
+    },
+    "id": "chatcmpl-LgIAOw8MqhxnSCWs3EXiycDZptlFuZ3K",
+    "timings": {
+      "cache_n": 261,
+      "prompt_n": 924,
+      "prompt_ms": 1195.709,
+      "prompt_per_token_ms": 1.2940573593073594,
+      "prompt_per_second": 772.7632726691862,
+      "predicted_n": 787,
+      "predicted_ms": 16223.883,
+      "predicted_per_token_ms": 20.64107251908397,
+      "predicted_per_second": 48.44709494021869
+    }
+  },
+  "completed_at": "2026-11-08T13:59:37.585921+00:00",
+  "elapsed_s": 17.736721299996134
+}

@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 240,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按顺序分别简答两个问题；每项末尾用[P1]这样的编号注明直接支持该项的课件。证据不足请说明。"
+   },
+   {
+    "role": "user",
+    "content": "（1）NNLM模型中，输入和输出分别是什么？\n（2）ELMo 为什么允许不同下游任务对预训练网络的各层表示分配不同权重？\n[P1] NNLM模型(DNN)\nNNLM\n输入是上下文单词，输出是下一个单词出现的概率。\nProjection\nInput Layer\nHidden Layer\nOutput Layer\nLayer\nv(Conteart(w)i)\nv(Conteat(w)2)\nconcatenate\nv(Conteart(w)n-1)\nSample: (Contert(w),w)\nXw\n词向量\n隐向量\n词表大小\n概率分布\nPage 65\n[P2] 语言模型回顾\n神经语言模型NNLM（前馈）\n基于窗口(window-based)\n模型的输入是什么？输出又是什么？\n0000\n[the\nstudents\nopen\nTheirl\nPage 6\n[P3] 预训练语言模型\n预训练十微调\n对模型进行预训练，将预训练模型应用于下游任务时，\n不需要了解太多的任务细节，不需要设计特定的神经\n网络结构，只需要“微调”预训练模型，即使用具体\n任务的标注数据在预训练语言模型上进行监督训练，\n就可以取得显著的性能提升。\nMNLI\nNER\nNSP\nMask LM\nMask LM\nSQuAD\nStart/EndSpan\nBERT\nBERT\nMasked SentenceA\nQuestion\nMasked SentenceB\nParagraph\nUnilabeled SentenceAandBPair\nQuestionAnswerPair\nPre-training\nFine-Tuning\nPage 33\n[P4] RNN-LM文本生成\n√动态词向量算法ELMO\n前向语言模型\n后向语亡模型\n输出层\n预训练\nFAT\nFAT\nBOS\nLSTM\nLSTM\nLSTM\nLSTM\nLSTM\nLSTM\n隐藏层\nELMO\nLSTM\nLSTM\nLSTM\nLSTM\nLSTM\nLSTM\n输入层\nELMo将Ri中的所有向量整合成一个向量，整合的方式由任务而定，对于\n不同任务来说，每层特征的重要性也不尽相同，对每层的特征进行加权\n得到词wi\nEMLolask = lask\nj=0\nPage 37"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"NNLM模型中，输入是上下文单词，输出是下一个单词出现的概率。[P1] NNLM模型(DNN)\",\n  \"a2\": \"ELMo 允许不同下游任务对预训练网络的各层表示分配不同权重，是因为不同任务可能需要不同层次的语义信息，通过调整各层表示的权重可以更好地适应特定任务的需求。[P4] RNN-LM文本生成\" }"
+    }
+   }
+  ],
+  "created": 1796133844,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 100,
+   "prompt_tokens": 536,
+   "total_tokens": 636,
+   "prompt_tokens_details": {
+    "cached_tokens": 42
+   }
+  },
+  "id": "chatcmpl-TPFzK23jr2LYU1c69iEHJ5Wy9Dg3Pz7r",
+  "timings": {
+   "cache_n": 42,
+   "prompt_n": 494,
+   "prompt_ms": 325.217,
+   "prompt_per_token_ms": 0.6583340080971659,
+   "prompt_per_second": 1518.9857848759443,
+   "predicted_n": 100,
+   "predicted_ms": 1513.782,
+   "predicted_per_token_ms": 15.290727272727272,
+   "predicted_per_second": 65.39911295021344
+  }
+ }
+}

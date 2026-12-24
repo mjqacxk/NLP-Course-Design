@@ -1,0 +1,457 @@
+{
+  "id": "0dee79fe691ed3c59d6aafab9b5ee566635b52e062c84b1912bbc673e716105e",
+  "request_key": "74cf82cc0a4c52892dadc82d3727d44f22a84cd13fd7b18691c14748997dcc9a",
+  "attempt": 1,
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "从NLP课件中抽取明确的知识关系。只使用提供的实体ID、关系类型和原文行号。每条关系必须由同一页的一段连续原文明示，subject和object都必须在该段出现。start/end是原文行号，包含首尾，最多20行。不要把同页出现视为语义关系。不要根据常识补充，不从问句、练习题或目录推断事实。关系方向必须准确。is_a=A属于B；part_of=A是B的组成部分；uses=A使用B；used_for=A用于任务B；predicts=A预测B；outputs=A输出B；takes_input=A接收B作为输入；mitigates=A缓解B；contrasts_with=原文对比A和B；represents=A表示B；evaluated_by=A用指标B评价；trained_by=A用方法B训练；extends=A扩展自B；stores=A存储B；requires=A依赖B。候选记忆和细胞状态不是LSTM的额外门；不要把缓解问题改成保证解决问题。JSON每个P编号对应该页的关系数组。逐页处理，只能用该页列出的实体ID。每页最多三条最重要的明示关系；无直接关系则该页返回空数组。"
+      },
+      {
+        "role": "user",
+        "content": "{\"entities\": [{\"id\": \"hidden-state\", \"label\": \"隐状态\"}, {\"id\": \"hmm\", \"label\": \"隐马尔可夫模型（HMM）\"}, {\"id\": \"markov\", \"label\": \"马尔可夫模型\"}, {\"id\": \"probability\", \"label\": \"概率\"}, {\"id\": \"transition\", \"label\": \"状态转移概率\"}], \"pages\": [{\"id\": \"P1\", \"concepts_present\": [\"markov\", \"probability\"], \"lines\": {\"1\": \"Markov模型举例\", \"2\": \"第2天(t=1)分别为sun,cloud,rain的概率\", \"3\": \"pl(sun)-po(sun)*p(sun|sun)+po(cloud)*p(sun|cloud)+\", \"4\": \"Po(rain) *p(sun rain) =0.5\", \"5\": \"p1(cloud)=po(sun)*p(cloudsun)+po(cloud)*p(cloud|cl\", \"6\": \"oud)+po(rain)*p(cloud|rain)=0.375\", \"7\": \"pl(rain)-po(sun)*p(rain|sun)+po(cloud)*p(rain|cloud)\", \"8\": \"+po(rain)*p(rain|rain) =0.125\", \"9\": \"初始t=0, Po=[1, 0,0]\", \"10\": \"pi\", \"11\": \"第2天（t=1)分别为sun，cloud，rain的概率\", \"12\": \"pl(sun)po(sun)*p(sun/sun)+po(ctoud）\", \"13\": \"Sun\", \"14\": \"0.500\", \"15\": \"po(rain) *p(sun rain) +0.5\", \"16\": \"pl(cloud)-po(sun)p(cloud|sun)+po(toud)*p(cloud/c\", \"17\": \"Cloud 0.375\", \"18\": \"oud)+po(rain)*p(c oudrain)=0.375\", \"19\": \"pl(rain)po(sun)*(rain/sun)+po(clod)*p(raincloud)\", \"20\": \"Rain\", \"21\": \"0.125\", \"22\": \"+po(rath)*p(rainrain)0.125\", \"23\": \"Page 48\"}}, {\"id\": \"P2\", \"concepts_present\": [\"markov\", \"probability\"], \"lines\": {\"1\": \"Markov模型举例\", \"2\": \"第3天(t=2)分别为sun,cloud,rain的概率\", \"3\": \"p2(sun)=pi (sun)*p(sun|sun)+p1(cloud)* p(sun|cloud)+\", \"4\": \"pi(rain) *p(sun|rain)\", \"5\": \"p2(cloud)=pi (sun)*p(cloud|sun)+p1 (cloud)*p(cloud|cl\", \"6\": \"oud)+p1(rain)*p(cloudrain)\", \"7\": \"p2(rain)=-p1(sun)*p(rain|sun)+p1 (cloud)*p(rain|cloud)\", \"8\": \"+pi(rain)*p(rain|rain)\", \"9\": \"t=1, p1=[0.5, 0.375, 0.125]\", \"10\": \"P2\", \"11\": \"cloud\", \"12\": \"sun\", \"13\": \"rain\", \"14\": \"Sun\", \"15\": \"0.375\", \"16\": \"0.50\", \"17\": \"0.375\", \"18\": \"sun\", \"19\": \"0.125\", \"20\": \"Cloud 0.281\", \"21\": \"cloud\", \"22\": \"0.25\", \"23\": \"0.125\", \"24\": \"0.625\", \"25\": \"Rain\", \"26\": \"0.344\", \"27\": \"rain\", \"28\": \"0.25\", \"29\": \"0.375\", \"30\": \"0.375\", \"31\": \"Page 49\"}}, {\"id\": \"P3\", \"concepts_present\": [\"markov\", \"probability\"], \"lines\": {\"1\": \"Markov模型举例\", \"2\": \"第4天(t=3)分别为sun,cloud,rain的概率\", \"3\": \"p3(sun)=p2 (sun)*p(sun|sun)+p2(cloud)*p(sun|cloud)+\", \"4\": \"p2(rain) *p(sun|rain)\", \"5\": \"p3(cloud)=p2 (sun)*p(cloud|sun)+p2(cloud)*p(cloud|cl\", \"6\": \"oud)+p2(rain)*p(cloudrain)\", \"7\": \"p3(rain)=P2(sun)*p(rain|sun)+p2(cloud)*p(rain|cloud)\", \"8\": \"+p2(rain)*p(rain|rain)\", \"9\": \"t=2, p2=[0.375, 0.281, 0.344]\", \"10\": \"P3\", \"11\": \"cloud\", \"12\": \"sun\", \"13\": \"rain\", \"14\": \"Sun\", \"15\": \"0.50\", \"16\": \"0.375\", \"17\": \"0.125\", \"18\": \"sun\", \"19\": \"0.344\", \"20\": \"cloud\", \"21\": \"0.25\", \"22\": \"0.625\", \"23\": \"0.125\", \"24\": \"Cloud 0.305\", \"25\": \"Rain\", \"26\": \"rain\", \"27\": \"0.25\", \"28\": \"0.375\", \"29\": \"0.375\", \"30\": \"0.352\", \"31\": \"Page 50\"}}, {\"id\": \"P4\", \"concepts_present\": [\"hidden-state\", \"hmm\", \"markov\", \"probability\", \"transition\"], \"lines\": {\"1\": \"隐马尔科夫模型\", \"2\": \"隐马尔可夫模型（HiddenMarkovModel，HMM)\", \"3\": \"该模型是一个双重随机过程\", \"4\": \"隐藏状态(Q)之间的状态转移概率为p(qtlqt-1)\", \"5\": \"观察状态（0），隐藏状态到观察状态的概率为\", \"6\": \"p(Otlqt)\", \"7\": \"91\", \"8\": \"92\", \"9\": \"qt-1\", \"10\": \"I+ib\", \"11\": \"···隐状态序列\", \"12\": \"p(qtlqt-1)\", \"13\": \"p(Otlqt)\", \"14\": \"观察输出序列\", \"15\": \"02\", \"16\": \"10\", \"17\": \"Ot-1\", \"18\": \"Ot\", \"19\": \"Ot+1\", \"20\": \"Page 52\"}}, {\"id\": \"P5\", \"concepts_present\": [\"hidden-state\", \"hmm\", \"markov\"], \"lines\": {\"1\": \"隐马尔科夫模型\", \"2\": \"前例天气问题（难度加大）\", \"3\": \"在一个岛上，这里没有天气预报(隐藏状态)，只有一\", \"4\": \"片片的海藻(观察状态)\", \"5\": \"观察状态\", \"6\": \"Dry\", \"7\": \"Dryish\", \"8\": \"Damp\", \"9\": \"Soggy\", \"10\": \"隐藏状态\", \"11\": \"问题：可否从海藻状态(观察状态)推测天气状态(隐藏状态)?\", \"12\": \"Page 53\"}}, {\"id\": \"P6\", \"concepts_present\": [\"hidden-state\", \"hmm\", \"markov\", \"probability\", \"transition\"], \"lines\": {\"1\": \"隐马尔科夫模型\", \"2\": \"天气问题模型\", \"3\": \"模型中的隐藏状态(天气)数为N，观察状态(海藻)为\", \"4\": \"隐藏状态转移概率矩阵(A)\", \"5\": \"隐藏状态生成观察状态概率矩阵(B)\", \"6\": \">观察矩阵又称发射矩阵\", \"7\": \"隐藏初始状态元\", \"8\": \"bik\", \"9\": \"Page 54\"}}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 2304,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "P1": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "markov",
+                      "probability"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "markov",
+                      "probability"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P2": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "markov",
+                      "probability"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "markov",
+                      "probability"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P3": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "markov",
+                      "probability"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "markov",
+                      "probability"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P4": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "hidden-state",
+                      "hmm",
+                      "markov",
+                      "probability",
+                      "transition"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "hidden-state",
+                      "hmm",
+                      "markov",
+                      "probability",
+                      "transition"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P5": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "hidden-state",
+                      "hmm",
+                      "markov"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "hidden-state",
+                      "hmm",
+                      "markov"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P6": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "hidden-state",
+                      "hmm",
+                      "markov",
+                      "probability",
+                      "transition"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "hidden-state",
+                      "hmm",
+                      "markov",
+                      "probability",
+                      "transition"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-13T09:05:17.720777+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"P1\": [\n    {\n      \"subject\": \"markov\",\n      \"predicate\": \"part_of\",\n      \"object\": \"probability\",\n      \"start\": 1,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"probability\",\n      \"predicate\": \"used_for\",\n      \"object\": \"markov\",\n      \"start\": 2,\n      \"end\": 4\n    },\n    {\n      \"subject\": \"probability\",\n      \"predicate\": \"used_for\",\n      \"object\": \"markov\",\n      \"start\": 5,\n      \"end\": 7\n    }\n  ],\n  \"P2\": [\n    {\n      \"subject\": \"markov\",\n      \"predicate\": \"part_of\",\n      \"object\": \"probability\",\n      \"start\": 1,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"probability\",\n      \"predicate\": \"used_for\",\n      \"object\": \"markov\",\n      \"start\": 2,\n      \"end\": 4\n    },\n    {\n      \"subject\": \"probability\",\n      \"predicate\": \"used_for\",\n      \"object\": \"markov\",\n      \"start\": 5,\n      \"end\": 7\n    }\n  ],\n  \"P3\": [\n    {\n      \"subject\": \"markov\",\n      \"predicate\": \"part_of\",\n      \"object\": \"probability\",\n      \"start\": 1,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"probability\",\n      \"predicate\": \"used_for\",\n      \"object\": \"markov\",\n      \"start\": 2,\n      \"end\": 4\n    },\n    {\n      \"subject\": \"probability\",\n      \"predicate\": \"used_for\",\n      \"object\": \"markov\",\n      \"start\": 5,\n      \"end\": 7\n    }\n  ],\n  \"P4\": [\n    {\n      \"subject\": \"hmm\",\n      \"predicate\": \"is_a\",\n      \"object\": \"markov\",\n      \"start\": 1,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"hmm\",\n      \"predicate\": \"uses\",\n      \"object\": \"transition\",\n      \"start\": 4,\n      \"end\": 7\n    },\n    {\n      \"subject\": \"hmm\",\n      \"predicate\": \"uses\",\n      \"object\": \"probability\",\n      \"start\": 5,\n      \"end\": 7\n    }\n  ],\n  \"P5\": [\n    {\n      \"subject\": \"hmm\",\n      \"predicate\": \"is_a\",\n      \"object\": \"markov\",\n      \"start\": 1,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"hmm\",\n      \"predicate\": \"uses\",\n      \"object\": \"hidden-state\",\n      \"start\": 3,\n      \"end\": 5\n    },\n    {\n      \"subject\": \"hmm\",\n      \"predicate\": \"uses\",\n      \"object\": \"markov\",\n      \"start\": 3,\n      \"end\": 5\n    }\n  ],\n  \"P6\": [\n    {\n      \"subject\": \"hmm\",\n      \"predicate\": \"is_a\",\n      \"object\": \"markov\",\n      \"start\": 1,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"hmm\",\n      \"predicate\": \"uses\",\n      \"object\": \"transition\",\n      \"start\": 4,\n      \"end\": 7\n    },\n    {\n      \"subject\": \"hmm\",\n      \"predicate\": \"uses\",\n      \"object\": \"probability\",\n      \"start\": 6,\n      \"end\": 8\n    }\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794560744,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 788,
+      "prompt_tokens": 2197,
+      "total_tokens": 2985,
+      "prompt_tokens_details": {
+        "cached_tokens": 275
+      }
+    },
+    "id": "chatcmpl-yokogiRdO3egcrI7pZofODvEmIj99Q7E",
+    "timings": {
+      "cache_n": 275,
+      "prompt_n": 1922,
+      "prompt_ms": 2290.811,
+      "prompt_per_token_ms": 1.1918891779396463,
+      "prompt_per_second": 839.0041779963515,
+      "predicted_n": 788,
+      "predicted_ms": 23382.866,
+      "predicted_per_token_ms": 29.711392630241427,
+      "predicted_per_second": 33.65712312596753
+    }
+  },
+  "completed_at": "2026-11-13T09:05:44.687728+00:00",
+  "elapsed_s": 26.966875199999777
+}

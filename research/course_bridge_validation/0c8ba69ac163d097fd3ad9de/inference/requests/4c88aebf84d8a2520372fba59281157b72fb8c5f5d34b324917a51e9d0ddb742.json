@@ -1,0 +1,109 @@
+{
+  "id": "4c88aebf84d8a2520372fba59281157b72fb8c5f5d34b324917a51e9d0ddb742",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你在做闭卷证据实验。根据提供的课件摘录作答，已知量来自题面。先在 facts 中分别写出本题用到的两条规则，每条规则写 source 和逐字连续 quote。只能使用给定摘录。缺少某条规则的原文就不填写该规则。只有两条规则均由不同课件摘录直接支持才写 final，否则 final 必须为空字符串。最终值遵守题面格式。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"字符级 RNN 的训练串为 axpz，当前输入片段为 axp。用字符表 [x,p,z,a] 按顺序编码该样本的监督标签。最终值只写四维独热向量，如 [1,0,0,0]。\", \"excerpts\": {}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 384,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "facts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "enum": [
+                      ""
+                    ]
+                  },
+                  "quote": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "source",
+                  "quote"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 2
+            },
+            "final": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "facts",
+            "final"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T12:50:01.669977+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"facts\": [], \"final\": \"\"}"
+        }
+      }
+    ],
+    "created": 1794228609,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 10,
+      "prompt_tokens": 185,
+      "total_tokens": 195,
+      "prompt_tokens_details": {
+        "cached_tokens": 174
+      }
+    },
+    "id": "chatcmpl-tpYaed1s5HQRk3jsG2Rhj2VwpQ7ZcrF7",
+    "timings": {
+      "cache_n": 174,
+      "prompt_n": 11,
+      "prompt_ms": 117.253,
+      "prompt_per_token_ms": 10.659363636363636,
+      "prompt_per_second": 93.81423076595055,
+      "predicted_n": 10,
+      "predicted_ms": 252.795,
+      "predicted_per_token_ms": 28.08833333333333,
+      "predicted_per_second": 35.60196997567199
+    }
+  },
+  "completed_at": "2026-11-09T12:50:09.205662+00:00",
+  "elapsed_s": 7.53568189998623
+}

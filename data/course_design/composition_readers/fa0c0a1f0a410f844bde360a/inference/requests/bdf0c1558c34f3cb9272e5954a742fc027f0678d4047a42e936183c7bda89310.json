@@ -1,0 +1,129 @@
+{
+  "id": "bdf0c1558c34f3cb9272e5954a742fc027f0678d4047a42e936183c7bda89310",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "根据提供的课程原文回答题目，不得用模型记忆补全缺失的课件信息。先把解决题目必需的两项具体信息分别填入 first 和 second，每项用短语写入 fact，source 填支持它的原文ID。信息缺失时 source 和 fact 都写空字符串。然后按题设把这两项信息组合，进行必要的计算或规则应用，在 answer 填简短最终结果。注意区分课件原例和题设修改后的计数，区分窗口长度与步长，区分总向量数与保留数。必要信息缺失则 answer 写空字符串。有证据的一项仍应填写。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"做一个均分练习：把大模型训练课件给出的 GPT-3 层数，按 Transformer 课件的 BLOOM 示例所用流水线组数均分。每组分到几层？\", \"evidence\": [{\"id\": \"E2\", \"text\": \"Transformer应用\\n大规模预训练语言模型\\n>BLoOM使用Megatron-DeepSpeed框架进行训练，主要包含两个部分：\\nMegatron-LM提供张量并行能力和数据加载原语；DeepSpeed提供ZeRO\\n优化器、模型流水线以及常规的分布式训练组件。通过这种方式可以实\\n现数据、张量和流水线三维并行。\\n模型的8个副本在总共384个GPU上并行训练\\n张里井行\\n（数据并行性=8）\\n数据并行\\n模型参数划分到4个GPU\\n（张至并行性=4）\\n流水线井行\\n模型的各层分布在12组GPU上\\n（流水线井行性=12）\\nPage 78\"}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "E2"
+                  ]
+                },
+                "fact": {
+                  "type": "string",
+                  "maxLength": 60
+                }
+              },
+              "required": [
+                "source",
+                "fact"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "E2"
+                  ]
+                },
+                "fact": {
+                  "type": "string",
+                  "maxLength": 60
+                }
+              },
+              "required": [
+                "source",
+                "fact"
+              ],
+              "additionalProperties": false
+            },
+            "answer": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "first",
+            "second",
+            "answer"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-07T16:50:40.994492+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"source\": \"E2\", \"fact\": \"流水线组数=12\"}, \"second\": {\"source\": \"E2\", \"fact\": \"GPT-3层数=175\"}, \"answer\": \"14.58\"}"
+        }
+      }
+    ],
+    "created": 1794070243,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 58,
+      "prompt_tokens": 390,
+      "total_tokens": 448,
+      "prompt_tokens_details": {
+        "cached_tokens": 205
+      }
+    },
+    "id": "chatcmpl-EurPosNYw4Qq80knVgoYhdIbijYP6zFS",
+    "timings": {
+      "cache_n": 205,
+      "prompt_n": 185,
+      "prompt_ms": 308.542,
+      "prompt_per_token_ms": 1.6677945945945944,
+      "prompt_per_second": 599.5942205599238,
+      "predicted_n": 58,
+      "predicted_ms": 1767.176,
+      "predicted_per_token_ms": 31.003087719298243,
+      "predicted_per_second": 32.25485180876155
+    }
+  },
+  "completed_at": "2026-11-07T16:50:43.377215+00:00",
+  "elapsed_s": 2.382714599982137
+}

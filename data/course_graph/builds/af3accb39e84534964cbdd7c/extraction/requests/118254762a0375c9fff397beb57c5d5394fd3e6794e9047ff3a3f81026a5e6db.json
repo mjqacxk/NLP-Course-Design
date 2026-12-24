@@ -1,0 +1,457 @@
+{
+  "id": "118254762a0375c9fff397beb57c5d5394fd3e6794e9047ff3a3f81026a5e6db",
+  "request_key": "b8004ba09f63695844af2f8359b002af8a354a7494e729c1fe099afaea620c7b",
+  "attempt": 1,
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "从NLP课件中抽取明确的知识关系。只使用提供的实体ID、关系类型和原文行号。每条关系必须由同一页的一段连续原文明示，subject和object都必须在该段出现。start/end是原文行号，包含首尾，最多20行。不要把同页出现视为语义关系。不要根据常识补充，不从问句、练习题或目录推断事实。关系方向必须准确。is_a=A属于B；part_of=A是B的组成部分；uses=A使用B；used_for=A用于任务B；predicts=A预测B；outputs=A输出B；takes_input=A接收B作为输入；mitigates=A缓解B；contrasts_with=原文对比A和B；represents=A表示B；evaluated_by=A用指标B评价；trained_by=A用方法B训练；extends=A扩展自B；stores=A存储B；requires=A依赖B。候选记忆和细胞状态不是LSTM的额外门；不要把缓解问题改成保证解决问题。JSON每个P编号对应该页的关系数组。逐页处理，只能用该页列出的实体ID。每页最多三条最重要的明示关系；无直接关系则该页返回空数组。"
+      },
+      {
+        "role": "user",
+        "content": "{\"entities\": [{\"id\": \"candidate-memory\", \"label\": \"候选记忆\"}, {\"id\": \"cell-state\", \"label\": \"细胞状态\"}, {\"id\": \"input-gate\", \"label\": \"输入门\"}, {\"id\": \"lstm\", \"label\": \"长短时记忆网络（LSTM）\"}, {\"id\": \"output-gate\", \"label\": \"输出门\"}, {\"id\": \"rnn\", \"label\": \"循环神经网络（RNN）\"}, {\"id\": \"tanh\", \"label\": \"Tanh\"}], \"pages\": [{\"id\": \"P1\", \"concepts_present\": [\"input-gate\", \"lstm\", \"tanh\"], \"lines\": {\"1\": \"长短时记忆网络LSTM\", \"2\": \"RNNVS.LSTM\", \"3\": \"tanh\", \"4\": \"Tt\", \"5\": \"Inputgate(it):decideswhichvaluesoftheconveyorbeltwe'll update.\", \"6\": \"Page 70\"}}, {\"id\": \"P2\", \"concepts_present\": [\"candidate-memory\", \"cell-state\", \"lstm\", \"tanh\"], \"lines\": {\"1\": \"长短时记忆网络LSTM\", \"2\": \"RNNVS.LSTM\", \"3\": \"tanh\", \"4\": \"tanh\", \"5\": \"ht-1\", \"6\": \"W.\", \"7\": \"New value (Ct): to be added to the conveyor belt.\", \"8\": \"Page71\"}}, {\"id\": \"P3\", \"concepts_present\": [\"lstm\", \"rnn\"], \"lines\": {\"1\": \"长短时记忆网络LSTM\", \"2\": \"RNN VS.LSTM\", \"3\": \"optionallylet informationthrough\", \"4\": \"ft\", \"5\": \"Ct-1\", \"6\": \"Page72\"}}, {\"id\": \"P4\", \"concepts_present\": [\"candidate-memory\", \"lstm\", \"rnn\"], \"lines\": {\"1\": \"长短时记忆网络LSTM\", \"2\": \"RNN VS.LSTM\", \"3\": \"add new value\", \"4\": \"ft\", \"5\": \"Ct-1\", \"6\": \"Page 73\"}}, {\"id\": \"P5\", \"concepts_present\": [\"cell-state\", \"lstm\", \"output-gate\", \"tanh\"], \"lines\": {\"1\": \"长短时记忆网络LSTM\", \"2\": \"RNNVS.LSTM\", \"3\": \": Output gate (ot): decide what flows from the conveyor belt Ct-1 to\", \"4\": \"the state ht:\", \"5\": \"ht\", \"6\": \"tanh\", \"7\": \"ht-1\", \"8\": \"Wo\", \"9\": \"Page74\"}}, {\"id\": \"P6\", \"concepts_present\": [\"lstm\", \"rnn\", \"tanh\"], \"lines\": {\"1\": \"长短时记忆网络LSTM\", \"2\": \"RNN VS.LSTM\", \"3\": \"· State (ht): the output of LSTM.\", \"4\": \"ht\", \"5\": \"tanh\", \"6\": \"tanh\", \"7\": \"ht\", \"8\": \"Tt\", \"9\": \"Two copies of ht\", \"10\": \"Page 75\"}}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 2304,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "P1": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "input-gate",
+                      "lstm",
+                      "tanh"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "input-gate",
+                      "lstm",
+                      "tanh"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P2": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "candidate-memory",
+                      "cell-state",
+                      "lstm",
+                      "tanh"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "candidate-memory",
+                      "cell-state",
+                      "lstm",
+                      "tanh"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P3": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "lstm",
+                      "rnn"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "lstm",
+                      "rnn"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P4": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "candidate-memory",
+                      "lstm",
+                      "rnn"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "candidate-memory",
+                      "lstm",
+                      "rnn"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P5": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "cell-state",
+                      "lstm",
+                      "output-gate",
+                      "tanh"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "cell-state",
+                      "lstm",
+                      "output-gate",
+                      "tanh"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P6": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "lstm",
+                      "rnn",
+                      "tanh"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "lstm",
+                      "rnn",
+                      "tanh"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-13T09:13:42.231080+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"P1\": [\n    {\n      \"subject\": \"lstm\",\n      \"predicate\": \"is_a\",\n      \"object\": \"lstm\",\n      \"start\": 1,\n      \"end\": 1\n    },\n    {\n      \"subject\": \"input-gate\",\n      \"predicate\": \"uses\",\n      \"object\": \"lstm\",\n      \"start\": 5,\n      \"end\": 5\n    },\n    {\n      \"subject\": \"tanh\",\n      \"predicate\": \"used_for\",\n      \"object\": \"lstm\",\n      \"start\": 3,\n      \"end\": 3\n    }\n  ],\n  \"P2\": [\n    {\n      \"subject\": \"candidate-memory\",\n      \"predicate\": \"part_of\",\n      \"object\": \"lstm\",\n      \"start\": 1,\n      \"end\": 1\n    },\n    {\n      \"subject\": \"cell-state\",\n      \"predicate\": \"part_of\",\n      \"object\": \"lstm\",\n      \"start\": 1,\n      \"end\": 1\n    },\n    {\n      \"subject\": \"tanh\",\n      \"predicate\": \"used_for\",\n      \"object\": \"lstm\",\n      \"start\": 3,\n      \"end\": 3\n    }\n  ],\n  \"P3\": [\n    {\n      \"subject\": \"lstm\",\n      \"predicate\": \"extends\",\n      \"object\": \"rnn\",\n      \"start\": 1,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"lstm\",\n      \"predicate\": \"uses\",\n      \"object\": \"rnn\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"lstm\",\n      \"predicate\": \"part_of\",\n      \"object\": \"rnn\",\n      \"start\": 2,\n      \"end\": 2\n    }\n  ],\n  \"P4\": [\n    {\n      \"subject\": \"candidate-memory\",\n      \"predicate\": \"part_of\",\n      \"object\": \"lstm\",\n      \"start\": 1,\n      \"end\": 1\n    },\n    {\n      \"subject\": \"lstm\",\n      \"predicate\": \"uses\",\n      \"object\": \"rnn\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"lstm\",\n      \"predicate\": \"part_of\",\n      \"object\": \"rnn\",\n      \"start\": 2,\n      \"end\": 2\n    }\n  ],\n  \"P5\": [\n    {\n      \"subject\": \"cell-state\",\n      \"predicate\": \"part_of\",\n      \"object\": \"lstm\",\n      \"start\": 1,\n      \"end\": 1\n    },\n    {\n      \"subject\": \"output-gate\",\n      \"predicate\": \"used_for\",\n      \"object\": \"lstm\",\n      \"start\": 3,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"tanh\",\n      \"predicate\": \"used_for\",\n      \"object\": \"lstm\",\n      \"start\": 6,\n      \"end\": 6\n    }\n  ],\n  \"P6\": [\n    {\n      \"subject\": \"lstm\",\n      \"predicate\": \"part_of\",\n      \"object\": \"rnn\",\n      \"start\": 1,\n      \"end\": 1\n    },\n    {\n      \"subject\": \"tanh\",\n      \"predicate\": \"used_for\",\n      \"object\": \"lstm\",\n      \"start\": 3,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"tanh\",\n      \"predicate\": \"used_for\",\n      \"object\": \"rnn\",\n      \"start\": 4,\n      \"end\": 4\n    }\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794561247,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 805,
+      "prompt_tokens": 989,
+      "total_tokens": 1794,
+      "prompt_tokens_details": {
+        "cached_tokens": 275
+      }
+    },
+    "id": "chatcmpl-NGWckg1zSZpECMNHyxBnd4DMCW2OV5pM",
+    "timings": {
+      "cache_n": 275,
+      "prompt_n": 714,
+      "prompt_ms": 953.733,
+      "prompt_per_token_ms": 1.3357605042016807,
+      "prompt_per_second": 748.6371972029908,
+      "predicted_n": 805,
+      "predicted_ms": 23159.4,
+      "predicted_per_token_ms": 28.805223880597016,
+      "predicted_per_second": 34.71592528303842
+    }
+  },
+  "completed_at": "2026-11-13T09:14:07.632499+00:00",
+  "elapsed_s": 25.4014157000056
+}

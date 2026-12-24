@@ -1,0 +1,154 @@
+{
+  "id": "9c4916165bb34736f675fd25ab67b445bf6a50e2c36d844eb596d077ab172a61",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你在为NLP课程设计评测题。只依据给出的真实课件片段。输出自足、自然、能脱离这份输入直接提问的中文题干。不要提到单元、编号、上文、原文或页码。避免复述概念的标题作为完整得分点。每题给简明答案和必要得分点，每项写实际支持结论的片段编号、独立的事实表述和一段证据与答案中逐字共有的有辨识度的术语。原理题必须解释过程、机制或原因，比较题明确比较对象和维度，避免隐含的优劣结论。跨章题必须同时使用不同课件的两个片段。优先让第一步识别出的概念决定第二步要查的事实，保留明确的桥接概念。纯比较可归跨章，但不算多跳。每项关键事实分别引用对应片段；一段能独立回答就不要写成跨章题。数值公式题必须基于清晰的原文数字、带单位的量或可辨识的公式解释，不能从 OCR 猜测图形内容。缺少可靠依据时可少出题或返回空列表。每个指定类别和页的配额见任务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"最多两题，每页最多一题。答复必须给出有依据的数值、范围或比例。keyword带数字和相应单位或符号。\", \"categories\": [\"numeric_formula\"], \"sources\": {\"P1\": \"lec2 Introduction to NLP_2.pdf\", \"P2\": \"lec6 HMM_CRF.pdf\", \"P3\": \"lec5 HMM.pdf\"}, \"fragments\": {\"P1-1\": \"文本生成任务介绍\\nMachine translation（机器翻译）\\nhow doIsay\\\"hello world\\\"infrench\\nImages\\nQAll\", \"P1-10\": \"Settings\\nTools\\nAbout2,660,000results (0.71seconds)\\nEnglish-detected\\nFrench\", \"P1-13\": \"English-detected\\nFrench\\nhello world\\nBonjour le monde\\nOpeninGoogleTranslate\", \"P1-16\": \"Bonjour le monde\\nOpeninGoogleTranslate\\nFeedback\\nPage 76\", \"P2-1\": \"模型平滑\\nMLE估计中的问题：零概率问题\\n举例，测试文档d=(x1,x2,…,xn),计算其类别为\\nc=China的概率\\nC=China\", \"P2-4\": \"c=China的概率\\nC=China\\nX2=AND\\nXi=BEIJING\\nX3=TAIPEI\", \"P2-7\": \"Xi=BEIJING\\nX3=TAIPEI\\nX4=JOIN\\nX5=WTO\\nP(tklc)\", \"P2-13\": \"参数来源于\\nP(cld) α\\n训练集\\n1<k≤n\\nP(TAIPEIChina)-P(JOIN|China)-P(WTO|China)\", \"P2-16\": \"1<k≤n\\nP(TAIPEIChina)-P(JOIN|China)-P(WTO|China)\\nPage 30\", \"P3-1\": \"NaiveBayes分类模型\\n参数计算\\n采用极大似然估计(MLE)，所有参数的估计都是基于\\n训练集\\n>Nc:类别c中的文档数目；N:文档总数\", \"P3-4\": \"训练集\\n>Nc:类别c中的文档数目；N:文档总数\\ncount(tk, c)\\nP(tklc)条件概率： P(tklc) =\\nZtev count(t,c)\", \"P3-7\": \"P(tklc)条件概率： P(tklc) =\\nZtev count(t,c)\\ncount(tk，)是类别c中的词条tk的个\\n多次出现要\\n计算多次)；V是训练集的特征词表\", \"P3-10\": \"多次出现要\\n计算多次)；V是训练集的特征词表\\ncount(tk, ) + 1\\nPage 23\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1600,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "questions": {
+              "type": "array",
+              "maxItems": 2,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "answer": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "numeric_formula"
+                    ]
+                  },
+                  "bridge": {
+                    "type": "string"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "unit_id": {
+                          "type": "string",
+                          "enum": [
+                            "P1-1",
+                            "P1-10",
+                            "P1-13",
+                            "P1-16",
+                            "P2-1",
+                            "P2-4",
+                            "P2-7",
+                            "P2-13",
+                            "P2-16",
+                            "P3-1",
+                            "P3-4",
+                            "P3-7",
+                            "P3-10"
+                          ]
+                        },
+                        "claim": {
+                          "type": "string"
+                        },
+                        "keyword": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "unit_id",
+                        "claim",
+                        "keyword"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "question",
+                  "answer",
+                  "type",
+                  "bridge",
+                  "points"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "questions"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T13:46:56.683190+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"questions\": [{\"question\": \"根据P1-13和P1-16的内容，计算'hello world'在French语言中的翻译概率，并说明计算过程。\", \"answer\": \"根据P1-13，'hello world'在French语言中的翻译是'Bonjour le monde'。根据P1-16，'Bonjour le monde'被翻译并反馈到Google Translate，因此其翻译概率为1。\", \"type\": \"numeric_formula\", \"bridge\": \"P1-13\", \"points\": [{\"unit_id\": \"P1-13\", \"claim\": \"French语言中的翻译是'Bonjour le monde'\", \"keyword\": \"Bonjour le monde\"}, {\"unit_id\": \"P1-16\", \"claim\": \"翻译概率为1\", \"keyword\": \"1\"}]}]}"
+        }
+      }
+    ],
+    "created": 1794145622,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 180,
+      "prompt_tokens": 882,
+      "total_tokens": 1062,
+      "prompt_tokens_details": {
+        "cached_tokens": 308
+      }
+    },
+    "id": "chatcmpl-TT7gQdznYDkuGkTW600W8CatfDcH9aaB",
+    "timings": {
+      "cache_n": 308,
+      "prompt_n": 574,
+      "prompt_ms": 785.535,
+      "prompt_per_token_ms": 1.3685278745644598,
+      "prompt_per_second": 730.7121897814866,
+      "predicted_n": 180,
+      "predicted_ms": 4649.55,
+      "predicted_per_token_ms": 25.97513966480447,
+      "predicted_per_second": 38.49834930262068
+    }
+  },
+  "completed_at": "2026-11-08T13:47:02.387124+00:00",
+  "elapsed_s": 5.703914999990957
+}

@@ -1,0 +1,193 @@
+{
+  "id": "d55ac18cd19689131f5df9e1b718ca6aa6d451305bda77a766e34ff07af95141",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "根据课件片段、题目与必要得分点，逐份评审答案。只把答案明确、正确表达的事实标为命中。不能仅因关键词出现就判命中。两个事实都要求表达时，不接受只答一边。判 unsupported=true 当且仅当有重要事实缺乏所给参考原文支持。不要给模型名或排序。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"课件把 CBOW、Skip-gram 用在什么词表示任务上？ELMo 在得到各层表示之后，又如何形成供当前任务使用的词表示？\", \"reference_points\": {\"P1\": {\"claim\": \"CBOW 与 Skip-gram 用于学习 Word2vec 词向量。\", \"quote\": \"2.用神经网络模型训练\\nWord2vec (skip-gram, CBOW)\"}, \"P2\": {\"claim\": \"ELMo 使用任务相关的加权整合。\", \"quote\": \"ELMo将Ri中的所有向量整合成一个向量，整合的方式由任务而定，对于\\n不同任务来说，每层特征的重要性也不尽相同，对每层的特征进行加权\\n得到词wi\"}}, \"answers\": {\"A1\": \"1. CBOW和Skip-gram模型用于词表示任务，即在给定上下文单词的分布信息（CBOW）或预测目标单词（Skip-gram）的任务中生成词向量表示。\\n\\n[SOURCE document=59e64bf3f0da26f9d1880a1b pages=30-30]\\n\\n2. ELMo在得到各层表示之后，通过加权不同层的特征来形成供当前任务使用的词表示，具体方式由任务决定，每层特征的重要性不同，对每层的特征进行加权得到词表示。\\n\\n[SOURCE document=e3f2faa98075ed9e45cd0882 pages=37-37] [SOURCE document=e3f2faa98075ed9e45cd0882 pages=36-36]\", \"A2\": \"CBOW和Skip-gram用于词表示任务，ELMo通过整合各层特征生成当前任务使用的词表示。\\n\\n[SOURCE document=e3f2faa98075ed9e45cd0882 pages=37-37] [SOURCE document=59e64bf3f0da26f9d1880a1b pages=30-30] [SOURCE document=e3f2faa98075ed9e45cd0882 pages=36-36]\", \"A3\": \"CBOW和Skip-gram用于词表示任务，ELMo通过整合各层特征生成当前任务使用的词表示。\\n\\n[SOURCE document=e3f2faa98075ed9e45cd0882 pages=37-37] [SOURCE document=59e64bf3f0da26f9d1880a1b pages=30-30] [SOURCE document=e3f2faa98075ed9e45cd0882 pages=36-36]\", \"A4\": \"1. CBOW和Skip-gram模型用于词表示任务，即在给定上下文的词向量中预测目标词或根据目标词预测上下文词。\\n\\n[SOURCE document=59e64bf3f0da26f9d1880a1b pages=30-30]\\n\\n2. ELMo在得到各层表示之后，通过加权整合各层的特征，生成供当前任务使用的词表示。具体来说，ELMo将每层的特征进行加权，得到词wi，其中权重由任务决定。\\n\\n[SOURCE document=e3f2faa98075ed9e45cd0882 pages=37-37] [SOURCE document=e3f2faa98075ed9e45cd0882 pages=36-36]\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 510,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "A1": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A2": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A3": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A4": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "A1",
+            "A2",
+            "A3",
+            "A4"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T15:27:50.416359+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"A1\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"A1 correctly identifies that CBOW and Skip-gram are used for word representation tasks and that ELMo uses task-related weighted integration to form word representations. Both claims are supported by the reference points.\"}, \"A2\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"A2 correctly identifies that CBOW and Skip-gram are used for word representation tasks and that ELMo integrates layer features to form word representations. Both claims are supported by the reference points.\"}, \"A3\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"A3 correctly identifies that CBOW and Skip-gram are used for word representation tasks and that ELMo integrates layer features to form word representations. Both claims are supported by the reference points.\"}, \"A4\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"A4 correctly identifies that CBOW and Skip-gram are used for word representation tasks and that ELMo uses weighted integration of layer features to form word representations. Both claims are supported by the reference points.\"}}"
+        }
+      }
+    ],
+    "created": 1794151686,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 266,
+      "prompt_tokens": 929,
+      "total_tokens": 1195,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-geUIxH8Y6WBn2mXYrVgMqaWVbbacXJ0W",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 926,
+      "prompt_ms": 1186.476,
+      "prompt_per_token_ms": 1.2812915766738662,
+      "prompt_per_second": 780.4624788027738,
+      "predicted_n": 266,
+      "predicted_ms": 8051.777,
+      "predicted_per_token_ms": 30.384064150943395,
+      "predicted_per_second": 32.911989490021895
+    }
+  },
+  "completed_at": "2026-11-08T15:28:06.323946+00:00",
+  "elapsed_s": 15.907567300018854
+}

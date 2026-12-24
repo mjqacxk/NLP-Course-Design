@@ -1,0 +1,96 @@
+{
+  "id": "8a9e1a37b2e1c615d0632d7ec512f70586dd8eb9482075a42b202d7a28041a54",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Use only the supplied evidence. Give a short factual answer, at most 25 words. When asked for numbers, preserve units and the requested order. Cite only supporting evidence IDs, using the citations field. If evidence is insufficient, answer INSUFFICIENT and cite nothing."
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"What word count is reported for the whole-word grep search in the rime.txt example?\", \"evidence\": [{\"id\": \"C0\", \"kind\": \"original_chunk\", \"data\": {\"reference_id\": \"\", \"content\": \"match either the beginning or ending of a word.\\n\\nIf you have _vi_ or _vim_ on your system, you can try this out with that editor. Just follow these steps. They're easy even if you have never used _vim_ before. In a command or shell window, change directories to where the poem is located and then open it with:\\n\\n    vim rime.txt\\n\\nThen enter the following search command:\\n\\n    /\\\\>\\n\\nand press Enter or Return. The forward slash (`/`) is the way you begin a search in _vim_. Watch the cursor and you'll see that this search will find the ends of words. Press _n_ to repeat the search. Next enter:\\n\\n    /\\\\<\\n\\nfollowed by Enter or Return. This time the search will find the beginning of words. To exit _vim_ , just type `ZZ`.\\n\\nThis syntax also works with _grep_. Since the early 1970s, _grep_ like _sed_ has been a Unix mainstay. (In the 1980s, I had a coworker who had a vanity license plate that said _GREP._ ) Try this command from a shell prompt:\\n\\n    grep -Eoc '\\\\<(THE|The|the)\\\\>' rime.txt\\n\\nThe - _E_ option indicates that you want to use extended regular expressions (EREs) rather than the basic regular expressions (BREs) which are used by _grep_ by default. The `-o` option means you want to show in the result only that part of the line that matches the pattern, and the `-c` option means only return a count of the result. The pattern in single quotes will match either _THE_ , _The_ , or _the_ as whole words. That's what the `\\\\<` and `\\\\>` help you find.\\n\\nThis command will return:\\n\\n    259\\n\\nwhich is the count of the words found.\\n\\nOn the other hand, if you don't include the `\\\\<` and `\\\\>`, you get a different result. Do it this way:\\n\\n    grep -Eoc '(THE|The|the)' rime.txt\\n\\nand you will get a different number:\\n\\n    327\\n\\nWhy? Because the pattern will match only whole words, plus _any_ sequence of characters that contain the word. So that is one reason why the `\\\\<` and `\\\\>` can come in handy.\\n\\n# Other Anchors\\n\\nSimilar to the `^` anchor is the following, a shorthand that matches the start of a subject:\\n\\n    \\\\A\\n\\nThis is not available with all regex implementations, but you can get it with Perl and PCRE (Perl Compatible Regular Expressions), for example. To match the end of a subject, you can use `\\\\A`'s companion.\\n\\n    \\\\Z\\n\\nAlso, in some contexts:\\n\\n    \\\\z\\n\\n _pcregrep_ is a version of _grep_ for the PCRE library. (See Technical Notes to find out where to get it.) Once installed, to try this syntax with _pcregrep_ , you could do something like this:\\n\\n    pcregrep -c '\\\\A\\\\s*(THE|The|the)' rime.txt\\n\\nwhich will return a count (`-c`) of 108 occurrences of the word _the_ (in three cases) which occur near the beginning of a line, preceded by whitespace (zero or more). Next enter this command:\\n\\n    pcregrep -n '(MARINERE|Marinere)(.)?\\\\Z' rime.txt\\n\\nThis matches either _MARINERE_ or _Marinere_ at the end of a line (subject) and is followed by any optional character, which in this case is either a punctuation mark or the letter _S_. (The parentheses around the dot are not essential.)\\n\\nYou'll see this output:\\n\\n    1:THE RIME OF THE ANCYENT MARINERE,\\n    10:     It is an ancyent Marinere,\\n    38:       The bright-eyed Marinere.\\n    63:       The bright-eyed Marinere.\\n    105:     \\\"God save thee, ancyent Marinere!\\n    282:     \\\"I fear thee, ancyent Marinere!\\n    702:     He loves to talk with Marineres\\n\\nThe `-n` option with _pcregrep_ gives you the line numbers at the beginning of each line of output. The command line options of _pcregrep_ are very similar to those of _grep_. To see them, do:\\n\\n    pcre --help\\n\\n# Quoting a Group of Characters as Literals\\n\\nYou can use these sequences to quote a set of characters as literals:\\n\\n    \\\\Q\\n\\nand\\n\\n    \\\\E\\n\\nTo show you how this works, enter the following metacharacters in the lower box of RegExr:\\n\\n    .^$*+?|(){}[]\\\\-\\n\\nThese 15 metacharacters are treated as special characters in regular expressions, used for encoding a pattern. (The hyphen is treated specially, as signifying a range, inside of the square brackets of a character class. Otherwise, it's not special.)\\n\\nIf you try to match those characters in the upper text box of RegExr, nothing will happen. Why? Because RegExr thinks (if it can think) that you are entering a regular expression, not literal characters. Now try:\\n\\n    \\\\Q$\\\\E\\n\\nand it will match `$` because anything between `\\\\Q` and `\\\\E` is interpreted as a literal character (see Figure 3-3). (Remember, you can precede a metacharacer with a \\\\ to make it literal.)\\n\\nFigure 3-3. Quoting metacharacters as literals\\n\\n# Adding Tags\\n\\nIn RegExr, uncheck _global_ and check _multiline_ ,\", \"file_path\": \"unknown_source\", \"chunk_id\": \"chunk-871194e30f8b96c97da5f751cfc5db94\"}}, {\"id\": \"C1\", \"kind\": \"original_chunk\", \"data\": {\"reference_id\": \"\", \"content\": \"expression, not literal characters. Now try:\\n\\n    \\\\Q$\\\\E\\n\\nand it will match `$` because anything between `\\\\Q` and `\\\\E` is interpreted as a literal character (see Figure 3-3). (Remember, you can precede a metacharacer with a \\\\ to make it literal.)\\n\\nFigure 3-3. Quoting metacharacters as literals\\n\\n# Adding Tags\\n\\nIn RegExr, uncheck _global_ and check _multiline_ , click the Replace tab, and then, in the first text box (marked number 1 in Figure 3-4), enter:\\n\\n    ^(.*)$\\n\\nThis will match and capture the first line of text. Then in the next box (marked number 2), enter this or something similar:\\n\\n    <!DOCTYPE html>\\\\n<html lang=\\\"en\\\">\\\\n<head><title>Rime</title></head>\\\\n<body>\\\\n\\n        <h1>$1</h1>\\n\\nAs you enter the replacement text, you'll notice that the subject text (shown in the box marked number 3) is changed in the results text box (marked number 4), to include the markup you've added (see Figure 3-4).\\n\\nFigure 3-4. Adding markup with RegExr\\n\\nRegExr does well to demonstrate one way to do this, but it is limited in what it can do. For example, it can't save any results out to a file. We have to look beyond the browser for that.\\n\\n## Adding Tags with _sed_\\n\\nOn a command line, you could also do something similar to what we just did in RegExr with _sed_ , which you saw in the last chapter. The insert (`i`) command in _sed_ allows you to insert text above or before a location in a document or a string. By the way, the opposite of _i_ in _sed_ is _a_ , which appends text below or after a location. We'll use the append command later.\\n\\nThe following command inserts the HTML5 doctype and several other tags, beginning at line 1:\\n\\n    sed '1 i\\\\\\n    <!DOCTYPE html>\\\\\\n    <html lang=\\\"en\\\">\\\\\\n    <head>\\\\\\n    <title>Rime</title>\\\\\\n    </head>\\\\\\n    <body>\\n\\n    s/^/<h1>/\\n    s/$/<\\\\/h1>/\\n    q' rime.txt\\n\\nThe backslashes (`\\\\`) at the end of the lines allow you to insert newlines into the stream and not execute the command prematurely. The backslashes in front of the quotation marks _escape_ the quotes so that they are seen as literal characters, not part of the command.\\n\\nWhen you run this _sed_ command correctly, this is what your output will look like:\\n\\n    <!DOCTYPE html>\\n    <html lang=\\\"en\\\">\\n    <head>\\n    <title>The Rime of the Ancyent Mariner (1798)</title>\\n    </head>\\n    <body>\\n    <h1>THE RIME OF THE ANCYENT MARINERE, IN SEVEN PARTS.</h1>\\n\\nThese same _sed_ commands are saved in the file _top.sed_ in the example archive. You can run this on the file using this command:\\n\\n    sed -f top.sed rime.txt\\n\\nYou should get the same output as you saw in the previous command. If you want to save the output to a file, you can redirect the output to a file, like so:\\n\\n    sed -f top.sed rime.txt > temp\\n\\nIn addition to showing the result on the screen, this redirect part of the command (`> temp`) will save the output to the file _temp_.\\n\\n## Adding Tags with Perl\\n\\nLet's try to accomplish this same thing with Perl. Without explaining everything that's going on, just try this:\\n\\n    perl -ne 'print \\\"<!DOCTYPE html>\\\\\\n    <html lang=\\\\\\\"en\\\\\\\">\\\\\\n    <head><title>Rime</title></head>\\\\\\n    <body>\\\\\\n    \\\" if $. == 1;\\n    s/^/<h1>/;s/$/<\\\\/h1>/m;print;exit;' rime.txt\\n\\nCompare this with the _sed_ command. How is it similar? How is it different? The _sed_ command is a little simpler, put Perl is a lot more powerful, in my opinion.\\n\\nHere is how it works:\\n\\n  * The `$.` variable, which is tested with the _if_ statement, represents the current line. The _if_ statement returns _true_ , meaning it passes the test that the current line is line 1.\\n\\n  * When Perl finds line 1 with _if_ , it prints the doctype and a few HTML tags. It is necessary to escape the quote marks as in _sed_.\\n\\n  * The first substitution inserts an _h1_ start-tag at the beginning of the line, and the second one inserts an _h1_ end-tag at the end of the line. The _m_ at the end of the second substitution means that it uses a _multiline_ modifier. This is done so that the command recognizes the end of the first line. Without _m_ , the _$_ would match to the end of the file.\\n\\n  * The _print_ command prints the result of the substitutions.\\n\\n  * The _exit_ command exits Perl immediately. Otherwise, because of `-n` option, it would loop through every line of the file, which we don't want for this script.\\n\\nThat was a lot of typing, so I put all that Perl code in a file and called it _top.pl_ , also found in the code archive.\\n\\n    #!/usr/bin/perl -n\\n\\n    if ($ == 1) {\\n    print \\\"<!DOCTYPE html>\\\\\\n    <html lang=\\\\\\\"\", \"file_path\": \"unknown_source\", \"chunk_id\": \"chunk-ab1ccc7ef9df67799ea7e57afc9a7b18\"}}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 128,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "answer": {
+              "type": "string"
+            },
+            "citations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "C0",
+                  "C1"
+                ]
+              }
+            }
+          },
+          "required": [
+            "answer",
+            "citations"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T15:16:44.317458+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"answer\": \"259\", \"citations\": [\"C0\"]}"
+        }
+      }
+    ],
+    "created": 1794151012,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 17,
+      "prompt_tokens": 2867,
+      "total_tokens": 2884,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-AkOgr5hhLIz4B37TX2WHpfMeErgL3S9A",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 2864,
+      "prompt_ms": 3334.544,
+      "prompt_per_token_ms": 1.1642960893854748,
+      "prompt_per_second": 858.8880518595646,
+      "predicted_n": 17,
+      "predicted_ms": 494.795,
+      "predicted_per_token_ms": 30.9246875,
+      "predicted_per_second": 32.33662425853131
+    }
+  },
+  "completed_at": "2026-11-08T15:16:52.744263+00:00",
+  "elapsed_s": 8.426804599992465
+}

@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 240,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按顺序分别简答两个问题；每项末尾用[P1]这样的编号注明直接支持该项的课件。证据不足请说明。"
+   },
+   {
+    "role": "user",
+    "content": "（1）课件的 BERT 输入示例中，把 panda is native to … 接在数学句子后，NSP 的目标标签是什么？\n（2）课件展示搜索引擎利用知识图谱时，可以直接提供哪一类输出？\n[P1] DLDT\nInput Representation\nInput:\n[cLs] \"calculus is a branch of math\"\n\"panda is native to south central\n[SEP]\n china\"\n•Target: false\n[P2] DLDT\nInput Representation\n Input:\n\"[CLS]\ncalculus is a branch of math\n[SEP]\npanda is native to\n[MASK]\ncentral china\"\n•Targets: false, \"south\"\n[P3] 本讲目录\n知识图谱简介\n知识图谱的表示与存储\n知识图谱的获取与构建\n知识图谱推理\n知识图谱问答\n国内外知识图谱研究\nPage2\n[P4] 本讲目录\n知识图谱简介\n知识图谱的表示与存储\n知识图谱的获取与构建\n知识图谱推理\n知识图谱问答\n国内外知识图谱研究\nPage 41"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"NSP 的目标标签是 false。\", \"a2\": \"课件展示搜索引擎利用知识图谱时，可以直接提供的是问答类输出。\" }"
+    }
+   }
+  ],
+  "created": 1796146162,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 46,
+   "prompt_tokens": 285,
+   "total_tokens": 331,
+   "prompt_tokens_details": {
+    "cached_tokens": 42
+   }
+  },
+  "id": "chatcmpl-R3u28mQH8GCv6kgQlSUA4VdRkG3dTHsD",
+  "timings": {
+   "cache_n": 42,
+   "prompt_n": 243,
+   "prompt_ms": 275.75,
+   "prompt_per_token_ms": 1.1347736625514404,
+   "prompt_per_second": 881.2330009066183,
+   "predicted_n": 46,
+   "predicted_ms": 1440.522,
+   "predicted_per_token_ms": 32.0116,
+   "predicted_per_second": 31.238675979957264
+  }
+ }
+}

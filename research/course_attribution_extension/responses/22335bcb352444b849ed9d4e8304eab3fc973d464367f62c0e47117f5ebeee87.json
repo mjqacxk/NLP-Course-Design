@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 240,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按顺序分别简答两个问题；每项末尾用[P1]这样的编号注明直接支持该项的课件。证据不足请说明。"
+   },
+   {
+    "role": "user",
+    "content": "（1）解码器的因果掩码阻止当前词关注什么范围的词？\n（2）从词的构造来看，什么是语言中最小的有意义单位？\n[P1] NLP的语言学知识\n词法学(Morphology)\n研究词(word)的构成问题\n>词是语言中能独立使用的最小单位；词素是构成词的\n要素，是语言中最小的有意义的语言单位。\n>例如中文的词:\n包含一个词素：人，蜈蚣，鹦鹉;\n包含多个词素：图书馆<-图＋书+馆\n不能单独成词语素：[老]虎，作前缀\n例如英文的词法知识\n缩写：I'm，Ican't =>标准化\n变体：activate,activation =>词干处理\n单复数：computer, computers =>还原\nPage 83\n[P2] NLP的语言学知识\n词法学(Morphology)\n研究词(word)的构成问题\n>词是语言中能独立使用的最小单位；词素是构成词的\n要素，是语言中最小的有意义的语言单位。\n>例如中文的词:\n包含一个词素：人，蜈蚣，鹦鹉;\n包含多个词素：图书馆<-图＋书+馆\n不能单独成词语素：[老]虎，作前缀\n例如英文的词法知识\n缩写：I'm，Ican't =>标准化\n变体：activate,activation =>词干处理\n单复数：computer, computers =>还原\nPage 14\n[P3] Transformer模型\nProbabilities\ndecoder中的masked multi-head\nSoftmax\nattention和multi-head attention多了一\nLinear\n个masked，来遮挡t时刻的单词关注\nAdd&Norm\n到t时刻之后的单词，正是有了这个\nFeed\nForward\nmasked掩码矩阵，transformer才具\nAdd&Norm\nAdd&Norm\nMulti-Head\n备有推理能力。如果没有masked,\nFeed\nAttention\nForward\nNx\n训练阶段loss会直降为0，也就是说\nAdd&Norm\nNx\nAdd&Norm\nMasked\ntransformer完全拟合训练数据，因\nMulti-Head\nMulti-Head\nAttention\nAttention\n为transformer拿着答案来输出单词，\n在推理阶段，是推理不出正确的单\nPositional\nPositional\nEncoding\nEncoding\n词的。\nInput\nEmbedding\nEmbedding\nInputs\n(shifted right)\nPage 39\n[P4] 主观题\n10分\n编码器编码的特征是如何传递到解码器中的?"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"解码器的因果掩码阻止当前词关注之前已经生成的词以外的词。\", \"a2\": \"从词的构造来看，词素是语言中最小的有意义单位。\" }"
+    }
+   }
+  ],
+  "created": 1796146157,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 51,
+   "prompt_tokens": 590,
+   "total_tokens": 641,
+   "prompt_tokens_details": {
+    "cached_tokens": 42
+   }
+  },
+  "id": "chatcmpl-xwc851idcmdikJItAwOtnN4eVaKMSCqS",
+  "timings": {
+   "cache_n": 42,
+   "prompt_n": 548,
+   "prompt_ms": 443.763,
+   "prompt_per_token_ms": 0.8097864963503649,
+   "prompt_per_second": 1234.8934003060192,
+   "predicted_n": 51,
+   "predicted_ms": 918.674,
+   "predicted_per_token_ms": 18.37348,
+   "predicted_per_second": 54.42627090785197
+  }
+ }
+}

@@ -1,0 +1,149 @@
+{
+  "id": "2d1dafdc5173bcd938d7ee65133f7978617cfb56670fc31cab45645b6fab35ea",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "只使用所给课件。将问题的两个要求分别填在 first、second。每项写具体、简短的结论 statement，在 source 选一个来源，在 start 和 end 写包含支持结论的原文行号（首尾都包含，最多连续6行）。注意对象、条件、监督标签和推理方向。不要用相似主题代替证据。找不到直接支持时，写空字符串和0。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"一种序列标注任务识别句中预先定义的实体类型。课件给出的深度模型示例中，完成该任务的框架有哪些主要层次？\", \"search_hints\": [\"深度模型中用于序列标注任务的框架层次结构\", \"序列标注任务中实体类型识别的深度模型框架组成\"], \"evidence\": {\"E1\": \"1 命名实体识别\\n2 序列标注任务\\n3 >NLP中的序列标注任务，指的是对语义基元(字，词，字符)进行分类的问\\n4 题，包括有\\n5 词性标注(PoS tagging)\\n6 verbart adj\\n7 noun\\n8 Makeabetterworld\\n9 分词(tokenization)\\n10 南京市长江大桥建成/了\\n11 命名识别识别（NamedEntityRecognition）\\n12 Page 83\", \"E2\": \"1 RNN模型架构\\n2 RNN架构\\n3 动机：为了建模长距离的序列历史信息\\n4 结构：重用W参数\\n5 输出层\\n6 y(1)\\n7 9(2)\\n8 g(3)\\n9 h(1)\\n10 h(2)\\n11 h(3)\\n12 h(4)\\n13 隐层\\n14 任意长度输入\\n15 α(3)\\n16 α(1)\\n17 α(2)\\n18 α(4)\\n19 Page17\", \"E3\": \"1 命名实体识别\\n2 常用的序列标注方法\\n3 √传统机器学习\\n4 HMM\\n5 隐马尔可夫模型\\n6 CRF\\n7 条件随机场\\n8 深度学习\\n9 B=LSTM+CRF\\n10 BERT+CRF\\n11 Page 84\", \"E4\": \"1 命名实体识别\\n2 NER包括两个内容\\n3 （1)确定实体边界\\n4 (2)确定实体类别\\n5 一个BIO标注法示例\\n6 B-PER\\n7 B-PER\\n8 B-ORG\\n9 00\\n10 B-LOC\\n11 RepublicanTrumpreplacesObamaasPresidentoftheUnitedStates\\n12 B：实体的开始\\n13 PER：人名\\n14 1：实体的中间部分或者结尾\\n15 ORG：组织名\\n16 Q：实体之外\\n17 LOC：地名\\n18 Page 88\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 512,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "statement": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "E1",
+                    "E2",
+                    "E3",
+                    "E4"
+                  ]
+                },
+                "start": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "end": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "statement",
+                "source",
+                "start",
+                "end"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "statement": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "E1",
+                    "E2",
+                    "E3",
+                    "E4"
+                  ]
+                },
+                "start": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "end": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "statement",
+                "source",
+                "start",
+                "end"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T12:58:23.892521+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"first\": {\n    \"statement\": \"深度模型中用于序列标注任务的框架层次结构包括RNN模型架构和CRF层。\",\n    \"source\": \"E2\",\n    \"start\": 3,\n    \"end\": 12\n  },\n  \"second\": {\n    \"statement\": \"深度模型中用于序列标注任务的框架层次结构包括LSTM和CRF的结合使用。\",\n    \"source\": \"E3\",\n    \"start\": 9,\n    \"end\": 10\n  }\n}"
+        }
+      }
+    ],
+    "created": 1794229109,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 115,
+      "prompt_tokens": 663,
+      "total_tokens": 778,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-XmVCfZskEpefIRWVuagLXFxhhMfuLIEa",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 660,
+      "prompt_ms": 994.852,
+      "prompt_per_token_ms": 1.507351515151515,
+      "prompt_per_second": 663.4152617675794,
+      "predicted_n": 115,
+      "predicted_ms": 3210.394,
+      "predicted_per_token_ms": 28.16135087719298,
+      "predicted_per_second": 35.50966018501156
+    }
+  },
+  "completed_at": "2026-11-09T12:58:29.176680+00:00",
+  "elapsed_s": 5.284117100003641
+}

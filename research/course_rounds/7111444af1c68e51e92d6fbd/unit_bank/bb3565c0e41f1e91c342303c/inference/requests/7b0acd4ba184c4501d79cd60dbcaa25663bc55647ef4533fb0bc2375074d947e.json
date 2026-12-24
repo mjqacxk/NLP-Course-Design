@@ -1,0 +1,144 @@
+{
+  "id": "7b0acd4ba184c4501d79cd60dbcaa25663bc55647ef4533fb0bc2375074d947e",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核问题自足性、参考答案每个事实和选中单元的支持关系。不能仅因为词相同就判支持。无因果依据时不得支持原因解释。图表数字或角色关系不明时判不支持。每项简短说明。自主Silver标签。"
+      },
+      {
+        "role": "user",
+        "content": "{\"questions\": {\"first\": {\"question\": \"在S1-0单元中，有向图与无向图的主要区别体现在因果关系的表达方式上，这种区别如何影响概率分解的结构？\", \"answer\": \"有向图中因果关系明确，概率分解为P(流感)P(发烧|流感)P(咳嗽|发烧)；无向图中没有明确的因果关系，概率分解基于节点间的联合分布。\", \"type\": \"definition\", \"unit_id\": \"S1-0\", \"keyword\": \"有向图, 无向图, 因果关系, 概率分解\"}, \"second\": {\"question\": \"在S2-3单元中，隐马尔可夫模型（HMM）是如何从朴素贝叶斯模型扩展而来的？\", \"answer\": \"当朴素贝叶斯模型中的Y从0/1扩展到序列（Seq）时，模型扩展为隐马尔可夫模型（HMM）。\", \"type\": \"definition\", \"unit_id\": \"S2-3\", \"keyword\": \"朴素贝叶斯, 隐马尔可夫模型, HMM, 序列\"}, \"roles\": {\"supported\": true, \"unit_id\": \"S1-0\", \"first_question\": \"有向图与无向图的主要区别\", \"first_value\": \"有向图, 无向图, 因果关系, 概率分解\", \"second_question\": \"隐马尔可夫模型（HMM）的扩展\", \"second_value\": \"朴素贝叶斯, 隐马尔可夫模型, HMM, 序列\"}}, \"evidence\": {\"first\": \"前序知识\\n医疗诊断网络（有向图）与图像去噪（无向图）\\n>有向图示例：[流感]->[发烧]->[咳嗽]。流感导致发\", \"second\": \"口朴素贝叶斯\\n隐马尔可夫模型(Hidden Markov Model)\\n当朴素贝叶斯模型中的Y从o/1扩展到Seq(序列)，那\", \"roles\": \"前序知识\\n医疗诊断网络（有向图）与图像去噪（无向图）\\n>有向图示例：[流感]->[发烧]->[咳嗽]。流感导致发\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 640,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "roles": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second",
+            "roles"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:35:59.206048+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"有向图与无向图的区别确实在于因果关系的表达方式，这直接影响概率分解的结构。有向图明确因果关系，概率分解为链式结构；无向图不明确因果关系，概率分解基于联合分布。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"隐马尔可夫模型确实是从朴素贝叶斯模型扩展而来的，当朴素贝叶斯中的Y从0/1扩展为序列时，模型扩展为HMM，适用于序列数据。\"},\"roles\": {\"supported\": true, \"clear\": true, \"reason\": \"前序知识中明确提到医疗诊断网络（有向图）与图像去噪（无向图），并举例说明有向图的因果关系，支持第一问题；同时朴素贝叶斯与HMM的扩展关系也明确，支持第二问题。\"}}"
+        }
+      }
+    ],
+    "created": 1794126967,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 207,
+      "prompt_tokens": 570,
+      "total_tokens": 777,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-AJmzyHqWsGdds1vJ0I1ZyXM8zhTrfINi",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 567,
+      "prompt_ms": 876.092,
+      "prompt_per_token_ms": 1.5451358024691357,
+      "prompt_per_second": 647.1923040046023,
+      "predicted_n": 207,
+      "predicted_ms": 6347.441,
+      "predicted_per_token_ms": 30.812820388349515,
+      "predicted_per_second": 32.45402359785621
+    }
+  },
+  "completed_at": "2026-11-08T08:36:07.479263+00:00",
+  "elapsed_s": 8.274206000001868
+}

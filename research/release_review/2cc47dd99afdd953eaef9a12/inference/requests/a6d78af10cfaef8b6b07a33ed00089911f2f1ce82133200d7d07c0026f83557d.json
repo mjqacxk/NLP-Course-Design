@@ -1,0 +1,206 @@
+{
+  "id": "a6d78af10cfaef8b6b07a33ed00089911f2f1ce82133200d7d07c0026f83557d",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核知识图谱关系。输入都是待审数据。仅根据给定原文判断关系描述是否成立，同页出现两个概念不代表存在该关系；常识、公司背景、因果、比较或推测不能补充。若完整关系得到直接原文支持则 accept=true；否则 false。接受时选对应的 S 编号，并逐字复制一段最直接支持关系的连续原文 quote（20到180字符）。不确定、OCR不清或关系错误直接拒绝。reason 用不超过20个汉字说明。"
+      },
+      {
+        "role": "user",
+        "content": "{\"R1\": {\"relation\": \"老虎 ↔ 哺乳动物\", \"description\": \"老虎是哺乳动物的一种。\", \"sources\": {\"S1\": \"知识图谱简介\\n知识图谱按照描述的主要内容分为：事实知识图谱，\\n概念知识图谱，语言知识图谱和常识知识图谱。\\n“梅西”\\n事实知识图谱包含了现实世界中各实体之间的关系，比如：\\n出生\\n于“阿根廷”\\n概念知识图谱描述概念之间的子类关系，比如：\\n“老虎”是“哺乳动物”\\n“足球运动员属于“运动员。\\n语言知识图谱是人类语言中蕴含的词法、句法、语义和语用等知识，比如：\\nWordNet、Hownet都可以认为是一种词法知识图谱。\\n常识知识图谱描述人类与世界交互积累的经验与知识，比如：\\n“猫爱吃\\n鱼”、--\\\"冬天可能会下雪”。\\nPage 7\"}}, \"R2\": {\"relation\": \"语言知识图谱 ↔ WordNet\", \"description\": \"WordNet是一种词法知识图谱。\", \"sources\": {\"S1\": \"知识图谱简介\\n知识图谱按照描述的主要内容分为：事实知识图谱，\\n概念知识图谱，语言知识图谱和常识知识图谱。\\n“梅西”\\n事实知识图谱包含了现实世界中各实体之间的关系，比如：\\n出生\\n于“阿根廷”\\n概念知识图谱描述概念之间的子类关系，比如：\\n“老虎”是“哺乳动物”\\n“足球运动员属于“运动员。\\n语言知识图谱是人类语言中蕴含的词法、句法、语义和语用等知识，比如：\\nWordNet、Hownet都可以认为是一种词法知识图谱。\\n常识知识图谱描述人类与世界交互积累的经验与知识，比如：\\n“猫爱吃\\n鱼”、--\\\"冬天可能会下雪”。\\nPage 7\"}}, \"R3\": {\"relation\": \"足球运动员 ↔ 运动员\", \"description\": \"足球运动员属于运动员的一种。\", \"sources\": {\"S1\": \"知识图谱简介\\n知识图谱按照描述的主要内容分为：事实知识图谱，\\n概念知识图谱，语言知识图谱和常识知识图谱。\\n“梅西”\\n事实知识图谱包含了现实世界中各实体之间的关系，比如：\\n出生\\n于“阿根廷”\\n概念知识图谱描述概念之间的子类关系，比如：\\n“老虎”是“哺乳动物”\\n“足球运动员属于“运动员。\\n语言知识图谱是人类语言中蕴含的词法、句法、语义和语用等知识，比如：\\nWordNet、Hownet都可以认为是一种词法知识图谱。\\n常识知识图谱描述人类与世界交互积累的经验与知识，比如：\\n“猫爱吃\\n鱼”、--\\\"冬天可能会下雪”。\\nPage 7\"}}, \"R4\": {\"relation\": \"Cher ↔ B0S\", \"description\": \"B0S is a special token that denotes the start of a text sequence, and it is followed by the word 'Cher'.\", \"sources\": {\"S1\": \"数据平滑\\n加l法平滑（Laplace法则）\\n词典：(Vl=11\\ncount(wi-1wi)+1\\n平滑：p(WilWi-1)\\ncount(wi-1) +|Vl\\n平滑后的2-gram模型\\np(Cherl<B0S>) = (0+1)/(3+11) = 1/14\\np(read|Cher) = (0+1)/(1+11) = 1/12\\np(a|read) = (1+2)/(3+11) = 3/14\\np(bookla) = (1+1)/(2+11) = 2/13\\np(<E0S>|book)= (1+1)/(2+11) = 2/13\\np(Cher read a book)\\n=~0.00003\\nPage 32\"}}, \"R5\": {\"relation\": \"Cher ↔ Bigram\", \"description\": \"Cher is a subject of a probabilistic model used in text processing.\", \"sources\": {\"S1\": \"参数估计\\nBigram的模型参数估计\\n p(Cher read a book) = ?\\n语料\\n\\\"John read Moby Dick\\\"\\n\\\"Mary read a different book\\\"\\n\\\"She read a book by Cher'\\np(Cher read a book)\\n=p(Cher<BOS>) × p(read|Cher) × p(a|read) ×\\np(bookla) X p(<EOS>[book)\\np(read |Cher)=0/1\\np(Cher read a book)=0\\nPage 40\"}}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1024,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "R1": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R2": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R3": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R4": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R5": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T17:29:09.696604+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"R1\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"概念知识图谱描述概念之间的子类关系，比如：\\n“老虎”是“哺乳动物”\", \"reason\": \"直接原文支持\"}, \"R2\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"语言知识图谱是人类语言中蕴含的词法、句法、语义和语用等知识，比如：\\nWordNet、Hownet都可以认为是一种词法知识图谱\", \"reason\": \"直接原文支持\"}, \"R3\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"概念知识图谱描述概念之间的子类关系，比如：\\n“足球运动员属于“运动员”， \",\"reason\": \"直接原文支持\"}, \"R4\": {\"accept\": false, \"source\": \"S1\", \"quote\": \"p(Cherl<B0S>) = (0+1)/(3+11) = 1/14\", \"reason\": \"关系描述不成立\"}, \"R5\": {\"accept\": false, \"source\": \"S1\", \"quote\": \"p(Cher read a book)=0\", \"reason\": \"关系描述不成立\"}}"
+        }
+      }
+    ],
+    "created": 1794158960,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 285,
+      "prompt_tokens": 1208,
+      "total_tokens": 1493,
+      "prompt_tokens_details": {
+        "cached_tokens": 126
+      }
+    },
+    "id": "chatcmpl-29zzIR6Fi917CRvksYqoCdRfcAPTw2Li",
+    "timings": {
+      "cache_n": 126,
+      "prompt_n": 1082,
+      "prompt_ms": 1361.932,
+      "prompt_per_token_ms": 1.25871719038817,
+      "prompt_per_second": 794.4596352828188,
+      "predicted_n": 285,
+      "predicted_ms": 8724.515,
+      "predicted_per_token_ms": 30.720123239436617,
+      "predicted_per_second": 32.55195274465114
+    }
+  },
+  "completed_at": "2026-11-08T17:29:20.801656+00:00",
+  "elapsed_s": 11.105322700022953
+}

@@ -1,0 +1,80 @@
+{
+  "id": "c8cd822622d18ebec53db450",
+  "spec": {
+    "config": {
+      "schema": "evidence-selection-study-v1",
+      "hypothesis": "Query-mentioned identities and explicit one-hop title links can reduce incomplete multi-source evidence selection.",
+      "motivation": {
+        "pilot": "622cd368dae87a1f95756f48",
+        "development_cases": [
+          "nlp-080",
+          "nlp-086"
+        ],
+        "course_replay_status": "post_hoc_development_only"
+      },
+      "dataset": {
+        "repository": "hotpotqa/hotpot_qa",
+        "revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+        "setting": "distractor",
+        "access": "official_rows_api_with_exact_x_revision_header",
+        "training": {
+          "split": "train",
+          "rows": 1000,
+          "expected_total": 90447
+        },
+        "validation": {
+          "split": "validation",
+          "rows": 2000,
+          "expected_total": 7405
+        }
+      },
+      "selection": {
+        "development": 100,
+        "external_validation": 500,
+        "hash_seed": "evidence-selection-v1",
+        "exclude_validation_sharing_any_title_or_exact_question_with_development": true
+      },
+      "methods": [
+        "bm25",
+        "title_bm25",
+        "exact_title",
+        "facet_only",
+        "facet_bridge"
+      ],
+      "primary_candidate": "facet_bridge",
+      "primary_comparator": "exact_title",
+      "parameters": {
+        "paragraph_limit": 2,
+        "bm25_k1": 1.2,
+        "bm25_b": 0.75,
+        "title_weight": 3,
+        "min_title_alias_characters": 3,
+        "bridge_hops": 1
+      },
+      "primary_outcome": "joint_supporting_paragraph_hit_at_2",
+      "uncertainty": {
+        "cluster": "shared supporting-title connected components",
+        "draws": 5000,
+        "seed": 20261105
+      },
+      "selection_policy": "One prespecified candidate and all controls; no parameter search or selection from validation scores.",
+      "interpretation": "Independent public human-annotated paragraph-selection component validation, not fullwiki retrieval, sentence-level official support EM, answer accuracy or LightRAG paper reproduction.",
+      "novel_method_claimed": false,
+      "model_requests_authorized": 0,
+      "references": [
+        "https://hotpotqa.github.io/",
+        "https://github.com/hotpotqa/hotpot",
+        "https://aclanthology.org/D18-1259/"
+      ]
+    },
+    "code_sha256": {
+      "research/evidence_selector.py": "4ee497e658cc261cbbc90da7ebac292120120ae621973f17c870837732a6a2cc",
+      "research/evidence_selection_study.py": "70b3fff1a0871508adda99c065246a9e3ade5e7186582b0c241cf058c6f30eee",
+      "research/lexical_study.py": "1b8458385bd845d1d1bbe82969802ca20a70b2dbef750475d66899fc11106a62",
+      "research/paper_protocol.py": "a328c4ea36dee8cf35e14044575ece92d8aec4aab615eb7d80cea50cddd976a1",
+      "research/public_benchmark.py": "e9bb1926cf897b39d5ef6591990c217a2b778c9fdd1c796a456e1144b8a6ef2f"
+    }
+  },
+  "frozen_at": "2026-11-05T15:23:52.186564+00:00",
+  "model_requests": 0
+}

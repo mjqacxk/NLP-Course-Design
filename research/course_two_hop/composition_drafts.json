@@ -1,0 +1,98 @@
+[
+  {
+    "id": "cp01",
+    "type": "课件规则应用",
+    "question": "在语言模型课件的三句 John、Mary、She 示例中，复制第一句一次，保持课件的词典不变。重新统计后，第一句首词紧跟句首标记的加一平滑概率是多少？",
+    "answer": "1/5",
+    "derivation": "第一句首词是 John。复制后 John 在句首出现 2 次，句首标记共 4 次。词典大小为 11，所以 (2+1)/(4+11)=1/5。",
+    "steps": [
+      {"chapter": 7, "page": 31, "quote": "<BOS>John read Moby Dick<EOS>\n<BOS>Mary read a different book<EOS>\n<BOS>She read a book by Cher<EOS>"},
+      {"chapter": 7, "page": 32, "quote": "词典：(Vl=11\ncount(wi-1wi)+1\n平滑：p(WilWi-1)\ncount(wi-1) +|Vl"}
+    ],
+    "deletion_risk": "公式页的其他例题给出了原始句首标记次数，但未给出 John 及其句首出现次数。"
+  },
+  {
+    "id": "cp02",
+    "type": "跨章节应用",
+    "question": "按 BPE 课件示例对 lowest 分词，再把分词结果重复拼接成 token 序列。若把 RNN 课件示例的窗口长度用在 token 序列上，多少个 lowest 恰好填满第一个窗口？",
+    "answer": "20 个",
+    "derivation": "lowest 在该示例中分成 low 与 est</w> 两个 token。窗口长度为 40，故需要 40/2=20 个。题设将课件的字符窗口参数用在 token 上。",
+    "steps": [
+      {"chapter": 4, "page": 28, "quote": "匹配已学到的规则：[low］+[est</w>］完美切分!"},
+      {"chapter": 9, "page": 41, "quote": "E.g.,seglen=40 and stride=3."}
+    ],
+    "deletion_risk": "普通 BPE 的切分取决于词表。RNN 页也不包含本题所用的词表和合并结果。"
+  },
+  {
+    "id": "cp03",
+    "type": "跨页比较",
+    "question": "课程设计要支持多跳图遍历，并保存公司之间每一笔投资发生的时间。按知识图谱课件，适合这个需求的存储与查询方案如何配置，投资时间挂在哪个对象上？",
+    "answer": "使用属性图数据库，以 Cypher 或 Gremlin 做查询，把时间存为投资关系的属性。",
+    "derivation": "存储对比页给出属性图及其查询语言。Schema 页允许时间依附于关系，符合每笔投资各有日期的约束。",
+    "steps": [
+      {"chapter": 12, "page": 30, "quote": "Cypher、Gremlin[652]"},
+      {"chapter": 12, "page": 34, "quote": "可定义依附于关系上\n客户\n的属性，如时间等。"}
+    ],
+    "deletion_risk": "熟悉属性图的模型可能凭常识恢复两项设计选择。"
+  },
+  {
+    "id": "cp04",
+    "type": "跨页规则应用",
+    "question": "把知识抽取页的苹果公司产品示例存进 Neo4j，约定 name 属性等于图中的节点显示名。保持课件图示的 product 边名，写一个查询从图示的公司节点出发，返回产品节点。",
+    "answer": "例如 MATCH (a {name:'AppleInc.'})-[:product]->(p) RETURN p。允许 WHERE 表达同一条件。返回节点为课件中的 iPhone。",
+    "derivation": "用知识抽取页确定起点及 product 关系，再按查询页的 MATCH 与 RETURN 规则组织查询。示例约定 name 存图中节点显示名。",
+    "steps": [
+      {"chapter": 12, "page": 36, "quote": "AppleInc.\nproduct\nCEO\niPhone"},
+      {"chapter": 12, "page": 27, "quote": "match：相当于SQL中的select，用来说明检索匹配的图模式。"}
+    ],
+    "deletion_risk": "查询语法属于通识。评分时应接受同义 Cypher，同时单独检查两处引用。"
+  },
+  {
+    "id": "cp05",
+    "type": "定量比较",
+    "question": "在课件分别给出的 GPT-3 Azure 估算和 DeepSeek-V3 H800 估算中，后者的名义训练开销比前者多多少万美元？只比较课件列出的两个数字。",
+    "answer": "约 97 万美元",
+    "derivation": "DeepSeek-V3 课件估算 557 万美元，GPT-3 课件估算 460 万美元，差 97 万美元。两估算采用各自口径。",
+    "steps": [
+      {"chapter": 11, "page": 30, "quote": "而GPT-3175B约460万美元"},
+      {"chapter": 11, "page": 41, "quote": "按每卡每小时2美元估算约557万美元"}
+    ],
+    "deletion_risk": "两页各自还有对照估算或算力比，应只使用题目指定模型和单位。"
+  },
+  {
+    "id": "cp06",
+    "type": "条件比较",
+    "question": "在 BART 噪声课件中，一种操作要求模型定位缺失单词的位置，另一种要求识别缺失片段的长度。如果实现只允许删去原词，不允许插入掩码，前一种操作能否实现，后一种在哪种边界情况下明确违反限制？",
+    "answer": "单词删除可以实现。文本填充在片段长度为 0 时会插入掩码标记，违反限制。",
+    "derivation": "删除页给出纯删除操作与缺词定位条件。填充页给出零长度的插入行为。两项共同构成实现判断。",
+    "steps": [
+      {"chapter": 10, "page": 70, "quote": "随机从输入文本中删除一部分单词"},
+      {"chapter": 10, "page": 71, "quote": "当文本片段长度为0时，相当于插入一个掩码标记。"}
+    ],
+    "deletion_risk": "有经验的模型可能凭 BART 预训练知识补全删除和插入的差异。"
+  },
+  {
+    "id": "cp07",
+    "type": "跨页规则应用",
+    "question": "按课件的 ELMo 表示计数，假设每个方向有 4 层。只保留预训练预测时实际读取的正反向输出和原始词向量，其余向量全部移除。需要移除几个向量？",
+    "answer": "6 个",
+    "derivation": "每词共有 2×4+1=9 个向量，预训练预测取正反向最高层输出，再保留输入词向量，共 3 个，所以移除 6 个。",
+    "steps": [
+      {"chapter": 9, "page": 36, "quote": "一个L层的ELMo模型会产生2L+1个向量表示"},
+      {"chapter": 9, "page": 35, "quote": "分别取最高层的正向和反向LSTM输出预测下一时刻的词"}
+    ],
+    "deletion_risk": "知道双向 LSTM 每层输出及最高层预测规则时，可能绕过任一页。"
+  },
+  {
+    "id": "cp08",
+    "type": "跨章节应用",
+    "question": "做一个均分练习：把大模型训练课件给出的 GPT-3 层数，按 Transformer 课件的 BLOOM 示例所用流水线组数均分。每组分到几层？",
+    "answer": "8 层",
+    "derivation": "GPT-3 示例为 96 层，BLOOM 示例为 12 组，96/12=8。题设的组合是练习条件。",
+    "steps": [
+      {"chapter": 11, "page": 24, "quote": "1750亿，96层，12288维，96头，序列长2048"},
+      {"chapter": 10, "page": 78, "quote": "模型的各层分布在12组GPU上"}
+    ],
+    "deletion_risk": "GPT-3 层数是公开模型常识。没有流水线组数则算不出指定分配。"
+  }
+]

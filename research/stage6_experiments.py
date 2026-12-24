@@ -71,8 +71,9 @@ def load_frozen(root, version):
     payload = {
         k: manifest[k] for k in ["schema", "kind", "index_id", "graph_sha256", "scope_pages", "scope_sha256"]
     }
-    if "evaluation_protocol" in manifest:
-        payload["evaluation_protocol"] = manifest["evaluation_protocol"]
+    for key in ("evaluation_protocol", "indexed_text"):
+        if key in manifest:
+            payload[key] = manifest[key]
     payload["records"] = records
     if fingerprint(payload) != version:
         raise ValueError("冻结版本哈希不匹配，停止")
@@ -96,6 +97,10 @@ def prepare(settings, store, version, *, modes=MODES, repeats=1, enabled=False):
     manifest, records = load_frozen(settings.root, version)
     if manifest["kind"] == "answerable":
         check_formal(records)
+        from research.controlled_experiments import text_admission
+
+        if text_admission([r for r in records if r.get("research")]):
+            raise ValueError("文本主评测要求 OCR 及实际索引充分")
         if any(r["question_type"] == "unanswerable" for r in records):
             raise ValueError("可答与拒答集合不能混合")
     elif any(r["question_type"] != "unanswerable" for r in records):
@@ -116,6 +121,11 @@ def prepare(settings, store, version, *, modes=MODES, repeats=1, enabled=False):
     )
     if digest(graph) != manifest["graph_sha256"]:
         raise ValueError("图谱已改变，不能沿用冻结数据的实验计划")
+    if "indexed_text" in manifest:
+        from backend.review6 import indexed_text_identity
+
+        if indexed_text_identity(store, profile.index_id) != manifest["indexed_text"]:
+            raise ValueError("索引文本已改变，不能沿用冻结数据的实验计划")
     validate_evidence(records, store)
     validate_scope(records, store, profile)
     for row in records:

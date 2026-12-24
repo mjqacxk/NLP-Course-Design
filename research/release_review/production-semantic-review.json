@@ -1,0 +1,309 @@
+{
+  "reviewer": "assistant retrospective reading against frozen reference claims and excerpts",
+  "human_gold": false,
+  "scope": "27 historical production answers; not a new independent test; not exhaustive citation entailment certification",
+  "counts": {
+    "error": 10,
+    "incomplete": 10,
+    "reference_points_complete": 7
+  },
+  "reviews": [
+    {
+      "id": "curated-embedding-to-ner",
+      "verdict": "error",
+      "reason": "将 Word2vec/GloVe 替换为 BERT/Mask LM，未回答课件指定词向量方法。",
+      "answer_sha256": "d4a1af41bfcfe3805d8254534b18b54832fba1a41512f1136cddf013317362c3",
+      "question": "如果给深度学习 NER 框架加入预训练的分布式词向量，课件列举了哪些可用方法？它们应放在框架哪一层？",
+      "reference_claims": [
+        "课件列举 Word2vec 和 GloVe 为预训练词向量选项。",
+        "预训练词嵌入是输入表示层的组成。"
+      ]
+    },
+    {
+      "id": "curated-recognition-to-boundary",
+      "verdict": "incomplete",
+      "reason": "正确识别 NER，但位置属性表述笼统，没有明确实体边界。",
+      "answer_sha256": "865a3d61a1a29eec4e3443273921742fa1b1863a3ac60d684030cdfac1345584",
+      "question": "如果一项信息抽取任务需要识别句子里预先定义的实体类型，这项任务叫什么？完整输出还必须确定哪项位置属性？",
+      "reference_claims": [
+        "任务名称为命名实体识别。",
+        "NER 同时确定实体边界与类别。"
+      ]
+    },
+    {
+      "id": "curated-co-reference-and-ner",
+      "verdict": "error",
+      "reason": "共指输出应为 Tim/he 同组，不能仅输出 Tim；NER 也缺边界。",
+      "answer_sha256": "d4545e848fcc5497e5e32b4646eef96f503de1679bad57c6c39e8f5081027e4a",
+      "question": "对于文本中的“Tim”和随后指代他的“he”，共指消解与命名实体识别要分别输出什么？",
+      "reference_claims": [
+        "共指消解把指向同一实体的 Tim 与 he 放到同组。",
+        "NER 标实体的边界和类别，PER 表示人名。"
+      ]
+    },
+    {
+      "id": "curated-tagging-to-ner",
+      "verdict": "incomplete",
+      "reason": "未识别 NER，输入表示、上下文编码及标签解码层次不完整。",
+      "answer_sha256": "333dc39f7994cedda4c4997e49c179fb9935d244d72d1441c1e1ecdc0042cf74",
+      "question": "一种序列标注任务识别句中预先定义的实体类型。课件给出的深度模型示例中，完成该任务的框架有哪些主要层次？",
+      "reference_claims": [
+        "从描述识别任务是命名实体识别。",
+        "框架含输入层、输入表示层、上下文编码器和标签解码器。"
+      ]
+    },
+    {
+      "id": "curated-typed-relation-to-ontology",
+      "verdict": "error",
+      "reason": "将关系抽取误称实体识别；RDFS/OWL 部分正确。",
+      "answer_sha256": "2d2579b1ec85e6e820186aed4e9f614ea525e6274de58aac4349566f27b7f4db",
+      "question": "系统先从给定类别识别实体间的关系，然后把它们写入 RDF。第一步叫什么？要表达普通有向标记图难以描述的传递关系时，应怎样扩展 RDF？",
+      "reference_claims": [
+        "从预先规定的关系类别识别实体间关系。",
+        "可用 RDFS/OWL 扩展 RDF。"
+      ]
+    },
+    {
+      "id": "curated-mle-coin-vs-nb",
+      "verdict": "reference_points_complete",
+      "reason": "两组分子分母计数均正确；此判断不额外认证引用支持。",
+      "answer_sha256": "e36093c55c4d8cdda65123a4ea67699d5961b159cc2cbcddcebcb8653ac15e9f",
+      "question": "用极大似然估计硬币正面概率与估计朴素贝叶斯的类别先验时，分子和分母分别来自怎样的计数？",
+      "reference_claims": [
+        "正面概率估计使用正面次数与总投掷次数。",
+        "类别先验使用该类训练文档数与全部训练文档数。"
+      ]
+    },
+    {
+      "id": "curated-cbow-vs-elmo",
+      "verdict": "incomplete",
+      "reason": "缺少 ELMo 的任务相关加权规则。",
+      "answer_sha256": "9772fa22cf0568fa3548df7ee84f643262f8594583356b54ad224e00f4e6cc57",
+      "question": "课件把 CBOW、Skip-gram 用在什么词表示任务上？ELMo 在得到各层表示之后，又如何形成供当前任务使用的词表示？",
+      "reference_claims": [
+        "CBOW 与 Skip-gram 用于学习 Word2vec 词向量。",
+        "ELMo 使用任务相关的加权整合。"
+      ]
+    },
+    {
+      "id": "curated-mlm-vs-char-generation",
+      "verdict": "error",
+      "reason": "把掩码词交叉熵训练说成负采样，并漏掉字符采样追加。",
+      "answer_sha256": "2a86237667a097ab1afb716019436647e094f5b89d75ec7dd86965e9ca6deb29",
+      "question": "掩码词预测和逐字符 RNN 文本生成都输出概率。前者如何使用这个分布训练，后者如何使用分布扩展文本？",
+      "reference_claims": [
+        "训练用真实掩码词与预测分布计算交叉熵。",
+        "推断时从分布采样并追加。"
+      ]
+    },
+    {
+      "id": "curated-word-vs-character",
+      "verdict": "incomplete",
+      "reason": "词与字符单位比较正确；未说明从字符分布采样。",
+      "answer_sha256": "759cf21a5059e85a3c195930d2b651ca179c7dd053b273ae9bed0fde03cf1a25",
+      "question": "应用中的下一词预测和课件的逐字符 RNN 生成，在每一步预测的单位和输出上有什么区别？",
+      "reference_claims": [
+        "下一词预测以词为输出单位。",
+        "逐字符模型输出字符分布并从中采样。"
+      ]
+    },
+    {
+      "id": "curated-attention-and-history",
+      "verdict": "error",
+      "reason": "将固定窗口词向量串接误解为前一步输出递归输入。",
+      "answer_sha256": "746a2bc505bd85f6cd717cbbd16e61a808bcf6373212beab410b4e4ab87066f2",
+      "question": "固定窗口 NNLM 的历史输入怎样组织？课件对加入自注意力的 RNN 总结了怎样的补充机制？",
+      "reference_claims": [
+        "固定窗口 NNLM 串接词向量。",
+        "关注和新输入相关的上下文，减轻遗忘。"
+      ]
+    },
+    {
+      "id": "curated-quality-labels",
+      "verdict": "incomplete",
+      "reason": "奖励函数监督只说反馈，没有区分回答排序。",
+      "answer_sha256": "4023ae7242205a661c58612a2324dd274600f8f23bb059d8de22f4349f15f3b7",
+      "question": "课程例子中，训练普通 RNN 句子分类器使用什么形式的监督？RLHF 流程的奖励函数又从什么形式的标注学习？",
+      "reference_claims": [
+        "分类用句子与类别标签。",
+        "奖励函数从回答排序中学习。"
+      ]
+    },
+    {
+      "id": "curated-language-system-change",
+      "verdict": "reference_points_complete",
+      "reason": "列全语法结构并说明主语省略参数。",
+      "answer_sha256": "8ab782c7f52118e3a20b6eb132a6f5e020ca43a2619418561bafb3fbe46d1a47",
+      "question": "在尼加拉瓜手语的课件案例中，后入学儿童为早期简易交流系统增加了哪些结构？按普遍语法的参数观点，不同语言的主语省略差异怎样解释？",
+      "reference_claims": [
+        "案例列出语法化过程中增加的结构。",
+        "用参数设置解释主语省略。"
+      ]
+    },
+    {
+      "id": "curated-ner-vs-relation",
+      "verdict": "incomplete",
+      "reason": "NER 缺实体边界，关系分类约束未展开。",
+      "answer_sha256": "990b0c30fd7b370f7f2788a35c3948a133f5a7cc93540dd6127c08a9f078651b",
+      "question": "先在句子中标出每个人名、组织名和地名，再识别它们之间所属等关系。两个步骤分别负责什么？",
+      "reference_claims": [
+        "NER 产出实体边界与类别。",
+        "关系抽取按规定的关系类别识别实体间关系。"
+      ]
+    },
+    {
+      "id": "curated-mlm-formula-vs-supervision",
+      "verdict": "error",
+      "reason": "把隐向量当监督标签，且掩码损失位置错误。",
+      "answer_sha256": "b1d2b77e51fc81438d5243d71ba013294e779e412c49616dc3e780a9c6ab67b2",
+      "question": "课件的 RNN 句子分类和掩码词预测，分别用什么监督目标？后者在哪个位置取预测分布来计算损失？",
+      "reference_claims": [
+        "句子分类使用句子及其标签。",
+        "掩码位置以真实词为目标，用其概率分布计算交叉熵。"
+      ]
+    },
+    {
+      "id": "curated-wittgenstein-vs-lad",
+      "verdict": "error",
+      "reason": "LAD 部分答成递归性，未解释有限输入形成具体语法。",
+      "answer_sha256": "b92587576d3a89c1ddac142bfa3266263976ae56b8b80cb4bfd67a7066277263",
+      "question": "维特根斯坦前期图像论如何解释命题有意义？乔姆斯基的语言习得机制又针对什么现象提出解释？",
+      "reference_claims": [
+        "意义来自命题和事实的逻辑对应。",
+        "LAD 对有限输入运用普遍语法并形成具体语法。"
+      ]
+    },
+    {
+      "id": "curated-partial-order-vs-syntax",
+      "verdict": "error",
+      "reason": "依存关系连接词语，NP/VBD 例子混入成分或词性标签。",
+      "answer_sha256": "fb25c1fa2c3acd984ea3042c3cf57ecd2051de498e6dd28bf25b478aa681cdc9",
+      "question": "对餐馆事件脚本抽取与对一句话做依存句法分析，两种输出里建立关系的对象各是什么？",
+      "reference_claims": [
+        "脚本学习输出具有部分顺序的事件。",
+        "依存树连接句中词语。"
+      ]
+    },
+    {
+      "id": "extension-pos-to-treebank",
+      "verdict": "reference_points_complete",
+      "reason": "词性标注与 Penn Treebank 均正确。",
+      "answer_sha256": "b147f7836224146f3892255a9f22c4e2234c6d41cb0feccfbf8c8dd0e142303c",
+      "question": "某项词级任务给每个词分配句法标签。它叫什么？若需要带句法树的英文语料做进一步训练，课件介绍的是哪个资源？",
+      "reference_claims": [
+        "由功能识别词性标注。",
+        "Penn Treebank 具有英文句法标注。"
+      ]
+    },
+    {
+      "id": "extension-ambiguity-to-pos",
+      "verdict": "error",
+      "reason": "应为词性标注，回答误用词义消歧。",
+      "answer_sha256": "e28cb2c7a60c4c6570b91a25e456ad6bff2673d41b61bf295c8f5231d1c4db49",
+      "question": "“Time flies like an arrow” 的歧义来自 flies 和 like 可承担不同句法类别。先辨别是什么歧义，再指出哪项逐词任务可为它提供类别线索。",
+      "reference_claims": [
+        "例句的歧义来自不同词性读法。",
+        "词性标注提供逐词类别。"
+      ]
+    },
+    {
+      "id": "extension-bpe-vs-lm-seg",
+      "verdict": "incomplete",
+      "reason": "未明确最高频相邻对及完整词序列概率目标。",
+      "answer_sha256": "7ca73c44aa2ab3e62f2b442bf04eb7f471d40bbbefc88f01d2e9f20e7c5c9ccd",
+      "question": "都在对文本切分时，BPE 学习合并规则依据什么？统计语言模型给完整分词候选打分时依据什么？",
+      "reference_claims": [
+        "BPE 训练选择最高频相邻对。",
+        "用完整词序列概率选切分。"
+      ]
+    },
+    {
+      "id": "extension-sequence-extract-to-storage",
+      "verdict": "reference_points_complete",
+      "reason": "触发词、参与者和三元组字段均对应参考。",
+      "answer_sha256": "42abdff583e79b4da990fa33b6690cd237f920964db0ae70710de6db37222418",
+      "question": "句子级事件识别得到触发词和参与者后，要把每条关系存入最简单的关系数据库图谱。识别阶段的两个信息单元是什么？存储记录用哪三列？",
+      "reference_claims": [
+        "事件检测识别触发词，论元抽取识别参与对象。",
+        "一行使用 SPO 三列。"
+      ]
+    },
+    {
+      "id": "extension-kg-elements-and-query",
+      "verdict": "incomplete",
+      "reason": "给出图数据库这一上位概念，未明确课件知识图谱概念；KGQA 正确。",
+      "answer_sha256": "9acc46ff9e72e4ba4f62b6e29e7a03124f6fc12b9f920badb1431857506c5791",
+      "question": "“实体作节点、关系作边”的数据库是什么？用其结构化知识回答自然语言问题的任务叫什么？",
+      "reference_claims": [
+        "先定位知识图谱概念。",
+        "再识别其面向自然语言的问答任务。"
+      ]
+    },
+    {
+      "id": "extension-sentiment-to-instruction",
+      "verdict": "incomplete",
+      "reason": "有正负标签指令，但句级总体极性及输入输出训练对不完整。",
+      "answer_sha256": "a5a0a2ba9cfc9908df46b3b249479dd75802c2933a990208900fba0b5af69bec",
+      "question": "一个模型要给短评输出正面或负面的总体判断。先判断是哪种情感分析，再说明怎样把它改写成生成式指令训练。",
+      "reference_claims": [
+        "整句情感分类为一个句子输出总体极性。",
+        "把分类输入和目标标签转成指令与输出。"
+      ]
+    },
+    {
+      "id": "extension-pretrain-vs-rlhf",
+      "verdict": "incomplete",
+      "reason": "任务监督正确，但奖励模型的比较排序未明确。",
+      "answer_sha256": "ae8565962e7500f29dad84beb7f5c1f764f3e6408dac6fce16d26d062d4e3247",
+      "question": "普通预训练模型迁移到一个有标签的新任务时用什么样本更新？对齐阶段训练奖励函数使用哪种标注？",
+      "reference_claims": [
+        "下游微调使用具体任务的标注数据。",
+        "奖励函数从输出比较排序获得监督。"
+      ]
+    },
+    {
+      "id": "extension-tokenize-to-onehot",
+      "verdict": "reference_points_complete",
+      "reason": "频率合并至词表大小及按词表维度的独热表示均给出。",
+      "answer_sha256": "91bd830eebb2960e0b812e1fc0c5281841a526fc4e9f5720bf55017d30687e9f",
+      "question": "如果用 BPE 构建 token 词表，再用独热码表示其中一个 token，词表训练和向量构造各执行什么规则？",
+      "reference_claims": [
+        "频率驱动合并建立词表。",
+        "用词表索引决定独热编码。"
+      ]
+    },
+    {
+      "id": "extension-term-bayes-memm",
+      "verdict": "reference_points_complete",
+      "reason": "联合分布与条件分布正确区分。",
+      "answer_sha256": "f870c65f779abdd1d6319cdc7075f5334f42ba26438c2cd42e4fc5b7bce02077",
+      "question": "朴素贝叶斯文本分类器与 MEMM 分别建模哪种概率对象？",
+      "reference_claims": [
+        "朴素贝叶斯为生成式联合建模。",
+        "MEMM 对标签条件分布建模。"
+      ]
+    },
+    {
+      "id": "extension-corpus-tokenization",
+      "verdict": "reference_points_complete",
+      "reason": "分词、词性标注及市字不切分规则完整。",
+      "answer_sha256": "243abe702de7d447a164e65c2537203c62d9fa8fcf0a6bc333e20d7786a09135",
+      "question": "北大语料的文本经过哪两种标注？在其加工规范里，现代行政区名称只有一个“市”字时怎样切分地名？",
+      "reference_claims": [
+        "资源有分词及词性标注。",
+        "单字行政区标记与地名不切分。"
+      ]
+    },
+    {
+      "id": "extension-viterbi-initial-objective",
+      "verdict": "error",
+      "reason": "Viterbi 初始分数未给出初始概率乘首步发射概率。",
+      "answer_sha256": "5f33ed8ff7a1c9dc211f6b07d9788dcd3aba4b1678737747f6c93f3eef3dfe16",
+      "question": "如果第一步还没有前一个隐藏状态，Viterbi 如何给每个起始状态打分？这个概率计算与 Baum–Welch 的优化目标有什么不同？",
+      "reference_claims": [
+        "Viterbi 首步为初始概率乘首个发射。",
+        "Baum–Welch 估计参数以最大化观察似然。"
+      ]
+    }
+  ]
+}

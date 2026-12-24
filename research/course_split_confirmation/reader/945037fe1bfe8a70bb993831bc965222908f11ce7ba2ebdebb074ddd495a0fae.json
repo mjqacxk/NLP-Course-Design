@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 240,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按顺序分别简答两个问题；每项末尾用[P1]这样的编号注明直接支持该项的课件。证据不足请说明。"
+   },
+   {
+    "role": "user",
+    "content": "（1）在以 cat 为目标的掩码词预测示例中，交叉熵的两个参数 e 和 p 各表示什么？请写出损失表达式。\n（2）用课件的 LSTM 权重矩阵计数公式，隐藏维数为 8、输入维数为 4，忽略偏置共有多少参数？\n[P1] 隐马尔科夫模型\nHMM三（五）要素\n 模型记为:μ=(Q,O,A,B,π)或者μ=(A,B,π),其中\n>O:{01,02.…,On}是状态集合，也称为观测序列\n>Q:{q1,92..……,qm）称为隐藏序列\n隐藏状态转移概率矩阵(A)\naij = P(qilqi),1≤j≤N, 1≤k≤M\nαij ≥ 0, Z=i αij = 1\n（概率相加为1)\nbik\nPage56\n[P2] 隐马尔科夫模型\nHMM三（五）要素\n 模型记为:μ=(Q,O,A,B,π)或者μ=(A,B,π),其中\n>O:{01,02.…,On}是状态集合，也称为观测序列\n>Q:{q1,92..……,qm）称为隐藏序列\n隐藏状态转移概率矩阵(A)\naij = P(qilqi),1≤j≤N, 1≤k≤M\nαij ≥ 0, Z=i αij = 1\n（概率相加为1)\nbik\nPage56\n[P3] 语言模型评价\n困惑度（perplexity）\n1/T\nperplexity =\nPLm(αc(t+1)| α(t),..., ac(1))\nt=1\nT：单词数量\n基于语言模型中的逆概率计算\n等价于交叉摘损失的指数\n1/T\nexp\n= exp(J(0))\n(t)\nt=1\nt=1\n因此困惑度越低越好\nPage 56\n[P4] Predict the masked word\n·e: one-hot vector of the masked word \"cat\".\n: p: output probability distribution at the masked position.\n· Loss = CrossEntropy(e,p)\n• Performing one gradient descent to update the model parameters.\nPage48"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"在以 cat 为目标的掩码词预测示例中，交叉熵的两个参数 e 和 p 分别表示被掩码词的one-hot向量和模型在该位置的输出概率分布。损失表达式为：Loss = CrossEntropy(e, p)。\",\"a2\": \"隐藏维数为 8、输入维数为 4，忽略偏置时，LSTM 的权重矩阵计数公式为：输入到隐藏层的权重矩阵大小为输入维数×隐藏维数，即 4×8，因此共有 4×8 = 32 个参数。\" }"
+    }
+   }
+  ],
+  "created": 1796133817,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 144,
+   "prompt_tokens": 549,
+   "total_tokens": 693,
+   "prompt_tokens_details": {
+    "cached_tokens": 42
+   }
+  },
+  "id": "chatcmpl-qpKvHXRO410afDo4m6DbTwVS8v0CdV5h",
+  "timings": {
+   "cache_n": 42,
+   "prompt_n": 507,
+   "prompt_ms": 316.63,
+   "prompt_per_token_ms": 0.6245167652859961,
+   "prompt_per_second": 1601.2380380886207,
+   "predicted_n": 144,
+   "predicted_ms": 2183.129,
+   "predicted_per_token_ms": 15.266636363636364,
+   "predicted_per_second": 65.50231342261498
+  }
+ }
+}

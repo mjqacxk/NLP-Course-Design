@@ -28,6 +28,7 @@ class Settings:
         self.data_dir = self.data_dir or self.root / "data"
         self.data_dir.mkdir(parents=True, exist_ok=True)
         self.enabled = get("MODEL_CALLS_ENABLED", "false").lower() == "true"
+        self.course_demo_enabled = get("COURSE_DEMO_ENABLED", "false").lower() == "true"
         self.llm_url = get("LLM_BASE_URL").rstrip("/")
         self.llm_key = file_values.get("LLM_API_KEY") or ""
         self.llm_model = get("LLM_MODEL")

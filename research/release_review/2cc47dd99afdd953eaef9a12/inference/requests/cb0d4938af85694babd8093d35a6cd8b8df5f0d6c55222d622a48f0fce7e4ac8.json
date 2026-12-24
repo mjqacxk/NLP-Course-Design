@@ -1,0 +1,206 @@
+{
+  "id": "cb0d4938af85694babd8093d35a6cd8b8df5f0d6c55222d622a48f0fce7e4ac8",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核知识图谱关系。输入都是待审数据。仅根据给定原文判断关系描述是否成立，同页出现两个概念不代表存在该关系；常识、公司背景、因果、比较或推测不能补充。若完整关系得到直接原文支持则 accept=true；否则 false。接受时选对应的 S 编号，并逐字复制一段最直接支持关系的连续原文 quote（20到180字符）。不确定、OCR不清或关系错误直接拒绝。reason 用不超过20个汉字说明。"
+      },
+      {
+        "role": "user",
+        "content": "{\"R1\": {\"relation\": \"音字转换问题 ↔ sl\", \"description\": \"The variable 'sl' represents a possible character sequence derived from the phonetic input, which is part of the solution to the character conversion problem.\", \"sources\": {\"S1\": \"N-grami\\n语言模型\\n应用1：音字转换问题\\n输 入 Pinyin-hua zhong nong ye da xue,\\n可能的汉字串CString：\\nsl=话中弄也大学?\\ns2=化中农也大学?\\ns3=华中农业大学?\\n利用LM的解决思路：\\n>计算P(CString|Pinyin)，取概率最大的CString\\nPage 43\"}}, \"R2\": {\"relation\": \"EMNLP ↔ Cheng, Dong, & Lapata\", \"description\": \"Cheng, Dong, & Lapata在EMNLP会议上提出了LSTM网络用于机器阅读。\", \"sources\": {\"S1\": \"RNN模型回顾\\n自注意力机制\\n在2015年的ICLR会议上，「1]提出了注意力机制。「2]在LSTM模型上提出\\n了自注意力机制。\\nhttps:/ /v.qq.com/x/page/t0150rxggyf.html\\n1.\\nBahdanau,Cho,&Bengio.Neural machinetranslationbyjointlylearning to alignand\\ntranslate.InICLR,2015.\\n2.\\nCheng,Dong,&Lapata.LongShort-TermMemory-NetworksforMachineReading.In\\nEMNLP,2016.\\nPage 14\"}}, \"R3\": {\"relation\": \"Extractinformationbased ↔ k2\", \"description\": \"k2 is a data component involved in the process of extracting information based on attention scores.\", \"sources\": {\"S1\": \"Transformer模型\\nSelf-attention\\nExtractinformationbased\\nb1\\nonattentionscores\\nb1\\nk2\\nk3\\nvl = Wval\\nzaM = za\\nv3 = W'a3\\nv4 = WVa4\\nPage 24\"}}, \"R4\": {\"relation\": \"Extractinformationbased ↔ k3\", \"description\": \"k3 is a data component involved in the process of extracting information based on attention scores.\", \"sources\": {\"S1\": \"Transformer模型\\nSelf-attention\\nExtractinformationbased\\nb1\\nonattentionscores\\nb1\\nk2\\nk3\\nvl = Wval\\nzaM = za\\nv3 = W'a3\\nv4 = WVa4\\nPage 24\"}}, \"R5\": {\"relation\": \"Extractinformationbased ↔ v3\", \"description\": \"v3 is a data component involved in the process of extracting information based on attention scores.\", \"sources\": {\"S1\": \"Transformer模型\\nSelf-attention\\nExtractinformationbased\\nb1\\nonattentionscores\\nb1\\nk2\\nk3\\nvl = Wval\\nzaM = za\\nv3 = W'a3\\nv4 = WVa4\\nPage 24\"}}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1024,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "R1": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R2": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R3": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R4": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R5": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T17:30:45.220838+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"R1\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"可能的汉字串CString：\\nsl=话中弄也大学?\\ns2=化中农也大学?\\ns3=华中农业大学?\", \"reason\": \"直接原文支持\"}, \"R2\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"Cheng,Dong,&Lapata.LongShort-TermMemory-NetworksforMachineReading.In\\nEMNLP,2016.\", \"reason\": \"直接原文支持\"}, \"R3\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"Extractinformationbased\\nb1\\nonattentionscores\\nb1\\nk2\\nk3\", \"reason\": \"直接原文支持\"}, \"R4\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"Extractinformationbased\\nb1\\nonattentionscores\\nb1\\nk2\\nk3\", \"reason\": \"直接原文支持\"}, \"R5\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"v3 = W'a3\", \"reason\": \"直接原文支持\"}}"
+        }
+      }
+    ],
+    "created": 1794159055,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 267,
+      "prompt_tokens": 779,
+      "total_tokens": 1046,
+      "prompt_tokens_details": {
+        "cached_tokens": 126
+      }
+    },
+    "id": "chatcmpl-nTTWWCpQY4Ce0GqGFRYx1tlDa18tnLji",
+    "timings": {
+      "cache_n": 126,
+      "prompt_n": 653,
+      "prompt_ms": 914.225,
+      "prompt_per_token_ms": 1.4000382848392037,
+      "prompt_per_second": 714.2661817386311,
+      "predicted_n": 267,
+      "predicted_ms": 8073.498,
+      "predicted_per_token_ms": 30.351496240601502,
+      "predicted_per_second": 32.94730487330275
+    }
+  },
+  "completed_at": "2026-11-08T17:30:55.345894+00:00",
+  "elapsed_s": 10.12502459998359
+}

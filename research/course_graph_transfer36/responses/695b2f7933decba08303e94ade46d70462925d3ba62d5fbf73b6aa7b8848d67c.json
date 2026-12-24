@@ -1,0 +1,76 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 160,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按题目顺序用中文简短回答。每项最多30字，末尾附直接支持它的一处或多处页码如[P2]。资料不足写证据不足。"
+   },
+   {
+    "role": "user",
+    "content": "三元组的全索引法需要建立多少种排列？\n[P1] 知识图谱简介\n知识图谱一般由<头实体，关系，尾实体>组成的三元组为基本元素\n构成。\n实体一般为世界上的具象事物或者抽象概念，而实体之间的联系则定\n义为关系。\n以“刘备是刘禅的父亲”的世界知识为例，知识图谱将其存储为三元\n组<刘备，父亲，刘禅>，其中“刘备”为头实体，“刘禅”为尾实\n体，而“父亲”则为关系。\n通过扩展这样的三元组，\n最终会形成巨大的知识网\n络，网络的节点为实体，\n边则为实体之间的关系\nPage8\n[P2] 基于属性表的知识图谱存储\n，为了解决基于三元组的知识图谱存储查询效率过低问题，还可以按\n照属性表（PropertyTables）的方式存储知识图谱。属性表根据实体\n类型对三元组进行分类，不同类别的三元组存储于不同的表中。\n例如，针对上一节中的三元组存储表案例转换为属性表后，其结构\n如下表所示。将运动员、类型、生日、出生地、荣誉等信息合并到\n一张表中进行保存。对于上例中用户查询“获得金球奖的足球运动\n员出生地”，只需要检索“荣誉”对应的属性表就可以完成。\n出生地\n效力\n主体\n生日\nisA\n荣誉\n足球运动员\n阿根廷\n利昂内尔·梅西\n巴黎圣日耳曼足球俱乐部\n1987-06-24\n金球奖\n杰西·林加德\n足球运动员\n英格兰\n曼彻斯特联足球俱乐部\n篮球运动员\n美国\n科比·布莱恩特\n洛杉矶湖人队\nNBA总决赛MVP\n主体\n英文名\n主体\nsubClassof\n金球奖\n足球运动员\nBallon d'Or\n运动员\n篮球运动员\nNBA总决赛MVP\nNBAFinalsMVP\n运动员\nPage 19\n[P3] 基于全索引的知识图谱存储\n，基于全索引的存储方式通过对关系型数据库建立多种索引的方式，达到查询效\n率优化的目的。\n全索引表的优化方法，首先会将SPO三元组里的每个元素集合映射为一个数字\nID集合，通过存储ID而不是字符串可以节省大量存储空间，如下表所示。然后，\n对三元组中主体、谓词、客体的各种排列情况都分别建立索引，这种组合一共\n有六种：SPO、POS、PSO、OSP、OPS、SOP，如下图所示。\nValue\nValue\nID\n利昂内尔·梅西\n1987-06-24\n12\n杰西·林加德\n巴黎圣日耳曼足球俱乐部\n13\n科比·布莱恩特\n金球奖\n14\n出生地\n英格兰\n15\nisA\n曼彻斯特联足球俱乐部\n16\n生日\n美国\n17\n效力\n篮球运动员\n18\n[0,5]\n荣誉\n洛杉矶湖人队\n19\n(5,p)\nNBA总决赛MVP\nsubClassof\n20\n英文名\n运动员\n21\n阿根廷\nBallon d'Or\n10\n22\n足球运动员\n23\no'd's\n11\nNBAFinalsMVP\nPage 23\n[P4] 基于全索引的知识图谱存储\n无论是基于谓词查询主体和客体，还是基于客体查询谓词和主体，六种索引\n都可以满足需求。\n全索引的方法应对简单的查询效率高，但是其索引的更新与维护同样代价高\n昂。同时，面对复杂一些的查询，全索引仍然不可避免要做多次自连接操作，\n效率低下。\nPage24"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"6种排列\" }"
+    }
+   }
+  ],
+  "created": 1796128765,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 15,
+   "prompt_tokens": 904,
+   "total_tokens": 919,
+   "prompt_tokens_details": {
+    "cached_tokens": 47
+   }
+  },
+  "id": "chatcmpl-6UoiyXwTboqc3NCl1uiUU4DdeFXXvP4l",
+  "timings": {
+   "cache_n": 47,
+   "prompt_n": 857,
+   "prompt_ms": 623.891,
+   "prompt_per_token_ms": 0.7279941656942823,
+   "prompt_per_second": 1373.6373821709242,
+   "predicted_n": 15,
+   "predicted_ms": 471.552,
+   "predicted_per_token_ms": 33.68228571428572,
+   "predicted_per_second": 29.689196525515744
+  }
+ }
+}

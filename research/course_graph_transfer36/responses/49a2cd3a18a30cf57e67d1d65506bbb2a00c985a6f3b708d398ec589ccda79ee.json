@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 160,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按题目顺序用中文简短回答。每项最多30字，末尾附直接支持它的一处或多处页码如[P2]。资料不足写证据不足。"
+   },
+   {
+    "role": "user",
+    "content": "请分别回答：BPE 训练选哪类相邻字符对合并？独热编码给合并后词表的每个词分配多少个非零分量？\n[P1] 英语Tokenizer介绍\nBPE\n（Byte-PairEncoding）字节对编码算法\n原本是数据压缩算法\n（把经常连续出现的字节组合合\n并为一个新符号）。\n贪心策略：从字符开始，统计文本中邻近字符对\n(Bigram）出现的频次，把频次最高的字符对合并\n(Merge）成一个新的Token，循环往复，直到达到预\n设的词表大小。\nPage 25\n[P2] 英语Tokenizer介绍\nBPE\nE（Byte-PairEncoding）字节对编码算法\n假设我们的训练语料库只有以下单词（后跟词频）：\n\"1ow\"：5次\n‧\"lower\"：2次\n\"newest\"：6次\n口\"widest\"：3次\nStepl:基础词表与初始化（词尾加结束符</w>)\nl o w</w>(5),low er</w>\n(2),newest\n</w> (6), w i d e s t </w>(3)\n初始词表：{l，o，w，e，r，n，s，t，i，d，</w>)\nPage 26\n[P3] 英语Tokenizer介绍\nBPE\nE（Byte-Pair Encoding）‘\n字节对编码算法\n迭代合并\n(Merge)\n统计最高频连续字符对：e Ｓ 出现了 6 ＋ 3 = 9 次，合并\n为 es。\n再统计：es t 出现了 6 ＋ 3 = 9次 ，合并为 est。\n再统计：est </w>出现了9次，合并为 est</w>。\n再统计：l o 出现了 $5 ＋ 2 = 7$ 次 $\\rightarrow$ 合\n并为 lo，再到 low..:\n口直到达到预设词表大小\nPage 27\n[P4] 分布式词向量概述\n最简单的词向量方式是独热码，即用一个与词典大小\n相同的向量来表示每个词。每个词向量的分量只有一\n个为1，其他全为0，为1的位置就对应着该词在词典\n中的位置\n\"话筒\"=[0001000000000000...]\n\"麦克\"=[0000000010000000..]\n离散型向量表示文本的问题\n特征词多，向量维度大(IV|= 20,000～ 50,000)\n稀疏 (most elements are zero)\nPage 34"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"高频相邻字符对\", \"a2\": \"1个\" }"
+    }
+   }
+  ],
+  "created": 1796131321,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 22,
+   "prompt_tokens": 680,
+   "total_tokens": 702,
+   "prompt_tokens_details": {
+    "cached_tokens": 51
+   }
+  },
+  "id": "chatcmpl-0dcY9gRijBAdcbTVWxW42ULPqef3S0QA",
+  "timings": {
+   "cache_n": 51,
+   "prompt_n": 629,
+   "prompt_ms": 459.715,
+   "prompt_per_token_ms": 0.730866454689984,
+   "prompt_per_second": 1368.2390176522413,
+   "predicted_n": 22,
+   "predicted_ms": 568.093,
+   "predicted_per_token_ms": 27.052047619047617,
+   "predicted_per_second": 36.96577849049363
+  }
+ }
+}

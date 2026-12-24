@@ -1,0 +1,123 @@
+{
+  "id": "2e74f05e6a38316d39678fcf0b9b634a8eed0eaa43a999ef36a67859d60c3aaf",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核两道题。只依据原文判断参考答案、必要得分点是否全部有据，题干是否清晰完整。多证据题检查是否确需两页。比较题检查双方依据。缺失依据、因果编造或图示仅有OCR均不应判supported。用简短中文说明原因。这是自主Silver审核。"
+      },
+      {
+        "role": "user",
+        "content": "{\"pages\": {\"S1\": \"NLP的著名会议\\n会议列表\\nACL: Association for Computational Linguistics\\n EMNLP: Empirical Methods on Natural Language Processing\\nCoLing: Computational Linguistics\\n COLING: International Conference on Computational\\nLinguistics\\nCONLL:The SIGNLL Conference on Computational Natural\\nLanguage Learning\\n NLPCC:International Conference on Natural Language\\nProcessing and Chinese Computing\\nNAACL: North American ACL\\nWWW: The International Conference of World Wide We\\n IJCAI: International Joint Conference on Artificial Intelligence\\n AAAI: the Association for the Advance of Artificial Intelligence\\nPage 43\", \"S2\": \"中文分词\\n常见的中文分词方法\\n基于词典的分词方法\\n基于统计机器学习的方法\\n融合词典特征的机器学习方法\\n未登录词\\n(Out Of Vocabulary，OOV）又称生词\\n(Unknown Words），是指在训练语料中没有出现或者词\\n典当中没有，但是在测试数据中出现的词。未登录词问题\\n会影响基于词典的分词方法效果。\\nPage 21\"}, \"questions\": {\"first\": {\"question\": \"请说明ACL和EMNLP在NLP领域中的作用和区别。\", \"answer\": \"ACL是计算语言学的国际组织，EMNLP是自然语言处理的实证方法会议。两者都属于NLP领域的重要会议，但ACL更侧重于理论和方法，而EMNLP更侧重于实证研究。\", \"points\": [{\"source\": \"S1\", \"quote\": \"ACL: Association for Computational Linguistics\", \"keyword\": \"ACL\"}, {\"source\": \"S1\", \"quote\": \"EMNLP: Empirical Methods on Natural Language Processing\", \"keyword\": \"EMNLP\"}, {\"source\": \"S1\", \"quote\": \"CONLL: The SIGNLL Conference on Computational Natural Language Learning\", \"keyword\": \"CONLL\"}]}, \"second\": {\"question\": \"未登录词（OOV）在中文分词中的影响是什么？\", \"answer\": \"未登录词会影响基于词典的分词方法效果，因为这些词在训练语料中没有出现或词典中没有，但在测试数据中出现。\", \"points\": [{\"source\": \"S2\", \"quote\": \"未登录词（Out Of Vocabulary，OOV）又称生词\", \"keyword\": \"未登录词\"}, {\"source\": \"S2\", \"quote\": \"未登录词问题会影响基于词典的分词方法效果\", \"keyword\": \"未登录词\"}]}}, \"types\": [\"principle\", \"multi_evidence\"]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 512,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:14:31.216818+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"题干清晰，要求说明ACL和EMNLP的作用和区别。答案引用了S1中的定义，准确说明了两者的作用和区别，符合原文内容。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"题干清晰，要求说明未登录词在中文分词中的影响。答案引用了S2中的定义和影响描述，准确回答了问题，符合原文内容。\"}}"
+        }
+      }
+    ],
+    "created": 1794125676,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 110,
+      "prompt_tokens": 641,
+      "total_tokens": 751,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-T8hiAybxRVkrBGnWIFIEiExDbEQ9dVKc",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 638,
+      "prompt_ms": 905.762,
+      "prompt_per_token_ms": 1.4196896551724136,
+      "prompt_per_second": 704.3792961064828,
+      "predicted_n": 110,
+      "predicted_ms": 3202.989,
+      "predicted_per_token_ms": 29.38522018348624,
+      "predicted_per_second": 34.0307131869638
+    }
+  },
+  "completed_at": "2026-11-08T08:14:36.435935+00:00",
+  "elapsed_s": 5.219102000002749
+}

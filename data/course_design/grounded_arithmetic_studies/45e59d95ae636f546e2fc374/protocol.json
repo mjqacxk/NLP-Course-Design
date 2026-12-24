@@ -1,0 +1,42 @@
+{
+  "id": "45e59d95ae636f546e2fc374",
+  "spec": {
+    "task": "human-labelled DROP numeric difference questions, oracle passage, local reader optimization",
+    "selection_pattern": "\\b(?:how many (?:more|fewer|less)|how much (?:more|less)|difference (?:between|in)|how many years.*between)\\b",
+    "one_question_per_passage": true,
+    "selection_uses_model_outcomes": false,
+    "independence": "official train/dev separation, distinct passage IDs and exact passage content hashes",
+    "metadata_issue": "original wiki_url is repeated for most rows; no article-level independence claim",
+    "cohorts_sha256": "ce9d6b2762a0d5ceeb4ed47dd9e2e9424eea49aaf71eb41c70112f2c6e412158",
+    "eligible_passages": {
+      "train": 2531,
+      "dev": 300
+    },
+    "inputs": {
+      "drop_dataset_train.json": "6b057fc18cc969e2c548aa6e3b891d1d9ff5930cb3beee90f0e30610fd53724b",
+      "drop_dataset_dev.json": "f25f09a9e939e946dbb37799b3b3e2c2a9f7416e524017cc4a79780f2ba6edca",
+      "drop_eval.py": "589abfbb8a85760cdb3d30381068acb4545c82076311c2da5a112e283193e0a2",
+      "license.txt": "91ea8537803fce5d9999988c9e83c8d21e0e4feaee09cbfb686470d4d789a10d"
+    },
+    "prompts": {
+      "direct": "Answer the question using only the passage and its numbered numeric spans. Identify quantities that belong to the entities and attributes asked about. Write a brief calculation in calculation, then the final numeric answer alone in answer. Do not repeat the question. If information is insufficient, return an empty answer.",
+      "program": "Answer using only the passage and numbered numeric spans. Bind each operand to the correct entity, attribute and unit in the question, using its numeric span ID. Return the operation and operand IDs. select returns one quantity; sum, multiply, average, minimum and maximum aggregate quantities; subtract is first minus second; absolute_difference is their positive difference; divide is first/second; count counts selected distinct occurrences; percent_complement is 100 minus the selected sum. For more/fewer or a gap between quantities, normally select absolute_difference and exactly two IDs. Also write your final numeric answer alone in answer. Use abstain and an empty answer when necessary."
+    },
+    "model": "qwen3-4b-q4km",
+    "output_cap": 192,
+    "caps": {
+      "requests": 560,
+      "input_tokens": 4587520,
+      "output_tokens": 107520
+    },
+    "primary": "executed program versus direct answer, official numeric exact match",
+    "ablation": "same program request model answer before execution",
+    "stability_gate": "positive paired 95% passage bootstrap lower bound in both confirmation and replication; no prompt or algorithm changes between those cohorts",
+    "code": {
+      "research/grounded_arithmetic.py": "9b3b12a1150f5990caa30641b6d014bd6d13d348b4c97484e11306c66489367d",
+      "research/grounded_arithmetic_study.py": "064472b7c16f7a1bc7b5530cc52840391af852eac00d7c38c9e822b15bcda3e9",
+      "research/local_reproduction_client.py": "9ad37c4a145ff50552141d2c174807d6d3e6ead667abdae73da9a1d58a360289"
+    }
+  },
+  "frozen_at": "2026-11-07T17:12:11.919715+00:00"
+}

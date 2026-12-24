@@ -1,0 +1,451 @@
+{
+  "id": "f845699d8b1ba5c0646b41d5c22c5ed23a64ca8f49f3150490abe06ec64e88fa",
+  "request_key": "5580dbe7369447f5d46670bb0832e79578fabe19969de4ba9862af1b9a42f205",
+  "attempt": 1,
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "从NLP课件中抽取明确的知识关系。只使用提供的实体ID、关系类型和原文行号。每条关系必须由同一页的一段连续原文明示，subject和object都必须在该段出现。start/end是原文行号，包含首尾，最多20行。不要把同页出现视为语义关系。不要根据常识补充，不从问句、练习题或目录推断事实。关系方向必须准确。is_a=A属于B；part_of=A是B的组成部分；uses=A使用B；used_for=A用于任务B；predicts=A预测B；outputs=A输出B；takes_input=A接收B作为输入；mitigates=A缓解B；contrasts_with=原文对比A和B；represents=A表示B；evaluated_by=A用指标B评价；trained_by=A用方法B训练；extends=A扩展自B；stores=A存储B；requires=A依赖B。候选记忆和细胞状态不是LSTM的额外门；不要把缓解问题改成保证解决问题。JSON每个P编号对应该页的关系数组。逐页处理，只能用该页列出的实体ID。每页最多三条最重要的明示关系；无直接关系则该页返回空数组。"
+      },
+      {
+        "role": "user",
+        "content": "{\"entities\": [{\"id\": \"forget-gate\", \"label\": \"遗忘门\"}, {\"id\": \"lstm\", \"label\": \"长短时记忆网络（LSTM）\"}, {\"id\": \"rnn\", \"label\": \"循环神经网络（RNN）\"}, {\"id\": \"sigmoid\", \"label\": \"Sigmoid\"}, {\"id\": \"vanishing\", \"label\": \"梯度消失\"}], \"pages\": [{\"id\": \"P1\", \"concepts_present\": [\"lstm\", \"rnn\", \"vanishing\"], \"lines\": {\"1\": \"长短时记忆网络LSTM\", \"2\": \"RNN梯度消失问题\", \"3\": \"，距离远的梯度会丢失，模型难以保留长距离信息\", \"4\": \"隐层信息不断被改写\", \"5\": \"(q + ()x *M + (t-)y um)o = (a)y\", \"6\": \"用LSTM结构\", \"7\": \"可以接收上一步的隐层信息\", \"8\": \"也可以保留远距离信息\", \"9\": \"Page63\"}}, {\"id\": \"P2\", \"concepts_present\": [\"lstm\", \"rnn\"], \"lines\": {\"1\": \"长短时记忆网络LSTM\", \"2\": \"RNN VS.LSTM\", \"3\": \"Ct-1\", \"4\": \"Page64\"}}, {\"id\": \"P3\", \"concepts_present\": [\"lstm\", \"rnn\", \"sigmoid\"], \"lines\": {\"1\": \"长短时记忆网络LSTM\", \"2\": \"RNN VS.LSTM\", \"3\": \"Elementwisemultiplicationof2vectors.\", \"4\": \"sig(t) \", \"5\": \"Sigmoid function: between 0 and 1.\", \"6\": \"Page66\"}}, {\"id\": \"P4\", \"concepts_present\": [\"lstm\", \"rnn\"], \"lines\": {\"1\": \"长短时记忆网络LSTM\", \"2\": \"RNN VS.LSTM\", \"3\": \"Elementwisemultiplicationof2vectors.\", \"4\": \"[0.731\", \"5\": \"0.95\", \"6\": \"0.5\", \"7\": \"L0.12\", \"8\": \"Page 67\"}}, {\"id\": \"P5\", \"concepts_present\": [\"forget-gate\", \"lstm\", \"rnn\"], \"lines\": {\"1\": \"长短时记忆网络LSTM\", \"2\": \"RNN VS.LSTM\", \"3\": \"Elementwisemultiplicationof2vectors\", \"4\": \"0.9\", \"5\": \"r0.51\", \"6\": \"0.45\", \"7\": \"0.2\", \"8\": \"-0.5\", \"9\": \"-0.5\", \"10\": \"10.81\", \"11\": \"-0.11\", \"12\": \"-0.08-\", \"13\": \"output\", \"14\": \"· Forget gate (f): a vector (the same shape as c and h)\", \"15\": \"• A value of zero means \\\"let nothing through\\\".\", \"16\": \"· A value of one means \\\"let everything through!\\\"\", \"17\": \"Page68\"}}, {\"id\": \"P6\", \"concepts_present\": [\"forget-gate\", \"lstm\", \"rnn\"], \"lines\": {\"1\": \"长短时记忆网络LSTM\", \"2\": \"RNN VS.LSTM\", \"3\": \"Wf\", \"4\": \"· Forget gate (f): a vector (the same shape as c and h)\", \"5\": \"• A value of zero means \\\"let nothing through\\\".\", \"6\": \"· A value of one means \\\"let everything through!\\\"\", \"7\": \"Page69\"}}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 2304,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "P1": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "lstm",
+                      "rnn",
+                      "vanishing"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "lstm",
+                      "rnn",
+                      "vanishing"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P2": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "lstm",
+                      "rnn"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "lstm",
+                      "rnn"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P3": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "lstm",
+                      "rnn",
+                      "sigmoid"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "lstm",
+                      "rnn",
+                      "sigmoid"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P4": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "lstm",
+                      "rnn"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "lstm",
+                      "rnn"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P5": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "forget-gate",
+                      "lstm",
+                      "rnn"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "forget-gate",
+                      "lstm",
+                      "rnn"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P6": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "forget-gate",
+                      "lstm",
+                      "rnn"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "forget-gate",
+                      "lstm",
+                      "rnn"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-13T09:13:28.705647+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"P1\": [\n    {\n      \"subject\": \"lstm\",\n      \"predicate\": \"used_for\",\n      \"object\": \"vanishing\",\n      \"start\": 1,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"lstm\",\n      \"predicate\": \"stores\",\n      \"object\": \"rnn\",\n      \"start\": 6,\n      \"end\": 8\n    },\n    {\n      \"subject\": \"rnn\",\n      \"predicate\": \"contrasts_with\",\n      \"object\": \"lstm\",\n      \"start\": 2,\n      \"end\": 2\n    }\n  ],\n  \"P2\": [\n    {\n      \"subject\": \"lstm\",\n      \"predicate\": \"extends\",\n      \"object\": \"rnn\",\n      \"start\": 2,\n      \"end\": 2\n    }\n  ],\n  \"P3\": [\n    {\n      \"subject\": \"lstm\",\n      \"predicate\": \"represents\",\n      \"object\": \"sigmoid\",\n      \"start\": 4,\n      \"end\": 5\n    }\n  ],\n  \"P4\": [\n    {\n      \"subject\": \"lstm\",\n      \"predicate\": \"uses\",\n      \"object\": \"rnn\",\n      \"start\": 2,\n      \"end\": 2\n    }\n  ],\n  \"P5\": [\n    {\n      \"subject\": \"forget-gate\",\n      \"predicate\": \"is_a\",\n      \"object\": \"lstm\",\n      \"start\": 14,\n      \"end\": 16\n    }\n  ],\n  \"P6\": [\n    {\n      \"subject\": \"forget-gate\",\n      \"predicate\": \"is_a\",\n      \"object\": \"lstm\",\n      \"start\": 3,\n      \"end\": 6\n    }\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794561222,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 388,
+      "prompt_tokens": 1106,
+      "total_tokens": 1494,
+      "prompt_tokens_details": {
+        "cached_tokens": 275
+      }
+    },
+    "id": "chatcmpl-XnEYqGJvJxcFrJMxxa12CD5ulC1wIiZt",
+    "timings": {
+      "cache_n": 275,
+      "prompt_n": 831,
+      "prompt_ms": 1071.712,
+      "prompt_per_token_ms": 1.2896654632972322,
+      "prompt_per_second": 775.3948822071601,
+      "predicted_n": 388,
+      "predicted_ms": 11015.968,
+      "predicted_per_token_ms": 28.465033591731267,
+      "predicted_per_second": 35.13082100456355
+    }
+  },
+  "completed_at": "2026-11-13T09:13:42.167966+00:00",
+  "elapsed_s": 13.46231579999585
+}

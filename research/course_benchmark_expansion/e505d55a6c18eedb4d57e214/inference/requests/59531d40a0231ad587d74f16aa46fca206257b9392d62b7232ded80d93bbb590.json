@@ -1,0 +1,147 @@
+{
+  "id": "59531d40a0231ad587d74f16aa46fca206257b9392d62b7232ded80d93bbb590",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是独立回合的课件题目审核员。只使用题目和列出的片段。逐题验证题干是否自然、自足、无歧义，答案及每一项得分点是否由对应片段完整支持。仅词项相同不代表支撑。检查题型，比较须有双方，原理须有机制。多证据题逐个设想去掉一个来源，判断是否会缺失必要事实。跨章是两章互补；真正多跳还需明确第一步所得概念支撑第二步，并列两章或并列定义不是多跳。数值公式如果符号不清、仅有图或缺条件则拒绝。把页码、单元、内部编号作为题干条件时拒绝。每题写明具体理由，不接受无据的推断。"
+      },
+      {
+        "role": "user",
+        "content": "{\"3058e570e1f16109-1\": {\"question\": \"维特根斯坦在《逻辑哲学论》中提出的核心观点是什么？\", \"answer\": \"维特根斯坦在《逻辑哲学论》中提出的核心观点是图像论，即语言是现实的图像，一个命题之所以有意义，是因为它的结构与现实世界中的事实（State of Affairs）存在逻辑上的对应关系。\", \"type\": \"principle\", \"bridge\": \"P1-4\", \"points\": [{\"claim\": \"图像论（Picture Theory of Meaning）\", \"quote\": \"(Tractatus Logico-\\nPhilosophicus)\\n核心观点：图像论（Picture Theory ofMeaning）\\n维特根斯坦前期认为：语言是现实的图像。一个命题\\n之所以有意义，是因为它的结构与现实世界中的事实\", \"source\": \"P1\"}, {\"claim\": \"语言是现实的图像。一个命题之所以有意义，是因为它的结构与现实世界中的事实（State of Affairs）存在逻辑上的对应关系。\", \"quote\": \"维特根斯坦前期认为：语言是现实的图像。一个命题\\n之所以有意义，是因为它的结构与现实世界中的事实\\n（StateofAffairs）存在逻辑上的对应关系。\\n一句话总结：\\n“语言的界限意味着我的世界的界限。\", \"source\": \"P1\"}]}, \"3058e570e1f16109-2\": {\"question\": \"尼加拉瓜手语是如何诞生的？\", \"answer\": \"尼加拉瓜手语是在1977年，当尼加拉瓜正处于美苏冷战对抗的前线，深陷内战漩涡之中时诞生的。当时新政府在首都马那瓜成立了第一所特殊教育中心，随后又开设了职业学校（西班牙语和唇语），数百名聋哑儿童第一次聚集在一起，从而形成了尼加拉瓜手语。\", \"type\": \"definition\", \"bridge\": \"P3-4\", \"points\": [{\"claim\": \"尼加拉瓜手语（ Nicaraguan Sign Language ）\", \"quote\": \"语言的起源\\n(ISN）\\n尼加拉瓜手语\\n诞生事件\\n1977年，尼加拉瓜（拉丁美洲国家）正处于美苏冷战\", \"source\": \"P3\"}, {\"claim\": \"1977年，尼加拉瓜（拉丁美洲国家）正处于美苏冷战对抗的前线，深陷内战漩涡之中。\", \"quote\": \"诞生事件\\n1977年，尼加拉瓜（拉丁美洲国家）正处于美苏冷战\\n对抗的前线，深陷内战漩涡之中。美战结束，新政府在首\\n都马那瓜成立了第一所特殊教育中心，随后又开设了职业\\n学校（西班牙语和唇语）。数百名来自不同家庭的聋哑儿\", \"source\": \"P3\"}, {\"claim\": \"数百名来自不同家庭的聋哑儿童第一次聚集在一起。\", \"quote\": \"都马那瓜成立了第一所特殊教育中心，随后又开设了职业\\n学校（西班牙语和唇语）。数百名来自不同家庭的聋哑儿\\n童第一次聚集在一起。\\n尼加拉瓜手语\\nPage14\", \"source\": \"P3\"}]}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 760,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "3058e570e1f16109-1": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "type_correct": {
+                  "type": "boolean"
+                },
+                "both_pages_needed": {
+                  "type": "boolean"
+                },
+                "chained_reasoning": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "type_correct",
+                "both_pages_needed",
+                "chained_reasoning",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "3058e570e1f16109-2": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "type_correct": {
+                  "type": "boolean"
+                },
+                "both_pages_needed": {
+                  "type": "boolean"
+                },
+                "chained_reasoning": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "type_correct",
+                "both_pages_needed",
+                "chained_reasoning",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "3058e570e1f16109-1",
+            "3058e570e1f16109-2"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T13:40:29.958407+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"3058e570e1f16109-1\": {\n    \"supported\": true,\n    \"clear\": true,\n    \"type_correct\": true,\n    \"both_pages_needed\": false,\n    \"chained_reasoning\": false,\n    \"reason\": \"题干自然、自足，没有歧义。答案中的‘图像论’和‘语言是现实的图像’均直接来自题干中引用的片段（P1），且‘State of Affairs’的提及也与题干内容一致。题型为‘principle’，符合题干要求。题干和答案均未涉及页码、单元或内部编号作为条件，因此符合要求。\"\n  },\n  \"3058e570e1f16109-2\": {\n    \"supported\": true,\n    \"clear\": true,\n    \"type_correct\": true,\n    \"both_pages_needed\": true,\n    \"chained_reasoning\": false,\n    \"reason\": \"题干自然、自足，没有歧义。答案中的‘1977年，尼加拉瓜正处于美苏冷战对抗的前线，深陷内战漩涡之中’和‘数百名来自不同家庭的聋哑儿童第一次聚集在一起’均直接来自题干中引用的片段（P3-4）。题型为‘definition’，符合题干要求。题干和答案均未涉及页码、单元或内部编号作为条件，因此符合要求。\"\n  }\n}"
+        }
+      }
+    ],
+    "created": 1794145239,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 342,
+      "prompt_tokens": 892,
+      "total_tokens": 1234,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-L7ZXiGn1Pu2RwDdsYONX2KCCBxGilziJ",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 889,
+      "prompt_ms": 1061.12,
+      "prompt_per_token_ms": 1.1936107986501685,
+      "prompt_per_second": 837.794028950543,
+      "predicted_n": 342,
+      "predicted_ms": 7885.192,
+      "predicted_per_token_ms": 23.12373020527859,
+      "predicted_per_second": 43.24561786193665
+    }
+  },
+  "completed_at": "2026-11-08T13:40:39.172600+00:00",
+  "elapsed_s": 9.214185400021961
+}

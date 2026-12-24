@@ -1,0 +1,151 @@
+{
+  "id": "86989bdce3d0a115a6c889fcc7411b74b7b071c99555a46d1ddc877d9d0ef6c9",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你在为NLP课程设计评测题。只依据给出的真实课件片段。输出自足、自然、能脱离这份输入直接提问的中文题干。不要提到单元、编号、上文、原文或页码。避免复述概念的标题作为完整得分点。每题给简明答案和必要得分点，每项写实际支持结论的片段编号、独立的事实表述和一段证据与答案中逐字共有的有辨识度的术语。原理题必须解释过程、机制或原因，比较题明确比较对象和维度，避免隐含的优劣结论。跨章题必须同时使用不同课件的两个片段。优先让第一步识别出的概念决定第二步要查的事实，保留明确的桥接概念。纯比较可归跨章，但不算多跳。每项关键事实分别引用对应片段；一段能独立回答就不要写成跨章题。数值公式题必须基于清晰的原文数字、带单位的量或可辨识的公式解释，不能从 OCR 猜测图形内容。缺少可靠依据时可少出题或返回空列表。每个指定类别和页的配额见任务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"最多两题，须综合两个不同PDF。第一题优先做桥接。bridge写可在证据中找到的桥接术语，无桥接时写空串。\", \"categories\": [\"cross_chapter\"], \"sources\": {\"P1\": \"lec7 Language Model.pdf\", \"P2\": \"lec6 HMM_CRF.pdf\"}, \"fragments\": {\"P1-1\": \"最简单的概率模型\\n似然函数指的是取到指定样本集时的概率大小。\\nP(D) = k(1 - 0)N-k\\n这个现象之所以会发生，是因为这个现象（与其他现\\n象相比）发生的\", \"P1-4\": \"这个现象之所以会发生，是因为这个现象（与其他现\\n象相比）发生的\\n“可能性”最大，因此我们需要找到\\n使得似然函数最大的参数0。\\nMLE\", \"P1-7\": \"使得似然函数最大的参数0。\\nMLE\\nP(head)\\nhead\\nP(tail)\", \"P1-10\": \"head\\nP(tail)\\nktimes\\n\\\"K/N\\\"\\nN-k times\", \"P1-13\": \"\\\"K/N\\\"\\nN-k times\\n\\\"(N-k)/N\\\"\\nRepresentprobabilityby\\nOutcomeofrandomevents\", \"P1-16\": \"Representprobabilityby\\nOutcomeofrandomevents\\ncountingrelativefrequency\\nPage 12\", \"P2-1\": \"NaiveBayes分类模型\\n参数计算\\n采用极大似然估计(MLE)，所有参数的估计都是基于\\n训练集\\n>Nc:类别c中的文档数目；N:文档总数\", \"P2-4\": \"训练集\\n>Nc:类别c中的文档数目；N:文档总数\\ncount(tk, c)\\nP(tklc)条件概率： P(tklc) =\\nZtev count(t,c)\", \"P2-7\": \"P(tklc)条件概率： P(tklc) =\\nZtev count(t,c)\\ncount(tk，)是类别c中的词条tk的个\\n多次出现要\\n计算多次)；V是训练集的特征词表\", \"P2-10\": \"多次出现要\\n计算多次)；V是训练集的特征词表\\ncount(tk, ) + 1\\nPage 23\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1600,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "questions": {
+              "type": "array",
+              "maxItems": 2,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "answer": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "cross_chapter"
+                    ]
+                  },
+                  "bridge": {
+                    "type": "string"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "unit_id": {
+                          "type": "string",
+                          "enum": [
+                            "P1-1",
+                            "P1-4",
+                            "P1-7",
+                            "P1-10",
+                            "P1-13",
+                            "P1-16",
+                            "P2-1",
+                            "P2-4",
+                            "P2-7",
+                            "P2-10"
+                          ]
+                        },
+                        "claim": {
+                          "type": "string"
+                        },
+                        "keyword": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "unit_id",
+                        "claim",
+                        "keyword"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "question",
+                  "answer",
+                  "type",
+                  "bridge",
+                  "points"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "questions"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T13:49:29.548383+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"questions\": [\n    {\n        \"question\": \"在语言模型中，如何通过最大似然估计（MLE）来确定参数？请结合HMM和CRF模型的原理进行说明。\",\n        \"answer\": \"在语言模型中，最大似然估计（MLE）用于确定参数，通过最大化似然函数来找到最可能的参数值。对于HMM模型，参数估计涉及状态转移和观测概率的计算，而CRF模型则通过条件随机场的结构来优化参数，使得序列的条件概率最大化。具体来说，HMM使用隐马尔可夫模型来建模序列数据，而CRF则通过图结构来捕捉序列间的依赖关系。\",\n        \"type\": \"cross_chapter\",\n        \"bridge\": \"MLE\",\n        \"points\": [\n            {\n                \"unit_id\": \"P1-4\",\n                \"claim\": \"最大似然估计（MLE）用于找到使似然函数最大的参数0。\",\n                \"keyword\": \"MLE\"\n            },\n            {\n                \"unit_id\": \"P2-1\",\n                \"claim\": \"采用极大似然估计(MLE)，所有参数的估计都是基于训练集。\",\n                \"keyword\": \"MLE\"\n            }\n        ]\n    },\n    {\n        \"question\": \"在HMM模型中，如何计算条件概率？请结合Naive Bayes模型的参数计算方式进行比较。\",\n        \"answer\": \"在HMM模型中，条件概率的计算涉及状态转移和观测概率的估计，通常通过最大似然估计（MLE）来确定参数。而Naive Bayes模型则通过训练集中的文档数目和词频来计算条件概率，具体为P(tk|c) = count(tk, c) / count(c)。HMM模型更关注序列的依赖关系，而Naive Bayes模型假设特征之间相互独立。\",\n        \"type\": \"cross_chapter\",\n        \"bridge\": \"条件概率\",\n        \"points\": [\n            {\n                \"unit_id\": \"P1-7\",\n                \"claim\": \"使得似然函数最大的参数0。\\nMLE\\nP(head)\\nhead\\nP(tail)\",\n                \"keyword\": \"MLE\"\n            },\n            {\n                \"unit_id\": \"P2-4\",\n                \"claim\": \"P(tklc)条件概率： P(tklc) =\\nZtev count(t,c)\",\n                \"keyword\": \"条件概率\"\n            }\n        ]\n    }\n]}"
+        }
+      }
+    ],
+    "created": 1794145781,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 520,
+      "prompt_tokens": 765,
+      "total_tokens": 1285,
+      "prompt_tokens_details": {
+        "cached_tokens": 314
+      }
+    },
+    "id": "chatcmpl-ZSWhPdtJk1v2oVeyPQiv0aBHlpvrz47U",
+    "timings": {
+      "cache_n": 314,
+      "prompt_n": 451,
+      "prompt_ms": 656.931,
+      "prompt_per_token_ms": 1.456609756097561,
+      "prompt_per_second": 686.5256777348002,
+      "predicted_n": 520,
+      "predicted_ms": 11041.813,
+      "predicted_per_token_ms": 21.275169556840076,
+      "predicted_per_second": 47.003150660131624
+    }
+  },
+  "completed_at": "2026-11-08T13:49:41.526577+00:00",
+  "elapsed_s": 11.97819090000121
+}

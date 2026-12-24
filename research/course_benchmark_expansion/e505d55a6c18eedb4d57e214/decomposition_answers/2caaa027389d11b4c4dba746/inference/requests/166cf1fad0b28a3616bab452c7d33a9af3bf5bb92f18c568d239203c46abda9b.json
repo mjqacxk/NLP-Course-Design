@@ -1,0 +1,165 @@
+{
+  "id": "166cf1fad0b28a3616bab452c7d33a9af3bf5bb92f18c568d239203c46abda9b",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "根据课件片段、题目与必要得分点，逐份评审答案。只把答案明确、正确表达的事实标为命中。不能仅因关键词出现就判命中。两个事实都要求表达时，不接受只答一边。判 unsupported=true 当且仅当有重要事实缺乏所给参考原文支持。不要给模型名或排序。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"朴素贝叶斯文本分类器与 MEMM 分别建模哪种概率对象？\", \"reference_points\": {\"P1\": {\"claim\": \"朴素贝叶斯为生成式联合建模。\", \"quote\": \"一个生成式机器学习分类模型\\n贝叶斯公式\\nP(B|A)P(A)\\nP(A|B) =\\nP(B)\\nNB用于文本分类\\n设类别集合为C={c,}\\n给定文档d，它属于类别c的概率为：\\nP(dlc)P(c)\\nP(cld) =\\nP(d)\\nP(X,Y)\"}, \"P2\": {\"claim\": \"MEMM 对标签条件分布建模。\", \"quote\": \"MEMM属于判别模型，其建模的是条件概率分布\\nP(Y|X\"}}, \"answers\": {\"A1\": \"朴素贝叶斯文本分类器建模的是文档属于类别的联合概率，而MEMM建模的是序列中状态转移的概率。\\n\\n[SOURCE document=cef883af535b9e87897092bb pages=18-18] [SOURCE document=cef883af535b9e87897092bb pages=13-13]\", \"A2\": \"朴素贝叶斯文本分类器建模的是联合概率P(X,Y)，而MEMM建模的是条件概率分布P(Y|X)\\n\\n[SOURCE document=cef883af535b9e87897092bb pages=18-18] [SOURCE document=cef883af535b9e87897092bb pages=80-80]\", \"A3\": \"朴素贝叶斯文本分类器建模的是联合概率分布，而MEMM建模的是条件概率分布。\\n\\n[SOURCE document=cef883af535b9e87897092bb pages=18-18] [SOURCE document=cef883af535b9e87897092bb pages=81-81]\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 510,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "A1": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A2": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A3": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "A1",
+            "A2",
+            "A3"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T14:19:43.553002+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"A1\": {\"supported_points\": [], \"unsupported\": true, \"reason\": \"答案提到MEMM建模的是序列中状态转移的概率，但参考原文中MEMM建模的是条件概率分布P(Y|X)，并未提及状态转移概率。因此，该事实缺乏支持。\"}, \"A2\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"A2正确指出了朴素贝叶斯建模的是联合概率P(X,Y)，而MEMM建模的是条件概率分布P(Y|X)，这与参考原文中的描述一致。\"}, \"A3\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"A3正确指出了朴素贝叶斯建模的是联合概率分布，而MEMM建模的是条件概率分布，这与参考原文中的描述一致。\"}}"
+        }
+      }
+    ],
+    "created": 1794147590,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 189,
+      "prompt_tokens": 566,
+      "total_tokens": 755,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-qFNinQU7nvqZna67TbJ6XL0R5e9mQjkv",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 563,
+      "prompt_ms": 747.359,
+      "prompt_per_token_ms": 1.3274582593250446,
+      "prompt_per_second": 753.319355222858,
+      "predicted_n": 189,
+      "predicted_ms": 5419.879,
+      "predicted_per_token_ms": 28.829143617021277,
+      "predicted_per_second": 34.68712124385065
+    }
+  },
+  "completed_at": "2026-11-08T14:19:50.677995+00:00",
+  "elapsed_s": 7.1249750000133645
+}

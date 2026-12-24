@@ -1,0 +1,149 @@
+{
+  "id": "bef4f56e7edc614dbdd4411c0e5a75b6373d0d9c7577e0fc3a37de53a0d7f54d",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "只使用所给课件。将问题的两个要求分别填在 first、second。每项写具体、简短的结论 statement，在 source 选一个来源，在 start 和 end 写包含支持结论的原文行号（首尾都包含，最多连续6行）。注意对象、条件、监督标签和推理方向。不要用相似主题代替证据。找不到直接支持时，写空字符串和0。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"朴素贝叶斯文本分类器与 MEMM 分别建模哪种概率对象？\", \"search_hints\": [\"朴素贝叶斯文本分类器建模哪种概率对象？\", \"MEMM建模哪种概率对象？\"], \"evidence\": {\"E1\": \"1 Naive Bayes分类模型\\n2 NB分类器\\n3 是一个基于朴素贝叶斯概率理论的分类器\\n4 一个生成式机器学习分类模型\\n5 贝叶斯公式\\n6 P(B|A)P(A)\\n7 P(A|B) =\\n8 P(B)\\n9 NB用于文本分类\\n10 设类别集合为C={c,}\\n11 给定文档d，它属于类别c的概率为：\\n12 P(dlc)P(c)\\n13 P(cld) =\\n14 P(d)\\n15 Page 18\", \"E2\": \"1 最大橘马尔科夫模型\\n2 MEMM建模\\n3 建模对象: P(α|x, △)\\n4 MEMM属于判别模型，其建模的是条件概率分布\\n5 P(Y|X, ^) = II P(ytlyt-1, C1:T, 入)\\n6 t=1\\n7 打破观测独立假设为什么好？\\n8 对于大多数待标注的序列而言，序列的内容\\n9 本不是独立的，打破观测独立性会使得模型\\n10 交得更加合理。\\n11 Page 81\", \"E3\": \"1 NaiveBayes分类模型\\n2 NB分类器\\n3 是一个基于朴素贝叶斯概率理论的分类器\\n4 一个生成式机器学习分类模型\\n5 贝叶斯公式\\n6 P(B|A)P(A)\\n7 P(A|B) =\\n8 P(B)\\n9 NB用于文本分类\\n10 设类别集合为C={c,}\\n11 给定文档d，它属于类别c的概率为：\\n12 P(dlc)P(c)\\n13 P(cld) =\\n14 P(d)\\n15 P(X,Y) = P(Y)P(X|Y) = P(Y) II\\n16 P(X;|Y)\\n17 Page 18\\n18 i=1\", \"E4\": \"1 最大橘马尔科夫模型\\n2 MEMM建模\\n3 建模对象: P(α|x, △)\\n4 MEMM属于判别模型，其建模的是条件概率分布\\n5 P(Y|X, ^) = II P(ytlyt-1, C1:T, 入)\\n6 t=1\\n7 打破观测独立假设为什么好？\\n8 对于大多数待标注的序列而言，序列的内容\\n9 本不是独立的，打破观测独立性会使得模型\\n10 交得更加合理。\\n11 Page 60\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 512,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "statement": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "E1",
+                    "E2",
+                    "E3",
+                    "E4"
+                  ]
+                },
+                "start": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "end": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "statement",
+                "source",
+                "start",
+                "end"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "statement": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "E1",
+                    "E2",
+                    "E3",
+                    "E4"
+                  ]
+                },
+                "start": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "end": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "statement",
+                "source",
+                "start",
+                "end"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T13:01:55.164923+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"first\": {\n    \"statement\": \"朴素贝叶斯文本分类器建模的是文档属于类别的概率。\",\n    \"source\": \"E1\",\n    \"start\": 11,\n    \"end\": 14\n  },\n  \"second\": {\n    \"statement\": \"MEMM建模的是序列标注的条件概率分布。\",\n    \"source\": \"E2\",\n    \"start\": 4,\n    \"end\": 5\n  }\n}"
+        }
+      }
+    ],
+    "created": 1794229320,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 101,
+      "prompt_tokens": 760,
+      "total_tokens": 861,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-18eLkwpYWAgtO0x5BMdVJu4QFI2xhtkQ",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 757,
+      "prompt_ms": 1059.905,
+      "prompt_per_token_ms": 1.4001387054161163,
+      "prompt_per_second": 714.2149532269401,
+      "predicted_n": 101,
+      "predicted_ms": 2873.508,
+      "predicted_per_token_ms": 28.735079999999996,
+      "predicted_per_second": 34.80066872965031
+    }
+  },
+  "completed_at": "2026-11-09T13:02:00.104810+00:00",
+  "elapsed_s": 4.939879800018389
+}

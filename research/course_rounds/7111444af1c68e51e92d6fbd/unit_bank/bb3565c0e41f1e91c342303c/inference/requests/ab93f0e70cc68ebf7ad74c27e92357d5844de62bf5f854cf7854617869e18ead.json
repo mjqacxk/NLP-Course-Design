@@ -1,0 +1,144 @@
+{
+  "id": "ab93f0e70cc68ebf7ad74c27e92357d5844de62bf5f854cf7854617869e18ead",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核问题自足性、参考答案每个事实和选中单元的支持关系。不能仅因为词相同就判支持。无因果依据时不得支持原因解释。图表数字或角色关系不明时判不支持。每项简短说明。自主Silver标签。"
+      },
+      {
+        "role": "user",
+        "content": "{\"questions\": {\"first\": {\"question\": \"在S1单元中，哪个技术术语描述了将条件概率与图中节点链接的关系？\", \"answer\": \"对于每个条件概率分布，在图中添加一个链接（箭头）：箭头的起点是条件概率的条件代表的结点。\", \"type\": \"definition\", \"unit_id\": \"S1-6\", \"keyword\": \"链接（箭头）\"}, \"second\": {\"question\": \"在S2单元中，哪个技术术语用于描述逻辑回归模型中将线性输出转化为概率的方法？\", \"answer\": \"口逻辑回归模型：Sigmoid函数将线性输出转化为概率\", \"type\": \"definition\", \"unit_id\": \"S2-3\", \"keyword\": \"Sigmoid函数\"}, \"roles\": {\"supported\": true, \"unit_id\": \"S1-6\", \"first_question\": \"对于每个条件概率分布，在图中添加一个链接（箭头）：箭头的起点是条件概率的条件代表的结点。\", \"first_value\": \"链接（箭头）\", \"second_question\": \"口逻辑回归模型：Sigmoid函数将线性输出转化为概率\", \"second_value\": \"Sigmoid函数\"}}, \"evidence\": {\"first\": \"联上式右侧对应的条件概率。\\n对于每个条件概率分布，在图中添加一个链接（箭\\n头）：箭头的起点是条件概率的条件代表的结点。\", \"second\": \"输出的是“概率或置信度”：\\n>概率生成模型，对P(X,Y)进行建模。\\n口逻辑回归模型：Sigmoid函数将线性输出转化为概率\", \"roles\": \"联上式右侧对应的条件概率。\\n对于每个条件概率分布，在图中添加一个链接（箭\\n头）：箭头的起点是条件概率的条件代表的结点。\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 640,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "roles": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second",
+            "roles"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:36:58.967080+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"问题明确询问S1单元中描述条件概率与图中节点链接关系的技术术语，答案直接指出‘链接（箭头）’是该关系的描述，与证据中提到的‘在图中添加一个链接（箭头）’一致。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"问题询问S2单元中逻辑回归模型中将线性输出转化为概率的方法，答案明确指出‘Sigmoid函数’是该方法，与证据中‘Sigmoid函数将线性输出转化为概率’一致。\"}, \"roles\": {\"supported\": true, \"clear\": true, \"reason\": \"角色关系描述中提到的‘联上式右侧对应的条件概率’与S1单元中‘在图中添加一个链接（箭头）’和S2单元中‘Sigmoid函数将线性输出转化为概率’均对应各自单元中的技术术语定义，支持关系成立。\"}}"
+        }
+      }
+    ],
+    "created": 1794127028,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 217,
+      "prompt_tokens": 476,
+      "total_tokens": 693,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-1DnBhIrdNFWyISBgbSt8zkVHaqi7w2wE",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 473,
+      "prompt_ms": 1680.91,
+      "prompt_per_token_ms": 3.5537209302325583,
+      "prompt_per_second": 281.3951966494339,
+      "predicted_n": 217,
+      "predicted_ms": 7128.568,
+      "predicted_per_token_ms": 33.00262962962963,
+      "predicted_per_second": 30.30061577584727
+    }
+  },
+  "completed_at": "2026-11-08T08:37:08.874124+00:00",
+  "elapsed_s": 9.907021099992562
+}

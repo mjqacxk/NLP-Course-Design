@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 240,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按顺序分别简答两个问题；每项末尾用[P1]这样的编号注明直接支持该项的课件。证据不足请说明。"
+   },
+   {
+    "role": "user",
+    "content": "（1）硬币投掷模型的极大似然问题中，样本已经观测完毕。似然随什么变量变化，训练要最大化什么？\n（2）RNN 把上一时刻的哪种内部信息传给当前时刻？\n[P1] 最简单的概率模型\n极大似然估计(MaximumLikelihoodEstimation，\nMLE)\n抛硬币实验，如何估算硬币朝上的概率或者可能性就\n是我们要求解的参数。\nMLE\nP(head)\nhead\ntail\nP(tail)\nktimes\n\"N\"\n\"（N-k）/N\"\nN-k times\nRepresentprobabilityby\nOutcomeofrandomevents\ncountingrelativefrequency\n这个例子包含了一个概率模型从建模到运算的全过程。\nPage 10\n[P2] 最简单的概率模型\n训练数据：D=({y1,Y2,,yn}\n训练样本：yiE(head,tail)\n参数:\nP(head) = 0\n条件：投掷硬币是独立同分布的（i.i.d)\n训练目标：对数似然函数\n = argmax P(D) = argmax logP(D)\nMLE\nP(head)\nhead\nti\nP(tail)\nktimes\n\"k/N\"\nN-k times\n\"(N-k)/N\"\nRepresentprobabilityby\nOutcomeofrandomevents\ncountingrelativefrequency\nPage II\n[P3] RNN模型架构\nRNN架构\n循环神经网络（Recurrent Neural Network,RNN）常\n用于处理序列结构的数据，其特点是上一时刻的模型\n隐藏层状态会作为当前时刻模型的输入，每一时刻的\n隐藏层状态都会维护所有过去词的信息。\n循环神经网络语言模型不再基于马尔可夫假设，每个\n时刻的单词都会考虑到过去所有时刻的单词，词之间\n的依赖通过隐藏层状态来获取，这刚好解决了语言模\n型需要动态依赖的问题\nPage18\n[P4] 主观题\n10分\nRNN与前馈网络的本质区别？为何能处理变长输入？"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"硬币投掷模型的极大似然问题中，样本已经观测完毕。似然随参数变化，训练要最大化对数似然函数。\", \"a2\": \"RNN 把上一时刻的隐藏层状态传给当前时刻。\" }"
+    }
+   }
+  ],
+  "created": 1796145725,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 66,
+   "prompt_tokens": 475,
+   "total_tokens": 541,
+   "prompt_tokens_details": {
+    "cached_tokens": 42
+   }
+  },
+  "id": "chatcmpl-h2OAGknHs0aCg1C01pw9BmUI4gEXhVok",
+  "timings": {
+   "cache_n": 42,
+   "prompt_n": 433,
+   "prompt_ms": 410.138,
+   "prompt_per_token_ms": 0.9472009237875288,
+   "prompt_per_second": 1055.7422135963993,
+   "predicted_n": 66,
+   "predicted_ms": 1645.402,
+   "predicted_per_token_ms": 25.313876923076922,
+   "predicted_per_second": 39.504023940654015
+  }
+ }
+}

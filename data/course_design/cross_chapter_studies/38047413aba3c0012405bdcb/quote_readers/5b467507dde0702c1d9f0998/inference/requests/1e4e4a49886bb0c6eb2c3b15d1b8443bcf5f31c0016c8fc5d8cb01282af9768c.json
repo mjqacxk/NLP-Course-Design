@@ -1,0 +1,131 @@
+{
+  "id": "1e4e4a49886bb0c6eb2c3b15d1b8443bcf5f31c0016c8fc5d8cb01282af9768c",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是NLP课程学习助手，只使用提供的课件原文。按顺序分开处理两个小问。每小问先找一个能明确证明答案的原文片段，逐字抄到quote，给出对应的唯一source编号，再写简短answer。尽量只复制足够支持答案的一到两句，保留原来的措辞和数字，不做总结或翻译。证据不能证明该小问时，source和quote都写空字符串，answer只写“证据不足”。不要从模型记忆补齐，不要因为一个小问缺证据而拒绝另一个有证据的小问。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"LSTM 课件里遗忘门的值为 0 和为 1 分别表示什么；GPT 的单向建模限制当前位置只能依赖哪部分时刻的信息？\", \"evidence\": [{\"id\": \"C1\", \"text\": \"[SOURCE document=e3f2faa98075ed9e45cd0882 pages=68-68 section=长短时记忆网络LSTM]\\n长短时记忆网络LSTM\\nRNN VS.LSTM\\nElementwisemultiplicationof2vectors\\n0.9\\nr0.51\\n0.45\\n0.2\\n-0.5\\n-0.5\\n10.81\\n-0.11\\n-0.08-\\noutput\\n· Forget gate (f): a vector (the same shape as c and h)\\n• A value of zero means \\\"let nothing through\\\".\\n· A value of one means \\\"let everything through!\\\"\\nPage68\"}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 400,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "p1": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "C1"
+                  ]
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "source",
+                "quote",
+                "answer"
+              ],
+              "additionalProperties": false
+            },
+            "p2": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "C1"
+                  ]
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "source",
+                "quote",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "p1",
+            "p2"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-07T14:53:58.261999+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"p1\": {\"source\": \"C1\", \"quote\": \"A value of zero means \\\"let nothing through\\\".\\n· A value of one means \\\"let everything through!\\\"\", \"answer\": \"遗忘门的值为 0 表示 \\\"let nothing through\\\"，即不允许任何信息通过；值为 1 表示 \\\"let everything through\\\"，即允许所有信息通过。\"}, \"p2\": {\"source\": \"\", \"quote\": \"\", \"answer\": \"证据不足\"}}"
+        }
+      }
+    ],
+    "created": 1794063242,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 105,
+      "prompt_tokens": 356,
+      "total_tokens": 461,
+      "prompt_tokens_details": {
+        "cached_tokens": 345
+      }
+    },
+    "id": "chatcmpl-YxeauOvFO0vflurMwcGhYcm848AlsY7U",
+    "timings": {
+      "cache_n": 345,
+      "prompt_n": 11,
+      "prompt_ms": 122.618,
+      "prompt_per_token_ms": 11.147090909090908,
+      "prompt_per_second": 89.70950431421163,
+      "predicted_n": 105,
+      "predicted_ms": 3027.598,
+      "predicted_per_token_ms": 29.11151923076923,
+      "predicted_per_second": 34.3506634632471
+    }
+  },
+  "completed_at": "2026-11-07T14:54:02.488861+00:00",
+  "elapsed_s": 4.226834800007055
+}

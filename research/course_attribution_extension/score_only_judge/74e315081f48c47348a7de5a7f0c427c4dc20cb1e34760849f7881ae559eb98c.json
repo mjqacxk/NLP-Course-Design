@@ -1,0 +1,76 @@
+{
+ "request": {
+  "model": "qwen25-3b-instruct-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 32,
+  "messages": [
+   {
+    "role": "system",
+    "content": "依据题目和课程参考答案判断给定学生回答。等价表述可接受；必须答全题目要求且没有实质矛盾。复述问题、空答、答非所问、仅答一部分都计0。忽略引用格式，只判断答案内容。"
+   },
+   {
+    "role": "user",
+    "content": "{\"question\": \"在课件名词、动词、形容词的马尔科夫链练习中，首词确定是名词，按“名词→动词→形容词→名词”出现的概率是多少？\", \"reference\": \"按转移矩阵，名词到动词为 0.5，动词到形容词为 0.2，形容词到名词为 0.4。首词确定时初始因子为 1，概率为 0.04。\", \"answer\": \"名词\"}"
+   }
+  ],
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "grade",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "score": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      }
+     },
+     "required": [
+      "score"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"score\": 0 }"
+    }
+   }
+  ],
+  "created": 1796146384,
+  "model": "qwen25-3b-instruct-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 8,
+   "prompt_tokens": 179,
+   "total_tokens": 187,
+   "prompt_tokens_details": {
+    "cached_tokens": 68
+   }
+  },
+  "id": "chatcmpl-Ygy1wSnOK81mQD5l06nOmkWlhGmht4rh",
+  "timings": {
+   "cache_n": 68,
+   "prompt_n": 111,
+   "prompt_ms": 231.588,
+   "prompt_per_token_ms": 2.0863783783783783,
+   "prompt_per_second": 479.2994455671278,
+   "predicted_n": 8,
+   "predicted_ms": 270.273,
+   "predicted_per_token_ms": 38.61042857142858,
+   "predicted_per_second": 25.89973841264203
+  }
+ }
+}

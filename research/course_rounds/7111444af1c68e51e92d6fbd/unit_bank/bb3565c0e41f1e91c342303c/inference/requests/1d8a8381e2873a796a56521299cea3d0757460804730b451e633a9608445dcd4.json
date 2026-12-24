@@ -1,0 +1,144 @@
+{
+  "id": "1d8a8381e2873a796a56521299cea3d0757460804730b451e633a9608445dcd4",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核问题自足性、参考答案每个事实和选中单元的支持关系。不能仅因为词相同就判支持。无因果依据时不得支持原因解释。图表数字或角色关系不明时判不支持。每项简短说明。自主Silver标签。"
+      },
+      {
+        "role": "user",
+        "content": "{\"questions\": {\"first\": {\"question\": \"在知识图谱存储中，哪种存储方式通过将不同属性合并到同一张表中来提高查询效率？\", \"answer\": \"属性表\", \"type\": \"definition\", \"unit_id\": \"S1-0\", \"keyword\": \"属性表\"}, \"second\": {\"question\": \"在知识图谱中，三元组根据什么属性被分类并存储到不同的表中？\", \"answer\": \"类型\", \"type\": \"definition\", \"unit_id\": \"S1-3\", \"keyword\": \"类型\"}, \"roles\": {\"supported\": true, \"unit_id\": \"S1-0\", \"first_question\": \"属性表\", \"first_value\": \"属性表\", \"second_question\": \"类型\", \"second_value\": \"类型\"}}, \"evidence\": {\"first\": \"基于属性表的知识图谱存储\\n，为了解决基于三元组的知识图谱存储查询效率过低问题，还可以按\\n照属性表（PropertyTables）的方式存储知识图谱。属性表根据实体\", \"second\": \"类型对三元组进行分类，不同类别的三元组存储于不同的表中。\\n例如，针对上一节中的三元组存储表案例转换为属性表后，其结构\\n如下表所示。将运动员、类型、生日、出生地、荣誉等信息合并到\", \"roles\": \"基于属性表的知识图谱存储\\n，为了解决基于三元组的知识图谱存储查询效率过低问题，还可以按\\n照属性表（PropertyTables）的方式存储知识图谱。属性表根据实体\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 640,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "roles": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second",
+            "roles"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:28:48.793001+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"属性表的定义明确指出其通过将不同属性合并到同一张表中来提高查询效率，与问题中的描述一致。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"证据中明确提到三元组根据类型被分类并存储到不同表中，与问题中的描述一致。\"}, \"roles\": {\"supported\": true, \"clear\": true, \"reason\": \"角色描述与证据中的内容一致，正确关联了属性表和类型到存储方式的分类。\"}}"
+        }
+      }
+    ],
+    "created": 1794126535,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 130,
+      "prompt_tokens": 419,
+      "total_tokens": 549,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-sWJ7kiXSvEHoWORkR02fCpVn174vNLZH",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 416,
+      "prompt_ms": 758.96,
+      "prompt_per_token_ms": 1.824423076923077,
+      "prompt_per_second": 548.1184779171498,
+      "predicted_n": 130,
+      "predicted_ms": 4044.88,
+      "predicted_per_token_ms": 31.355658914728682,
+      "predicted_per_second": 31.892169854235476
+    }
+  },
+  "completed_at": "2026-11-08T08:28:55.111352+00:00",
+  "elapsed_s": 6.318420800002059
+}

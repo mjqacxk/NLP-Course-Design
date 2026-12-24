@@ -1,0 +1,89 @@
+{
+  "id": "c7eb0bd3e3785c795ef897ced5dc7bd4464d7d6eefe068c29902d9a81115a743",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer the question using only the passage and its numbered numeric spans. Identify quantities that belong to the entities and attributes asked about. Write a brief calculation in calculation, then the final numeric answer alone in answer. Do not repeat the question. If information is insufficient, return an empty answer."
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"How many more yards was the longest field goal compared to the shortest?\", \"evidence\": [{\"id\": \"P1\", \"text\": \"Trying to snap a nine-game losing streak, the Bengals flew to Heinz Field for a Week 14 AFC North rematch with the Pittsburgh Steelers. In the first quarter, Cincinnati delivered the game's opening strike in the first quarter as quarterback Carson Palmer found offensive tackle Andrew Whitworth on a 1-yard touchdown pass.  In the second quarter, the Steelers answered with safety Troy Polamalu returning an interception 45 yards for a touchdown; followed by kicker Shaun Suisham nailing a 23-yard field goal. In the third quarter, Pittsburgh added onto their lead with Suisham getting a 35-yard field goal. In the fourth quarter, the Steelers pulled away with linebacker LaMarr Woodley returning an interception 14 yards for a touchdown, followed by Suisham making a 41-yard field goal.\"}], \"numeric_spans\": [{\"id\": \"N1\", \"source\": \"P1\", \"start\": 17, \"end\": 21, \"literal\": \"nine\", \"value\": \"9\", \"unit\": \"\", \"context\": \"Trying to snap a nine-game losing streak, the Bengals flew to Heinz Field for a Week 14 AFC North rematch \"}, {\"id\": \"N2\", \"source\": \"P1\", \"start\": 85, \"end\": 87, \"literal\": \"14\", \"value\": \"14\", \"unit\": \"\", \"context\": \"e-game losing streak, the Bengals flew to Heinz Field for a Week 14 AFC North rematch with the Pittsburgh Steelers. In the first quarter, Cincinnati del\"}, {\"id\": \"N3\", \"source\": \"P1\", \"start\": 300, \"end\": 301, \"literal\": \"1\", \"value\": \"1\", \"unit\": \"yard\", \"context\": \"rback Carson Palmer found offensive tackle Andrew Whitworth on a 1-yard touchdown pass.  In the second quarter, the Steelers answered with safety Troy \"}, {\"id\": \"N4\", \"source\": \"P1\", \"start\": 421, \"end\": 423, \"literal\": \"45\", \"value\": \"45\", \"unit\": \"yard\", \"context\": \"ers answered with safety Troy Polamalu returning an interception 45 yards for a touchdown; followed by kicker Shaun Suisham nailing a 23-yard field goal\"}, {\"id\": \"N5\", \"source\": \"P1\", \"start\": 490, \"end\": 492, \"literal\": \"23\", \"value\": \"23\", \"unit\": \"yard\", \"context\": \"ards for a touchdown; followed by kicker Shaun Suisham nailing a 23-yard field goal. In the third quarter, Pittsburgh added onto their lead with Suisham\"}, {\"id\": \"N6\", \"source\": \"P1\", \"start\": 588, \"end\": 590, \"literal\": \"35\", \"value\": \"35\", \"unit\": \"yard\", \"context\": \"quarter, Pittsburgh added onto their lead with Suisham getting a 35-yard field goal. In the fourth quarter, the Steelers pulled away with linebacker LaM\"}, {\"id\": \"N7\", \"source\": \"P1\", \"start\": 713, \"end\": 715, \"literal\": \"14\", \"value\": \"14\", \"unit\": \"yard\", \"context\": \"ed away with linebacker LaMarr Woodley returning an interception 14 yards for a touchdown, followed by Suisham making a 41-yard field goal.\"}, {\"id\": \"N8\", \"source\": \"P1\", \"start\": 768, \"end\": 770, \"literal\": \"41\", \"value\": \"41\", \"unit\": \"yard\", \"context\": \"erception 14 yards for a touchdown, followed by Suisham making a 41-yard field goal.\"}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "calculation": {
+              "type": "string"
+            },
+            "answer": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "calculation",
+            "answer"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-07T18:37:34.813686+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"calculation\": \"Find the longest and shortest field goals, then subtract the shortest from the longest.\", \"answer\": \"41\"}"
+        }
+      }
+    ],
+    "created": 1794076657,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 29,
+      "prompt_tokens": 965,
+      "total_tokens": 994,
+      "prompt_tokens_details": {
+        "cached_tokens": 73
+      }
+    },
+    "id": "chatcmpl-9HUJ3DpEHbYeWIsB9jEbRweYA2fM3W9f",
+    "timings": {
+      "cache_n": 73,
+      "prompt_n": 892,
+      "prompt_ms": 1220.181,
+      "prompt_per_token_ms": 1.3679159192825112,
+      "prompt_per_second": 731.0390835458019,
+      "predicted_n": 29,
+      "predicted_ms": 786.429,
+      "predicted_per_token_ms": 28.08675,
+      "predicted_per_second": 35.60397696422691
+    }
+  },
+  "completed_at": "2026-11-07T18:37:37.207418+00:00",
+  "elapsed_s": 2.393726799986325
+}

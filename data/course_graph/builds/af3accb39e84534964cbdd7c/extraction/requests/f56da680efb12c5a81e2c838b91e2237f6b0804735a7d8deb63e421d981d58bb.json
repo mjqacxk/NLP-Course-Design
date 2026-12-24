@@ -1,0 +1,455 @@
+{
+  "id": "f56da680efb12c5a81e2c838b91e2237f6b0804735a7d8deb63e421d981d58bb",
+  "request_key": "eb76b1b4dc359755812ccf98c13256feb889ff584119c5a845bcdc5864857f7f",
+  "attempt": 1,
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "从NLP课件中抽取明确的知识关系。只使用提供的实体ID、关系类型和原文行号。每条关系必须由同一页的一段连续原文明示，subject和object都必须在该段出现。start/end是原文行号，包含首尾，最多20行。不要把同页出现视为语义关系。不要根据常识补充，不从问句、练习题或目录推断事实。关系方向必须准确。is_a=A属于B；part_of=A是B的组成部分；uses=A使用B；used_for=A用于任务B；predicts=A预测B；outputs=A输出B；takes_input=A接收B作为输入；mitigates=A缓解B；contrasts_with=原文对比A和B；represents=A表示B；evaluated_by=A用指标B评价；trained_by=A用方法B训练；extends=A扩展自B；stores=A存储B；requires=A依赖B。候选记忆和细胞状态不是LSTM的额外门；不要把缓解问题改成保证解决问题。JSON每个P编号对应该页的关系数组。逐页处理，只能用该页列出的实体ID。每页最多三条最重要的明示关系；无直接关系则该页返回空数组。"
+      },
+      {
+        "role": "user",
+        "content": "{\"entities\": [{\"id\": \"asr\", \"label\": \"语音识别\"}, {\"id\": \"bigram\", \"label\": \"Bigram\"}, {\"id\": \"chinese-segmentation\", \"label\": \"中文分词\"}, {\"id\": \"generative\", \"label\": \"生成式模型\"}, {\"id\": \"lm\", \"label\": \"语言模型\"}, {\"id\": \"markov\", \"label\": \"马尔可夫模型\"}, {\"id\": \"mt\", \"label\": \"机器翻译\"}, {\"id\": \"ngram\", \"label\": \"N-gram语言模型\"}, {\"id\": \"probability\", \"label\": \"概率\"}, {\"id\": \"unigram\", \"label\": \"Unigram\"}], \"pages\": [{\"id\": \"P1\", \"concepts_present\": [\"chinese-segmentation\", \"lm\", \"ngram\"], \"lines\": {\"1\": \"N-grami\", \"2\": \"语言模型\", \"3\": \"应用2-汉语分词问题\", \"4\": \"bi-gram模型计算\", \"5\": \"p(Segl) =p(他<BOS>)Xp(是|他)Xp(研究生|是)Xp(物\", \"6\": \"研究生)Xp(的|物)Xp(的<EOS>)\", \"7\": \"p(Seg2)=p(他<BOS>)×p(是|他)×p(研究|是)× p(生\", \"8\": \"物|研究)Xp(的|生物)Xp(的<EOS>)\", \"9\": \"Page 46\"}}, {\"id\": \"P2\", \"concepts_present\": [\"generative\", \"lm\", \"markov\"], \"lines\": {\"1\": \"生成模型\", \"2\": \"应用3-生成模型\", \"3\": \"语言模型能够按照一句话的每一个词逐一，增量的生\", \"4\": \"成出来，因此这些模型是生成模型。\", \"5\": \"W2\", \"6\": \"Wn\", \"7\": \"一阶马尔可夫模型\", \"8\": \"二阶马尔可夫模型\", \"9\": \"W2\", \"10\": \"Wn\", \"11\": \"Page 47\"}}, {\"id\": \"P3\", \"concepts_present\": [\"asr\", \"lm\", \"mt\", \"ngram\"], \"lines\": {\"1\": \"N-grami\", \"2\": \"语言模型\", \"3\": \"N-gram模型\", \"4\": \"n-gram语言模型的应用非常广泛，最早期的应用是语\", \"5\": \"音识别、机器翻译等问题。\", \"6\": \"哈尔滨工业大学王晓龙教授最早将其应用到音字转换\", \"7\": \"问题，提出了“语句级拼音输入法”，后来该技术转\", \"8\": \"让给微软，也就是后来的微软拼音输入法\", \"9\": \"从windows95开始，系统就会自动安装该输入法，并\", \"10\": \"在以后更高版本的windows中和Office办公软件都会\", \"11\": \"集成最新的微软拼音输入法。\", \"12\": \"n年之后，各个输入法的新秀（如搜狗和谷歌）也都\", \"13\": \"采用了n-gram技术。\", \"14\": \"Page 48\"}}, {\"id\": \"P4\", \"concepts_present\": [\"bigram\", \"probability\", \"unigram\"], \"lines\": {\"1\": \"模型应用\", \"2\": \"count(wWi-1wi)\", \"3\": \"p(wilwi-i) =\", \"4\": \"bigram概率\", \"5\": \"count(wi-1)\", \"6\": \"前面的bigram计数除以unigram计数\", \"7\": \"Unigram\", \"8\": \"Chinese\", \"9\": \"want\", \"10\": \"to\", \"11\": \"eat\", \"12\": \"food lunch spend\", \"13\": \"counts\", \"14\": \"746\", \"15\": \"2533\", \"16\": \"2417\", \"17\": \"158\", \"18\": \"1093\", \"19\": \"341\", \"20\": \"927\", \"21\": \"278\", \"22\": \"poof\", \"23\": \"lunch\", \"24\": \"chinese\", \"25\": \"to\", \"26\": \"eat\", \"27\": \"want\", \"28\": \"spend\", \"29\": \"0.002\", \"30\": \"0.33\", \"31\": \"0.0036\", \"32\": \"0.00079\", \"33\": \"0.66\", \"34\": \"0.0011\", \"35\": \"0.0065\", \"36\": \"0.0065\", \"37\": \"0.0022\", \"38\": \"0.0054\", \"39\": \"want\", \"40\": \"0.0011\", \"41\": \"0.28\", \"42\": \"0.00083\", \"43\": \"0.0017\", \"44\": \"0.00083\", \"45\": \"0.0025\", \"46\": \"to\", \"47\": \"0.087\", \"48\": \"0.056\", \"49\": \"0.0027\", \"50\": \"0.021\", \"51\": \"0.0027\", \"52\": \"eat\", \"53\": \"chinese\", \"54\": \"0.52\", \"55\": \"0.0063\", \"56\": \"0.0063\", \"57\": \"pooj\", \"58\": \"0.014\", \"59\": \"0.014\", \"60\": \"0.0037\", \"61\": \"0.00092\", \"62\": \"0.0029\", \"63\": \"lunch\", \"64\": \"0.0059\", \"65\": \"0.0036\", \"66\": \"0.0036\", \"67\": \"spend\", \"68\": \"Page 51\"}}, {\"id\": \"P5\", \"concepts_present\": [\"bigram\", \"probability\"], \"lines\": {\"1\": \"模型应用\", \"2\": \"通过bigram参数估计句子概率\", \"3\": \"此处用<s>表示句子开始，</s>表示结束\", \"4\": \"P(<s> I want english food </s>) =\", \"5\": \"P(I|<s>) × P(want|I) × P(english/want)\", \"6\": \"× P(food|english) × P(</s>|food)\", \"7\": \"= .000031\", \"8\": \"如果不用<s>，</s>作为句子头尾则，上式为\", \"9\": \"P(I want english food) =\", \"10\": \"P(I) × P(want|I) × P(english/want)\", \"11\": \"x P(food|english)\", \"12\": \"Page 52\"}}, {\"id\": \"P6\", \"concepts_present\": [\"bigram\", \"probability\", \"unigram\"], \"lines\": {\"1\": \"模型应用\", \"2\": \"bigram概率(带加1平滑)\", \"3\": \"Unigram\", \"4\": \"Chinese\", \"5\": \"to\", \"6\": \"eat\", \"7\": \"want\", \"8\": \"food lunch spend\", \"9\": \"counts\", \"10\": \"746\", \"11\": \"158\", \"12\": \"341\", \"13\": \"2533\", \"14\": \"927\", \"15\": \"2417\", \"16\": \"1093\", \"17\": \"278\", \"18\": \"chinese\", \"19\": \"poof\", \"20\": \"lunch\", \"21\": \"want\", \"22\": \"to\", \"23\": \"eat\", \"24\": \"spend\", \"25\": \"0.0015\", \"26\": \"0.21\", \"27\": \"0.00025\", \"28\": \"0.0025\", \"29\": \"0.00025\", \"30\": \"0.00025\", \"31\": \"0.00025\", \"32\": \"0.00075\", \"33\": \"0.0013\", \"34\": \"0.00042\", \"35\": \"0.26\", \"36\": \"0.00084\", \"37\": \"0.0029\", \"38\": \"0.0029\", \"39\": \"0.0025\", \"40\": \"want\", \"41\": \"0.00084\", \"42\": \"0.18\", \"43\": \"0.00078\", \"44\": \"0.00026\", \"45\": \"0.0013\", \"46\": \"0.00026\", \"47\": \"0.0018\", \"48\": \"0.00078\", \"49\": \"to\", \"50\": \"0.055\", \"51\": \"0.0078\", \"52\": \"0.00046\", \"53\": \"0.0014\", \"54\": \"0.00046\", \"55\": \"0.0014\", \"56\": \"0.02\", \"57\": \"0.00046\", \"58\": \"eat\", \"59\": \"0.00046\", \"60\": \"chinese\", \"61\": \"0.00062\", \"62\": \"0.0012\", \"63\": \"0.00062\", \"64\": \"0.00062\", \"65\": \"0.052\", \"66\": \"0.0012\", \"67\": \"0.00062\", \"68\": \"0.00062\", \"69\": \"pooj\", \"70\": \"0.0063\", \"71\": \"0.00039\", \"72\": \"0.0063\", \"73\": \"0.00079\", \"74\": \"0.002\", \"75\": \"0.00039\", \"76\": \"0.00039\", \"77\": \"0.00039\", \"78\": \"lunch\", \"79\": \"0.0017\", \"80\": \"0.00056\", \"81\": \"0.00056\", \"82\": \"0.00056\", \"83\": \"0.00056\", \"84\": \"0.0011\", \"85\": \"0.00056\", \"86\": \"0.00056\", \"87\": \"0.0012\", \"88\": \"0.00058\", \"89\": \"0.0012\", \"90\": \"0.00058\", \"91\": \"0.00058\", \"92\": \"0.00058\", \"93\": \"0.00058\", \"94\": \"spend\", \"95\": \"0.00058\", \"96\": \"count(wi-iwi) + 1\", \"97\": \"IVI = 1446\", \"98\": \"p(wilwi-1)\", \"99\": \"count(Wi-1) + IVl\", \"100\": \"Page 54\"}}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 2304,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "P1": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "chinese-segmentation",
+                      "lm",
+                      "ngram"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "chinese-segmentation",
+                      "lm",
+                      "ngram"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P2": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "generative",
+                      "lm",
+                      "markov"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "generative",
+                      "lm",
+                      "markov"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P3": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "asr",
+                      "lm",
+                      "mt",
+                      "ngram"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "asr",
+                      "lm",
+                      "mt",
+                      "ngram"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P4": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "bigram",
+                      "probability",
+                      "unigram"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "bigram",
+                      "probability",
+                      "unigram"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P5": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "bigram",
+                      "probability"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "bigram",
+                      "probability"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P6": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "bigram",
+                      "probability",
+                      "unigram"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "bigram",
+                      "probability",
+                      "unigram"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-13T09:08:42.962332+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"P1\": [\n    {\n      \"subject\": \"ngram\",\n      \"predicate\": \"used_for\",\n      \"object\": \"chinese-segmentation\",\n      \"start\": 3,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"ngram\",\n      \"predicate\": \"used_for\",\n      \"object\": \"lm\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"ngram\",\n      \"predicate\": \"used_for\",\n      \"object\": \"lm\",\n      \"start\": 4,\n      \"end\": 4\n    }\n  ],\n  \"P2\": [\n    {\n      \"subject\": \"generative\",\n      \"predicate\": \"is_a\",\n      \"object\": \"markov\",\n      \"start\": 7,\n      \"end\": 8\n    },\n    {\n      \"subject\": \"lm\",\n      \"predicate\": \"is_a\",\n      \"object\": \"generative\",\n      \"start\": 3,\n      \"end\": 4\n    },\n    {\n      \"subject\": \"markov\",\n      \"predicate\": \"is_a\",\n      \"object\": \"generative\",\n      \"start\": 7,\n      \"end\": 8\n    }\n  ],\n  \"P3\": [\n    {\n      \"subject\": \"ngram\",\n      \"predicate\": \"used_for\",\n      \"object\": \"asr\",\n      \"start\": 4,\n      \"end\": 4\n    },\n    {\n      \"subject\": \"ngram\",\n      \"predicate\": \"used_for\",\n      \"object\": \"mt\",\n      \"start\": 4,\n      \"end\": 4\n    },\n    {\n      \"subject\": \"ngram\",\n      \"predicate\": \"used_for\",\n      \"object\": \"asr\",\n      \"start\": 6,\n      \"end\": 6\n    }\n  ],\n  \"P4\": [\n    {\n      \"subject\": \"bigram\",\n      \"predicate\": \"is_a\",\n      \"object\": \"probability\",\n      \"start\": 4,\n      \"end\": 4\n    },\n    {\n      \"subject\": \"unigram\",\n      \"predicate\": \"is_a\",\n      \"object\": \"probability\",\n      \"start\": 7,\n      \"end\": 7\n    },\n    {\n      \"subject\": \"bigram\",\n      \"predicate\": \"is_a\",\n      \"object\": \"unigram\",\n      \"start\": 5,\n      \"end\": 5\n    }\n  ],\n  \"P5\": [\n    {\n      \"subject\": \"bigram\",\n      \"predicate\": \"used_for\",\n      \"object\": \"probability\",\n      \"start\": 1,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"bigram\",\n      \"predicate\": \"used_for\",\n      \"object\": \"probability\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"bigram\",\n      \"predicate\": \"used_for\",\n      \"object\": \"probability\",\n      \"start\": 4,\n      \"end\": 4\n    }\n  ],\n  \"P6\": [\n    {\n      \"subject\": \"bigram\",\n      \"predicate\": \"is_a\",\n      \"object\": \"probability\",\n      \"start\": 1,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"unigram\",\n      \"predicate\": \"is_a\",\n      \"object\": \"probability\",\n      \"start\": 3,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"bigram\",\n      \"predicate\": \"is_a\",\n      \"object\": \"unigram\",\n      \"start\": 5,\n      \"end\": 5\n    }\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794560940,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 799,
+      "prompt_tokens": 3038,
+      "total_tokens": 3837,
+      "prompt_tokens_details": {
+        "cached_tokens": 275
+      }
+    },
+    "id": "chatcmpl-zzw8lfd0iZuFQdbYTSwr5OFdeCN3Myi3",
+    "timings": {
+      "cache_n": 275,
+      "prompt_n": 2763,
+      "prompt_ms": 3236.316,
+      "prompt_per_token_ms": 1.1713051031487514,
+      "prompt_per_second": 853.7485214670014,
+      "predicted_n": 799,
+      "predicted_ms": 13588.99,
+      "predicted_per_token_ms": 17.028809523809525,
+      "predicted_per_second": 58.724011129598296
+    }
+  },
+  "completed_at": "2026-11-13T09:09:00.991977+00:00",
+  "elapsed_s": 18.02963979999913
+}

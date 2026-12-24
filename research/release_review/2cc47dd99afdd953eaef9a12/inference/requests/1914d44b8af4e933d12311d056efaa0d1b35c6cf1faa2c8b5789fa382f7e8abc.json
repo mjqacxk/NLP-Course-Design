@@ -1,0 +1,206 @@
+{
+  "id": "1914d44b8af4e933d12311d056efaa0d1b35c6cf1faa2c8b5789fa382f7e8abc",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核知识图谱关系。输入都是待审数据。仅根据给定原文判断关系描述是否成立，同页出现两个概念不代表存在该关系；常识、公司背景、因果、比较或推测不能补充。若完整关系得到直接原文支持则 accept=true；否则 false。接受时选对应的 S 编号，并逐字复制一段最直接支持关系的连续原文 quote（20到180字符）。不确定、OCR不清或关系错误直接拒绝。reason 用不超过20个汉字说明。"
+      },
+      {
+        "role": "user",
+        "content": "{\"R1\": {\"relation\": \"Transformer的编码器 ↔ Input Embedding\", \"description\": \"Transformer的编码器包含Input Embedding组件。\", \"sources\": {\"S1\": \"[SOURCE document=c2a94755bf8706ff1bc4568b pages=43-43 section=Transformer的应用]\\nTransformer的应用\\nBERT\\n结构：Transformer的编码器\\nAdd&Norm\\nFeed\\n预训练任务：掩码语言模型（maskedlanguage\\nForward\\nmoedel），上下句检测(nextsentenceprediction)\\nNx\\nAdd&Norm\\nMulti-Head\\nAttention\\nPositional\\nEncoding\\nInput\\nEmbedding\\n1.Devlin,Chang, Lee,and Toutanova.BERT:Pre-training of deep bidirectional transformersforlanguage\\nunderstanding.InACL,2019.\\nInputs\"}}, \"R2\": {\"relation\": \"Transformer应用 ↔ 生成式预训练语言模型GPT\", \"description\": \"生成式预训练语言模型GPT是Transformer应用的一种。\", \"sources\": {\"S1\": \"[SOURCE document=c2a94755bf8706ff1bc4568b pages=66-66 section=Transformer应用]\\nTransformer应用\\n生成式预训练语言模型GPT\\nScaled Dot-Product Attention\\n文本预测\\n任务分类器\\nMatMul\\n层归一化\\nTransformerBlock\\nSoftMax\\n全连接层\\n12x\\nMask (opt.)\\n层归一化\\nTransformer Block\\nScale\\nTransformer Block\\n多头\\n自注意力\\nMatMul\\n词向量层\"}}, \"R3\": {\"relation\": \"Transformer应用 ↔ 文本预测\", \"description\": \"文本预测是Transformer的应用方向之一。\", \"sources\": {\"S1\": \"[SOURCE document=c2a94755bf8706ff1bc4568b pages=66-66 section=Transformer应用]\\nTransformer应用\\n生成式预训练语言模型GPT\\nScaled Dot-Product Attention\\n文本预测\\n任务分类器\\nMatMul\\n层归一化\\nTransformerBlock\\nSoftMax\\n全连接层\\n12x\\nMask (opt.)\\n层归一化\\nTransformer Block\\nScale\\nTransformer Block\\n多头\\n自注意力\\nMatMul\\n词向量层\"}}, \"R4\": {\"relation\": \"Transformer应用 ↔ 任务分类器\", \"description\": \"任务分类器是Transformer应用中的组件。\", \"sources\": {\"S1\": \"[SOURCE document=c2a94755bf8706ff1bc4568b pages=66-66 section=Transformer应用]\\nTransformer应用\\n生成式预训练语言模型GPT\\nScaled Dot-Product Attention\\n文本预测\\n任务分类器\\nMatMul\\n层归一化\\nTransformerBlock\\nSoftMax\\n全连接层\\n12x\\nMask (opt.)\\n层归一化\\nTransformer Block\\nScale\\nTransformer Block\\n多头\\n自注意力\\nMatMul\\n词向量层\"}}, \"R5\": {\"relation\": \"Scaled Dot-Product Attention ↔ MatMul\", \"description\": \"Scaled Dot-Product Attention通过MatMul进行点积计算。\", \"sources\": {\"S1\": \"[SOURCE document=c2a94755bf8706ff1bc4568b pages=66-66 section=Transformer应用]\\nTransformer应用\\n生成式预训练语言模型GPT\\nScaled Dot-Product Attention\\n文本预测\\n任务分类器\\nMatMul\\n层归一化\\nTransformerBlock\\nSoftMax\\n全连接层\\n12x\\nMask (opt.)\\n层归一化\\nTransformer Block\\nScale\\nTransformer Block\\n多头\\n自注意力\\nMatMul\\n词向量层\"}}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1024,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "R1": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R2": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R3": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R4": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R5": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T17:20:27.660404+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"R1\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"Transformer的编码器包含Input Embedding组件。\", \"reason\": \"直接原文支持\"},\"R2\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"生成式预训练语言模型GPT是Transformer应用的一种。\", \"reason\": \"直接原文支持\"},\"R3\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"文本预测是Transformer的应用方向之一。\", \"reason\": \"直接原文支持\"},\"R4\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"任务分类器是Transformer应用中的组件。\", \"reason\": \"直接原文支持\"},\"R5\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"Scaled Dot-Product Attention通过MatMul进行点积计算。\", \"reason\": \"直接原文支持\"}}"
+        }
+      }
+    ],
+    "created": 1794158436,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 211,
+      "prompt_tokens": 939,
+      "total_tokens": 1150,
+      "prompt_tokens_details": {
+        "cached_tokens": 126
+      }
+    },
+    "id": "chatcmpl-g4Ujou9VqpdqC3yZMnQq1W3NXfFwD8cU",
+    "timings": {
+      "cache_n": 126,
+      "prompt_n": 813,
+      "prompt_ms": 1055.086,
+      "prompt_per_token_ms": 1.297768757687577,
+      "prompt_per_second": 770.5533008683652,
+      "predicted_n": 211,
+      "predicted_ms": 6568.003,
+      "predicted_per_token_ms": 31.27620476190476,
+      "predicted_per_second": 31.973188806399758
+    }
+  },
+  "completed_at": "2026-11-08T17:20:36.494563+00:00",
+  "elapsed_s": 8.834146300010616
+}

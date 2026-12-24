@@ -1,0 +1,144 @@
+{
+  "id": "ff2e6cc7377c4ca08a29c7beb7d81038537b42b1caa936a75606c53b2e190222",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核问题自足性、参考答案每个事实和选中单元的支持关系。不能仅因为词相同就判支持。无因果依据时不得支持原因解释。图表数字或角色关系不明时判不支持。每项简短说明。自主Silver标签。"
+      },
+      {
+        "role": "user",
+        "content": "{\"questions\": {\"first\": {\"question\": \"在中文分词中，如何界定词的单位？\", \"answer\": \"在中文分词中，词的单位界定为：二字或三字词，以及结合紧密、使用稳定的二字或三字词组，一律为分词单位。\", \"type\": \"definition\", \"unit_id\": \"S1-3\", \"keyword\": \"分词单位\"}, \"second\": {\"question\": \"字节对编码算法中，如何合并字符对？\", \"answer\": \"字节对编码算法中，通过迭代合并（Merge）的方式合并字符对，例如将出现频率最高的连续字符对合并为一个新字符。\", \"type\": \"definition\", \"unit_id\": \"S2-3\", \"keyword\": \"合并\"}, \"roles\": {\"supported\": true, \"unit_id\": \"S1-3\", \"first_question\": \"如何界定词的单位？\", \"first_value\": \"二字或三字词，以及结合紧密、使用稳定的二字或三字词组，一律为分词单位。\", \"second_question\": \"如何合并字符对？\", \"second_value\": \"通过迭代合并（Merge）的方式合并字符对\"}}, \"evidence\": {\"first\": \"汉语中对词的界定：\\n例如：“二字或三字词，以及结合紧密、使用稳定的二字或\\n三字词组，一律为分词单位。\", \"second\": \"字节对编码算法\\n迭代合并\\n(Merge)\", \"roles\": \"汉语中对词的界定：\\n例如：“二字或三字词，以及结合紧密、使用稳定的二字或\\n三字词组，一律为分词单位。\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 640,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "roles": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second",
+            "roles"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:33:52.274676+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"问题‘如何界定词的单位？’的答‘二字或三字词，以及结合紧密、使用稳定的二字或三字词组，一律为分词单位’直接对应问题，明确界定词的单位为二字或三字词及稳定词组，符合中文分词中对词单位的定义。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"问题‘如何合并字符对？’的答‘通过迭代合并（Merge）的方式合并字符对，例如将出现频率最高的连续字符对合并为一个新字符’直接对应问题，明确说明字节对编码算法中合并字符对的方法，符合算法原理。\"}, \"roles\": {\"supported\": true, \"clear\": true, \"reason\": \"‘角色’部分明确指出‘汉语中对词的界定：例如：二字或三字词，以及结合紧密、使用稳定的二字或三字词组，一律为分词单位’支持第一问题，‘字节对编码算法迭代合并（Merge）’支持第二问题，两者均与问题和答案直接对应，逻辑关系清晰。\"}}"
+        }
+      }
+    ],
+    "created": 1794126841,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 257,
+      "prompt_tokens": 435,
+      "total_tokens": 692,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-CEn93QiQQ5N6NGGxuCuczfMSOyKfL2g7",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 432,
+      "prompt_ms": 721.324,
+      "prompt_per_token_ms": 1.6697314814814814,
+      "prompt_per_second": 598.898691849987,
+      "predicted_n": 257,
+      "predicted_ms": 7512.55,
+      "predicted_per_token_ms": 29.3458984375,
+      "predicted_per_second": 34.076312304077845
+    }
+  },
+  "completed_at": "2026-11-08T08:34:01.747873+00:00",
+  "elapsed_s": 9.473054000001866
+}

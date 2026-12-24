@@ -1,0 +1,150 @@
+{
+  "id": "fcbdf1506598278c3ab9c26d94670f31a95d1624691595b57341637f777802b3",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你在为NLP课程设计评测题。只依据给出的真实课件片段。输出自足、自然、能脱离这份输入直接提问的中文题干。不要提到单元、编号、上文、原文或页码。避免复述概念的标题作为完整得分点。每题给简明答案和必要得分点，每项写实际支持结论的片段编号、独立的事实表述和一段证据与答案中逐字共有的有辨识度的术语。原理题必须解释过程、机制或原因，比较题明确比较对象和维度，避免隐含的优劣结论。跨章题必须同时使用不同课件的两个片段。优先让第一步识别出的概念决定第二步要查的事实，保留明确的桥接概念。纯比较可归跨章，但不算多跳。每项关键事实分别引用对应片段；一段能独立回答就不要写成跨章题。数值公式题必须基于清晰的原文数字、带单位的量或可辨识的公式解释，不能从 OCR 猜测图形内容。缺少可靠依据时可少出题或返回空列表。每个指定类别和页的配额见任务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"最多两题，须综合两个不同PDF。第一题优先做桥接。bridge写可在证据中找到的桥接术语，无桥接时写空串。\", \"categories\": [\"cross_chapter\"], \"sources\": {\"P1\": \"lec6 HMM_CRF.pdf\", \"P2\": \"lec2 Introduction to NLP_2.pdf\"}, \"fragments\": {\"P1-1\": \"NB分类举例\\n步骤！\\n学习：估计朴素贝叶斯分类器的参数\\n预测：对测试文档进行分类\\ndocID\", \"P1-4\": \"预测：对测试文档进行分类\\ndocID\\nwords indocument\\nin c= China?\\ntraining set\", \"P1-7\": \"in c= China?\\ntraining set\\nChinese Beijing Chinese\\nyes\\nChinese Chinese Shanghai\", \"P1-10\": \"yes\\nChinese Chinese Shanghai\\nyes\\nChinese Macao\\nyes\", \"P1-13\": \"Chinese Macao\\nyes\\nTokyoJapanChinese\\nno\\nChinese Chinese Chinese Tokyo Japan\", \"P1-16\": \"no\\nChinese Chinese Chinese Tokyo Japan\\ntest set\\nP(tklc)\\nCmap = argmax P(c)\", \"P1-19\": \"P(tklc)\\nCmap = argmax P(c)\\n1≤k≤n\\nPage 25\", \"P2-1\": \"信息抽取任务\\n（实体）\\nNamed entity recognition\\n Identifying pre-defined entity types in a sentence\\nNamed Entity Recognition:\", \"P2-4\": \"Identifying pre-defined entity types in a sentence\\nNamed Entity Recognition:\\nIThe Coronavirus spread is accelerating in Wuhan\\nPage 59\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1600,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "questions": {
+              "type": "array",
+              "maxItems": 2,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "answer": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "cross_chapter"
+                    ]
+                  },
+                  "bridge": {
+                    "type": "string"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "unit_id": {
+                          "type": "string",
+                          "enum": [
+                            "P1-1",
+                            "P1-4",
+                            "P1-7",
+                            "P1-10",
+                            "P1-13",
+                            "P1-16",
+                            "P1-19",
+                            "P2-1",
+                            "P2-4"
+                          ]
+                        },
+                        "claim": {
+                          "type": "string"
+                        },
+                        "keyword": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "unit_id",
+                        "claim",
+                        "keyword"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "question",
+                  "answer",
+                  "type",
+                  "bridge",
+                  "points"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "questions"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T13:54:01.238186+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"questions\": [\n    {\n        \"question\": \"在NLP中，如何利用信息抽取任务中的命名实体识别（NER）来辅助文档分类？请说明过程和机制。\",\n        \"answer\": \"命名实体识别（NER）可以用于识别文档中的关键实体，如地点、人名、组织名等，这些实体可以作为分类的特征。在文档分类中，可以利用NER识别出的实体信息来辅助分类器进行决策。例如，在文档中识别出‘中国’这样的地点实体，可以作为分类为‘中国相关’类别的依据。\",\n        \"type\": \"cross_chapter\",\n        \"bridge\": \"Named Entity Recognition\",\n        \"points\": [\n            {\n                \"unit_id\": \"P2-1\",\n                \"claim\": \"命名实体识别用于识别预定义的实体类型\",\n                \"keyword\": \"Named Entity Recognition\"\n            },\n            {\n                \"unit_id\": \"P1-16\",\n                \"claim\": \"文档分类中利用实体信息辅助决策\",\n                \"keyword\": \"Cmap = argmax P(c)\"\n            }\n        ]\n    },\n    {\n        \"question\": \"在文档分类中，如何利用训练集中的文档来预测测试文档的类别？请说明过程。\",\n        \"answer\": \"在文档分类中，可以利用训练集中的文档来估计分类器的参数，然后对测试文档进行分类。具体来说，通过计算测试文档与各类别之间的概率，选择概率最高的类别作为预测结果。\",\n        \"type\": \"cross_chapter\",\n        \"bridge\": \"\",\n        \"points\": [\n            {\n                \"unit_id\": \"P1-1\",\n                \"claim\": \"学习阶段用于估计分类器的参数\",\n                \"keyword\": \"学习：估计朴素贝叶斯分类器的参数\"\n            },\n            {\n                \"unit_id\": \"P1-16\",\n                \"claim\": \"预测阶段对测试文档进行分类\",\n                \"keyword\": \"test set\"\n            }\n        ]\n    }\n]}"
+        }
+      }
+    ],
+    "created": 1794146051,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 422,
+      "prompt_tokens": 634,
+      "total_tokens": 1056,
+      "prompt_tokens_details": {
+        "cached_tokens": 327
+      }
+    },
+    "id": "chatcmpl-qNCiyoIhqS4I9FJoMhEvtU0xJVpJaTfF",
+    "timings": {
+      "cache_n": 327,
+      "prompt_n": 307,
+      "prompt_ms": 466.521,
+      "prompt_per_token_ms": 1.519612377850163,
+      "prompt_per_second": 658.0625523824222,
+      "predicted_n": 422,
+      "predicted_ms": 9552.492,
+      "predicted_per_token_ms": 22.690004750593825,
+      "predicted_per_second": 44.07226930941162
+    }
+  },
+  "completed_at": "2026-11-08T13:54:11.544681+00:00",
+  "elapsed_s": 10.306489999988116
+}

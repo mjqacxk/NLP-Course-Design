@@ -1,0 +1,193 @@
+{
+  "id": "d164a64421f6d02f4b7f1d259469d01f5fc188fa866582bbe3db8ded8a741733",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "根据课件片段、题目与必要得分点，逐份评审答案。只把答案明确、正确表达的事实标为命中。不能仅因关键词出现就判命中。两个事实都要求表达时，不接受只答一边。判 unsupported=true 当且仅当有重要事实缺乏所给参考原文支持。不要给模型名或排序。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"掩码词预测和逐字符 RNN 文本生成都输出概率。前者如何使用这个分布训练，后者如何使用分布扩展文本？\", \"reference_points\": {\"P1\": {\"claim\": \"训练用真实掩码词与预测分布计算交叉熵。\", \"quote\": \"one-hot vector of the masked word \\\"cat\\\".\\n: p: output probability distribution at the masked position.\\n· Loss = CrossEntropy(e,p)\"}, \"P2\": {\"claim\": \"推断时从分布采样并追加。\", \"quote\": \"The neural network outputs probabilities\\nc)\\nnext_char < Sample from theprobabilities.\\nd)\\nAppend next_chartothe segment.\"}}, \"answers\": {\"A1\": \"掩码词预测使用概率分布进行负采样训练，逐字符RNN利用分布扩展文本生成。\\n\\n[SOURCE document=3f1edd12a1b250a72f6edccb pages=62-62] [SOURCE document=e3f2faa98075ed9e45cd0882 pages=7-7] [SOURCE document=e3f2faa98075ed9e45cd0882 pages=38-38]\", \"A2\": \"掩码词预测使用概率分布进行负采样训练，逐字符RNN利用分布扩展文本生成。\\n\\n[SOURCE document=3f1edd12a1b250a72f6edccb pages=62-62] [SOURCE document=e3f2faa98075ed9e45cd0882 pages=7-7] [SOURCE document=e3f2faa98075ed9e45cd0882 pages=38-38]\", \"A3\": \"1. 掩码词预测使用概率分布进行训练，通过最大化对训练数据中被掩码词的预测概率，使模型学习词语间的上下文关系。具体来说，模型在训练时会随机掩盖一些词，然后预测这些词，通过优化损失函数（如交叉熵）来调整参数，使模型能够准确预测被掩盖的词[SOURCE document=3f1edd12a1b250a72f6edccb pages=62-62]。\\n\\n2. 逐字符RNN文本生成利用概率分布扩展文本，通过在每一步生成下一个字符的概率分布，从该分布中采样得到下一个字符，然后将该字符添加到当前文本中，重复这一过程直到生成所需长度的文本[SOURCE document=e3f2faa98075ed9e45cd0882 pages=49-49]。\", \"A4\": \"1. 掩码词预测使用概率分布进行训练，通过预测被掩码词的正确词，优化模型参数以提高上下文理解能力。具体来说，模型在训练时会随机掩盖一些词，然后预测这些词，利用softmax函数计算概率分布，并通过负对数似然损失函数进行优化[SOURCE document=3f1edd12a1b250a72f6edccb pages=62-62]。\\n\\n2. 逐字符RNN文本生成利用概率分布扩展文本，通过逐个字符生成下一个字符，利用RNN的隐藏状态保持上下文信息。在生成过程中，模型根据当前字符的分布预测下一个字符，并逐步构建文本[SOURCE document=e3f2faa98075ed9e45cd0882 pages=7-7]。\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 510,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "A1": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A2": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A3": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A4": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "A1",
+            "A2",
+            "A3",
+            "A4"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T15:28:50.224335+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"A1\": {\"supported_points\": [], \"unsupported\": true, \"reason\": \"答案中提到的'负采样训练'并未在参考原文中提及，而'使用概率分布进行负采样训练'这一说法缺乏支持。此外，'利用分布扩展文本生成'虽然与P2中的'从分布采样并追加'相关，但未明确说明如何使用分布扩展文本。\"}, \"A2\": {\"supported_points\": [], \"unsupported\": true, \"reason\": \"与A1相同，答案中提到的'负采样训练'和'利用分布扩展文本生成'均未在参考原文中明确支持。\"}, \"A3\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"A3正确引用了P1中的'训练用真实掩码词与预测分布计算交叉熵'以及P2中的'从分布采样并追加'，并准确描述了掩码词预测和逐字符RNN文本生成的机制。\"}, \"A4\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"A4正确引用了P1中的'训练用真实掩码词与预测分布计算交叉熵'以及P2中的'从分布采样并追加'，并准确描述了掩码词预测和逐字符RNN文本生成的机制。\"}}"
+        }
+      }
+    ],
+    "created": 1794151747,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 299,
+      "prompt_tokens": 884,
+      "total_tokens": 1183,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-q8UkRote0QCRkNngCjQmYsyJkjoRRJtg",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 881,
+      "prompt_ms": 1195.59,
+      "prompt_per_token_ms": 1.357082860385925,
+      "prompt_per_second": 736.8746811197819,
+      "predicted_n": 299,
+      "predicted_ms": 8841.22,
+      "predicted_per_token_ms": 29.668523489932884,
+      "predicted_per_second": 33.705755540524954
+    }
+  },
+  "completed_at": "2026-11-08T15:29:07.718326+00:00",
+  "elapsed_s": 17.493950799980666
+}

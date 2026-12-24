@@ -1,0 +1,123 @@
+{
+  "id": "143fc883dc0aee66c0b3ad8dbf6549338e49101cf6bf6c4b7074d68977988c3a",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核两道题。只依据原文判断参考答案、必要得分点是否全部有据，题干是否清晰完整。多证据题检查是否确需两页。比较题检查双方依据。缺失依据、因果编造或图示仅有OCR均不应判supported。用简短中文说明原因。这是自主Silver审核。"
+      },
+      {
+        "role": "user",
+        "content": "{\"pages\": {\"S1\": \"条件随机场模型CRF\\n随机场是由若干个位置组成的整体，当给每一个位置\\n中按照某种分布（或者是某种概率）随机赋予一个值\\n之后，其全体就叫做随机场。\\n>假如我们有10个词形成的句子需要做词性标注。这10个\\n词每个词的词性可以在我们已知的词性集合（名词，动\\n词...)中去选择。当我们为每个词选择完词性后，这就\\n形成了一个随机场。\\nPage 66\", \"S2\": \"隐马尔科夫模型\\n隐马尔可夫模型（HiddenMarkovModel，HMM)\\n该模型是一个双重随机过程\\n隐藏状态(Q)之间的状态转移概率为p(qtlqt-1)\\n观察状态（0），隐藏状态到观察状态的概率为\\np(Otlqt)\\n91\\n92\\nqt-1\\nI+ib\\n···隐状态序列\\np(qtlqt-1)\\np(Otlqt)\\n观察输出序列\\n02\\n10\\nOt-1\\nOt\\nOt+1\\nPage 52\"}, \"questions\": {\"first\": {\"question\": \"请解释条件随机场模型（CRF）的基本定义，并说明其在词性标注中的应用方式。\", \"answer\": \"条件随机场模型（CRF）是由若干个位置组成的整体，当给每个位置按照某种分布随机赋予一个值后，其全体称为随机场。在词性标注中，CRF用于为句子中的每个词选择词性，词性在已知的词性集合中选择，形成一个随机场。\", \"points\": [{\"source\": \"S1\", \"quote\": \"随机场是由若干个位置组成的整体，当给每一个位置中按照某种分布（或者是某种概率）随机赋予一个值之后，其全体就叫做随机场。\", \"keyword\": \"随机场\"}, {\"source\": \"S1\", \"quote\": \"假如我们有10个词形成的句子需要做词性标注。这10个词每个词的词性可以在我们已知的词性集合（名词，动词...)中去选择。当我们为每个词选择完词性后，这就形成了一个随机场。\", \"keyword\": \"词性标注\"}]}, \"second\": {\"question\": \"请比较隐马尔科夫模型（HMM）与条件随机场模型（CRF）在处理序列数据时的异同。\", \"answer\": \"隐马尔科夫模型（HMM）是一个双重随机过程，包含隐藏状态（Q）和观察状态（O），通过状态转移概率（p(qtlqt-1））和观察概率（p(Otlqt））来建模。条件随机场模型（CRF）则是一个整体模型，直接对序列进行建模，不区分隐藏和观察状态。HMM适用于状态转移建模，而CRF更适用于序列标注任务。\", \"points\": [{\"source\": \"S2\", \"quote\": \"隐马尔科夫模型（HiddenMarkovModel，HMM) 该模型是一个双重随机过程\", \"keyword\": \"HMM\"}, {\"source\": \"S1\", \"quote\": \"随机场是由若干个位置组成的整体，当给每一个位置中按照某种分布（或者是某种概率）随机赋予一个值之后，其全体就叫做随机场。\", \"keyword\": \"随机场\"}, {\"source\": \"S2\", \"quote\": \"隐藏状态(Q)之间的状态转移概率为p(qtlqt-1)\", \"keyword\": \"状态转移概率\"}]}}, \"types\": [\"principle\", \"multi_evidence\"]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 512,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:17:29.949279+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"题干清晰，答案依据S1中的定义和词性标注应用，两个关键点均在原文中有明确支持。\"}, \"second\": {\"supported\": false, \"clear\": true, \"reason\": \"答案中提到的'CRF更适用于序列标注任务'在原文中没有依据，属于因果编造。\"}}"
+        }
+      }
+    ],
+    "created": 1794125854,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 89,
+      "prompt_tokens": 872,
+      "total_tokens": 961,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-EohYv4FEcTgkiWdljqKmxgRLkQjaesFz",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 869,
+      "prompt_ms": 1187.565,
+      "prompt_per_token_ms": 1.3665880322209436,
+      "prompt_per_second": 731.7494200317457,
+      "predicted_n": 89,
+      "predicted_ms": 2693.483,
+      "predicted_per_token_ms": 30.607761363636367,
+      "predicted_per_second": 32.6714517967999
+    }
+  },
+  "completed_at": "2026-11-08T08:17:34.952672+00:00",
+  "elapsed_s": 5.003377899993211
+}

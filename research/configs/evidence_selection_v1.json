@@ -1,0 +1,19 @@
+{
+  "schema": "evidence-selection-study-v1",
+  "hypothesis": "Query-mentioned identities and explicit one-hop title links can reduce incomplete multi-source evidence selection.",
+  "motivation": {"pilot": "622cd368dae87a1f95756f48", "development_cases": ["nlp-080", "nlp-086"], "course_replay_status": "post_hoc_development_only"},
+  "dataset": {"repository": "hotpotqa/hotpot_qa", "revision": "1908d6afbbead072334abe2965f91bd2709910ab", "setting": "distractor",
+    "access": "official_rows_api_with_exact_x_revision_header",
+    "training": {"split": "train", "rows": 1000, "expected_total": 90447},
+    "validation": {"split": "validation", "rows": 2000, "expected_total": 7405}},
+  "selection": {"development": 100, "external_validation": 500, "hash_seed": "evidence-selection-v1", "exclude_validation_sharing_any_title_or_exact_question_with_development": true},
+  "methods": ["bm25", "title_bm25", "exact_title", "facet_only", "facet_bridge"],
+  "primary_candidate": "facet_bridge", "primary_comparator": "exact_title",
+  "parameters": {"paragraph_limit": 2, "bm25_k1": 1.2, "bm25_b": 0.75, "title_weight": 3, "min_title_alias_characters": 3, "bridge_hops": 1},
+  "primary_outcome": "joint_supporting_paragraph_hit_at_2",
+  "uncertainty": {"cluster": "shared supporting-title connected components", "draws": 5000, "seed": 20261105},
+  "selection_policy": "One prespecified candidate and all controls; no parameter search or selection from validation scores.",
+  "interpretation": "Independent public human-annotated paragraph-selection component validation, not fullwiki retrieval, sentence-level official support EM, answer accuracy or LightRAG paper reproduction.",
+  "novel_method_claimed": false, "model_requests_authorized": 0,
+  "references": ["https://hotpotqa.github.io/", "https://github.com/hotpotqa/hotpot", "https://aclanthology.org/D18-1259/"]
+}

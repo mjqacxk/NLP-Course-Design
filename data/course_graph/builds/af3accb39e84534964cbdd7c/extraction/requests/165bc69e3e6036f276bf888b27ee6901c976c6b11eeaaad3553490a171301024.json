@@ -1,0 +1,465 @@
+{
+  "id": "165bc69e3e6036f276bf888b27ee6901c976c6b11eeaaad3553490a171301024",
+  "request_key": "fb9de5ec96443fb68e1adc908c1deff580fccda0905ac2dd65194b635005e6c5",
+  "attempt": 1,
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "从NLP课件中抽取明确的知识关系。只使用提供的实体ID、关系类型和原文行号。每条关系必须由同一页的一段连续原文明示，subject和object都必须在该段出现。start/end是原文行号，包含首尾，最多20行。不要把同页出现视为语义关系。不要根据常识补充，不从问句、练习题或目录推断事实。关系方向必须准确。is_a=A属于B；part_of=A是B的组成部分；uses=A使用B；used_for=A用于任务B；predicts=A预测B；outputs=A输出B；takes_input=A接收B作为输入；mitigates=A缓解B；contrasts_with=原文对比A和B；represents=A表示B；evaluated_by=A用指标B评价；trained_by=A用方法B训练；extends=A扩展自B；stores=A存储B；requires=A依赖B。候选记忆和细胞状态不是LSTM的额外门；不要把缓解问题改成保证解决问题。JSON每个P编号对应该页的关系数组。逐页处理，只能用该页列出的实体ID。每页最多三条最重要的明示关系；无直接关系则该页返回空数组。"
+      },
+      {
+        "role": "user",
+        "content": "{\"entities\": [{\"id\": \"joint-probability\", \"label\": \"联合概率\"}, {\"id\": \"likelihood\", \"label\": \"似然\"}, {\"id\": \"lm\", \"label\": \"语言模型\"}, {\"id\": \"mle\", \"label\": \"极大似然估计\"}, {\"id\": \"ngram\", \"label\": \"N-gram语言模型\"}, {\"id\": \"nnlm\", \"label\": \"神经网络语言模型（NNLM）\"}, {\"id\": \"probability\", \"label\": \"概率\"}], \"pages\": [{\"id\": \"P1\", \"concepts_present\": [\"lm\", \"ngram\", \"nnlm\", \"probability\"], \"lines\": {\"1\": \"目录\", \"2\": \"概率模型\", \"3\": \"N-gram语言模型\", \"4\": \"神经网络语言模型\", \"5\": \"Page 3\"}}, {\"id\": \"P2\", \"concepts_present\": [\"likelihood\", \"lm\", \"mle\", \"ngram\", \"nnlm\", \"probability\"], \"lines\": {\"1\": \"目录\", \"2\": \"概率模型\", \"3\": \"极大似然估计\", \"4\": \"单词概率建模\", \"5\": \"概率分布\", \"6\": \"N-gram语言模型\", \"7\": \"神经网络语言模型\", \"8\": \"Page 4\"}}, {\"id\": \"P3\", \"concepts_present\": [\"joint-probability\", \"likelihood\", \"probability\"], \"lines\": {\"1\": \"(1757)\", \"2\": \"Boscovich\", \"3\": \"）一一最早的似然比\", \"4\": \"Boscovich面临的物理难题：地球的形状\", \"5\": \"为了比较两个竞争假说：假说HO：地球是完美球体\", \"6\": \"（扁率为O）。假说H1：地球是扁球体（存在某个\", \"7\": \"最佳扁率）。\", \"8\": \"博斯科维奇计算了在HO下产生这5个测量数据的联\", \"9\": \"合概率，以及在H1下产生这组数据的联合概率。然\", \"10\": \"后，直接计算二者的比值：\", \"11\": \"P(数据\", \"12\": \"「Hi)\", \"13\": \"Likelihood Ratio =\", \"14\": \"P(数据「Ho)\", \"15\": \"Page 6\"}}, {\"id\": \"P4\", \"concepts_present\": [\"joint-probability\", \"likelihood\", \"mle\", \"probability\"], \"lines\": {\"1\": \"极大似然估计的演进与提出\", \"2\": \"思想萌茅：丹尼尔·伯努利（DanielBernoulli）\", \"3\": \"提出了通过“最大化观测数据的概率密度”\", \"4\": \"来估计未知参数\", \"5\": \"的思想，用来解决天文观测中的误差问题。\", \"6\": \"雏形运用：卡尔·弗里德里希·高斯（CarlFriedrichGauss）\", \"7\": \"在推导天体力学中的最小二乘法和正态分布时，高斯引入了\", \"8\": \"一个假设：使得当前所有观测误差出现的联合概率最大的那\", \"9\": \"个参数，就是最合理的参数。\", \"10\": \"正式建立与命名：罗纳德·艾尔默·费歇尔\", \"11\": \"1921-1922年：费歇尔发表了两篇划时代的论文（尤其是\", \"12\": \"1922 年 的 《On the Mathematical Foundations of Theoretical\", \"13\": \"Statistics》），明确将该方法命名为\", \"14\": \"“Likelihood’（似然），\", \"15\": \"并与传统的“Probability\\\"’（概率）彻底区分开来。他全面证\", \"16\": \"明了MLE具有一致性、渐近正态性和渐近有效性（即证明了\", \"17\": \"MLE在大样本下是“最优”的估计器），正式宣告了极大似\", \"18\": \"然估计法的诞生。\", \"19\": \"Page7\"}}, {\"id\": \"P5\", \"concepts_present\": [\"likelihood\", \"mle\", \"probability\"], \"lines\": {\"1\": \"最简单的概率模型\", \"2\": \"极大似然估计(MaximumLikelihoodEstimation\", \"3\": \"MLE)\", \"4\": \"既然数据已经发生了，那么最合理的未知参数，必然\", \"5\": \"是那个“能让这组数据出现概率最大”的参数。\", \"6\": \">比如，上课点名，每一次点名你都在，那说明你很大\", \"7\": \"可能每节课都在。\", \"8\": \"为了摆脱先验分布，费歇尔提出了一个深刻的概念区\", \"9\": \"分：\", \"10\": \">概率（Probability）：参数θ固定不变，预测不同数\", \"11\": \"据X发生的可能性（X是变量，θ是常数）。\", \"12\": \"似然（Likelihood）：数据X已经观测完成（已知事\", \"13\": \"实），评估不同的参数candidateθ产生这组数据的合\", \"14\": \"理性（θ是变量，X是常数）。\", \"15\": \"Page 8\"}}, {\"id\": \"P6\", \"concepts_present\": [\"likelihood\", \"mle\", \"probability\"], \"lines\": {\"1\": \"最简单的概率模型\", \"2\": \"极大似然估计（MaximumLikelihoodEstimation，MLE)\", \"3\": \">1919年，费歇尔进入罗森姆斯特德农业试验站工作。在\", \"4\": \"那里，他处理了大量农业和遗传学实验数据（例如豌豆\", \"5\": \"杂交实验的基因频率估计）。\", \"6\": \"在分析这些数据时，他发现卡尔·皮尔逊\", \"7\": \"(Karl Pearson)\", \"8\": \"提出的矩估计法（Methodof Moments）常常不能充分利\", \"9\": \"用数据中的全部信息，容易导致估计精度的浪费。\", \"10\": \"费歇尔通过严密的数学证明推导得出：\", \"11\": \"似然函数：L(0）= IIr=if(xil0)取对数后求导（Score 函数）：\", \"12\": \"通过让\", \"13\": \"ln L(0）即可求出最佳参数。\", \"14\": \"口充分统计量与有效性：证明了MLE 可以提取出数据中关于参\", \"15\": \"数的全部信息（Fisher信息量），从而在数学层面确定了\", \"16\": \"MLE 的不可替代性\", \"17\": \"Page 9\"}}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 2304,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "P1": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "lm",
+                      "ngram",
+                      "nnlm",
+                      "probability"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "lm",
+                      "ngram",
+                      "nnlm",
+                      "probability"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P2": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "likelihood",
+                      "lm",
+                      "mle",
+                      "ngram",
+                      "nnlm",
+                      "probability"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "likelihood",
+                      "lm",
+                      "mle",
+                      "ngram",
+                      "nnlm",
+                      "probability"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P3": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "joint-probability",
+                      "likelihood",
+                      "probability"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "joint-probability",
+                      "likelihood",
+                      "probability"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P4": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "joint-probability",
+                      "likelihood",
+                      "mle",
+                      "probability"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "joint-probability",
+                      "likelihood",
+                      "mle",
+                      "probability"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P5": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "likelihood",
+                      "mle",
+                      "probability"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "likelihood",
+                      "mle",
+                      "probability"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P6": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "likelihood",
+                      "mle",
+                      "probability"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "likelihood",
+                      "mle",
+                      "probability"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-13T09:07:17.887076+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"P1\": [\n    {\n      \"subject\": \"ngram\",\n      \"predicate\": \"is_a\",\n      \"object\": \"lm\",\n      \"start\": 3,\n      \"end\": 4\n    },\n    {\n      \"subject\": \"nnlm\",\n      \"predicate\": \"is_a\",\n      \"object\": \"lm\",\n      \"start\": 4,\n      \"end\": 5\n    },\n    {\n      \"subject\": \"probability\",\n      \"predicate\": \"is_a\",\n      \"object\": \"lm\",\n      \"start\": 2,\n      \"end\": 5\n    }\n  ],\n  \"P2\": [\n    {\n      \"subject\": \"likelihood\",\n      \"predicate\": \"is_a\",\n      \"object\": \"mle\",\n      \"start\": 3,\n      \"end\": 5\n    },\n    {\n      \"subject\": \"ngram\",\n      \"predicate\": \"is_a\",\n      \"object\": \"lm\",\n      \"start\": 6,\n      \"end\": 7\n    },\n    {\n      \"subject\": \"nnlm\",\n      \"predicate\": \"is_a\",\n      \"object\": \"lm\",\n      \"start\": 7,\n      \"end\": 8\n    }\n  ],\n  \"P3\": [\n    {\n      \"subject\": \"joint-probability\",\n      \"predicate\": \"used_for\",\n      \"object\": \"likelihood\",\n      \"start\": 8,\n      \"end\": 10\n    },\n    {\n      \"subject\": \"likelihood\",\n      \"predicate\": \"represents\",\n      \"object\": \"probability\",\n      \"start\": 12,\n      \"end\": 15\n    },\n    {\n      \"subject\": \"likelihood\",\n      \"predicate\": \"contrasts_with\",\n      \"object\": \"probability\",\n      \"start\": 10,\n      \"end\": 12\n    }\n  ],\n  \"P4\": [\n    {\n      \"subject\": \"mle\",\n      \"predicate\": \"trained_by\",\n      \"object\": \"likelihood\",\n      \"start\": 12,\n      \"end\": 15\n    },\n    {\n      \"subject\": \"likelihood\",\n      \"predicate\": \"represents\",\n      \"object\": \"probability\",\n      \"start\": 14,\n      \"end\": 15\n    },\n    {\n      \"subject\": \"likelihood\",\n      \"predicate\": \"contrasts_with\",\n      \"object\": \"probability\",\n      \"start\": 10,\n      \"end\": 12\n    }\n  ],\n  \"P5\": [\n    {\n      \"subject\": \"likelihood\",\n      \"predicate\": \"used_for\",\n      \"object\": \"mle\",\n      \"start\": 2,\n      \"end\": 5\n    },\n    {\n      \"subject\": \"likelihood\",\n      \"predicate\": \"contrasts_with\",\n      \"object\": \"probability\",\n      \"start\": 10,\n      \"end\": 12\n    },\n    {\n      \"subject\": \"likelihood\",\n      \"predicate\": \"represents\",\n      \"object\": \"probability\",\n      \"start\": 12,\n      \"end\": 15\n    }\n  ],\n  \"P6\": [\n    {\n      \"subject\": \"mle\",\n      \"predicate\": \"trained_by\",\n      \"object\": \"likelihood\",\n      \"start\": 11,\n      \"end\": 15\n    },\n    {\n      \"subject\": \"likelihood\",\n      \"predicate\": \"represents\",\n      \"object\": \"probability\",\n      \"start\": 14,\n      \"end\": 15\n    },\n    {\n      \"subject\": \"likelihood\",\n      \"predicate\": \"contrasts_with\",\n      \"object\": \"probability\",\n      \"start\": 10,\n      \"end\": 12\n    }\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794560852,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 807,
+      "prompt_tokens": 1748,
+      "total_tokens": 2555,
+      "prompt_tokens_details": {
+        "cached_tokens": 275
+      }
+    },
+    "id": "chatcmpl-xXr6bSOQYdVs47QQkoHMlqtlccc8F4LF",
+    "timings": {
+      "cache_n": 275,
+      "prompt_n": 1473,
+      "prompt_ms": 893.458,
+      "prompt_per_token_ms": 0.6065566870332654,
+      "prompt_per_second": 1648.6505241432724,
+      "predicted_n": 807,
+      "predicted_ms": 12824.203,
+      "predicted_per_token_ms": 15.910921836228287,
+      "predicted_per_second": 62.84990965910318
+    }
+  },
+  "completed_at": "2026-11-13T09:07:32.886961+00:00",
+  "elapsed_s": 14.999865799996769
+}

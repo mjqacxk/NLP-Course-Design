@@ -1,0 +1,144 @@
+{
+  "id": "b05e0888a3a249021c0d84b5cdb8628b9de52cf3b450f88e0af5c5aea756af63",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核问题自足性、参考答案每个事实和选中单元的支持关系。不能仅因为词相同就判支持。无因果依据时不得支持原因解释。图表数字或角色关系不明时判不支持。每项简短说明。自主Silver标签。"
+      },
+      {
+        "role": "user",
+        "content": "{\"questions\": {\"first\": {\"question\": \"在S1单元中，哪一位置的标签表示一个人名的开始？\", \"answer\": \"B-Person\", \"type\": \"definition\", \"unit_id\": \"S1-0\", \"keyword\": \"B-Person\"}, \"second\": {\"question\": \"在S1单元中，哪一位置的标签表示组织名的开始？\", \"answer\": \"B-Organization\", \"type\": \"definition\", \"unit_id\": \"S1-3\", \"keyword\": \"B-Organization\"}, \"roles\": {\"supported\": true, \"unit_id\": \"S1-0\", \"first_question\": \"B-Person\", \"first_value\": \"B-Person\", \"second_question\": \"B-Organization\", \"second_value\": \"B-Organization\"}}, \"evidence\": {\"first\": \"BLSTM-CRF命名实体识别\\nBiLSTM+CRF\\nB-Person\", \"second\": \"I-Person\\nB-Organization\\n更详细结构\", \"roles\": \"BLSTM-CRF命名实体识别\\nBiLSTM+CRF\\nB-Person\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 640,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "roles": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second",
+            "roles"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:41:03.914484+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"B-Person 是 B-Person 的缩写，直接对应 'B-Person' 的定义，且在 S1-0 单元中明确出现。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"B-Organization 是 B-Organization 的缩写，直接对应 'B-Organization' 的定义，且在 S1-3 单元中明确出现。\"}, \"roles\": {\"supported\": true, \"clear\": true, \"reason\": \"B-Person 和 B-Organization 分别对应 'B-Person' 和 'B-Organization' 的定义，且在 S1-0 和 S1-3 单元中明确出现。\"}}"
+        }
+      }
+    ],
+    "created": 1794127269,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 166,
+      "prompt_tokens": 312,
+      "total_tokens": 478,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-5WouP7ESfttz76bJNl7E4V9RWxwQXfM9",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 309,
+      "prompt_ms": 546.78,
+      "prompt_per_token_ms": 1.7695145631067961,
+      "prompt_per_second": 565.1267420168989,
+      "predicted_n": 166,
+      "predicted_ms": 4794.648,
+      "predicted_per_token_ms": 29.05847272727273,
+      "predicted_per_second": 34.413370908563046
+    }
+  },
+  "completed_at": "2026-11-08T08:41:09.544236+00:00",
+  "elapsed_s": 5.62974890001351
+}

@@ -1,0 +1,193 @@
+{
+  "id": "0ddb8374a38fed528228e25d2ca3565ab5185736d99549c262f9e523b6754bce",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "根据课件片段、题目与必要得分点，逐份评审答案。只把答案明确、正确表达的事实标为命中。不能仅因关键词出现就判命中。两个事实都要求表达时，不接受只答一边。判 unsupported=true 当且仅当有重要事实缺乏所给参考原文支持。不要给模型名或排序。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"如果给深度学习 NER 框架加入预训练的分布式词向量，课件列举了哪些可用方法？它们应放在框架哪一层？\", \"reference_points\": {\"P1\": {\"claim\": \"课件列举 Word2vec 和 GloVe 为预训练词向量选项。\", \"quote\": \"1.预训练的word embedding\\nWord2vec (Mikolov et al)\\nhttps://code.google.com/archive/p/word2vec/\\nGlove (Pennington\"}, \"P2\": {\"claim\": \"预训练词嵌入是输入表示层的组成。\", \"quote\": \"Distributed representations for input\\nPre-trainedwordembedding,Character-level\\n输入表示层\"}}, \"answers\": {\"A1\": \"1. 课件列举了使用预训练的分布式词向量的方法，包括预训练语言模型（如BERT）和Mask LM。这些方法应放在深度学习NER框架的嵌入层（Embedding Layer）中。\\n\\n[SOURCE document=e3f2faa98075ed9e45cd0882 pages=33-33] [SOURCE document=66331469f6e3064c2eda131b pages=105-105] [SOURCE document=c5cbc8cbdf45998da53c4052 pages=36-36] [SOURCE document=d88e2bac16d73c4bb430b594 pages=127-127]\\n\\n2. 课程资料中证据不足，无法提供所问的信息。\", \"A2\": \"课件中列举的可用方法包括Word2vec（Skip-gram和CBOW）和Glove，它们应放在深度学习NER框架的特征表示层。\\n\\n[SOURCE document=59e64bf3f0da26f9d1880a1b pages=27-27] [SOURCE document=59e64bf3f0da26f9d1880a1b pages=28-28] [SOURCE document=c5cbc8cbdf45998da53c4052 pages=34-34] [SOURCE document=d88e2bac16d73c4bb430b594 pages=125-125]\", \"A3\": \"课件中提到的可用方法包括预训练语言模型（如BERT）和Mask LM，它们应放在深度学习NER框架的Embedding层。\\n\\n[SOURCE document=e3f2faa98075ed9e45cd0882 pages=33-33] [SOURCE document=66331469f6e3064c2eda131b pages=105-105] [SOURCE document=c5cbc8cbdf45998da53c4052 pages=36-36] [SOURCE document=d88e2bac16d73c4bb430b594 pages=127-127]\", \"A4\": \"1. 课件中列举的可用方法包括Word2vec（Skip-gram和CBOW）和Glove。这些方法应放在深度学习NER框架的词向量层。\\n\\n[SOURCE document=59e64bf3f0da26f9d1880a1b pages=27-27] [SOURCE document=59e64bf3f0da26f9d1880a1b pages=28-28]\\n\\n2. 预训练的分布式词向量应放在深度学习NER框架的词向量层，用于提供高质量的词表示，以提升命名实体识别的性能。\\n\\n[SOURCE document=e3f2faa98075ed9e45cd0882 pages=33-33]\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 510,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "A1": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A2": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A3": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A4": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "A1",
+            "A2",
+            "A3",
+            "A4"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T15:21:56.130731+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"A1\": {\"supported_points\": [], \"unsupported\": true, \"reason\": \"答案中提到的预训练语言模型（如BERT）和Mask LM并未在参考文献中被明确提及，而课件中仅提到Word2vec和Glove作为预训练词向量选项。此外，答案中提到的嵌入层（Embedding Layer）虽然可能合理，但未在参考文献中明确说明预训练词向量应放置在该层。\"}, \"A2\": {\"supported_points\": [\"P1\"], \"unsupported\": false, \"reason\": \"答案中提到的Word2vec（Skip-gram和CBOW）和Glove与参考文献中的信息一致，且明确指出这些方法应放在深度学习NER框架的特征表示层，尽管参考文献中未直接使用“特征表示层”这一术语，但上下文可以推断出这一层的功能。\"}, \"A3\": {\"supported_points\": [\"P1\"], \"unsupported\": false, \"reason\": \"答案中提到的预训练语言模型（如BERT）和Mask LM并未在参考文献中被明确提及，但答案中提到的Embedding层与参考文献中的“输入表示层”一致，因此可以认为是正确的。\"}, \"A4\": {\"supported_points\": [\"P1\"], \"unsupported\": false, \"reason\": \"答案中提到的Word2vec（Skip-gram和CBOW）和Glove与参考文献中的信息一致，且明确指出这些方法应放在深度学习NER框架的词向量层，尽管参考文献中未直接使用“词向量层”这一术语，但上下文可以推断出这一层的功能。\"}}"
+        }
+      }
+    ],
+    "created": 1794151334,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 352,
+      "prompt_tokens": 993,
+      "total_tokens": 1345,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-EJQXqvVr64u3y02G9nQgmTzsNSgs1PCO",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 990,
+      "prompt_ms": 1231.428,
+      "prompt_per_token_ms": 1.2438666666666667,
+      "prompt_per_second": 803.944688605424,
+      "predicted_n": 352,
+      "predicted_ms": 10165.021,
+      "predicted_per_token_ms": 28.96017378917379,
+      "predicted_per_second": 34.530179524469254
+    }
+  },
+  "completed_at": "2026-11-08T15:22:14.325108+00:00",
+  "elapsed_s": 18.194359699991765
+}

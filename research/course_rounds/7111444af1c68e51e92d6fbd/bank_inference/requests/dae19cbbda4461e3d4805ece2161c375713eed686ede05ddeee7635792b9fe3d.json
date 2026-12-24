@@ -1,0 +1,123 @@
+{
+  "id": "dae19cbbda4461e3d4805ece2161c375713eed686ede05ddeee7635792b9fe3d",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核两道题。只依据原文判断参考答案、必要得分点是否全部有据，题干是否清晰完整。多证据题检查是否确需两页。比较题检查双方依据。缺失依据、因果编造或图示仅有OCR均不应判supported。用简短中文说明原因。这是自主Silver审核。"
+      },
+      {
+        "role": "user",
+        "content": "{\"pages\": {\"S1\": \"参数量\\nWu Dao2\\nGLaM\\nSwitch\\nPaLM\\nMT-NLG\\nMinerva\\nGopher\\nGPT-3\\npherCitepT\\nJurassic-1\\n100B\\nChatGPT\\nFlamingo\\nSparrow\\nAnthropic Asst.\\nTuring-NLG\\nGPT-NeoX-20B\\nT5\\n10B\\nDALL-E\\nCM3\\nMegatron\\nGLIDE\\nDALL-EZ\\nDialogGPT\\nGPT-Neo\\nmagen\\nGPT-2\\n1B\\nCT\\nStable\\nDiffusion\\nPcgasus\\nOBERTa\\nViT\\nHTML\\nELECTRA\\nXLNet\\nBERT\\nBER\\nBART\\nBART\\nSwin\\n100M\\nERNIE\\nGPT\\nTransfor\\nTransformer\\nDQ-BART\\nDistilBERT\\nGC-ViT\\nAlphafold\\n2018\\n2019\\n2020\\n2021\\n2022\\n2023\\nge 75\", \"S2\": \"NLP的语言学知识\\n语用学Pragmatics\\n研究通过语言达到目标，以及上下文(语境)对语义理\\n解所产生的影响。\\n The study of how language is used to accomplish goals.\\nand the influence of context on meaning\\n从狭隘的语言学观点看，语用学处理的是语言结构\\n中有形式体现的那些语境。\\n例如：火，火，火！\\n比如礼貌用语\\nGive me the salt!\\nCould you please give me the salt?\\nPage 108\"}, \"questions\": {\"first\": {\"question\": \"请说明参数量在NLP模型中的作用，并举例说明不同参数量模型的命名规则。\", \"answer\": \"参数量是衡量NLP模型复杂度的重要指标，直接影响模型的表达能力和训练效率。不同参数量的模型通常通过在名称中加入数字表示，如GPT-3（1750亿参数）、GPT-NeoX-20B（2000亿参数）等。\", \"points\": [{\"source\": \"S1\", \"quote\": \"参数量\\nWu Dao2\\nGLaM\\nSwitch\\nPaLM\\nMT-NLG\\nMinerva\\nGopher\\nGPT-3\\npherCitepT\\nJurassic-1\\n100B\\nChatGPT\\nFlamingo\\nSparrow\\nAnthropic Asst.\\nTuring-NLG\\nGPT-NeoX-20B\\nT5\\n10B\\nDALL-E\\nCM3\\nMegatron\\nGLIDE\\nDALL-EZ\\nDialogGPT\\nGPT-Neo\\nmagen\\nGPT-2\\n1B\\nCT\\nStable\\nDiffusion\\nPcgasus\\nOBERTa\\nViT\\nHTML\\nELECTRA\\nXLNet\\nBERT\\nBER\\nBART\\nBART\\nSwin\\n100M\\nERNIE\\nGPT\\nTransfor\\nTransformer\\nDQ-BART\\nDistilBERT\\nGC-ViT\\nAlphafold\\n2018\\n2019\\n2020\\n2021\\n2022\\n2023\\nge 75\", \"keyword\": \"参数量\"}]}, \"second\": {\"question\": \"请解释语用学在NLP中的定义，并举例说明其在实际应用中的体现。\", \"answer\": \"语用学是研究语言如何在特定语境中实现交际目的的学科，关注语言使用与上下文的关系。在NLP中，语用学用于理解用户意图和礼貌用语，例如‘Could you please give me the salt?’比‘Give me the salt!’更符合社交规范。\", \"points\": [{\"source\": \"S2\", \"quote\": \"NLP的语言学知识\\n语用学Pragmatics\\n研究通过语言达到目标，以及上下文(语境)对语义理\\n解所产生的影响。\\n The study of how language is used to accomplish goals.\\nand the influence of context on meaning\\n从狭隘的语言学观点看，语用学处理的是语言结构\\n中有形式体现的那些语境。\\n例如：火，火，火！\\n比如礼貌用语\\nGive me the salt!\\nCould you please give me the salt?\", \"keyword\": \"语用学\"}]}}, \"types\": [\"principle\", \"multi_evidence\"]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 512,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:08:15.931045+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"题干明确要求说明参数量在NLP中的作用及不同模型的命名规则，答案引用了S1中的参数量列表，直接说明了参数量的作用和命名规则，符合题意。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"题干要求解释语用学的定义及实际应用，答案引用了S2中的语用学定义和例子，准确回答了问题，符合题意。\"}}"
+        }
+      }
+    ],
+    "created": 1794125302,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 117,
+      "prompt_tokens": 1063,
+      "total_tokens": 1180,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-rf7mp6uRV558jXbfmwykh11dvSV3TgWI",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 1060,
+      "prompt_ms": 1430.719,
+      "prompt_per_token_ms": 1.3497349056603773,
+      "prompt_per_second": 740.8862257368497,
+      "predicted_n": 117,
+      "predicted_ms": 3504.844,
+      "predicted_per_token_ms": 30.214172413793104,
+      "predicted_per_second": 33.09705082451601
+    }
+  },
+  "completed_at": "2026-11-08T08:08:22.016472+00:00",
+  "elapsed_s": 6.0854116000118665
+}

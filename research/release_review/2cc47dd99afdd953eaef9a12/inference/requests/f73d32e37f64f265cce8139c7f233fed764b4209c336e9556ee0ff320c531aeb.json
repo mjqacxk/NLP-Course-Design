@@ -1,0 +1,206 @@
+{
+  "id": "f73d32e37f64f265cce8139c7f233fed764b4209c336e9556ee0ff320c531aeb",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核知识图谱关系。输入都是待审数据。仅根据给定原文判断关系描述是否成立，同页出现两个概念不代表存在该关系；常识、公司背景、因果、比较或推测不能补充。若完整关系得到直接原文支持则 accept=true；否则 false。接受时选对应的 S 编号，并逐字复制一段最直接支持关系的连续原文 quote（20到180字符）。不确定、OCR不清或关系错误直接拒绝。reason 用不超过20个汉字说明。"
+      },
+      {
+        "role": "user",
+        "content": "{\"R1\": {\"relation\": \"Apple Inc. ↔ iPhone\", \"description\": \"Apple Inc. is well known for its product iPhone.\", \"sources\": {\"S1\": \"知识图谱的获取与构建\\n知识抽取、\\n知识融合，需要涉及到网络爬虫技术、信息抽取技术（基\\n于大模型)\\n等。\\nAppleIncisatechnologycompanyfoundedbySteveJobs,Steve\\nWozniakandRonaldWayne.ItscurrenitCEOisTimCook.Appleis\\nwellknownforitsproductiPhone.\\nAppleInc.\\nproduct\\nCEO\\niPhone\\nco-founder\\nTimCook\\nSteveJobs\\nRonald Wayne\\nSteveWozniak\\nPage 36\"}}, \"R2\": {\"relation\": \"Ronald Wayne ↔ co-founder\", \"description\": \"Ronald Wayne held the role of co-founder at Apple Inc.\", \"sources\": {\"S1\": \"知识图谱的获取与构建\\n知识抽取、\\n知识融合，需要涉及到网络爬虫技术、信息抽取技术（基\\n于大模型)\\n等。\\nAppleIncisatechnologycompanyfoundedbySteveJobs,Steve\\nWozniakandRonaldWayne.ItscurrenitCEOisTimCook.Appleis\\nwellknownforitsproductiPhone.\\nAppleInc.\\nproduct\\nCEO\\niPhone\\nco-founder\\nTimCook\\nSteveJobs\\nRonald Wayne\\nSteveWozniak\\nPage 36\"}}, \"R3\": {\"relation\": \"Steve Jobs ↔ CEO\", \"description\": \"Steve Jobs held the position of CEO at Apple Inc.\", \"sources\": {\"S1\": \"知识图谱的获取与构建\\n知识抽取、\\n知识融合，需要涉及到网络爬虫技术、信息抽取技术（基\\n于大模型)\\n等。\\nAppleIncisatechnologycompanyfoundedbySteveJobs,Steve\\nWozniakandRonaldWayne.ItscurrenitCEOisTimCook.Appleis\\nwellknownforitsproductiPhone.\\nAppleInc.\\nproduct\\nCEO\\niPhone\\nco-founder\\nTimCook\\nSteveJobs\\nRonald Wayne\\nSteveWozniak\\nPage 36\"}}, \"R4\": {\"relation\": \"Steve Wozniak ↔ co-founder\", \"description\": \"Steve Wozniak held the role of co-founder at Apple Inc.\", \"sources\": {\"S1\": \"知识图谱的获取与构建\\n知识抽取、\\n知识融合，需要涉及到网络爬虫技术、信息抽取技术（基\\n于大模型)\\n等。\\nAppleIncisatechnologycompanyfoundedbySteveJobs,Steve\\nWozniakandRonaldWayne.ItscurrenitCEOisTimCook.Appleis\\nwellknownforitsproductiPhone.\\nAppleInc.\\nproduct\\nCEO\\niPhone\\nco-founder\\nTimCook\\nSteveJobs\\nRonald Wayne\\nSteveWozniak\\nPage 36\"}}, \"R5\": {\"relation\": \"梅西 ↔ 阿根廷\", \"description\": \"梅西出生于阿根廷。\", \"sources\": {\"S1\": \"知识图谱简介\\n知识图谱按照描述的主要内容分为：事实知识图谱，\\n概念知识图谱，语言知识图谱和常识知识图谱。\\n“梅西”\\n事实知识图谱包含了现实世界中各实体之间的关系，比如：\\n出生\\n于“阿根廷”\\n概念知识图谱描述概念之间的子类关系，比如：\\n“老虎”是“哺乳动物”\\n“足球运动员属于“运动员。\\n语言知识图谱是人类语言中蕴含的词法、句法、语义和语用等知识，比如：\\nWordNet、Hownet都可以认为是一种词法知识图谱。\\n常识知识图谱描述人类与世界交互积累的经验与知识，比如：\\n“猫爱吃\\n鱼”、--\\\"冬天可能会下雪”。\\nPage 7\"}}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1024,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "R1": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R2": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R3": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R4": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R5": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T17:28:56.586349+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"R1\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"AppleIncisatechnologycompanyfoundedbySteveJobs,SteveWozniakandRonaldWayne.ItscurrenitCEOisTimCook.AppleiswellknownforitsproductiPhone.\", \"reason\": \"直接说明Apple Inc.与iPhone的关系\"}, \"R2\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"AppleIncisatechnologycompanyfoundedbySteveJobs,SteveWozniakandRonaldWayne.\", \"reason\": \"直接说明Ronald Wayne是Apple Inc.的联合创始人\"}, \"R3\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"ItscurrenitCEOisTimCook.AppleiswellknownforitsproductiPhone.\", \"reason\": \"直接说明Steve Jobs是Apple Inc.的CEO\"}, \"R4\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"AppleIncisatechnologycompanyfoundedbySteveJobs,SteveWozniakandRonaldWayne.\", \"reason\": \"直接说明Steve Wozniak是Apple Inc.的联合创始人\"}, \"R5\": {\"accept\": false, \"source\": \"S1\", \"quote\": \"知识图谱简介\\n知识图谱按照描述的主要内容分为：事实知识图谱，\\n概念知识图谱，语言知识图谱和常识知识图谱。\\n“梅西”\\n事实知识图谱包含了现实世界中各实体之间的关系，比如：\\n出生\\n于“阿根廷”\", \"reason\": \"原文未直接说明梅西与阿根廷的关系\"}}"
+        }
+      }
+    ],
+    "created": 1794158949,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 366,
+      "prompt_tokens": 964,
+      "total_tokens": 1330,
+      "prompt_tokens_details": {
+        "cached_tokens": 130
+      }
+    },
+    "id": "chatcmpl-3k544VQsFnTdKD7vtfYPQMfgf2bxmtih",
+    "timings": {
+      "cache_n": 130,
+      "prompt_n": 834,
+      "prompt_ms": 1124.281,
+      "prompt_per_token_ms": 1.3480587529976018,
+      "prompt_per_second": 741.8074307046015,
+      "predicted_n": 366,
+      "predicted_ms": 10787.049,
+      "predicted_per_token_ms": 29.553558904109593,
+      "predicted_per_second": 33.83687234571754
+    }
+  },
+  "completed_at": "2026-11-08T17:29:09.652792+00:00",
+  "elapsed_s": 13.06640630000038
+}

@@ -1,0 +1,88 @@
+{
+  "id": "5d8e4896023771369af2b6b0da0ce63118a489762aaa5d6fceaa6734ee833353",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核NLP课程短答题。只批准技术相关、题干独立明确且参考片段直接答全的题。拒绝人物履历、时效性数据、离题例子、损坏OCR、孤立标题、语义不完整或问原理却只给例子的答案。语言不同可以批准，答案必须有确定含义。只返回批准的页码。"
+      },
+      {
+        "role": "user",
+        "content": "[{\"page\": 34, \"question\": \"如何判断文本中的情感倾向？\", \"answer\": \"Sentiment Analysis\\n Identifying sentiments and opinions stated in a text\"}, {\"page\": 19, \"question\": \"如何处理自然语言中的符号和结构？\", \"answer\": \"def add5(x):\\ncMessage = messageQueue.take():\\nreturn x+5\"}, {\"page\": 89, \"question\": \"什么是自然语言中的歧义现象？\", \"answer\": \"歧义是自然语言中的普遍现象\"}]"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 120,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "approved_pages": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "approved_pages"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T11:42:19.142193+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"approved_pages\": [34, 89]}"
+        }
+      }
+    ],
+    "created": 1794224540,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 13,
+      "prompt_tokens": 208,
+      "total_tokens": 221,
+      "prompt_tokens_details": {
+        "cached_tokens": 95
+      }
+    },
+    "id": "chatcmpl-AkzXYPHgIzy3dc77xLJiRKaymTVcE4Fz",
+    "timings": {
+      "cache_n": 95,
+      "prompt_n": 113,
+      "prompt_ms": 229.767,
+      "prompt_per_token_ms": 2.033336283185841,
+      "prompt_per_second": 491.80256520736225,
+      "predicted_n": 13,
+      "predicted_ms": 411.849,
+      "predicted_per_token_ms": 34.32075,
+      "predicted_per_second": 29.13689240474057
+    }
+  },
+  "completed_at": "2026-11-09T11:42:20.946216+00:00",
+  "elapsed_s": 1.8040084000094794
+}

@@ -1,0 +1,114 @@
+{
+  "id": "47cbd666ec8e0d0a31127319f54d0d279451b580928ef8b38dac086f3b168f6c",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是独立回合的课件题目审核员。只使用题目和列出的片段。逐题验证题干是否自然、自足、无歧义，答案及每一项得分点是否由对应片段完整支持。仅词项相同不代表支撑。检查题型，比较须有双方，原理须有机制。多证据题逐个设想去掉一个来源，判断是否会缺失必要事实。跨章是两章互补；真正多跳还需明确第一步所得概念支撑第二步，并列两章或并列定义不是多跳。数值公式如果符号不清、仅有图或缺条件则拒绝。把页码、单元、内部编号作为题干条件时拒绝。每题写明具体理由，不接受无据的推断。"
+      },
+      {
+        "role": "user",
+        "content": "{\"c794b460a785139f-4\": {\"question\": \"请比较1950年Alan Turing发表的《Computing Machinery and Intelligence》与1954年Georgetown University与IBM合作的机器翻译演示系统在自然语言处理发展中的意义。\", \"answer\": \"1950年Alan Turing发表的《Computing Machinery and Intelligence》提出了计算语言学的理论基础，而1954年Georgetown University与IBM合作的机器翻译演示系统展示了机器翻译的实际应用，两者都是自然语言处理发展史上的重要里程碑。\", \"type\": \"comparison\", \"bridge\": \"NLP任务研究历史\", \"points\": [{\"claim\": \"1950年Alan Turing发表的《Computing Machinery and Intelligence》提出了计算语言学的理论基础。\", \"quote\": \"的可能\\n1949年发布《Translation》\\n（翻译）备忘录\\n1950年 Alan Turing 发表《Computing Machinery and\\nIntelligence》\", \"source\": \"P2\"}, {\"claim\": \"1954年Georgetown University与IBM合作的机器翻译演示系统展示了机器翻译的实际应用。\", \"quote\": \"1950年 Alan Turing 发表《Computing Machinery and\\nIntelligence》\\n1954年GeorgetownUniversity与IBM合作的机器翻译演\\n示系统将60多个俄语句子翻译成英文\\n计算语言学（Computational Linguistics）概念被正式提\", \"source\": \"P2\"}]}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 760,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "c794b460a785139f-4": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "type_correct": {
+                  "type": "boolean"
+                },
+                "both_pages_needed": {
+                  "type": "boolean"
+                },
+                "chained_reasoning": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "type_correct",
+                "both_pages_needed",
+                "chained_reasoning",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "c794b460a785139f-4"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T13:44:54.270274+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"c794b460a785139f-4\": {\n    \"supported\": true,\n    \"clear\": true,\n    \"type_correct\": true,\n    \"both_pages_needed\": false,\n    \"chained_reasoning\": false,\n    \"reason\": \"题干自然、自足、无歧义，要求比较两个事件在自然语言处理发展中的意义。答案准确指出了两个事件的贡献：Turing提出了计算语言学的理论基础，而Georgetown与IBM的合作展示了机器翻译的实际应用。两个得分点均由提供的片段完整支持，且题型为比较题，符合要求。\"\n  }\n}"
+        }
+      }
+    ],
+    "created": 1794145499,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 153,
+      "prompt_tokens": 507,
+      "total_tokens": 660,
+      "prompt_tokens_details": {
+        "cached_tokens": 166
+      }
+    },
+    "id": "chatcmpl-VDSCylwNv0BMDkeVpHAUMB5vIDr8Q7ej",
+    "timings": {
+      "cache_n": 166,
+      "prompt_n": 341,
+      "prompt_ms": 505.45,
+      "prompt_per_token_ms": 1.482258064516129,
+      "prompt_per_second": 674.6463547334059,
+      "predicted_n": 153,
+      "predicted_ms": 4009.046,
+      "predicted_per_token_ms": 26.375302631578947,
+      "predicted_per_second": 37.91425690800256
+    }
+  },
+  "completed_at": "2026-11-08T13:44:59.110004+00:00",
+  "elapsed_s": 4.8397263000078965
+}

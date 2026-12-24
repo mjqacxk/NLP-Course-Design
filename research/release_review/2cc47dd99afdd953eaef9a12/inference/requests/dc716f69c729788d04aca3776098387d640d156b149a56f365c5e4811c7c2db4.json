@@ -1,0 +1,206 @@
+{
+  "id": "dc716f69c729788d04aca3776098387d640d156b149a56f365c5e4811c7c2db4",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核知识图谱关系。输入都是待审数据。仅根据给定原文判断关系描述是否成立，同页出现两个概念不代表存在该关系；常识、公司背景、因果、比较或推测不能补充。若完整关系得到直接原文支持则 accept=true；否则 false。接受时选对应的 S 编号，并逐字复制一段最直接支持关系的连续原文 quote（20到180字符）。不确定、OCR不清或关系错误直接拒绝。reason 用不超过20个汉字说明。"
+      },
+      {
+        "role": "user",
+        "content": "{\"R1\": {\"relation\": \"Laplace法则 ↔ Bigram概率\", \"description\": \"Laplace法则用于平滑Bigram概率，以避免零概率问题。\", \"sources\": {\"S1\": \"数据平滑\\n加l法平滑（Laplace法则）\\n例如，对于语料\\n<BOS>John read Moby Dick<EOS>\\n<BOS>Mary read a different book<EOS>\\n<BOS>She read a book by Cher<EOS>\\n平滑前的Bigram概率\\np(Cherl<B0S>) = 0/3\\np(read|Cher) = 0/1\\np(a|read) = 2/3\\np(bookla) = 1/2\\np(<E0S>|book)= 1/2\\nPage 31\"}}, \"R2\": {\"relation\": \"Laplace法则 ↔ 词典\", \"description\": \"Laplace法则是一种用于概率平滑的统计方法，与词典中的词汇计数相关。\", \"sources\": {\"S1\": \"数据平滑\\n加l法平滑（Laplace法则）\\n词典：(Vl=11\\ncount(wi-1wi)+1\\n平滑：p(WilWi-1)\\ncount(wi-1) +|Vl\\n平滑后的2-gram模型\\np(Cherl<B0S>) = (0+1)/(3+11) = 1/14\\np(read|Cher) = (0+1)/(1+11) = 1/12\\np(a|read) = (1+2)/(3+11) = 3/14\\np(bookla) = (1+1)/(2+11) = 2/13\\np(<E0S>|book)= (1+1)/(2+11) = 2/13\\np(Cher read a book)\\n=~0.00003\\nPage 32\"}}, \"R3\": {\"relation\": \"Mary ↔ Bigram\", \"description\": \"Mary is a subject of a text processing example involving probabilistic modeling.\", \"sources\": {\"S1\": \"参数估计\\nBigram的模型参数估计\\n p(Cher read a book) = ?\\n语料\\n\\\"John read Moby Dick\\\"\\n\\\"Mary read a different book\\\"\\n\\\"She read a book by Cher'\\np(Cher read a book)\\n=p(Cher<BOS>) × p(read|Cher) × p(a|read) ×\\np(bookla) X p(<EOS>[book)\\np(read |Cher)=0/1\\np(Cher read a book)=0\\nPage 40\"}}, \"R4\": {\"relation\": \"Mary ↔ a different book\", \"description\": \"Mary阅读了一本不同的书。\", \"sources\": {\"S1\": \"数据平滑\\n加l法平滑（Laplace法则）\\n例如，对于语料\\n<BOS>John read Moby Dick<EOS>\\n<BOS>Mary read a different book<EOS>\\n<BOS>She read a book by Cher<EOS>\\n平滑前的Bigram概率\\np(Cherl<B0S>) = 0/3\\np(read|Cher) = 0/1\\np(a|read) = 2/3\\np(bookla) = 1/2\\np(<E0S>|book)= 1/2\\nPage 31\"}}, \"R5\": {\"relation\": \"Moby Dick ↔ Bigram\", \"description\": \"Moby Dick is a book referenced in a text processing example involving probabilistic modeling.\", \"sources\": {\"S1\": \"参数估计\\nBigram的模型参数估计\\n p(Cher read a book) = ?\\n语料\\n\\\"John read Moby Dick\\\"\\n\\\"Mary read a different book\\\"\\n\\\"She read a book by Cher'\\np(Cher read a book)\\n=p(Cher<BOS>) × p(read|Cher) × p(a|read) ×\\np(bookla) X p(<EOS>[book)\\np(read |Cher)=0/1\\np(Cher read a book)=0\\nPage 40\"}}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1024,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "R1": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R2": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R3": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R4": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R5": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T17:29:43.523809+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"R1\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"加l法平滑（Laplace法则）\\n例如，对于语料\\n<BOS>John read Moby Dick<EOS>\\n<BOS>Mary read a different book<EOS>\\n<BOS>She read a book by Cher<EOS>\\n平滑前的Bigram概率\\np(Cherl<B0S>) = 0/3\\np(read|Cher) = 0/1\\np(a|read) = 2/3\\np(bookla) = 1/2\\np(<E0S>|book)= 1/2\\nPage 31\", \"reason\": \"直接说明Laplace法则用于平滑Bigram概率\"}, \"R2\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"加l法平滑（Laplace法则）\\n词典：(Vl=11\\ncount(wi-1wi)+1\\n平滑：p(WilWi-1)\\ncount(wi-1) +|Vl\\n平滑后的2-gram模型\\np(Cherl<B0S>) = (0+1)/(3+11) = 1/14\\np(read|Cher) = (0+1)/(1+11) = 1/12\\np(a|read) = (1+2)/(3+11) = 3/14\\np(bookla) = (1+1)/(2+11) = 2/13\\np(<E0S>|book)= (1+1)/(2+11) = 2/13\\np(Cher read a book)\\n=~0.00003\\nPage 32\", \"reason\": \"直接说明Laplace法则与词典相关\"}, \"R3\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"参数估计\\nBigram的模型参数估计\\n p(Cher read a book) = ?\\n语料\\n\\\"John read Moby Dick\\\"\\n\\\"Mary read a different book\\\"\\n\\\"She read a book by Cher'\\np(Cher read a book)\\n=p(Cher<BOS>) × p(read|Cher) × p(a|read) ×\\np(bookla) X p(<EOS>[book)\\np(read |Cher)=0/1\\np(Cher read a book)=0\\nPage 40\", \"reason\": \"直接说明Mary与Bigram相关\"}, \"R4\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"数据平滑\\n加l法平滑（Laplace法则）\\n例如，对于语料\\n<BOS>John read Moby Dick<EOS>\\n<BOS>Mary read a different book<EOS>\\n<BOS>She read a book by Cher<EOS>\\n平滑前的Bigram概率\\np(Cherl<B0S>) = 0/3\\np(read|Cher) = 0/1\\np(a|read) = 2/3\\np(bookla) = 1/2\\np(<E0S>|book)= 1/2\\nPage 31\", \"reason\": \"直接说明Mary与a different book相关\"}, \"R5\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"参数估计\\nBigram的模型参数估计\\n p(Cher read a book) = ?\\n语料\\n\\\"John read Moby Dick\\\"\\n\\\"Mary read a different book\\\"\\n\\\"She read a book by Cher'\\np(Cher read a book)\\n=p(Cher<BOS>) × p(read|Cher) × p(a|read) ×\\np(bookla) X p(<EOS>[book)\\np(read |Cher)=0/1\\np(Cher read a book)=0\\nPage 40\", \"reason\": \"直接说明Moby Dick与Bigram相关\"}}"
+        }
+      }
+    ],
+    "created": 1794159012,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 890,
+      "prompt_tokens": 1059,
+      "total_tokens": 1949,
+      "prompt_tokens_details": {
+        "cached_tokens": 126
+      }
+    },
+    "id": "chatcmpl-xmIIVV0dyKx249QN42fQZuRZYC6OPOas",
+    "timings": {
+      "cache_n": 126,
+      "prompt_n": 933,
+      "prompt_ms": 1232.309,
+      "prompt_per_token_ms": 1.320802786709539,
+      "prompt_per_second": 757.1153014381945,
+      "predicted_n": 890,
+      "predicted_ms": 26405.485,
+      "predicted_per_token_ms": 29.70245781777278,
+      "predicted_per_second": 33.66724754345546
+    }
+  },
+  "completed_at": "2026-11-08T17:30:12.198419+00:00",
+  "elapsed_s": 28.674601099977735
+}

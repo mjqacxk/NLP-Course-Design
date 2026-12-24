@@ -1,0 +1,127 @@
+{
+  "id": "6691af7ef6a43b60ac09d59052ca48d2d9dd789b898d0e400926503cbadbbd1e",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "根据提供的课程原文回答题目，不得用模型记忆补全缺失的课件信息。先把解决题目必需的两项具体信息分别填入 first 和 second，每项用短语写入 fact，source 填支持它的原文ID。信息缺失时 source 和 fact 都写空字符串。然后按题设把这两项信息组合，进行必要的计算或规则应用，在 answer 填简短最终结果。注意区分课件原例和题设修改后的计数，区分窗口长度与步长，区分总向量数与保留数。必要信息缺失则 answer 写空字符串。有证据的一项仍应填写。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"在课件分别给出的 GPT-3 Azure 估算和 DeepSeek-V3 H800 估算中，后者的名义训练开销比前者多多少万美元？只比较课件列出的两个数字。\", \"evidence\": []}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    ""
+                  ]
+                },
+                "fact": {
+                  "type": "string",
+                  "maxLength": 60
+                }
+              },
+              "required": [
+                "source",
+                "fact"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    ""
+                  ]
+                },
+                "fact": {
+                  "type": "string",
+                  "maxLength": 60
+                }
+              },
+              "required": [
+                "source",
+                "fact"
+              ],
+              "additionalProperties": false
+            },
+            "answer": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "first",
+            "second",
+            "answer"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-07T16:50:12.014067+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"source\": \"\",\"fact\": \"\"}, \"second\": {\"source\": \"\",\"fact\": \"\"}, \"answer\": \"\"}"
+        }
+      }
+    ],
+    "created": 1794070213,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 30,
+      "prompt_tokens": 212,
+      "total_tokens": 242,
+      "prompt_tokens_details": {
+        "cached_tokens": 201
+      }
+    },
+    "id": "chatcmpl-E9mPgf8h5VTUuBCDwTlTbmaWhJjU69SK",
+    "timings": {
+      "cache_n": 201,
+      "prompt_n": 11,
+      "prompt_ms": 119.405,
+      "prompt_per_token_ms": 10.855,
+      "prompt_per_second": 92.1234454168586,
+      "predicted_n": 30,
+      "predicted_ms": 1036.448,
+      "predicted_per_token_ms": 35.739586206896554,
+      "predicted_per_second": 27.98017845564852
+    }
+  },
+  "completed_at": "2026-11-07T16:50:13.489219+00:00",
+  "elapsed_s": 1.4751477999961935
+}

@@ -1,0 +1,17 @@
+import {PracticeHistory} from './AnswerPractice'
+import {useEffect,useState} from 'react'
+import type {CourseSource} from './SourceViewer'
+type Entry={id:string;title:string;messages:number;created_at:string}
+type Saved={id:string;source:CourseSource;note:string;stale:boolean}
+async function load<T>(url:string,init?:RequestInit):Promise<T>{const r=await fetch(url,init);const data=await r.json();if(!r.ok)throw new Error(data.detail||'读取失败');return data}
+export function LearningHistory({onHistory,onSource}:{onHistory:(id:string)=>void;onSource:(s:CourseSource)=>void}){
+  const [q,setQ]=useState(''),[rows,setRows]=useState<Entry[]>([]),[saved,setSaved]=useState<Saved[]>([]),[error,setError]=useState(''),[edit,setEdit]=useState(''),[title,setTitle]=useState('')
+  useEffect(()=>{const controller=new AbortController();const timer=setTimeout(()=>{void load<Entry[]>('/api/learning/history?q='+encodeURIComponent(q),{signal:controller.signal}).then(setRows).catch(e=>{if(!controller.signal.aborted)setError(e.message)})},200);return()=>{clearTimeout(timer);controller.abort()}},[q])
+  useEffect(()=>{void load<Saved[]>('/api/learning/bookmarks').then(setSaved).catch(e=>setError(e.message))},[])
+  async function rename(id:string){try{const result=await load<Entry>('/api/learning/history/'+id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({title})});setRows(old=>old.map(row=>row.id===id?{...row,title:result.title}:row));setEdit('')}catch(e){setError((e as Error).message)}}
+  async function download(id:string){try{const data=await load('/api/learning/history/'+id+'/export');const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='学习对话-'+id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}catch(e){setError((e as Error).message)}}
+  return <section className="content-page learning-history"><div className="page-title"><div><div className="eyebrow">LEARNING HISTORY</div><h1>学习记录</h1><p>恢复对话、整理标题，随时回到收藏的课件原页。</p></div></div>
+    {error&&<p role="alert">{error}</p>}<label className="search-field">搜索对话<input aria-label="搜索学习记录" value={q} onChange={e=>setQ(e.target.value)} placeholder="标题或回答中的关键词"/></label>
+    <div className="learning-columns"><section><h2>历史对话 · {rows.length}</h2>{rows.map(row=><article className="panel" key={row.id}>{edit===row.id?<form onSubmit={e=>{e.preventDefault();void rename(row.id)}}><input aria-label="对话标题" maxLength={100} value={title} onChange={e=>setTitle(e.target.value)}/><button className="primary">保存标题</button><button type="button" onClick={()=>setEdit('')}>取消</button></form>:<><button className="history-title" onClick={()=>onHistory(row.id)}>{row.title}</button><p>{row.messages} 条消息 · {new Date(row.created_at).toLocaleString()}</p><button className="secondary-link" onClick={()=>{setEdit(row.id);setTitle(row.title)}}>重命名</button><button className="secondary-link" onClick={()=>void download(row.id)}>导出对话与来源</button></>}</article>)}{!rows.length&&<p>没有匹配的学习记录。</p>}</section>
+    <section><h2>收藏原页 · {saved.length}</h2>{saved.map(row=><article className="panel" key={row.id}><h3>{row.source.name}</h3><p>PDF 第 {row.source.page_start} 页{row.stale?' · 资料版本已更新':''}</p><p>{row.note||row.source.excerpt||row.source.title}</p><button className="secondary-link" onClick={()=>onSource(row.source)}>打开收藏原页</button></article>)}{!saved.length&&<p>在引用原页中点击“收藏此页”，可在这里恢复。</p>}</section></div><PracticeHistory/></section>
+}

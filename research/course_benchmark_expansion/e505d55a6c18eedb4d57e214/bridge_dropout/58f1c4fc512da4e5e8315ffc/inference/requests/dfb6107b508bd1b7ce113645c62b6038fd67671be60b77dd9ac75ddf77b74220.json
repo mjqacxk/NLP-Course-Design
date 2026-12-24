@@ -1,0 +1,125 @@
+{
+  "id": "dfb6107b508bd1b7ce113645c62b6038fd67671be60b77dd9ac75ddf77b74220",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "只依据所给课程原文回答问题的两个部分。first回答第一部分，second回答第二部分。每部分填写一个原文片段编号和简短结论。该部分依据不足时，值和引用都填空字符串。不使用外部知识，不把未给出的内容视为已证实。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"一个模型要给短评输出正面或负面的总体判断。先判断是哪种情感分析，再说明怎样把它改写成生成式指令训练。\", \"excerpts\": {\"E03ba06\": \"Sentiment analysis (opinion mining)\\nTask\\nInput\\nOutput\\nSentiment\\nThis is a film well worth seeing.\\npositive\\n(A)\\nclassification\\nIt's too slowly paced to be a thriller.\\nnegative\", \"E22855a\": \"例如，可以将情感倾向分析任务，通过如下指令，将贬义和褒义的分类问题\\n转换到生成式自然语言理解框架：\\nFor each snippet of text, label the sentiment of the text as positive or\\nnegative.\\nText: this film seems thirsty for reflection, itself taking on adolescent\\nqualities.\\nLabel:[positive/ negative]\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 256,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "E03ba06",
+                    "E22855a"
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "source"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "E03ba06",
+                    "E22855a"
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "source"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T14:21:48.191586+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"value\": \"E03ba06\", \"source\": \"E03ba06\"}, \"second\": {\"value\": \"E22855a\", \"source\": \"E22855a\"}}"
+        }
+      }
+    ],
+    "created": 1794147711,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 59,
+      "prompt_tokens": 266,
+      "total_tokens": 325,
+      "prompt_tokens_details": {
+        "cached_tokens": 74
+      }
+    },
+    "id": "chatcmpl-Yg7pwKgOdiifHHLDOdLnXgX5NEy1UuNs",
+    "timings": {
+      "cache_n": 74,
+      "prompt_n": 192,
+      "prompt_ms": 398.446,
+      "prompt_per_token_ms": 2.0752395833333335,
+      "prompt_per_second": 481.87207300361905,
+      "predicted_n": 59,
+      "predicted_ms": 1969.214,
+      "predicted_per_token_ms": 33.951965517241376,
+      "predicted_per_second": 29.453375813903413
+    }
+  },
+  "completed_at": "2026-11-08T14:21:51.651521+00:00",
+  "elapsed_s": 3.459925500006648
+}

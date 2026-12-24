@@ -1,0 +1,193 @@
+{
+  "id": "3cf5b9e539487b9560af6357c460bc86900d38d9a672c79e16eda603a31caf84",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "根据课件片段、题目与必要得分点，逐份评审答案。只把答案明确、正确表达的事实标为命中。不能仅因关键词出现就判命中。两个事实都要求表达时，不接受只答一边。判 unsupported=true 当且仅当有重要事实缺乏所给参考原文支持。不要给模型名或排序。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"如果用 BPE 构建 token 词表，再用独热码表示其中一个 token，词表训练和向量构造各执行什么规则？\", \"reference_points\": {\"P1\": {\"claim\": \"频率驱动合并建立词表。\", \"quote\": \"统计文本中邻近字符对\\n(Bigram）出现的频次，把频次最高的字符对合并\\n(Merge）成一个新的Token，循环往复，直到达到预\\n设的词表大小\"}, \"P2\": {\"claim\": \"用词表索引决定独热编码。\", \"quote\": \"最简单的词向量方式是独热码，即用一个与词典大小\\n相同的向量来表示每个词。每个词向量的分量只有一\\n个为1，其他全为0，为1的位置就对应着该词在词典\\n中的位置\"}}, \"answers\": {\"A1\": \"使用 BPE 构建 token 词表时，词表训练规则是通过统计字符对的出现频次，将高频字符对合并为新 token，直到达到预设词表大小；向量构造规则是将每个 token 映射到一个独热码向量，其中每个维度对应一个 token，值为 1 表示该 token 存在，0 表示不存在。\\n\\n[SOURCE document=5375abb9c60eb0e834d8fdae pages=25-25] [SOURCE document=5375abb9c60eb0e834d8fdae pages=27-27]\", \"A2\": \"1. 词表训练规则是使用BPE算法，通过统计字符对的出现频次，将高频字符对合并为新的token，直到达到预设的词表大小。\\n\\n[SOURCE document=5375abb9c60eb0e834d8fdae pages=25-25]\\n\\n2. 向量构造规则是使用独热码表示每个token，即每个token对应一个唯一的向量，向量中只有对应位置为1，其余为0。\\n\\n[SOURCE document=59e64bf3f0da26f9d1880a1b pages=24-24]\", \"A3\": \"1. 词表训练规则是通过BPE算法迭代合并高频字符对，直到达到预设的词表大小。\\n\\n[SOURCE document=5375abb9c60eb0e834d8fdae pages=25-25] [SOURCE document=5375abb9c60eb0e834d8fdae pages=27-27]\\n\\n2. 课程资料中证据不足，无法提供所问的信息。\", \"A4\": \"使用 BPE 构建 token 词表时，词表训练规则是通过统计字符对的出现频次，将高频字符对合并为新 token，直到达到预设词表大小；向量构造规则是将每个 token 映射到一个独热码向量，其中每个维度对应一个 token，值为 1 表示该 token 存在，0 表示不存在。\\n\\n[SOURCE document=5375abb9c60eb0e834d8fdae pages=25-25] [SOURCE document=5375abb9c60eb0e834d8fdae pages=27-27]\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 510,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "A1": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A2": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A3": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A4": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "A1",
+            "A2",
+            "A3",
+            "A4"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T15:41:44.434687+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"A1\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"答案正确引用了参考文档中的信息，准确描述了 BPE 构建词表的规则和独热码表示的规则。\"}, \"A2\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"答案正确引用了参考文档中的信息，准确描述了 BPE 构建词表的规则和独热码表示的规则。\"}, \"A3\": {\"supported_points\": [\"P1\"], \"unsupported\": true, \"reason\": \"答案中提到的向量构造规则部分没有引用任何参考文档支持，因此该部分为 unsupported。\"}, \"A4\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"答案正确引用了参考文档中的信息，准确描述了 BPE 构建词表的规则和独热码表示的规则。\"}}"
+        }
+      }
+    ],
+    "created": 1794152513,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 210,
+      "prompt_tokens": 869,
+      "total_tokens": 1079,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-guMPVJTKYzTUbigBrgFSaQPtHD7jsWQU",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 866,
+      "prompt_ms": 1200.929,
+      "prompt_per_token_ms": 1.386754041570439,
+      "prompt_per_second": 721.1084085736958,
+      "predicted_n": 210,
+      "predicted_ms": 6498.066,
+      "predicted_per_token_ms": 31.091224880382775,
+      "predicted_per_second": 32.163416007162745
+    }
+  },
+  "completed_at": "2026-11-08T15:41:53.175024+00:00",
+  "elapsed_s": 8.740305899991654
+}

@@ -1,7 +1,7 @@
 """Orthogonal question/evidence labels and explicit human research metadata."""
 
 from typing import Literal
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StrictInt
 
 PROTOCOL = "course-evaluation-v2"
 CONTENT_TYPES = ("definition", "principle", "comparison", "application", "formula", "synthesis")
@@ -37,15 +37,48 @@ class ResearchLabels(BaseModel):
     exposures: dict[str, bool | None] = Field(default_factory=dict)
     exposure_notes: str = ""
     text_sufficiency: Literal["pending", "sufficient", "insufficient"] = "pending"
-    point_evidence_groups: dict[str, list[list[int]]] = Field(default_factory=dict)
+    point_evidence_groups: dict[str, list[list[StrictInt]]] = Field(default_factory=dict)
+    point_evidence_id_groups: dict[str, list[list[str]]] | None = None
+    image_support: Literal["supported", "insufficient"] | None = None
+    index_support: Literal["sufficient", "insufficient"] | None = None
     reasoning_steps: list[Step] = Field(default_factory=list)
     final_conclusion: str = ""
     human_necessity_confirmed: bool = False
     classification_confirmed: bool = False
 
 
-def validate_labels(labels, evidence, points):
+def evidence_id(source):
+    return f"{source['document_id']}:{source['page']}"
+
+
+def evidence_groups(labels, evidence):
+    """Use stable page IDs for new drafts, positional references for immutable legacy snapshots."""
+    ids = [evidence_id(source) for source in evidence]
+    if len(ids) != len(set(ids)):
+        raise ValueError("同一题的证据页不能重复")
+    groups = labels.get("point_evidence_id_groups")
+    if groups is None:
+        groups = labels.get("point_evidence_groups", {})
+        if any(
+            type(i) is not int or not 0 <= i < len(ids)
+            for sets in groups.values()
+            for group in sets
+            for i in group
+        ):
+            raise ValueError("得分点必要证据分组存在无效页码引用")
+        groups = {key: [[ids[i] for i in group] for group in sets] for key, sets in groups.items()}
+    for sets in groups.values():
+        if any(
+            not group or len(group) != len(set(group)) or any(i not in ids for i in group) for group in sets
+        ) or len({frozenset(g) for g in sets}) != len(sets):
+            raise ValueError("得分点必要证据分组包含空组、重复项或已删除来源")
+    return groups
+
+
+def validate_labels(labels, evidence, points, *, require_current=False):
     if labels is None:
+        if require_current:
+            raise ValueError("请完成研究标签与证据核验")
         return
     if not labels["classification_confirmed"]:
         raise ValueError("请确认内容类型、证据类型及开发使用记录")
@@ -57,16 +90,30 @@ def validate_labels(labels, evidence, points):
         raise ValueError("需要完整记录六种开发使用情况，未知可保留空值")
     if labels["text_sufficiency"] == "pending":
         raise ValueError("请核对原图与OCR，标注文本证据是否足够")
+    if (
+        require_current
+        and evidence
+        and (
+            labels.get("image_support") is None
+            or labels.get("index_support") is None
+            or labels.get("point_evidence_id_groups") is None
+        )
+    ):
+        raise ValueError("请分别核对原图、OCR、实际索引及必要证据分组")
+    groups = evidence_groups(labels, evidence)
     required = {p["id"] for p in points if p.get("evidence_indices", evidence)}
-    if any(not labels["point_evidence_groups"].get(key) for key in required):
+    if any(not groups.get(key) for key in required):
         raise ValueError("每个有来源的得分点都需确认必要证据分组")
     if not labels["evidence_types"]:
         raise ValueError("请至少选择一种证据类型")
-    for key, groups in labels["point_evidence_groups"].items():
-        if key not in {p["id"] for p in points} or any(
-            not group or any(i < 0 or i >= len(evidence) for i in group) for group in groups
-        ):
+    for key, sets in groups.items():
+        if key not in {p["id"] for p in points}:
             raise ValueError("得分点必要证据分组无效")
+        point = next(p for p in points if p["id"] == key)
+        if "evidence_indices" in point:
+            sources = {evidence_id(evidence[i]) for i in point["evidence_indices"] if 0 <= i < len(evidence)}
+            if any(set(group) - sources for group in sets):
+                raise ValueError("必要证据须属于该得分点的支持来源")
     if "multi_hop" not in labels["evidence_types"]:
         return
     steps = labels["reasoning_steps"]

@@ -1,0 +1,463 @@
+{
+  "id": "03ae874b8fea43b70d6c2b69170015761f41f509b85cd087c2b835b8be4e688b",
+  "request_key": "d5952b64e329135a28959c8bb7ac55432de223c28fe658feb7762762c132431a",
+  "attempt": 1,
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "从NLP课件中抽取明确的知识关系。只使用提供的实体ID、关系类型和原文行号。每条关系必须由同一页的一段连续原文明示，subject和object都必须在该段出现。start/end是原文行号，包含首尾，最多20行。不要把同页出现视为语义关系。不要根据常识补充，不从问句、练习题或目录推断事实。关系方向必须准确。is_a=A属于B；part_of=A是B的组成部分；uses=A使用B；used_for=A用于任务B；predicts=A预测B；outputs=A输出B；takes_input=A接收B作为输入；mitigates=A缓解B；contrasts_with=原文对比A和B；represents=A表示B；evaluated_by=A用指标B评价；trained_by=A用方法B训练；extends=A扩展自B；stores=A存储B；requires=A依赖B。候选记忆和细胞状态不是LSTM的额外门；不要把缓解问题改成保证解决问题。JSON每个P编号对应该页的关系数组。逐页处理，只能用该页列出的实体ID。每页最多三条最重要的明示关系；无直接关系则该页返回空数组。"
+      },
+      {
+        "role": "user",
+        "content": "{\"entities\": [{\"id\": \"birnn\", \"label\": \"双向RNN\"}, {\"id\": \"classification\", \"label\": \"分类\"}, {\"id\": \"dropout\", \"label\": \"Dropout\"}, {\"id\": \"embedding\", \"label\": \"嵌入表示\"}, {\"id\": \"gru\", \"label\": \"门控循环单元（GRU）\"}, {\"id\": \"lstm\", \"label\": \"长短时记忆网络（LSTM）\"}, {\"id\": \"ner\", \"label\": \"命名实体识别\"}, {\"id\": \"pos\", \"label\": \"词性\"}, {\"id\": \"rnn\", \"label\": \"循环神经网络（RNN）\"}, {\"id\": \"sequence-labeling\", \"label\": \"序列标注\"}, {\"id\": \"sigmoid\", \"label\": \"Sigmoid\"}, {\"id\": \"text-classification\", \"label\": \"文本分类\"}, {\"id\": \"vanishing\", \"label\": \"梯度消失\"}], \"pages\": [{\"id\": \"P1\", \"concepts_present\": [\"classification\", \"dropout\", \"embedding\", \"lstm\", \"rnn\", \"sigmoid\", \"text-classification\"], \"lines\": {\"1\": \"RNN文本分类\", \"2\": \"Code\", \"3\": \"网络结构\", \"4\": \"#LSTMmodelpreparation，构建模型\", \"5\": \"EMBEDDING_SIZE=128\", \"6\": \"HIDDENLAYER SIZE=64\", \"7\": \"#隐层大小\", \"8\": \"model=Sequentialo\", \"9\": \"#Sequential序贯模型，net通过ADD加入\", \"10\": \"embLayer-Embedding(vocab_size,EMBEDDING_SIZE,input_length-MAX_SENTENCE_LENGTH)\", \"11\": \"model.add（embLayer）#词表向量，vocab_size:2002;\", \"12\": \"lstmCel1=LSTM(HIDDENLAYER_SIZE,dropout=0.25,recurrent_dropout=0.25)\", \"13\": \"model.add(lstmCell)\", \"14\": \"model.add（Dense（1））#全连接层\", \"15\": \"model.add(Activation(\\\"sigmoid\\\"))\", \"16\": \"Page 57\"}}, {\"id\": \"P2\", \"concepts_present\": [\"ner\", \"pos\", \"rnn\", \"sequence-labeling\"], \"lines\": {\"1\": \"RNN其他应用\", \"2\": \"序列标记(Sequencetagging)\", \"3\": \"PoS,NER,分词\", \"4\": \"IN\", \"5\": \"DT\", \"6\": \"VBN\", \"7\": \"DT\", \"8\": \"NN\", \"9\": \"NN\", \"10\": \"the\", \"11\": \"knocked\", \"12\": \"startled\", \"13\": \"cat\", \"14\": \"over\", \"15\": \"the\", \"16\": \"vase\", \"17\": \"Page58\"}}, {\"id\": \"P3\", \"concepts_present\": [\"birnn\", \"gru\", \"lstm\", \"rnn\"], \"lines\": {\"1\": \"RNN的变体结构\", \"2\": \"常用的RNN变体\", \"3\": \"Bidirectional RNN(BiRNN)\", \"4\": \"LSTM\", \"5\": \"GRU\", \"6\": \"Page59\"}}, {\"id\": \"P4\", \"concepts_present\": [\"birnn\", \"rnn\"], \"lines\": {\"1\": \"Bidirectional RNN(BiRNN)\", \"2\": \"RNN向量表示的问题\", \"3\": \"positive\", \"4\": \"单词“terribly”的向量\", \"5\": \"0000\", \"6\": \"表示只包含上文的信息，\", \"7\": \"并无下文信息\", \"8\": \"句子编码\", \"9\": \"此处下文信息“exciting\", \"10\": \"包含明确的正向信息\", \"11\": \"terribly\", \"12\": \"the\", \"13\": \"movie\", \"14\": \"exciting\", \"15\": \"was\", \"16\": \"Page60\"}}, {\"id\": \"P5\", \"concepts_present\": [\"birnn\", \"rnn\"], \"lines\": {\"1\": \"Bidirectional RNN(BiRNN)\", \"2\": \"BiRNN架构\", \"3\": \"“terribly”向量有来自\", \"4\": \"左右两个方向的信息\", \"5\": \"..0000\", \"6\": \"000....\", \"7\": \"...00000\", \"8\": \"000....\", \"9\": \"两个方向的隐\", \"10\": \"层向量串连接\", \"11\": \"0000\", \"12\": \"0000\", \"13\": \"0000\", \"14\": \"0000\", \"15\": \"0000\", \"16\": \"0000\", \"17\": \"后向RNN\", \"18\": \"前向RNN\", \"19\": \"the\", \"20\": \"terribly\", \"21\": \"movie\", \"22\": \"was\", \"23\": \"exciting\", \"24\": \"Page 61\"}}, {\"id\": \"P6\", \"concepts_present\": [\"lstm\", \"rnn\", \"vanishing\"], \"lines\": {\"1\": \"长短时记忆网络LSTM\", \"2\": \"RNN梯度消失问题\", \"3\": \"ay(t)\", \"4\": \"ay(t)\", \"5\": \"梯度：：\", \"6\": \"J(4) (0)\", \"7\": \"aWn\", \"8\": \"Sh(1)\", \"9\": \"h(1)\", \"10\": \"h(2)\", \"11\": \"h(3)\", \"12\": \"h(4)\", \"13\": \"Sh(2)\", \"14\": \"ah(3)\", \"15\": \"Sh(2)\", \"16\": \"gj(4)\", \"17\": \"gj(4)\", \"18\": \"Sh(3)\", \"19\": \"Sh(4)\", \"20\": \"g(4)\", \"21\": \"h(1)\", \"22\": \"Sh(1)\", \"23\": \"(t)e\", \"24\": \"Sh(2)\", \"25\": \"Sh(2)\", \"26\": \"gh(3)\", \"27\": \"ah(3)\", \"28\": \"Oh(4)\", \"29\": \"Page 62\"}}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 2304,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "P1": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "classification",
+                      "dropout",
+                      "embedding",
+                      "lstm",
+                      "rnn",
+                      "sigmoid",
+                      "text-classification"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "classification",
+                      "dropout",
+                      "embedding",
+                      "lstm",
+                      "rnn",
+                      "sigmoid",
+                      "text-classification"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P2": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "ner",
+                      "pos",
+                      "rnn",
+                      "sequence-labeling"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "ner",
+                      "pos",
+                      "rnn",
+                      "sequence-labeling"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P3": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "birnn",
+                      "gru",
+                      "lstm",
+                      "rnn"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "birnn",
+                      "gru",
+                      "lstm",
+                      "rnn"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P4": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "birnn",
+                      "rnn"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "birnn",
+                      "rnn"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P5": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "birnn",
+                      "rnn"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "birnn",
+                      "rnn"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P6": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "lstm",
+                      "rnn",
+                      "vanishing"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "lstm",
+                      "rnn",
+                      "vanishing"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-13T09:13:09.342328+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"P1\": [\n    {\n      \"subject\": \"rnn\",\n      \"predicate\": \"used_for\",\n      \"object\": \"text-classification\",\n      \"start\": 1,\n      \"end\": 1\n    },\n    {\n      \"subject\": \"lstm\",\n      \"predicate\": \"part_of\",\n      \"object\": \"rnn\",\n      \"start\": 4,\n      \"end\": 4\n    },\n    {\n      \"subject\": \"embedding\",\n      \"predicate\": \"used_for\",\n      \"object\": \"text-classification\",\n      \"start\": 10,\n      \"end\": 11\n    }\n  ],\n  \"P2\": [\n    {\n      \"subject\": \"rnn\",\n      \"predicate\": \"represents\",\n      \"object\": \"sequence-labeling\",\n      \"start\": 1,\n      \"end\": 1\n    },\n    {\n      \"subject\": \"rnn\",\n      \"predicate\": \"used_for\",\n      \"object\": \"pos\",\n      \"start\": 3,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"rnn\",\n      \"predicate\": \"used_for\",\n      \"object\": \"ner\",\n      \"start\": 3,\n      \"end\": 3\n    }\n  ],\n  \"P3\": [\n    {\n      \"subject\": \"rnn\",\n      \"predicate\": \"extends\",\n      \"object\": \"birnn\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"rnn\",\n      \"predicate\": \"extends\",\n      \"object\": \"gru\",\n      \"start\": 5,\n      \"end\": 5\n    },\n    {\n      \"subject\": \"rnn\",\n      \"predicate\": \"extends\",\n      \"object\": \"lstm\",\n      \"start\": 4,\n      \"end\": 4\n    }\n  ],\n  \"P4\": [],\n  \"P5\": [],\n  \"P6\": [\n    {\n      \"subject\": \"rnn\",\n      \"predicate\": \"part_of\",\n      \"object\": \"vanishing\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"lstm\",\n      \"predicate\": \"part_of\",\n      \"object\": \"rnn\",\n      \"start\": 1,\n      \"end\": 1\n    },\n    {\n      \"subject\": \"rnn\",\n      \"predicate\": \"used_for\",\n      \"object\": \"vanishing\",\n      \"start\": 2,\n      \"end\": 2\n    }\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794561208,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 550,
+      "prompt_tokens": 1721,
+      "total_tokens": 2271,
+      "prompt_tokens_details": {
+        "cached_tokens": 275
+      }
+    },
+    "id": "chatcmpl-H8C28u4zfZLCvVXIrPSrDvgN36hl6WQs",
+    "timings": {
+      "cache_n": 275,
+      "prompt_n": 1446,
+      "prompt_ms": 1796.716,
+      "prompt_per_token_ms": 1.2425421853388658,
+      "prompt_per_second": 804.8016492311529,
+      "predicted_n": 550,
+      "predicted_ms": 16282.351,
+      "predicted_per_token_ms": 29.658198542805103,
+      "predicted_per_second": 33.71748956892036
+    }
+  },
+  "completed_at": "2026-11-13T09:13:28.651106+00:00",
+  "elapsed_s": 19.308776199999556
+}

@@ -1,0 +1,131 @@
+{
+  "id": "dc7db515ca5880a9a716b57ad0ac284fcf3f7b426ea08b84ae6dfcf89c323e06",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是NLP课程学习助手，只使用提供的课件原文。按顺序分开处理两个小问。每小问先找一个能明确证明答案的原文片段，逐字抄到quote，给出对应的唯一source编号，再写简短answer。尽量只复制足够支持答案的一到两句，保留原来的措辞和数字，不做总结或翻译。证据不能证明该小问时，source和quote都写空字符串，answer只写“证据不足”。不要从模型记忆补齐，不要因为一个小问缺证据而拒绝另一个有证据的小问。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"LSTM 课件里遗忘门的值为 0 和为 1 分别表示什么；GPT 的单向建模限制当前位置只能依赖哪部分时刻的信息？\", \"evidence\": [{\"id\": \"C1\", \"text\": \"[SOURCE document=c2a94755bf8706ff1bc4568b pages=67-67 section=Transformer应用]\\nTransformer应用\\n生成式预训练语言模型GPT\\nGPT采用生成式预训练方法，单向意味着模型只能从左到右或从右到左\\n对文本序列建模，Transformer的结构保证了输入文本每个位置只能依\\n赖过去时刻的信息。\\nVi=v,+v,\\nh(L) = Transformer-Block(L) (h,\\nP(wilw1, ., wi-1) = Softmax(Weh(L) + bout)\\ncPT(w) = -log P(wilwo...wi-1; 0)\\ni=1\\nPage 67\"}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 400,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "p1": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "C1"
+                  ]
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "source",
+                "quote",
+                "answer"
+              ],
+              "additionalProperties": false
+            },
+            "p2": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "C1"
+                  ]
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "source",
+                "quote",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "p1",
+            "p2"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-07T14:53:54.515955+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"p1\": {\"source\": \"C1\", \"quote\": \"GPT采用生成式预训练方法，单向意味着模型只能从左到右或从右到左\", \"answer\": \"GPT的单向建模限制当前位置只能依赖过去时刻的信息。\"}, \"p2\": {\"source\": \"\", \"quote\": \"\", \"answer\": \"证据不足\"}}"
+        }
+      }
+    ],
+    "created": 1794063238,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 79,
+      "prompt_tokens": 359,
+      "total_tokens": 438,
+      "prompt_tokens_details": {
+        "cached_tokens": 187
+      }
+    },
+    "id": "chatcmpl-k3adLcMpKApzGKU9yADNRUDKATPmmzUO",
+    "timings": {
+      "cache_n": 187,
+      "prompt_n": 172,
+      "prompt_ms": 293.183,
+      "prompt_per_token_ms": 1.7045523255813952,
+      "prompt_per_second": 586.6643018183183,
+      "predicted_n": 79,
+      "predicted_ms": 2345.727,
+      "predicted_per_token_ms": 30.073423076923074,
+      "predicted_per_second": 33.25195131402759
+    }
+  },
+  "completed_at": "2026-11-07T14:53:58.222634+00:00",
+  "elapsed_s": 3.7066685000027064
+}

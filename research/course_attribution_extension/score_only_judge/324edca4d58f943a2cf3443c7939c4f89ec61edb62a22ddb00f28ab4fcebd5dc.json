@@ -1,0 +1,76 @@
+{
+ "request": {
+  "model": "qwen25-3b-instruct-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 32,
+  "messages": [
+   {
+    "role": "system",
+    "content": "依据题目和课程参考答案判断给定学生回答。等价表述可接受；必须答全题目要求且没有实质矛盾。复述问题、空答、答非所问、仅答一部分都计0。忽略引用格式，只判断答案内容。"
+   },
+   {
+    "role": "user",
+    "content": "{\"question\": \"整句情感分类和目标情感分析对同一句评价不同品牌的句子分别输出什么？\", \"reference\": \"整句分类输出一个总体极性；目标情感分析分别为各指定品牌或目标给出极性。\", \"answer\": \"整句情感分类对‘这是一部值得一看的电影’这样的句子输出的是整体情感倾向，即‘positive’。而目标情感分析则会识别出具体的评价对象（如‘电影’）并给出该对象的情感倾向，例如‘电影’被评价为‘positive’。\"}"
+   }
+  ],
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "grade",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "score": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      }
+     },
+     "required": [
+      "score"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\"score\": 1}"
+    }
+   }
+  ],
+  "created": 1796146379,
+  "model": "qwen25-3b-instruct-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 7,
+   "prompt_tokens": 186,
+   "total_tokens": 193,
+   "prompt_tokens_details": {
+    "cached_tokens": 68
+   }
+  },
+  "id": "chatcmpl-qNIyC7vBIRlfd4XpdjXRSyus1SSJ2M23",
+  "timings": {
+   "cache_n": 68,
+   "prompt_n": 118,
+   "prompt_ms": 221.091,
+   "prompt_per_token_ms": 1.8736525423728814,
+   "prompt_per_second": 533.7168858072016,
+   "predicted_n": 7,
+   "predicted_ms": 225.683,
+   "predicted_per_token_ms": 37.61383333333333,
+   "predicted_per_second": 26.58596349747212
+  }
+ }
+}

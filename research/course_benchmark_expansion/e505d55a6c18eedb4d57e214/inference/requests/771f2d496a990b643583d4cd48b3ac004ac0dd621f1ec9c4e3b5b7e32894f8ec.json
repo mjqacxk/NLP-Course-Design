@@ -1,0 +1,159 @@
+{
+  "id": "771f2d496a990b643583d4cd48b3ac004ac0dd621f1ec9c4e3b5b7e32894f8ec",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你在为NLP课程设计评测题。只依据给出的真实课件片段。输出自足、自然、能脱离这份输入直接提问的中文题干。不要提到单元、编号、上文、原文或页码。避免复述概念的标题作为完整得分点。每题给简明答案和必要得分点，每项写实际支持结论的片段编号、独立的事实表述和一段证据与答案中逐字共有的有辨识度的术语。原理题必须解释过程、机制或原因，比较题明确比较对象和维度，避免隐含的优劣结论。跨章题必须同时使用不同课件的两个片段。优先让第一步识别出的概念决定第二步要查的事实，保留明确的桥接概念。纯比较可归跨章，但不算多跳。每项关键事实分别引用对应片段；一段能独立回答就不要写成跨章题。数值公式题必须基于清晰的原文数字、带单位的量或可辨识的公式解释，不能从 OCR 猜测图形内容。缺少可靠依据时可少出题或返回空列表。每个指定类别和页的配额见任务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"最多四题，每页最多一题。优先出原理和对照，至少两种题型。找不到可自足的问题可以略过该页。\", \"categories\": [\"definition\", \"principle\", \"comparison\"], \"sources\": {\"P1\": \"lec6 HMM_CRF.pdf\", \"P2\": \"lec1 Introduction to NLP_1.pdf\", \"P3\": \"lec9 RNN&LSTM.pdf\", \"P4\": \"lec1 Introduction to NLP_1.pdf\"}, \"fragments\": {\"P1-1\": \"马尔科夫模型\\n马尔科夫模型两个假设\\n1.齐次Markov假设\\n>无后效性，后面的状态只依赖当前状态\\np(qt = Sjlqt-1 = Si, qt-2 = Sk,...)\", \"P1-4\": \">无后效性，后面的状态只依赖当前状态\\np(qt = Sjlqt-1 = Si, qt-2 = Sk,...)\\n= p(qt = Sjlqt-1 = Si)\\n2.观察独立性假设\\n状态转移过程(随机过程)独立于时间t\", \"P1-7\": \"2.观察独立性假设\\n状态转移过程(随机过程)独立于时间t\\np(SjlSi)=aij,\\n1≤i,j≤N\\naij ≥ 0,且\", \"P1-10\": \"1≤i,j≤N\\naij ≥ 0,且\\nαj =1\\nj=1\\nPage 39\", \"P2-1\": \"现代语言学\\n语言学核心主张-先天语言能力\\n乔姆斯基在20世纪50年代发起的\\n“语言学革命”，彻底改变了人类对\\n语言本质的理解，将研究重心从外在的语言行为转向了内在的认知能\", \"P2-4\": \"“语言学革命”，彻底改变了人类对\\n语言本质的理解，将研究重心从外在的语言行为转向了内在的认知能\\n力。\\n1，反对行为主义：他认为语言不是像斯金纳所说，通过“刺激-反应\\n和模仿等后天习惯养成的。\", \"P2-7\": \"1，反对行为主义：他认为语言不是像斯金纳所说，通过“刺激-反应\\n和模仿等后天习惯养成的。\\n2，语言是一种能力：乔姆斯基主张，语言并非后天习得的知识，而\\n是人类与生俱来的一种认知能力。\\n人类语言是自然之物，是生物进化的产物，是人类这个物\", \"P2-10\": \"是人类与生俱来的一种认知能力。\\n人类语言是自然之物，是生物进化的产物，是人类这个物\\n种区别于所有其他生物物种的生物属性。\\nChomsky\", \"P3-1\": \"RNN-LM文本生成\\nExample\\npredictthenext char\\n·Inputtext:“thecatsat on the ma\\nQuestion:whatisthenextchar?\", \"P3-4\": \"·Inputtext:“thecatsat on the ma\\nQuestion:whatisthenextchar?\\n·RNN outputs a distribution over the chars.\\n·Sample a char from it; we may get 't'\\n.Take\\\"the cat sat on the mat\\\"asinput.\", \"P3-7\": \"·Sample a char from it; we may get 't'\\n.Take\\\"the cat sat on the mat\\\"asinput.\\n·Maybethenext charisperiod'.'\\nsequence(char-level)\\ninput text\", \"P3-10\": \"sequence(char-level)\\ninput text\\nPage40\", \"P4-1\": \"NLP的行业应用\\n对话系统Spokendialogsystems\\nTry the service\\nOkIhaveoneSmall canadianbaconpizzafor\\npickup.Isthatcorrect?\", \"P4-4\": \"OkIhaveoneSmall canadianbaconpizzafor\\npickup.Isthatcorrect?\\n66我的高跟鞋在哪里？”\\n高跟鞋在壁橱中间第二层。\\nno\", \"P4-7\": \"高跟鞋在壁橱中间第二层。\\nno\\nOops!Let'sstartover.Whatsizewouldyou\\nlike?\\nTypearesponseandhitenter\", \"P4-10\": \"like?\\nTypearesponseandhitenter\\nPage 61\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1600,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "questions": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "answer": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "definition",
+                      "principle",
+                      "comparison"
+                    ]
+                  },
+                  "bridge": {
+                    "type": "string"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "unit_id": {
+                          "type": "string",
+                          "enum": [
+                            "P1-1",
+                            "P1-4",
+                            "P1-7",
+                            "P1-10",
+                            "P2-1",
+                            "P2-4",
+                            "P2-7",
+                            "P2-10",
+                            "P3-1",
+                            "P3-4",
+                            "P3-7",
+                            "P3-10",
+                            "P4-1",
+                            "P4-4",
+                            "P4-7",
+                            "P4-10"
+                          ]
+                        },
+                        "claim": {
+                          "type": "string"
+                        },
+                        "keyword": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "unit_id",
+                        "claim",
+                        "keyword"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "question",
+                  "answer",
+                  "type",
+                  "bridge",
+                  "points"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "questions"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T13:42:47.099338+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"questions\": [\n  {\n    \"question\": \"马尔科夫模型的两个假设分别是什么？请解释其含义。\",\n    \"answer\": \"马尔科夫模型的两个假设是齐次Markov假设和观察独立性假设。齐次Markov假设表示后面的状态只依赖当前状态，即无后效性；观察独立性假设表示状态转移过程独立于时间t。\",\n    \"type\": \"principle\",\n    \"bridge\": \"马尔科夫模型\",\n    \"points\": [\n      {\n        \"unit_id\": \"P1-1\",\n        \"claim\": \"齐次Markov假设\",\n        \"keyword\": \"无后效性\"\n      },\n      {\n        \"unit_id\": \"P1-4\",\n        \"claim\": \"观察独立性假设\",\n        \"keyword\": \"状态转移过程独立于时间t\"\n      }\n    ]\n  },\n  {\n    \"question\": \"乔姆斯基的‘语言学革命’主要反对什么观点？请说明其主张。\",\n    \"answer\": \"乔姆斯基的‘语言学革命’主要反对行为主义的观点，即语言不是通过后天习惯养成的。他主张语言是一种与生俱来的认知能力，是生物进化的产物。\",\n    \"type\": \"principle\",\n    \"bridge\": \"语言学革命\",\n    \"points\": [\n      {\n        \"unit_id\": \"P2-1\",\n        \"claim\": \"反对行为主义\",\n        \"keyword\": \"刺激-反应\"\n      },\n      {\n        \"unit_id\": \"P2-7\",\n        \"claim\": \"语言是一种能力\",\n        \"keyword\": \"认知能力\"\n      }\n    ]\n  },\n  {\n    \"question\": \"RNN-LM文本生成中，如何预测下一个字符？请描述其过程。\",\n    \"answer\": \"RNN-LM通过输入文本，输出一个字符分布，然后从该分布中采样一个字符作为下一个字符。例如，输入“the cat sat on the mat”后，可能生成下一个字符为“.”。\",\n    \"type\": \"principle\",\n    \"bridge\": \"RNN-LM文本生成\",\n    \"points\": [\n      {\n        \"unit_id\": \"P3-1\",\n        \"claim\": \"预测下一个字符\",\n        \"keyword\": \"RNN outputs a distribution over the chars\"\n      },\n      {\n        \"unit_id\": \"P3-7\",\n        \"claim\": \"采样下一个字符\",\n        \"keyword\": \"sequence(char-level)\"\n      }\n    ]\n  },\n  {\n    \"question\": \"对话系统中，用户如何确认订单是否正确？请举例说明。\",\n    \"answer\": \"用户可以通过提问确认订单是否正确，例如用户问“我的高跟鞋在哪里？”，系统回答“高跟鞋在壁橱中间第二层。”，然后用户确认“no”后，系统重新开始对话。\",\n    \"type\": \"comparison\",\n    \"bridge\": \"对话系统\",\n    \"points\": [\n      {\n        \"unit_id\": \"P4-1\",\n        \"claim\": \"确认订单\",\n        \"keyword\": \"Try the service\"\n      },\n      {\n        \"unit_id\": \"P4-4\",\n        \"claim\": \"确认过程\",\n        \"keyword\": \"高跟鞋在壁橱中间第二层\"\n      }\n    ]\n  }\n]}"
+        }
+      }
+    ],
+    "created": 1794145383,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 711,
+      "prompt_tokens": 1208,
+      "total_tokens": 1919,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-buWoYQoycH1cnOfeQZXH3ilYaqBnC9Ky",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 1205,
+      "prompt_ms": 1435.288,
+      "prompt_per_token_ms": 1.1911103734439834,
+      "prompt_per_second": 839.5527587494635,
+      "predicted_n": 711,
+      "predicted_ms": 14301.094,
+      "predicted_per_token_ms": 20.142385915492955,
+      "predicted_per_second": 49.64655151556937
+    }
+  },
+  "completed_at": "2026-11-08T13:43:03.085260+00:00",
+  "elapsed_s": 15.985916400008136
+}

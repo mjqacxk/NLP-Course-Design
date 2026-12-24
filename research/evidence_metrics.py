@@ -1,6 +1,7 @@
 """Page relevance, literal evidence coverage and semantic sufficiency remain separate."""
 
 from research.metrics import retrieval_metrics
+from backend.research_schema import evidence_groups, evidence_id
 
 
 def evidence_metrics(chunks, question, k=8):
@@ -30,9 +31,10 @@ def evidence_metrics(chunks, question, k=8):
     result["evidence_recall"] = sum(hits) / len(hits) if hits else None
     result["all_gold_evidence_found"] = all(hits) if hits else None
     labels = question.get("research") or {}
-    groups = labels.get("point_evidence_groups", {})
+    groups = evidence_groups(labels, gold)
     necessary = [group for point_groups in groups.values() for group in point_groups]
-    covered = [any(0 <= i < len(hits) and hits[i] for i in group) for group in necessary]
+    matched = {evidence_id(e) for e, hit in zip(gold, hits) if hit}
+    covered = [bool(matched.intersection(group)) for group in necessary]
     result["necessary_evidence_coverage"] = sum(covered) / len(covered) if covered else None
     result["structural_evidence_complete"] = all(covered) if covered else None
     steps = (

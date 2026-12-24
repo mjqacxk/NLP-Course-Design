@@ -1,0 +1,123 @@
+{
+  "id": "587aa03ddf40361951b568a4b3ae8679056f265a7814943003dd2933b52792bb",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核两道题。只依据原文判断参考答案、必要得分点是否全部有据，题干是否清晰完整。多证据题检查是否确需两页。比较题检查双方依据。缺失依据、因果编造或图示仅有OCR均不应判supported。用简短中文说明原因。这是自主Silver审核。"
+      },
+      {
+        "role": "user",
+        "content": "{\"pages\": {\"S1\": \"NLP的语言学知识\\n语用学Pragmatics\\n研究通过语言达到目标，以及上下文(语境)对语义理\\n解所产生的影响。\\n The study of how language is used to accomplish goals.\\nand the influence of context on meaning\\n从狭隘的语言学观点看，语用学处理的是语言结构\\n中有形式体现的那些语境。\\n例如：火，火，火！\\n比如礼貌用语\\nGive me the salt!\\nCould you please give me the salt?\\nPage 86\", \"S2\": \"自然语言处理其他任务\\nRecommendation system\\n Leverage text reviews for recommending\\nApplication\\nBuy\\nSmartphone\\nUserFeedback\\nLike\\nRecommender\\nAcommeamour\\nSystems\\nWatch\\nUser\\nDislike\\nTitanic\\nRecommendation\\nlist\\nCamera\\nPage 78\"}, \"questions\": {\"first\": {\"question\": \"请定义语用学（Pragmatics）并说明其在语言学中的狭义处理范围。\", \"answer\": \"语用学（Pragmatics）研究通过语言达成目标以及语境对语义理解的影响。从狭隘语言学角度看，它处理语言结构中形式体现的语境。\", \"points\": [{\"source\": \"S1\", \"quote\": \"The study of how language is used to accomplish goals. and the influence of context on meaning\", \"keyword\": \"Pragmatics\"}, {\"source\": \"S1\", \"quote\": \"从狭隘的语言学观点看，语用学处理的是语言结构中有形式体现的那些语境。\", \"keyword\": \"语用学\"}]}, \"second\": {\"question\": \"比较语用学与推荐系统（Recommendation system）在自然语言处理中的不同任务和应用领域。\", \"answer\": \"语用学研究语言使用和语境对语义的影响，而推荐系统利用文本评论进行产品推荐。两者在任务和应用领域上存在显著差异。\", \"points\": [{\"source\": \"S1\", \"quote\": \"The study of how language is used to accomplish goals. and the influence of context on meaning\", \"keyword\": \"Pragmatics\"}, {\"source\": \"S2\", \"quote\": \"Recommendation system Leverage text reviews for recommending\", \"keyword\": \"Recommendation system\"}, {\"source\": \"S2\", \"quote\": \"Application Buy Smartphone UserFeedback Like\", \"keyword\": \"Recommendation system\"}]}}, \"types\": [\"definition\", \"comparison\"]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 512,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:12:44.626047+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"题干明确要求定义语用学并说明其狭义处理范围，答案直接引用了S1中的定义和狭义处理范围的描述，且关键词匹配。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"题干要求比较语用学与推荐系统在NLP中的不同任务和应用领域，答案正确引用了S1中语用学的定义和S2中推荐系统的描述，且关键词匹配。\"}}"
+        }
+      }
+    ],
+    "created": 1794125570,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 119,
+      "prompt_tokens": 626,
+      "total_tokens": 745,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-KdRwZFwvJHjM4pk70wmAh0QvMpYAvPdx",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 623,
+      "prompt_ms": 899.188,
+      "prompt_per_token_ms": 1.4433194221508827,
+      "prompt_per_second": 692.8473244749707,
+      "predicted_n": 119,
+      "predicted_ms": 3487.261,
+      "predicted_per_token_ms": 29.5530593220339,
+      "predicted_per_second": 33.837444343856106
+    }
+  },
+  "completed_at": "2026-11-08T08:12:50.226159+00:00",
+  "elapsed_s": 5.600091100001009
+}

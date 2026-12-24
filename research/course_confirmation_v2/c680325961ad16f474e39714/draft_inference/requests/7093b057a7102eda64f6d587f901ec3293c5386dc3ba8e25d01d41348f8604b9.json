@@ -1,0 +1,88 @@
+{
+  "id": "7093b057a7102eda64f6d587f901ec3293c5386dc3ba8e25d01d41348f8604b9",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核NLP课程短答题。只批准技术相关、题干独立明确且参考片段直接答全的题。拒绝人物履历、时效性数据、离题例子、损坏OCR、孤立标题、语义不完整或问原理却只给例子的答案。语言不同可以批准，答案必须有确定含义。只返回批准的页码。"
+      },
+      {
+        "role": "user",
+        "content": "[{\"page\": 110, \"question\": \"北大语料库中的分词和词性标注是如何进行的？\", \"answer\": \"1998年全年的《人民日报》进行分词和词性标注\"}, {\"page\": 108, \"question\": \"Brown语料的词法级别标注包含哪些内容？\", \"answer\": \"The corpus consists of one million words of American English texts printed in 1961.\"}, {\"page\": 73, \"question\": \"STANCE detection and argumentation mining中如何区分观点？\", \"answer\": \"“for\\\", “against”\"}]"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 120,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "approved_pages": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "approved_pages"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T11:42:56.337520+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"approved_pages\": [110, 108, 73]}"
+        }
+      }
+    ],
+    "created": 1794224578,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 19,
+      "prompt_tokens": 227,
+      "total_tokens": 246,
+      "prompt_tokens_details": {
+        "cached_tokens": 88
+      }
+    },
+    "id": "chatcmpl-iKxrvFxwjgX0RU9DtYzR8v6cZ3iIq78B",
+    "timings": {
+      "cache_n": 88,
+      "prompt_n": 139,
+      "prompt_ms": 411.019,
+      "prompt_per_token_ms": 2.9569712230215828,
+      "prompt_per_second": 338.18387957734313,
+      "predicted_n": 19,
+      "predicted_ms": 621.601,
+      "predicted_per_token_ms": 34.53338888888889,
+      "predicted_per_second": 28.957482372132603
+    }
+  },
+  "completed_at": "2026-11-09T11:42:58.519285+00:00",
+  "elapsed_s": 2.1817528000101447
+}

@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 160,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按题目顺序用中文简短回答。每项最多30字，末尾附直接支持它的一处或多处页码如[P2]。资料不足写证据不足。"
+   },
+   {
+    "role": "user",
+    "content": "请分别回答：N 元语言模型显式保留最近多少个词？RNN 按时间递推时各步如何使用权重？\n[P1] 语言模型回顾\nN-gram语言模型\n基于假设：x(t+1)\n的出现概率依赖于前面出现的n-1个\nn+2)\n假设\nP(α(t+1), a(t),..., a(t-n+2)\n条件概率\nP(α(t),...,aα(t-n+2))\nα(t)\n(t-n+2)\ncount(α(t+1),\n近似统计\ncount(α(t),...,a(t-n+2))\nPage 5\n[P2] RNN模型架构\nRNN架构\n循环神经网络（Recurrent Neural Network,RNN）常\n用于处理序列结构的数据，其特点是上一时刻的模型\n隐藏层状态会作为当前时刻模型的输入，每一时刻的\n隐藏层状态都会维护所有过去词的信息。\n循环神经网络语言模型不再基于马尔可夫假设，每个\n时刻的单词都会考虑到过去所有时刻的单词，词之间\n的依赖通过隐藏层状态来获取，这刚好解决了语言模\n型需要动态依赖的问题\nPage18\n[P3] RNN模型架构\n模型优点\n可以处理任意长度的输入\n第t时间的计算理论上可以用所有的历史信息\n对不同长度输入，模型大小是固定的（模型参数并无增减）\n每个时间步上的权重是同一个\n√缺点\n计算很慢（不能并行处理）\n√过长的历史信息导致模型难以奏效\n存在梯度消失和梯度爆炸的问题\nPage20\n[P4] RNN文本分类\nRNN丰语言模型\n接受任意长度的序列输入\n每一时间步上都应用相同权重\n很好的神经语言模型结构\n但是，除了LanguageModel，RNN有更多的用处\nPage51"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"N元语言模型显式保留最近n个词。[P1]\", \"a2\": \"RNN每步使用权重相同。[P3]\" }"
+    }
+   }
+  ],
+  "created": 1796131303,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 41,
+   "prompt_tokens": 456,
+   "total_tokens": 497,
+   "prompt_tokens_details": {
+    "cached_tokens": 51
+   }
+  },
+  "id": "chatcmpl-afqhYiCwzqszvlQMKrdsIuEF2ib2QxPH",
+  "timings": {
+   "cache_n": 51,
+   "prompt_n": 405,
+   "prompt_ms": 407.349,
+   "prompt_per_token_ms": 1.0058,
+   "prompt_per_second": 994.2334460131239,
+   "predicted_n": 41,
+   "predicted_ms": 788.501,
+   "predicted_per_token_ms": 19.712525,
+   "predicted_per_second": 50.72916838406039
+  }
+ }
+}

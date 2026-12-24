@@ -1,0 +1,144 @@
+{
+  "id": "3d0ead7253bffe829729f82a62326fc5bd9d21ecd5eb735ced146e8526f5219a",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核问题自足性、参考答案每个事实和选中单元的支持关系。不能仅因为词相同就判支持。无因果依据时不得支持原因解释。图表数字或角色关系不明时判不支持。每项简短说明。自主Silver标签。"
+      },
+      {
+        "role": "user",
+        "content": "{\"questions\": {\"first\": {\"question\": \"在S1-0单元中，语义角色标注（Semantic Role Labeling）的主要任务是什么？\", \"answer\": \"语义角色标注的主要任务是识别句子中的谓词-论元关系，提取主谓宾三元组。\", \"type\": \"definition\", \"unit_id\": \"S1-0\", \"keyword\": \"Semantic Role Labeling\"}, \"second\": {\"question\": \"在S1-15单元中，输入文本'They had brandy in the library.'的语义角色标注结果中，'library'被标记为什么角色？\", \"answer\": \"在输入文本中，'library'被标记为'location[AM-LOC]'。\", \"type\": \"definition\", \"unit_id\": \"S1-15\", \"keyword\": \"location[AM-LOC]\"}, \"roles\": {\"supported\": true, \"unit_id\": \"S1-0\", \"first_question\": \"在S1-0单元中，语义角色标注（Semantic Role Labeling）的主要任务是什么？\", \"first_value\": \"识别句子中的谓词-论元关系，提取主谓宾三元组。\", \"second_question\": \"在S1-15单元中，输入文本'They had brandy in the library.'的语义角色标注结果中，'library'被标记为什么角色？\", \"second_value\": \"location[AM-LOC]\"}}, \"evidence\": {\"first\": \"NLP基础任务：语义分析\\n（句级）\\nSemantic role labeling\", \"second\": \"Input Text:\\nTheyhadbrandyinthelibrary.\\nClick ForGeneral Explanation ofArgument Labels\", \"roles\": \"NLP基础任务：语义分析\\n（句级）\\nSemantic role labeling\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 640,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "roles": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second",
+            "roles"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:25:20.577586+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"问题明确询问S1-0单元中语义角色标注的主要任务，答案直接定义了其核心任务，与单元内容一致。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"问题明确询问S1-15单元中'library'的标注角色，答案直接给出'location[AM-LOC]'，与单元内容一致。\"}, \"roles\": {\"supported\": true, \"clear\": true, \"reason\": \"两个问题均来自指定单元，且答案均直接对应单元内容，无歧义或因果依赖。\"}}"
+        }
+      }
+    ],
+    "created": 1794126326,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 140,
+      "prompt_tokens": 458,
+      "total_tokens": 598,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-WSqKwUACCGN3n2exniLQapMfKd3gLyr8",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 455,
+      "prompt_ms": 769.139,
+      "prompt_per_token_ms": 1.6904153846153847,
+      "prompt_per_second": 591.5705743695222,
+      "predicted_n": 140,
+      "predicted_ms": 4157.765,
+      "predicted_per_token_ms": 29.91197841726619,
+      "predicted_per_second": 33.43142289186618
+    }
+  },
+  "completed_at": "2026-11-08T08:25:26.610770+00:00",
+  "elapsed_s": 6.033174999989569
+}

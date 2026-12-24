@@ -1,0 +1,151 @@
+{
+  "id": "97c60a1f11f3df7aee65467064569513bdb676f0763b87236824d73376b3c52f",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你在为NLP课程设计评测题。只依据给出的真实课件片段。输出自足、自然、能脱离这份输入直接提问的中文题干。不要提到单元、编号、上文、原文或页码。避免复述概念的标题作为完整得分点。每题给简明答案和必要得分点，每项写实际支持结论的片段编号、独立的事实表述和一段证据与答案中逐字共有的有辨识度的术语。原理题必须解释过程、机制或原因，比较题明确比较对象和维度，避免隐含的优劣结论。跨章题必须同时使用不同课件的两个片段。优先让第一步识别出的概念决定第二步要查的事实，保留明确的桥接概念。纯比较可归跨章，但不算多跳。每项关键事实分别引用对应片段；一段能独立回答就不要写成跨章题。数值公式题必须基于清晰的原文数字、带单位的量或可辨识的公式解释，不能从 OCR 猜测图形内容。缺少可靠依据时可少出题或返回空列表。每个指定类别和页的配额见任务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"最多两题，每页最多一题。答复必须给出有依据的数值、范围或比例。keyword带数字和相应单位或符号。\", \"categories\": [\"numeric_formula\"], \"sources\": {\"P1\": \"lec10 Transformer.pdf\", \"P2\": \"lec9 RNN&LSTM.pdf\", \"P3\": \"lec6 HMM_CRF.pdf\"}, \"fragments\": {\"P1-1\": \"Transformer面试题\\n思考一下这些面试题：\\n√1.自注意力公式是什么？为什么除以vdk？\\n■2.为什么用多头而不是单头？参数量会变吗？\\n3.Transformer为什么需要位置编码？正弦编码有什么性质？\", \"P1-4\": \"■2.为什么用多头而不是单头？参数量会变吗？\\n3.Transformer为什么需要位置编码？正弦编码有什么性质？\\n4.位置编码为什么是相加而不是拼接？\\n5.Encoder和Decoder的结构区别?Decoder为什么要mask?\\n6.mask怎么实现?\", \"P1-7\": \"5.Encoder和Decoder的结构区别?Decoder为什么要mask?\\n6.mask怎么实现?\\n7.LayerNorm和 BatchNorm 的区别？为什么 Transformer 用 LN?\\n8.残差连接的作用？去掉会怎样？\\n9.Transformer相比RNN的优势到底在哪?\", \"P1-10\": \"8.残差连接的作用？去掉会怎样？\\n9.Transformer相比RNN的优势到底在哪?\\nPage64\", \"P2-1\": \"RNN文本分类\\nRNN进行文本分类任务\\n统计语料中最长句子长度，设定RNN的输入长度\\n√不够的需要PAD\\n统计词典，确定输入one-hot的维度\", \"P2-4\": \"√不够的需要PAD\\n统计词典，确定输入one-hot的维度\\n将所有句子及其标签存入矩阵\\n搭建模型model=SequentialO，加网络层\\n定义损失model.compile\", \"P2-7\": \"搭建模型model=SequentialO，加网络层\\n定义损失model.compile\\n训练model.fit\\n预测model.evaluate\\nPage56\", \"P3-1\": \"马尔科夫模型\\n马尔科夫模型定义\\n满足齐次马尔科夫假设和时间独立性假设\\n 模型形式化定义为：{S，π，A}\\n口S:{α1,a2,,αn}是隐藏状态\", \"P3-4\": \"模型形式化定义为：{S，π，A}\\n口S:{α1,a2,,αn}是隐藏状态\\n元 =元l是初始状态概率\\n0.6\\n1.0\", \"P3-7\": \"0.6\\n1.0\\nA =aij}是状态转移概率矩阵\\n0.4\\naij ≥ O,且\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1600,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "questions": {
+              "type": "array",
+              "maxItems": 2,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "answer": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "numeric_formula"
+                    ]
+                  },
+                  "bridge": {
+                    "type": "string"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "unit_id": {
+                          "type": "string",
+                          "enum": [
+                            "P1-1",
+                            "P1-4",
+                            "P1-7",
+                            "P1-10",
+                            "P2-1",
+                            "P2-4",
+                            "P2-7",
+                            "P3-1",
+                            "P3-4",
+                            "P3-7"
+                          ]
+                        },
+                        "claim": {
+                          "type": "string"
+                        },
+                        "keyword": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "unit_id",
+                        "claim",
+                        "keyword"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "question",
+                  "answer",
+                  "type",
+                  "bridge",
+                  "points"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "questions"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T13:46:38.651965+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"questions\": [{\"question\": \"Transformer中自注意力机制的公式中，为什么需要除以vdk？\", \"answer\": \"在Transformer中，自注意力机制的公式中，除以vdk是为了防止数值爆炸，确保注意力权重的分布合理。\", \"type\": \"numeric_formula\", \"bridge\": \"P1-1\", \"points\": [{\"unit_id\": \"P1-1\", \"claim\": \"自注意力公式中除以vdk是为了防止数值爆炸\", \"keyword\": \"vdk\"}, {\"unit_id\": \"P1-1\", \"claim\": \"自注意力公式中除以vdk确保注意力权重的分布合理\", \"keyword\": \"vdk\"}]}]}"
+        }
+      }
+    ],
+    "created": 1794145603,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 154,
+      "prompt_tokens": 889,
+      "total_tokens": 1043,
+      "prompt_tokens_details": {
+        "cached_tokens": 309
+      }
+    },
+    "id": "chatcmpl-R0GeW3e7jxJc93QPbvGsgZlfOAJeUpg1",
+    "timings": {
+      "cache_n": 309,
+      "prompt_n": 580,
+      "prompt_ms": 830.067,
+      "prompt_per_token_ms": 1.43115,
+      "prompt_per_second": 698.7387765084023,
+      "predicted_n": 154,
+      "predicted_ms": 4105.564,
+      "predicted_per_token_ms": 26.83375163398693,
+      "predicted_per_second": 37.26649980368105
+    }
+  },
+  "completed_at": "2026-11-08T13:46:43.872934+00:00",
+  "elapsed_s": 5.220965499989688
+}

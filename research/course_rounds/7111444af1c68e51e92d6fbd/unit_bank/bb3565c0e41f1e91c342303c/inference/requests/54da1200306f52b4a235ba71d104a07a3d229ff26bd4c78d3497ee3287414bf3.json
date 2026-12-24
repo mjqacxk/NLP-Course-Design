@@ -1,0 +1,144 @@
+{
+  "id": "54da1200306f52b4a235ba71d104a07a3d229ff26bd4c78d3497ee3287414bf3",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核问题自足性、参考答案每个事实和选中单元的支持关系。不能仅因为词相同就判支持。无因果依据时不得支持原因解释。图表数字或角色关系不明时判不支持。每项简短说明。自主Silver标签。"
+      },
+      {
+        "role": "user",
+        "content": "{\"questions\": {\"first\": {\"question\": \"在S1-21单元中，ELMo模型如何利用前向和后向LSTM进行语言建模？\", \"answer\": \"ELMo使用了两个独立的编码器分别对前向和后向进行语言模型建模，在进行预训练时，分别取最高层的正向和反向LSTM输出预测下一时刻的词。\", \"type\": \"definition\", \"unit_id\": \"S1-21\", \"keyword\": \"ELMo\"}, \"second\": {\"question\": \"在S2-3单元中，什么是NNLM模型的主要计算复杂度所在模块？\", \"answer\": \"NNLM主要的计算复杂度在哪个模块？\", \"type\": \"definition\", \"unit_id\": \"S2-3\", \"keyword\": \"NNLM\"}, \"roles\": {\"supported\": true, \"unit_id\": \"S1-21\", \"first_question\": \"ELMo使用了两个独立的编码器分别对前向和后向进行语言模型建模，在进行预训练时，分别取最高层的正向和反向LSTM输出预测下一时刻的词。\", \"first_value\": \"ELMo\", \"second_question\": \"NNLM主要的计算复杂度在哪个模块？\", \"second_value\": \"NNLM\"}}, \"evidence\": {\"first\": \"LSTM\\n输入层\\nELMo使用了两个独立的编码器分别对前向和后向进行语言模型建模，在\", \"second\": \">2，word2Vec的基本思想：语义是通过什么来体现的？\\n3，分别介绍CBOW模型和Skip-gram模型。\\n>4，NNLM主要的计算复杂度在哪个模块？\", \"roles\": \"LSTM\\n输入层\\nELMo使用了两个独立的编码器分别对前向和后向进行语言模型建模，在\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 640,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "roles": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second",
+            "roles"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:41:35.635758+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"问题中提到的ELMo模型确实使用了前向和后向LSTM进行语言建模，且答案明确指出了两个独立编码器的作用和预训练时的处理方式，与证据中的描述一致。\"}, \"second\": {\"supported\": false, \"clear\": true, \"reason\": \"问题中答案未明确指出NNLM的主要计算复杂度所在模块，证据中也未提供具体模块信息，因此无法支持答案。\"}, \"roles\": {\"supported\": true, \"clear\": true, \"reason\": \"ELMo的描述与证据中的内容一致，且符合单元ID和关键词。\"}}"
+        }
+      }
+    ],
+    "created": 1794127301,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 148,
+      "prompt_tokens": 479,
+      "total_tokens": 627,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-0GO3VgE54PoE6ygZNxtDPQ1BU0GJw0Jy",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 476,
+      "prompt_ms": 745.946,
+      "prompt_per_token_ms": 1.5671134453781512,
+      "prompt_per_second": 638.1158957887033,
+      "predicted_n": 148,
+      "predicted_ms": 4443.997,
+      "predicted_per_token_ms": 30.23127210884354,
+      "predicted_per_second": 33.078330160888946
+    }
+  },
+  "completed_at": "2026-11-08T08:41:41.141945+00:00",
+  "elapsed_s": 5.506192500004545
+}

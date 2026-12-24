@@ -79,7 +79,7 @@ def project_graph(items, aliases):
         target["descriptions"].extend(item["description"].split("<SEP>"))
         target["sources"] = list(
             {
-                (s["document_id"], s["page_start"], s["page_end"]): s
+                (s["document_id"], s["page_start"], s["page_end"], s.get("chunk_id")): s
                 for s in target["sources"] + item["sources"]
             }.values()
         )

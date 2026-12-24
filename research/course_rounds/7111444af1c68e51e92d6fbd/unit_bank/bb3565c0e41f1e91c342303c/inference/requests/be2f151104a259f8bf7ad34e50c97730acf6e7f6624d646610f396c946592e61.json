@@ -1,0 +1,144 @@
+{
+  "id": "be2f151104a259f8bf7ad34e50c97730acf6e7f6624d646610f396c946592e61",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核问题自足性、参考答案每个事实和选中单元的支持关系。不能仅因为词相同就判支持。无因果依据时不得支持原因解释。图表数字或角色关系不明时判不支持。每项简短说明。自主Silver标签。"
+      },
+      {
+        "role": "user",
+        "content": "{\"questions\": {\"first\": {\"question\": \"在NLP的行业应用中，信息抽取包含哪些具体任务？\", \"answer\": \"信息抽取包含命名实体识别\", \"type\": \"definition\", \"unit_id\": \"S1-0\", \"keyword\": \"信息抽取\"}, \"second\": {\"question\": \"在NLP基础任务中，篇章切分的目的是什么？\", \"answer\": \"篇章切分是NLP基础任务\", \"type\": \"definition\", \"unit_id\": \"S2-0\", \"keyword\": \"篇章切分\"}, \"roles\": {\"supported\": true, \"unit_id\": \"S1-0\", \"first_question\": \"信息抽取\", \"first_value\": \"信息抽取\", \"second_question\": \"篇章切分\", \"second_value\": \"篇章切分\"}}, \"evidence\": {\"first\": \"NLP的行业应用\\nInformation Extraction\\n Includes named-entity recognition\", \"second\": \"NLP基础任务：篇章切分\\n(a)\\n(b)\", \"roles\": \"NLP的行业应用\\nInformation Extraction\\n Includes named-entity recognition\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 640,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "roles": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second",
+            "roles"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:31:34.790923+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"信息抽取的定义中明确提到包含命名实体识别，与问题中的答案直接对应。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"篇章切分作为NLP基础任务的定义直接对应问题中的答案。\"}, \"roles\": {\"supported\": true, \"clear\": true, \"reason\": \"信息抽取和篇章切分分别对应其定义，且在上下文中明确关联到NLP的行业应用和基础任务。\"}}"
+        }
+      }
+    ],
+    "created": 1794126700,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 118,
+      "prompt_tokens": 304,
+      "total_tokens": 422,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-bVheRT58qBmPaJYPnVSyv4lspPcdDLVj",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 301,
+      "prompt_ms": 564.869,
+      "prompt_per_token_ms": 1.8766411960132892,
+      "prompt_per_second": 532.8669125053773,
+      "predicted_n": 118,
+      "predicted_ms": 3530.495,
+      "predicted_per_token_ms": 30.17517094017094,
+      "predicted_per_second": 33.1398288342003
+    }
+  },
+  "completed_at": "2026-11-08T08:31:40.180923+00:00",
+  "elapsed_s": 5.389984599984018
+}

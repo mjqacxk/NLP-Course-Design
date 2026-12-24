@@ -1,0 +1,88 @@
+{
+  "id": "2219e833d59a6aed479396c648cc128fd50f9ea520e6a9b53089ec17149fe714",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核NLP课程短答题。只批准技术相关、题干独立明确且参考片段直接答全的题。拒绝人物履历、时效性数据、离题例子、损坏OCR、孤立标题、语义不完整或问原理却只给例子的答案。语言不同可以批准，答案必须有确定含义。只返回批准的页码。"
+      },
+      {
+        "role": "user",
+        "content": "[{\"page\": 90, \"question\": \"语音歧义的主要原因有哪些？\", \"answer\": \"语音歧义（PhoneticAmbiguity）主要体现在口语\\n中，是由于语言中同音异义词（Homophone）、\\n爆破音不完全、重音位置不明确等原因造成的。\"}]"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 120,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "approved_pages": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "approved_pages"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T11:42:06.857262+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"approved_pages\": [90]}"
+        }
+      }
+    ],
+    "created": 1794224528,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 9,
+      "prompt_tokens": 164,
+      "total_tokens": 173,
+      "prompt_tokens_details": {
+        "cached_tokens": 88
+      }
+    },
+    "id": "chatcmpl-RJ2Egl7Py6CeTz39lJbhJ7dYTqYxkc7y",
+    "timings": {
+      "cache_n": 88,
+      "prompt_n": 76,
+      "prompt_ms": 315.946,
+      "prompt_per_token_ms": 4.157184210526316,
+      "prompt_per_second": 240.54743532122575,
+      "predicted_n": 9,
+      "predicted_ms": 356.424,
+      "predicted_per_token_ms": 44.553,
+      "predicted_per_second": 22.44517765358113
+    }
+  },
+  "completed_at": "2026-11-09T11:42:08.621178+00:00",
+  "elapsed_s": 1.7639089000294916
+}

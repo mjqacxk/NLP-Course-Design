@@ -1,0 +1,144 @@
+{
+  "id": "917315664470f8675f1f2ee06eb5f56fe3f08d0f91c07cf1a3d77d736a42c6ab",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核问题自足性、参考答案每个事实和选中单元的支持关系。不能仅因为词相同就判支持。无因果依据时不得支持原因解释。图表数字或角色关系不明时判不支持。每项简短说明。自主Silver标签。"
+      },
+      {
+        "role": "user",
+        "content": "{\"questions\": {\"first\": {\"question\": \"在自然语言处理中，为什么理解人类使用的不精确、可能有歧义、混乱的语言是AI获取知识的关键？\", \"answer\": \"因为语言是人类与其他动物最重要的区别，而AI想要获取知识，就必须懂得理解人类使用的不精确、可能有歧义、混乱的语言。\", \"type\": \"definition\", \"unit_id\": \"S1-9\", \"keyword\": \"理解人类使用的不精确、可能有歧义、混乱的语言\"}, \"second\": {\"question\": \"在文本生成任务中，如何通过语法和语义表示生成自然语言文本？\", \"answer\": \"通过syntactic/semantic representations和semantic dependency graphs (logical forms) example: [dcl]inp/np来生成自然语言文本。\", \"type\": \"definition\", \"unit_id\": \"S2-3\", \"keyword\": \"syntactic/semantic representations\"}, \"roles\": {\"supported\": true, \"unit_id\": \"S1-9\", \"first_question\": \"为什么理解人类使用的不精确、可能有歧义、混乱的语言是AI获取知识的关键？\", \"first_value\": \"理解人类使用的不精确、可能有歧义、混乱的语言\", \"second_question\": \"在文本生成任务中，如何通过语法和语义表示生成自然语言文本？\", \"second_value\": \"syntactic/semantic representations\"}}, \"evidence\": {\"first\": \"就必须懂得理解人类使用的不\\n太精确、可能有歧义、混乱的\\n语言。\", \"second\": \"syntactic/semantic representations\\nSemantic dependency graphs (logical forms) example:\\ns[dcl]inp/np\", \"roles\": \"就必须懂得理解人类使用的不\\n太精确、可能有歧义、混乱的\\n语言。\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 640,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "roles": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second",
+            "roles"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:25:00.240395+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"问题中提到‘理解人类使用的不精确、可能有歧义、混乱的语言’是AI获取知识的关键，与答案中的‘必须懂得理解人类使用的不精确、可能有歧义、混乱的语言’直接对应，存在明确支持关系。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"问题中提到‘通过语法和语义表示生成自然语言文本’，答案中明确提到‘通过syntactic/semantic representations和semantic dependency graphs (logical forms) example: [dcl]inp/np’，两者在概念上直接对应，存在明确支持关系。\"}, \"roles\": {\"supported\": true, \"clear\": true, \"reason\": \"‘必须懂得理解人类使用的不精确、可能有歧义、混乱的语言’直接对应问题中的‘为什么理解人类使用的不精确、可能有歧义、混乱的语言是AI获取知识的关键？’，存在明确支持关系。\"}}"
+        }
+      }
+    ],
+    "created": 1794126308,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 216,
+      "prompt_tokens": 451,
+      "total_tokens": 667,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-7fIlvoXgw9xNGIbnUj5kd08IDM199MQR",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 448,
+      "prompt_ms": 703.492,
+      "prompt_per_token_ms": 1.5702946428571427,
+      "prompt_per_second": 636.8231621681555,
+      "predicted_n": 216,
+      "predicted_ms": 6238.138,
+      "predicted_per_token_ms": 29.014595348837208,
+      "predicted_per_second": 34.46541259587396
+    }
+  },
+  "completed_at": "2026-11-08T08:25:08.221589+00:00",
+  "elapsed_s": 7.981177099980414
+}

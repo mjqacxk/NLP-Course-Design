@@ -1,0 +1,88 @@
+{
+  "id": "d13d395eeb06cbf13388dc8a704efecda408b962b16cd13beeffa47bd8615a0c",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核NLP课程短答题。只批准技术相关、题干独立明确且参考片段直接答全的题。拒绝人物履历、时效性数据、离题例子、损坏OCR、孤立标题、语义不完整或问原理却只给例子的答案。语言不同可以批准，答案必须有确定含义。只返回批准的页码。"
+      },
+      {
+        "role": "user",
+        "content": "[{\"page\": 75, \"question\": \"Viterbi算法中的St(i）是什么？\", \"answer\": \"Viterbi变量St(i）是一个概率。取值为在时间t时，模型沿着某一条路径到达状态qt=S,，并输出观察序列0=0102...0t的最大概率:\"}, {\"page\": 84, \"question\": \"如何确定第1天的天气概率最大？\", \"answer\": \"max{8i(1), 81(2),i(3)),得到P1(Sunny)最大,得出第1天Sunny的概率最大\"}]"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 120,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "approved_pages": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "approved_pages"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T11:46:56.580293+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"approved_pages\": [75, 84]}"
+        }
+      }
+    ],
+    "created": 1794224818,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 13,
+      "prompt_tokens": 226,
+      "total_tokens": 239,
+      "prompt_tokens_details": {
+        "cached_tokens": 88
+      }
+    },
+    "id": "chatcmpl-6K76z7E1nXEL2YquarF97FbAsrms41dS",
+    "timings": {
+      "cache_n": 88,
+      "prompt_n": 138,
+      "prompt_ms": 400.808,
+      "prompt_per_token_ms": 2.9044057971014494,
+      "prompt_per_second": 344.3045049001018,
+      "predicted_n": 13,
+      "predicted_ms": 460.86,
+      "predicted_per_token_ms": 38.405,
+      "predicted_per_second": 26.038276266111183
+    }
+  },
+  "completed_at": "2026-11-09T11:46:58.813212+00:00",
+  "elapsed_s": 2.232906599994749
+}

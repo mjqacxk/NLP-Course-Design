@@ -1,0 +1,159 @@
+{
+  "id": "884ffddd4e7331566ff380e2531c9a2996491e59e6a60d879ec83cbabdf64a22",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你在为NLP课程设计评测题。只依据给出的真实课件片段。输出自足、自然、能脱离这份输入直接提问的中文题干。不要提到单元、编号、上文、原文或页码。避免复述概念的标题作为完整得分点。每题给简明答案和必要得分点，每项写实际支持结论的片段编号、独立的事实表述和一段证据与答案中逐字共有的有辨识度的术语。原理题必须解释过程、机制或原因，比较题明确比较对象和维度，避免隐含的优劣结论。跨章题必须同时使用不同课件的两个片段。优先让第一步识别出的概念决定第二步要查的事实，保留明确的桥接概念。纯比较可归跨章，但不算多跳。每项关键事实分别引用对应片段；一段能独立回答就不要写成跨章题。数值公式题必须基于清晰的原文数字、带单位的量或可辨识的公式解释，不能从 OCR 猜测图形内容。缺少可靠依据时可少出题或返回空列表。每个指定类别和页的配额见任务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"最多两题，每页最多一题。答复必须给出有依据的数值、范围或比例。keyword带数字和相应单位或符号。\", \"categories\": [\"numeric_formula\"], \"sources\": {\"P1\": \"lec1 Introduction to NLP_1.pdf\", \"P2\": \"lec5 HMM.pdf\", \"P3\": \"lec5 HMM.pdf\"}, \"fragments\": {\"P1-1\": \"泛化能力\\nARC-AGI-3\\n(Abstraction and Reasoning Corpus for\\nAGI, Gen-3)\\n由Keras创始人FrancoisChollet等人创立的ARCPrize基\", \"P1-4\": \"AGI, Gen-3)\\n由Keras创始人FrancoisChollet等人创立的ARCPrize基\\n金会在2026年推出的第三代通用人工智能基准测试。\\nARC-AGI-3测试了智能体在解决陌生互动任务时的学习\\n能力。GPT-6Astra的得分达到了99.9%。而普通人类测\", \"P1-7\": \"ARC-AGI-3测试了智能体在解决陌生互动任务时的学习\\n能力。GPT-6Astra的得分达到了99.9%。而普通人类测\\n试者的得分仅为48%。\\n零事前知识\\n只（Zero PriorKnowledge）：不考任何语言、\", \"P1-10\": \"零事前知识\\n只（Zero PriorKnowledge）：不考任何语言、\\n历史或复杂数学知识，仅依赖人类天生的核心认知先验\\n（如物体连通性、空间几何、对称性等）。\\n纯粹的抽象推理：将测试设计为未知规则的交互式环境\", \"P1-13\": \"（如物体连通性、空间几何、对称性等）。\\n纯粹的抽象推理：将测试设计为未知规则的交互式环境\\n抽象游戏。\\n考察“学习效率”而非“记忆力”：AI必须像人类第一\\n次玩新游戏一样，通过观察、试错、构建假设、纠错来\", \"P1-16\": \"考察“学习效率”而非“记忆力”：AI必须像人类第一\\n次玩新游戏一样，通过观察、试错、构建假设、纠错来\\n找到通关规则\\nPage 9\", \"P2-1\": \"NB分类举例\\nIvl=6\\n分类器模型\\nC=china\\nC!=china\", \"P2-4\": \"C=china\\nC!=china\\n先验概率\\nP(c)=3/4,\\nP(c)=1/4\", \"P2-7\": \"P(c)=3/4,\\nP(c)=1/4\\nP(Chinese|c)\\n3/7\\nP(Chinese|)\", \"P2-10\": \"3/7\\nP(Chinese|)\\n2/9\\n条件概率\\nP(Tokyolc)\", \"P2-13\": \"条件概率\\nP(Tokyolc)\\n1/14\\nP(Tokyol))\\n2/9\", \"P2-16\": \"P(Tokyol))\\n2/9\\nP(Japanlc)\\nP(Japan|c)\\n1/14\", \"P2-19\": \"P(Japan|c)\\n1/14\\n2/9\\nP(clds)\\nP(clds)\", \"P2-22\": \"P(clds)\\nP(clds)\\n15\\ntest set\\nChineseChineseChineseTokyo Japan\", \"P2-25\": \"test set\\nChineseChineseChineseTokyo Japan\\nPage 27\", \"P3-1\": \"马尔科夫模型\\n马尔科夫模型定义\\n满足齐次马尔科夫假设和时间独立性假设\\n 模型形式化定义为：{S，π，A}\\n口S:{α1,a2,,αn}是隐藏状态\", \"P3-4\": \"模型形式化定义为：{S，π，A}\\n口S:{α1,a2,,αn}是隐藏状态\\n元 =元l是初始状态概率\\n0.6\\n1.0\", \"P3-7\": \"0.6\\n1.0\\nA =aij}是状态转移概率矩阵\\n0.4\\naij ≥ O,且\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1600,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "questions": {
+              "type": "array",
+              "maxItems": 2,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "answer": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "numeric_formula"
+                    ]
+                  },
+                  "bridge": {
+                    "type": "string"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "unit_id": {
+                          "type": "string",
+                          "enum": [
+                            "P1-1",
+                            "P1-4",
+                            "P1-7",
+                            "P1-10",
+                            "P1-13",
+                            "P1-16",
+                            "P2-1",
+                            "P2-4",
+                            "P2-7",
+                            "P2-10",
+                            "P2-13",
+                            "P2-16",
+                            "P2-19",
+                            "P2-22",
+                            "P2-25",
+                            "P3-1",
+                            "P3-4",
+                            "P3-7"
+                          ]
+                        },
+                        "claim": {
+                          "type": "string"
+                        },
+                        "keyword": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "unit_id",
+                        "claim",
+                        "keyword"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "question",
+                  "answer",
+                  "type",
+                  "bridge",
+                  "points"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "questions"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T13:46:27.884603+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"questions\": [\n    {\n        \"question\": \"在ARC-AGI-3测试中，GPT-6Astra的得分与普通人类测试者的得分相比，差距是多少百分比？\",\n        \"answer\": \"差距为107.75%\",\n        \"type\": \"numeric_formula\",\n        \"bridge\": \"ARC-AGI-3测试\",\n        \"points\": [\n            {\n                \"unit_id\": \"P1-4\",\n                \"claim\": \"GPT-6Astra的得分达到了99.9%\",\n                \"keyword\": \"99.9%\"\n            },\n            {\n                \"unit_id\": \"P1-7\",\n                \"claim\": \"普通人类测试者的得分仅为48%\",\n                \"keyword\": \"48%\"\n            },\n            {\n                \"unit_id\": \"P1-13\",\n                \"claim\": \"考察“学习效率”而非“记忆力”\",\n                \"keyword\": \"学习效率\"\n            }\n        ]\n    },\n    {\n        \"question\": \"在NB分类举例中，P(Chinese|c)的值是多少？\",\n        \"answer\": \"3/7\",\n        \"type\": \"numeric_formula\",\n        \"bridge\": \"NB分类举例\",\n        \"points\": [\n            {\n                \"unit_id\": \"P2-7\",\n                \"claim\": \"P(Chinese|c)的值为3/7\",\n                \"keyword\": \"3/7\"\n            },\n            {\n                \"unit_id\": \"P2-10\",\n                \"claim\": \"条件概率P(Chinese|)的值为3/7\",\n                \"keyword\": \"条件概率\"\n            },\n            {\n                \"unit_id\": \"P2-13\",\n                \"claim\": \"P(Tokyolc)的值为1/14\",\n                \"keyword\": \"P(Tokyolc)\"\n            }\n        ]\n    }\n]}"
+        }
+      }
+    ],
+    "created": 1794145598,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 409,
+      "prompt_tokens": 1213,
+      "total_tokens": 1622,
+      "prompt_tokens_details": {
+        "cached_tokens": 308
+      }
+    },
+    "id": "chatcmpl-YndFXIDCxQYPVrcD25cZfPuL9mvPFo4C",
+    "timings": {
+      "cache_n": 308,
+      "prompt_n": 905,
+      "prompt_ms": 1216.091,
+      "prompt_per_token_ms": 1.3437469613259667,
+      "prompt_per_second": 744.1877293722263,
+      "predicted_n": 409,
+      "predicted_ms": 9263.922,
+      "predicted_per_token_ms": 22.70569117647059,
+      "predicted_per_second": 44.041821595648145
+    }
+  },
+  "completed_at": "2026-11-08T13:46:38.629467+00:00",
+  "elapsed_s": 10.74485790001927
+}

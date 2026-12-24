@@ -1,0 +1,123 @@
+{
+  "id": "30632a9f47e853b1b2715fcb835cda0ca555c8a9cab6bc38a1f6fd43931f9428",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "只依据所给课程原文回答问题的两个部分。first回答第一部分，second回答第二部分。每部分填写一个原文片段编号和简短结论。该部分依据不足时，值和引用都填空字符串。不使用外部知识，不把未给出的内容视为已证实。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"一个模型要给短评输出正面或负面的总体判断。先判断是哪种情感分析，再说明怎样把它改写成生成式指令训练。\", \"excerpts\": {\"E03ba06\": \"Sentiment analysis (opinion mining)\\nTask\\nInput\\nOutput\\nSentiment\\nThis is a film well worth seeing.\\npositive\\n(A)\\nclassification\\nIt's too slowly paced to be a thriller.\\nnegative\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 256,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "E03ba06"
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "source"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "E03ba06"
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "source"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T14:21:51.723486+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"value\": \"E03ba06\", \"source\": \"E03ba06\"}, \"second\": {\"value\": \"E03ba06\", \"source\": \"E03ba06\"}}"
+        }
+      }
+    ],
+    "created": 1794147714,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 57,
+      "prompt_tokens": 179,
+      "total_tokens": 236,
+      "prompt_tokens_details": {
+        "cached_tokens": 169
+      }
+    },
+    "id": "chatcmpl-DT3f11oI27X09LJp491ZFL2kDj1AO5Kg",
+    "timings": {
+      "cache_n": 169,
+      "prompt_n": 10,
+      "prompt_ms": 233.891,
+      "prompt_per_token_ms": 23.3891,
+      "prompt_per_second": 42.75495850631277,
+      "predicted_n": 57,
+      "predicted_ms": 1915.404,
+      "predicted_per_token_ms": 34.20364285714286,
+      "predicted_per_second": 29.23665190215746
+    }
+  },
+  "completed_at": "2026-11-08T14:21:54.790702+00:00",
+  "elapsed_s": 3.0671971999981906
+}

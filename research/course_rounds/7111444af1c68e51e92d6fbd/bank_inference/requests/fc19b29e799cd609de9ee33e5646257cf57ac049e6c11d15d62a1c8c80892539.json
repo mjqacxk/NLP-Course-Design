@@ -1,0 +1,123 @@
+{
+  "id": "fc19b29e799cd609de9ee33e5646257cf57ac049e6c11d15d62a1c8c80892539",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核两道题。只依据原文判断参考答案、必要得分点是否全部有据，题干是否清晰完整。多证据题检查是否确需两页。比较题检查双方依据。缺失依据、因果编造或图示仅有OCR均不应判supported。用简短中文说明原因。这是自主Silver审核。"
+      },
+      {
+        "role": "user",
+        "content": "{\"pages\": {\"S1\": \"ACCURATE\\nBASED\\nMODESMLY\\nMADE\\nNLP\\nTASK\\nRULES\\nDERSTANDINGANSWERS\\n:ANSWERS\\nRESEARCHGOLD\\nGOLD\\nHUMAN\\nCOMPUTERS\\nCOMPUTERS\\nHAND-WRITTEN\\nHAND-WRITTEN\\nSTANDARD\\nROBLE\\nTEN\\nDFTEN\\nINPUT\\nALGORITHMS\\nTASKSS\\nPUTER\\nDIFFERENT\\nONSIDERABLE\\nDATA\\nDEFNED\\nERLARGER\\nSATHOUH\\nBEYOND\\nLANGUAGE\\nLec6从\\\"统计时代\\\"迈向\\\"深度学习时代\\\"的\\n李万理10/16/2026\", \"S2\": \"Bidirectional RNN(BiRNN)\\nBiRNN架构\\n“terribly”向量有来自\\n左右两个方向的信息\\n..0000\\n000....\\n...00000\\n000....\\n两个方向的隐\\n层向量串连接\\n0000\\n0000\\n0000\\n0000\\n0000\\n0000\\n后向RNN\\n前向RNN\\nthe\\nterribly\\nmovie\\nwas\\nexciting\\nPage 61\"}, \"questions\": {\"first\": {\"question\": \"NLP任务中，为什么需要考虑数据的准确性与多样性？\", \"answer\": \"NLP任务中，数据的准确性与多样性是确保模型性能的关键因素。准确的数据能反映真实语言使用情况，而多样性的数据能覆盖更多语言变体和使用场景。\", \"points\": [{\"source\": \"S1\", \"quote\": \"ACCURATE\\nBASED\\nMODESMLY\\nMADE\\nNLP\\nTASK\\nRULES\\nDERSTANDINGANSWERS\\n:ANSWERS\\nRESEARCHGOLD\\nGOLD\\nHUMAN\\nCOMPUTERS\\nCOMPUTERS\\nHAND-WRITTEN\\nHAND-WRITTEN\\nSTANDARD\\nROBLE\\nTEN\\nDFTEN\\nINPUT\\nALGORITHMS\\nTASKSS\\nPUTER\\nDIFFERENT\\nONSIDERABLE\\nDATA\\nDEFNED\\nERLARGER\\nSATHOUH\\nBEYOND\\nLANGUAGE\", \"keyword\": \"DATA\"}, {\"source\": \"S1\", \"quote\": \"BEYOND\\nLANGUAGE\", \"keyword\": \"LANGUAGE\"}]}, \"second\": {\"question\": \"BiRNN如何通过双向信息提升NLP任务的性能？\", \"answer\": \"BiRNN通过同时处理输入序列的前向和后向信息，能够捕捉更全面的语言特征，从而提升NLP任务的性能。\", \"points\": [{\"source\": \"S2\", \"quote\": \"BiRNN架构\\n“terribly”向量有来自\\n左右两个方向的信息\", \"keyword\": \"信息\"}, {\"source\": \"S2\", \"quote\": \"两个方向的隐\\n层向量串连接\", \"keyword\": \"隐层\"}]}}, \"types\": [\"principle\", \"multi_evidence\"]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 512,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:23:02.021311+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": false, \"clear\": true, \"reason\": \"题干清晰，但原文中没有直接提到‘数据的准确性与多样性’的具体原因，虽然提到了DATA和LANGUAGE，但未明确说明为何需要考虑这两点。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"题干清晰，原文明确提到BiRNN通过左右两个方向的信息处理，以及隐层向量串连接，支持答案中的双向信息提升性能的观点。\"}}"
+        }
+      }
+    ],
+    "created": 1794126187,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 109,
+      "prompt_tokens": 748,
+      "total_tokens": 857,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-qdn1lm5jnEWTV4E5fHPdbQze3SezUHCn",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 745,
+      "prompt_ms": 1040.552,
+      "prompt_per_token_ms": 1.3967140939597313,
+      "prompt_per_second": 715.9661410482129,
+      "predicted_n": 109,
+      "predicted_ms": 3264.733,
+      "predicted_per_token_ms": 30.22900925925926,
+      "predicted_per_second": 33.08080630177108
+    }
+  },
+  "completed_at": "2026-11-08T08:23:07.506826+00:00",
+  "elapsed_s": 5.485496100009186
+}

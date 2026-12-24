@@ -1,0 +1,144 @@
+{
+  "id": "851d5af18582ad6577bc49df67cce0b9322f6aa46d4f68e188d4fae30ff56930",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核问题自足性、参考答案每个事实和选中单元的支持关系。不能仅因为词相同就判支持。无因果依据时不得支持原因解释。图表数字或角色关系不明时判不支持。每项简短说明。自主Silver标签。"
+      },
+      {
+        "role": "user",
+        "content": "{\"questions\": {\"first\": {\"question\": \"在S1单元中，静态词向量的哪个特性与推断速度快直接相关？\", \"answer\": \"随时可用\", \"type\": \"definition\", \"unit_id\": \"S1-0\", \"keyword\": \"随时可用\"}, \"second\": {\"question\": \"在S2单元中，LSTM的哪个结构特征与信息传递有关？\", \"answer\": \"Stack of 2 states\", \"type\": \"definition\", \"unit_id\": \"S2-0\", \"keyword\": \"Stack of 2 states\"}, \"roles\": {\"supported\": true, \"unit_id\": \"S1-0\", \"first_question\": \"静态词向量\", \"first_value\": \"静态的\", \"second_question\": \"RNN优化\", \"second_value\": \"Stack of 2 states\"}}, \"evidence\": {\"first\": \"预训练语言模型\\n静态词向量\\n优点：简单直接（容易调用）、一劳永逸（一次训练，\", \"second\": \"长短时记忆网络LSTM\\nRNN优化\\nStack of 2states.\", \"roles\": \"预训练语言模型\\n静态词向量\\n优点：简单直接（容易调用）、一劳永逸（一次训练，\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 640,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "roles": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second",
+            "roles"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:42:03.951864+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": false, \"clear\": false, \"reason\": \"‘静态词向量’的‘静态’特性与‘推断速度快’无直接因果关系，‘随时可用’是静态词向量的另一个优点，不能直接说明与推断速度快相关。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"‘Stack of 2 states’是LSTM结构中与信息传递直接相关的特征，明确支持‘信息传递’的关联。\"}, \"roles\": {\"supported\": false, \"clear\": false, \"reason\": \"‘静态词向量’与‘RNN优化’之间没有直接支持关系，两者属于不同单元，且‘Stack of 2 states’是LSTM的结构，而非RNN优化的通用特征。\"}}"
+        }
+      }
+    ],
+    "created": 1794127330,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 173,
+      "prompt_tokens": 342,
+      "total_tokens": 515,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-a98fgvtE72mLjEE7VJQRSIZqDKb68rad",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 339,
+      "prompt_ms": 878.554,
+      "prompt_per_token_ms": 2.5916047197640117,
+      "prompt_per_second": 385.8613130211689,
+      "predicted_n": 173,
+      "predicted_ms": 5135.11,
+      "predicted_per_token_ms": 29.855290697674416,
+      "predicted_per_second": 33.49490079083019
+    }
+  },
+  "completed_at": "2026-11-08T08:42:10.273726+00:00",
+  "elapsed_s": 6.321857700007968
+}

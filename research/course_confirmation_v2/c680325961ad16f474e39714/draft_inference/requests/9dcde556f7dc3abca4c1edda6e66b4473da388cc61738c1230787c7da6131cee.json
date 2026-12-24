@@ -1,0 +1,88 @@
+{
+  "id": "9dcde556f7dc3abca4c1edda6e66b4473da388cc61738c1230787c7da6131cee",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核NLP课程短答题。只批准技术相关、题干独立明确且参考片段直接答全的题。拒绝人物履历、时效性数据、离题例子、损坏OCR、孤立标题、语义不完整或问原理却只给例子的答案。语言不同可以批准，答案必须有确定含义。只返回批准的页码。"
+      },
+      {
+        "role": "user",
+        "content": "[{\"page\": 22, \"question\": \"垂直表方法在处理多属性实体时有什么缺点？\", \"answer\": \"对于具备多个属性的实体，往往需要对多个表进行插入操作，操作效率低。\"}]"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 120,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "approved_pages": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "approved_pages"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T11:39:56.889659+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"approved_pages\": [22]}"
+        }
+      }
+    ],
+    "created": 1794224400,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 9,
+      "prompt_tokens": 143,
+      "total_tokens": 152,
+      "prompt_tokens_details": {
+        "cached_tokens": 89
+      }
+    },
+    "id": "chatcmpl-GPjMXEHeS2e1IwyPVwwpSIWPG2Os9Niw",
+    "timings": {
+      "cache_n": 89,
+      "prompt_n": 54,
+      "prompt_ms": 258.287,
+      "prompt_per_token_ms": 4.783092592592592,
+      "prompt_per_second": 209.0697557368354,
+      "predicted_n": 9,
+      "predicted_ms": 345.061,
+      "predicted_per_token_ms": 43.132625,
+      "predicted_per_second": 23.184306542901112
+    }
+  },
+  "completed_at": "2026-11-09T11:40:00.631677+00:00",
+  "elapsed_s": 3.742001899983734
+}

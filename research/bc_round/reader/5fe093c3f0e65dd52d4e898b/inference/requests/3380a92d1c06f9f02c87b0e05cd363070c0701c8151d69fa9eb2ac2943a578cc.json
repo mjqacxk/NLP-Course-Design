@@ -1,0 +1,193 @@
+{
+  "id": "3380a92d1c06f9f02c87b0e05cd363070c0701c8151d69fa9eb2ac2943a578cc",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "根据课件片段、题目与必要得分点，逐份评审答案。只把答案明确、正确表达的事实标为命中。不能仅因关键词出现就判命中。两个事实都要求表达时，不接受只答一边。判 unsupported=true 当且仅当有重要事实缺乏所给参考原文支持。不要给模型名或排序。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"固定窗口 NNLM 的历史输入怎样组织？课件对加入自注意力的 RNN 总结了怎样的补充机制？\", \"reference_points\": {\"P1\": {\"claim\": \"固定窗口 NNLM 串接词向量。\", \"quote\": \"固定窗口大小的神经语言模型\\nbooks\\nlaptops\\n输出概率分布\\n9 = softmax(Uh + b2) e RlVl\\n隐藏层(hiddenlayer)\\nh= f(We+bi)\\nwordembeddings串连接\"}, \"P2\": {\"claim\": \"关注和新输入相关的上下文，减轻遗忘。\", \"quote\": \"With self-attention, RNN is less likely to forget.\\nPay attention to the context relevant to the new input.\"}}, \"answers\": {\"A1\": \"固定窗口NNLM的历史输入是按时间顺序排列的序列，每个位置的输入是前一个时间步的输出。加入自注意力的RNN通过引入自注意力机制，允许模型在处理序列时关注不同位置的信息，从而增强对长距离依赖的捕捉能力。\\n\\n[SOURCE document=e3f2faa98075ed9e45cd0882 pages=6-6] [SOURCE document=c2a94755bf8706ff1bc4568b pages=17-17]\", \"A2\": \"1. 固定窗口 NNLM 的历史输入是通过将词向量串连接起来组织的。每个词的向量被依次连接，形成一个连续的向量序列，作为模型的输入。[SOURCE document=e3f2faa98075ed9e45cd0882 pages=7-7]\\n\\n2. 课件对加入自注意力的 RNN 补充了通过自注意力机制来增强模型对序列中重要信息的捕捉能力，具体是在 LSTM 模型上提出自注意力机制，以提升模型对长距离依赖的处理能力。[SOURCE document=c2a94755bf8706ff1bc4568b pages=14-14]\", \"A3\": \"1. 固定窗口NNLM的历史输入是按时间顺序排列的固定长度序列，每个时间步的输入是前一个时间步的输出，形成一个滑动窗口。[SOURCE document=e3f2faa98075ed9e45cd0882 pages=6-6]\\n\\n2. 课件对加入自注意力的RNN总结了补充机制为：自注意力机制允许模型在处理序列时关注到更广泛的信息范围，而不仅仅是历史信息，从而弥补了传统RNN只能关注历史信息的局限。[SOURCE document=c2a94755bf8706ff1bc4568b pages=17-17]\", \"A4\": \"固定窗口NNLM的历史输入是按时间顺序排列的序列，每个位置的输入是前一个时间步的输出。加入自注意力的RNN通过引入自注意力机制，允许模型在处理序列时关注不同位置的信息，从而增强对长距离依赖的捕捉能力。\\n\\n[SOURCE document=e3f2faa98075ed9e45cd0882 pages=6-6] [SOURCE document=c2a94755bf8706ff1bc4568b pages=17-17]\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 510,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "A1": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A2": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A3": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A4": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "A1",
+            "A2",
+            "A3",
+            "A4"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T15:31:10.795857+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"A1\": {\"supported_points\": [], \"unsupported\": true, \"reason\": \"答案中提到'固定窗口NNLM的历史输入是按时间顺序排列的序列，每个位置的输入是前一个时间步的输出'，但参考文档中并未明确说明这一点。而'加入自注意力的RNN通过引入自注意力机制，允许模型在处理序列时关注不同位置的信息，从而增强对长距离依赖的捕捉能力'这一部分也未在参考文档中找到直接支持。\"}, \"A2\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"答案第一部分正确引用了P1中的'固定窗口 NNLM 串接词向量'，并准确描述了固定窗口NNLM的历史输入组织方式。第二部分正确引用了P2中的'关注和新输入相关的上下文，减轻遗忘'，并准确描述了加入自注意力的RNN的补充机制。\"}, \"A3\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"答案第一部分正确引用了P1中的'固定窗口 NNLM 串接词向量'，并准确描述了固定窗口NNLM的历史输入组织方式。第二部分正确引用了P2中的'关注和新输入相关的上下文，减轻遗忘'，并准确描述了加入自注意力的RNN的补充机制。\"}, \"A4\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"答案第一部分正确引用了P1中的'固定窗口 NNLM 串接词向量'，并准确描述了固定窗口NNLM的历史输入组织方式。第二部分正确引用了P2中的'关注和新输入相关的上下文，减轻遗忘'，并准确描述了加入自注意力的RNN的补充机制。\"}}"
+        }
+      }
+    ],
+    "created": 1794151891,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 395,
+      "prompt_tokens": 843,
+      "total_tokens": 1238,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-BPztKoyRTAdLL6HG8q4GJUDMYctseG3l",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 840,
+      "prompt_ms": 1077.39,
+      "prompt_per_token_ms": 1.282607142857143,
+      "prompt_per_second": 779.6619608498314,
+      "predicted_n": 395,
+      "predicted_ms": 11378.4,
+      "predicted_per_token_ms": 28.87918781725888,
+      "predicted_per_second": 34.62701258524925
+    }
+  },
+  "completed_at": "2026-11-08T15:31:31.053899+00:00",
+  "elapsed_s": 20.258017499989364
+}

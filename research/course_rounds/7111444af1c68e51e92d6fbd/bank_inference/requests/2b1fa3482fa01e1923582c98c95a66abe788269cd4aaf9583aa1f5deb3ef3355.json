@@ -1,0 +1,123 @@
+{
+  "id": "2b1fa3482fa01e1923582c98c95a66abe788269cd4aaf9583aa1f5deb3ef3355",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核两道题。只依据原文判断参考答案、必要得分点是否全部有据，题干是否清晰完整。多证据题检查是否确需两页。比较题检查双方依据。缺失依据、因果编造或图示仅有OCR均不应判supported。用简短中文说明原因。这是自主Silver审核。"
+      },
+      {
+        "role": "user",
+        "content": "{\"pages\": {\"S1\": \"NNLM模型(DNN)\\n神经网络可以拟合任意高阶函数F，可以用作拟\\n合函数F。\\nX2\\nh2\\n0.5\\nhw,b(x)\\nX3\\nh3\\nLayerL3\\n+1\\n-6\\n-2\\nLayer L\\nLayer L2\\n输入层\\n隐藏层\\n非线性激活函数\\nPage 14\", \"S2\": \"人工神经网络概述\\n常见激活函数\\nSigmoid 型\\n>S型曲线函数，两端饱和\\n常见Sigmoid函数有\\n0.5\\nLogistic 函数\\nTanh函数\\nLogistics函数：\\n-4\\no(a) = 1 + exp(-α)\\n-015\\nTanh:\\nexp(α) +exp(-α)\\nPage II\"}, \"questions\": {\"first\": {\"question\": \"什么是NNLM模型？\", \"answer\": \"NNLM模型是神经网络模型（DNN）的一种，可以拟合任意高阶函数F，用于拟合函数F。\", \"points\": [{\"source\": \"S1\", \"quote\": \"神经网络可以拟合任意高阶函数F，可以用作拟合函数F。\", \"keyword\": \"拟合函数F\"}, {\"source\": \"S1\", \"quote\": \"NNLM模型(DNN)\", \"keyword\": \"NNLM模型\"}]}, \"second\": {\"question\": \"Sigmoid函数和Tanh函数在激活函数中的区别是什么？\", \"answer\": \"Sigmoid函数的输出范围是(0,1)，而Tanh函数的输出范围是(-1,1)。Sigmoid函数两端饱和，而Tanh函数在中间饱和。\", \"points\": [{\"source\": \"S2\", \"quote\": \"S型曲线函数，两端饱和\", \"keyword\": \"S型曲线函数\"}, {\"source\": \"S2\", \"quote\": \"Tanh:\\nexp(α) +exp(-α)\", \"keyword\": \"Tanh\"}]}}, \"types\": [\"definition\", \"comparison\"]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 512,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:21:57.268374+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"题干明确，答案依据S1中的内容，'NNLM模型(DNN)'和'神经网络可以拟合任意高阶函数F，可以用作拟合函数F'均在原文中出现。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"题干明确，答案依据S2中的内容，'S型曲线函数，两端饱和'和'Tanh'的描述均在原文中出现。\"}}"
+        }
+      }
+    ],
+    "created": 1794126122,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 115,
+      "prompt_tokens": 527,
+      "total_tokens": 642,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-5kK3cUloRlzMaE5oGBTOiYdI8zRqUW2j",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 524,
+      "prompt_ms": 825.947,
+      "prompt_per_token_ms": 1.5762347328244275,
+      "prompt_per_second": 634.4232741326017,
+      "predicted_n": 115,
+      "predicted_ms": 3335.218,
+      "predicted_per_token_ms": 29.256298245614033,
+      "predicted_per_second": 34.18067424678087
+    }
+  },
+  "completed_at": "2026-11-08T08:22:02.474066+00:00",
+  "elapsed_s": 5.205698099976871
+}

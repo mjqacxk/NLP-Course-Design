@@ -1,0 +1,129 @@
+{
+  "id": "b5a857f7db0536a1450eb2ec3035f026011a80a08fa4e3290c91739378bfc238",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "根据提供的课程原文回答题目，不得用模型记忆补全缺失的课件信息。先把解决题目必需的两项具体信息分别填入 first 和 second，每项用短语写入 fact，source 填支持它的原文ID。信息缺失时 source 和 fact 都写空字符串。然后按题设把这两项信息组合，进行必要的计算或规则应用，在 answer 填简短最终结果。注意区分课件原例和题设修改后的计数，区分窗口长度与步长，区分总向量数与保留数。必要信息缺失则 answer 写空字符串。有证据的一项仍应填写。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"做一个均分练习：把大模型训练课件给出的 GPT-3 层数，按 Transformer 课件的 BLOOM 示例所用流水线组数均分。每组分到几层？\", \"evidence\": [{\"id\": \"E1\", \"text\": \"大模型的第一性原理\\nGPT-3(2020-05/06)\\n规模定律的公开验证，和API时代的开始\\n项目\\n内容\\nLanguageModels areFew-Shot Learners(arXiv\\n论文\\n2020-05-28,NeurlPS2020)\\n参数量\\n1750亿，96层，12288维，96头，序列长2048\\nfew-shot是\\\"推理时的适配\\\"，模型权重不变，示例只作为\\n上下文。能力存在于模型里，任务只是”把宅唤醒。\\n实验现象：SuperGLUE：zero-shot明显弱于微调的\\nRoBERTa-large，但few-shot反超。\\n核心论点\\n不再改权重，只在prompt里放几个例子\\nPage 24\"}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "E1"
+                  ]
+                },
+                "fact": {
+                  "type": "string",
+                  "maxLength": 60
+                }
+              },
+              "required": [
+                "source",
+                "fact"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "E1"
+                  ]
+                },
+                "fact": {
+                  "type": "string",
+                  "maxLength": 60
+                }
+              },
+              "required": [
+                "source",
+                "fact"
+              ],
+              "additionalProperties": false
+            },
+            "answer": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "first",
+            "second",
+            "answer"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-07T16:50:38.694579+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"source\": \"E1\", \"fact\": \"GPT-3有96层\"}, \"second\": {\"source\": \"E1\", \"fact\": \"BLOOM示例所用流水线组数为16\"}, \"answer\": \"每组分到6层\"}"
+        }
+      }
+    ],
+    "created": 1794070240,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 64,
+      "prompt_tokens": 409,
+      "total_tokens": 473,
+      "prompt_tokens_details": {
+        "cached_tokens": 398
+      }
+    },
+    "id": "chatcmpl-cUg9iAwU3Ilx70XXM7MIOI3LC93X2HJX",
+    "timings": {
+      "cache_n": 398,
+      "prompt_n": 11,
+      "prompt_ms": 120.745,
+      "prompt_per_token_ms": 10.976818181818182,
+      "prompt_per_second": 91.10108079009484,
+      "predicted_n": 64,
+      "predicted_ms": 1972.711,
+      "predicted_per_token_ms": 31.312873015873016,
+      "predicted_per_second": 31.935747304090665
+    }
+  },
+  "completed_at": "2026-11-07T16:50:40.979831+00:00",
+  "elapsed_s": 2.285265000013169
+}

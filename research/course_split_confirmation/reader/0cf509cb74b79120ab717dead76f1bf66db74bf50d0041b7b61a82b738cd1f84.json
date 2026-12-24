@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 240,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按顺序分别简答两个问题；每项末尾用[P1]这样的编号注明直接支持该项的课件。证据不足请说明。"
+   },
+   {
+    "role": "user",
+    "content": "（1）课件所说的高密度词向量，其大多数分量具有什么特点？\n（2）逐字符 RNN 生成中，最后的 Softmax(Wh) 输出的是哪个集合上的分布？\n[P1] 语言模型回顾\n神经语言模型NNLM\n固定窗口大小的神经语言模型\nbooks\nlaptops\n输出概率分布\n9 = softmax(Uh + b2) e RlVl\n隐藏层(hiddenlayer)\nh= f(We+bi)\nwordembeddings串连接\ne = [e(1); e(2); e(3); e(4)]\nwords/one-hotvectors\nthe\nstudents\nopened\ntheir\nα(2)\na(1)\nα(3)\nx)1(, x)2(, x)3(, x)t(\nα(4)\nPage 7\n[P2] RNN模型架构\nRNN架构的语言模型\ng(4) = P(α(5)|the students opened their)\nbooks\nlaptops\n输出概率分布\nj)t( = softmax(Uh(t) + b2) E RIVl\nZOO\n隐层\nh(1)\nh(2)\nh(0)\nh(3)\nh(4)\nh)t( =\nWh\nWh\nWh\no(Wnh(t-1) + Wee(t) + b1)\nWe\nWe\nWe\nWe\nwordembeddings\ne)1(\ne)2(\ne/3(\ne/4(\ne)t( = Ex(t)\none-hot向量\nThe\nStudents\nopened\ntheir\nX(t)RIVI\n512(\nx4(\nPage 19\n[P3] RNN-LM文本生成\nExample\npredict the next char\n Inputtext:\"the cat sat on the ma\"\nQuestion:whatisthenextchar?\nSoftmax(Wh)\nRNN outputs a distributionoverthe chars.\nState:h\n0.175\n0.150\n0.125\n0.100\n0.075\n0.050\nsequence(char-level)\n0.025\n0.000\nabcdefghijklmnopqrstuvwxy\ninputtext\nPage 39\n[P4] RNN模型架构\nRNN架构的语言模型\ng(4) = P(α(5)|the students opened their)\nbooks\nlaptops\n输出概率分布\n)t( = softmax(Uh(t) + b2) E RIVI\nZOO\n隐层\nh(1)\nh(0)\nh(2)\nh(3)\nh(4)\nh)t( =-\nWh\nWh\nWh.\nWh\na(Wnh(t-1) + Wee(t) + b1)\nWe\nWe\nWe\nWe\nword embeddings\ne)1(\ne)2(\ne)3(\ne)4(/\ne)t( = Ex(t)\none-hot向量\nThe\nStudents\nopened\ntheir\nx(t)eIRIVI\n512(\n13(\n4(\nPage4"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"高密度词向量的大多数分量具有较小的值。\", \"a2\": \"逐字符 RNN 生成中，最后的 Softmax(Wh) 输出的是字符集合上的分布。\" }"
+    }
+   }
+  ],
+  "created": 1796133850,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 54,
+   "prompt_tokens": 700,
+   "total_tokens": 754,
+   "prompt_tokens_details": {
+    "cached_tokens": 87
+   }
+  },
+  "id": "chatcmpl-QeuoCaoJYIIaeiNE4WMkkrdFI8vbPlTJ",
+  "timings": {
+   "cache_n": 87,
+   "prompt_n": 613,
+   "prompt_ms": 391.463,
+   "prompt_per_token_ms": 0.6386019575856444,
+   "prompt_per_second": 1565.9206617228192,
+   "predicted_n": 54,
+   "predicted_ms": 974.797,
+   "predicted_per_token_ms": 18.392396226415094,
+   "predicted_per_second": 54.370294533118184
+  }
+ }
+}

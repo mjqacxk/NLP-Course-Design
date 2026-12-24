@@ -7,7 +7,7 @@ from typing import Literal
 
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import FileResponse, Response
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StrictInt
 
 from .parsing import digest
 from .quality import fingerprint, validate_qa
@@ -39,7 +39,7 @@ class Point(BaseModel):
     id: str = Field(min_length=1, max_length=30)
     text: str = Field(default="", max_length=2000)
     weight: int = Field(default=1, ge=1, le=10, strict=True)
-    evidence_indices: list[int] = Field(default_factory=list, max_length=30)
+    evidence_indices: list[StrictInt] = Field(default_factory=list, max_length=30)
 
 
 class Content(BaseModel):
@@ -69,10 +69,35 @@ class Decision(Edit):
 class Freeze(BaseModel):
     kind: Literal["answerable", "refusal"] = "answerable"
     reviewer: str = Field(min_length=1, max_length=100)
+    text_only: bool = False
 
 
 def content_of(row):
-    return Content(**{key: row[key] for key in FIELDS if key in row}).model_dump()
+    return review_content(Content(**{key: row[key] for key in FIELDS if key in row}))
+
+
+def review_content(model):
+    content = model.model_dump()
+    labels = content["research"]
+    if labels is not None:
+        for key in ("point_evidence_id_groups", "image_support", "index_support"):
+            if labels.get(key) is None:
+                labels.pop(key, None)
+    return content
+
+
+def indexed_text_identity(store, index_id):
+    rows = store.rows(
+        "SELECT chunk_id,document_id,page_start,page_end,text FROM chunk_sources "
+        "WHERE index_id=? ORDER BY chunk_id",
+        (index_id,),
+    )
+    folder = store.data_dir / "indexes" / index_id / index_id
+    files = ["kv_store_text_chunks.json", "vdb_chunks.json"]
+    return {
+        "sources_sha256": fingerprint(rows),
+        **{name: digest(folder / name) if (folder / name).is_file() else None for name in files},
+    }
 
 
 class ReviewService:
@@ -102,6 +127,19 @@ class ReviewService:
                 if row["id"] in amendments:
                     row.update(amendments[row["id"]]["amendment"])
                     row["research_audit"] = amendments[row["id"]]
+        suggestions = self.s.root / "research/rectification/review_suggestions_v2.json"
+        if not suggestions.is_file():
+            suggestions = suggestions.with_name("review_suggestions_v1.json")
+        if suggestions.is_file():
+            proposal = json.loads(suggestions.read_text("utf-8"))
+            if (
+                overlay.is_file()
+                and proposal["source_material_sha256"] == digest(path)
+                and proposal["prior_overlay_sha256"] == digest(overlay)
+            ):
+                for row in material["items"]:
+                    if row["id"] in proposal["items"]:
+                        row["suggestion"] = proposal["items"][row["id"]]
         return material
 
     def state(self, base, db=None):
@@ -115,7 +153,7 @@ class ReviewService:
             )
         ]
         material_version = fingerprint(content_of(base))
-        content = Content(**events[-1]["content"]).model_dump() if events else content_of(base)
+        content = content_of(events[-1]["content"]) if events else content_of(base)
         decision = next((r for r in reversed(events) if r["kind"] == "decision"), None)
         status = "pending"
         if (
@@ -182,8 +220,7 @@ class ReviewService:
             },
         }
 
-    def validate_approval(self, content):
-        validate_labels(content.get("research"), content["gold_evidence"], content["scoring_points"])
+    def validate_approval(self, content, *, require_current=False):
         scope = {(p["document_id"], p["page"]) for p in self.materials()["scope_pages"]}
         row = {**content, "question_type": CATEGORIES[content["category"]]}
         issues = validate_qa(row, self.store, scope)
@@ -197,13 +234,16 @@ class ReviewService:
         for point in points:
             if content["category"] != "unanswerable" and not point["evidence_indices"]:
                 issues.append("point_missing_evidence")
-            if any(
+            if len(set(point["evidence_indices"])) != len(point["evidence_indices"]) or any(
                 isinstance(i, bool) or i < 0 or i >= len(content["gold_evidence"])
                 for i in point["evidence_indices"]
             ):
                 issues.append("point_evidence_index_invalid")
         if issues:
             raise ValueError("不能批准：" + ", ".join(sorted(set(issues))))
+        validate_labels(
+            content.get("research"), content["gold_evidence"], points, require_current=require_current
+        )
         for evidence in content["gold_evidence"]:
             doc = self.store.document(evidence["document_id"])
             if digest(Path(doc["path"])) != doc["sha256"]:
@@ -228,7 +268,7 @@ class ReviewService:
             current = self.state(base, db)
             if body.revision != current["revision"] or body.material_version != current["material_version"]:
                 raise HTTPException(409, "此题已更新，请刷新后继续；你的未提交文字可先复制保存")
-            content = body.content.model_dump()
+            content = review_content(body.content)
             # Refusal candidates cannot silently enter the answerable accuracy denominator.
             if (base["category"] == "unanswerable") != (content["category"] == "unanswerable"):
                 raise ValueError("可答与拒答集合隔离；不能在本轮审核中切换集合")
@@ -237,8 +277,18 @@ class ReviewService:
             if decision and body.decision == "approve":
                 if not body.evidence_confirmed:
                     raise ValueError("批准需明确确认答案、得分点和来源证据")
-                self.validate_approval(content)
+                self.validate_approval(content, require_current=base.get("research") is not None)
             if not decision and fingerprint(content) == fingerprint(content_of(current)):
+                return current
+            if (
+                decision
+                and current["review_status"]
+                == {"approve": "approved", "reject": "rejected", "verify": "verification_needed"}.get(
+                    body.decision
+                )
+                and fingerprint(content) == fingerprint(content_of(current))
+                and current["reviewer"] == body.reviewer.strip()
+            ):
                 return current
             event = {
                 "question_id": ident,
@@ -274,6 +324,13 @@ class ReviewService:
                 if r["review_status"] == "approved"
                 and (r["category"] == "unanswerable") == (body.kind == "refusal")
             ]
+            if body.text_only:
+                if body.kind != "answerable":
+                    raise ValueError("文本主评测只接纳可答题")
+                from research.controlled_experiments import text_admission
+
+                excluded = set(text_admission(rows))
+                rows = [r for r in rows if r["id"] not in excluded]
             if body.kind == "answerable" and (
                 len(rows) < 15
                 or len({(r.get("research") or {}).get("content_type", r["category"]) for r in rows}) < 3
@@ -327,6 +384,7 @@ class ReviewService:
                 "graph_sha256": digest(graph_path),
                 "scope_pages": scope,
                 "scope_sha256": scope_hash,
+                "indexed_text": indexed_text_identity(self.store, material["index_id"]),
                 "records": records,
             }
             version = fingerprint(payload)
@@ -386,7 +444,14 @@ def review6_router(settings, store):
     @router.get("/scope")
     def scope():
         pages = []
-        for p in service.materials()["scope_pages"]:
+        material = service.materials()
+        index_id = material.get("index_id")
+        chunks = store.rows(
+            "SELECT chunk_id,document_id,page_start,page_end,text FROM chunk_sources "
+            "WHERE index_id=? ORDER BY chunk_id",
+            (index_id,),
+        )
+        for p in material["scope_pages"]:
             doc = store.document(p["document_id"])
             page = next(row for row in store.pages(doc["id"]) if row["page"] == p["page"])
             pages.append(
@@ -398,6 +463,12 @@ def review6_router(settings, store):
                     "printed_slide": json.loads(page["metadata"]).get("printed_slide_number"),
                     "image_url": f"/api/documents/{doc['id']}/pages/{p['page']}/image",
                     "url": f"/api/documents/{doc['id']}/file#page={p['page']}",
+                    "index_id": index_id,
+                    "indexed_chunks": [
+                        c
+                        for c in chunks
+                        if c["document_id"] == doc["id"] and c["page_start"] <= p["page"] <= c["page_end"]
+                    ],
                 }
             )
         return pages
@@ -475,7 +546,7 @@ def review6_router(settings, store):
         if load_frozen(settings.root, version)[0].get("evaluation_protocol") == PROTOCOL:
             from research.controlled_experiments import plan as controlled_plan
 
-            _, campaign, _ = controlled_plan(settings, store, version)
+            _, campaign, _ = controlled_plan(settings, store, version, read_only=True)
             return {"campaign": campaign, "protocol": PROTOCOL}
         from research.stage6_experiments import prepare
 

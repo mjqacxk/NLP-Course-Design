@@ -1,0 +1,477 @@
+{
+  "id": "311347e74ac36f216102a9cc69ba7b176cb7bcda324286da7dd492a3c773b534",
+  "request_key": "a1552adff324476e3a5e7260828799066efaacb309f8de7bb99f8984d8d75878",
+  "attempt": 1,
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "从NLP课件中抽取明确的知识关系。只使用提供的实体ID、关系类型和原文行号。每条关系必须由同一页的一段连续原文明示，subject和object都必须在该段出现。start/end是原文行号，包含首尾，最多20行。不要把同页出现视为语义关系。不要根据常识补充，不从问句、练习题或目录推断事实。关系方向必须准确。is_a=A属于B；part_of=A是B的组成部分；uses=A使用B；used_for=A用于任务B；predicts=A预测B；outputs=A输出B；takes_input=A接收B作为输入；mitigates=A缓解B；contrasts_with=原文对比A和B；represents=A表示B；evaluated_by=A用指标B评价；trained_by=A用方法B训练；extends=A扩展自B；stores=A存储B；requires=A依赖B。候选记忆和细胞状态不是LSTM的额外门；不要把缓解问题改成保证解决问题。JSON每个P编号对应该页的关系数组。逐页处理，只能用该页列出的实体ID。每页最多三条最重要的明示关系；无直接关系则该页返回空数组。"
+      },
+      {
+        "role": "user",
+        "content": "{\"entities\": [{\"id\": \"bayes\", \"label\": \"贝叶斯定理\"}, {\"id\": \"classification\", \"label\": \"分类\"}, {\"id\": \"conditional-independence\", \"label\": \"条件独立假设\"}, {\"id\": \"conditional-probability\", \"label\": \"条件概率\"}, {\"id\": \"generative\", \"label\": \"生成式模型\"}, {\"id\": \"likelihood\", \"label\": \"似然\"}, {\"id\": \"ml\", \"label\": \"机器学习\"}, {\"id\": \"mle\", \"label\": \"极大似然估计\"}, {\"id\": \"naive-bayes\", \"label\": \"朴素贝叶斯\"}, {\"id\": \"posterior\", \"label\": \"后验概率\"}, {\"id\": \"prior\", \"label\": \"先验概率\"}, {\"id\": \"probability\", \"label\": \"概率\"}, {\"id\": \"text-classification\", \"label\": \"文本分类\"}], \"pages\": [{\"id\": \"P1\", \"concepts_present\": [\"bayes\", \"classification\", \"generative\", \"ml\", \"naive-bayes\", \"probability\", \"text-classification\"], \"lines\": {\"1\": \"NaiveBayes分类模型\", \"2\": \"NB分类器\", \"3\": \"是一个基于朴素贝叶斯概率理论的分类器\", \"4\": \"一个生成式机器学习分类模型\", \"5\": \"贝叶斯公式\", \"6\": \"P(B|A)P(A)\", \"7\": \"P(A|B) =\", \"8\": \"P(B)\", \"9\": \"NB用于文本分类\", \"10\": \"设类别集合为C={c,}\", \"11\": \"给定文档d，它属于类别c的概率为：\", \"12\": \"P(dlc)P(c)\", \"13\": \"P(cld) =\", \"14\": \"P(d)\", \"15\": \"P(X,Y) = P(Y)P(X|Y) = P(Y) II\", \"16\": \"P(X;|Y)\", \"17\": \"Page 18\", \"18\": \"i=1\"}}, {\"id\": \"P2\", \"concepts_present\": [\"classification\", \"conditional-independence\", \"naive-bayes\", \"prior\", \"probability\"], \"lines\": {\"1\": \"NaiveBayes分类模型\", \"2\": \"分析如下概率公式\", \"3\": \"P(dlc)P(c)\", \"4\": \"P(cld) =\", \"5\": \"P(d)\", \"6\": \"P(c)：类别的先验概率，表示文档集中c类文档的概率\", \"7\": \"P(d):文档d的出现概率，对所有类别是一样的,可去掉\", \"8\": \"因此：\", \"9\": \"P(cld)\", \"10\": \"α P(dlc)P(c)\", \"11\": \"= P(c)P(t1,t2, ..,tnlc) =P(c) II\", \"12\": \"P(tklc)\", \"13\": \"1<k≤n\", \"14\": \"应用了词项条件独立性假设>朴素\", \"15\": \"Page 19\"}}, {\"id\": \"P3\", \"concepts_present\": [\"classification\", \"naive-bayes\", \"posterior\", \"probability\"], \"lines\": {\"1\": \"NaiveBayes分类模型\", \"2\": \"分类算法\", \"3\": \"P(cld) α P(c) II\", \"4\": \"P(tklc), cEC\", \"5\": \"1<k≤n\", \"6\": \"模型目标\", \"7\": \"是寻找具有最大后验概率的类别：\", \"8\": \"Cmap = argmax P(cld)\", \"9\": \"CEC\", \"10\": \"= argmaxP(c)\", \"11\": \"P(tklc)\", \"12\": \"1≤k≤n\", \"13\": \"Page 20\"}}, {\"id\": \"P4\", \"concepts_present\": [\"classification\", \"naive-bayes\", \"probability\"], \"lines\": {\"1\": \"NaiveBayes分类模型\", \"2\": \"实践中一般取对数计算\", \"3\": \"log P(tklc) ]\", \"4\": \"Cmap\", \"5\": \" = argmax[logP(c) +\", \"6\": \"1≤k≤nd\", \"7\": \"很多小概率的乘积会导致浮点数下溢出；\", \"8\": \"取对数可将原来的乘积计算变成求和运算；\", \"9\": \"取对数运算不改变函数的单调性，因此对分类结果\", \"10\": \"无影响；\", \"11\": \"Page 21\"}}, {\"id\": \"P5\", \"concepts_present\": [\"classification\", \"naive-bayes\", \"prior\", \"probability\"], \"lines\": {\"1\": \"NaiveBayes分类模型\", \"2\": \"分类器参数\", \"3\": \"每个条件参数P(tklc)是反映tk对c贡献率高低的一个\", \"4\": \"权重\", \"5\": \"所有权重的求和反映的是文档属于类别c的可能性\", \"6\": \"先验概率P(c)是反映类别c的相对频率\", \"7\": \"log P(tk/c) )\", \"8\": \"Cmap = argmax [logP(c) +\", \"9\": \"1<k≤nd\", \"10\": \"Page 22\"}}, {\"id\": \"P6\", \"concepts_present\": [\"classification\", \"conditional-probability\", \"likelihood\", \"mle\", \"naive-bayes\", \"probability\"], \"lines\": {\"1\": \"NaiveBayes分类模型\", \"2\": \"参数计算\", \"3\": \"采用极大似然估计(MLE)，所有参数的估计都是基于\", \"4\": \"训练集\", \"5\": \">Nc:类别c中的文档数目；N:文档总数\", \"6\": \"count(tk, c)\", \"7\": \"P(tklc)条件概率： P(tklc) =\", \"8\": \"Ztev count(t,c)\", \"9\": \"count(tk，)是类别c中的词条tk的个\", \"10\": \"多次出现要\", \"11\": \"计算多次)；V是训练集的特征词表\", \"12\": \"count(tk, ) + 1\", \"13\": \"Page 23\"}}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 2304,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "P1": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "bayes",
+                      "classification",
+                      "generative",
+                      "ml",
+                      "naive-bayes",
+                      "probability",
+                      "text-classification"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "bayes",
+                      "classification",
+                      "generative",
+                      "ml",
+                      "naive-bayes",
+                      "probability",
+                      "text-classification"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P2": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "classification",
+                      "conditional-independence",
+                      "naive-bayes",
+                      "prior",
+                      "probability"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "classification",
+                      "conditional-independence",
+                      "naive-bayes",
+                      "prior",
+                      "probability"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P3": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "classification",
+                      "naive-bayes",
+                      "posterior",
+                      "probability"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "classification",
+                      "naive-bayes",
+                      "posterior",
+                      "probability"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P4": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "classification",
+                      "naive-bayes",
+                      "probability"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "classification",
+                      "naive-bayes",
+                      "probability"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P5": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "classification",
+                      "naive-bayes",
+                      "prior",
+                      "probability"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "classification",
+                      "naive-bayes",
+                      "prior",
+                      "probability"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P6": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "classification",
+                      "conditional-probability",
+                      "likelihood",
+                      "mle",
+                      "naive-bayes",
+                      "probability"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "classification",
+                      "conditional-probability",
+                      "likelihood",
+                      "mle",
+                      "naive-bayes",
+                      "probability"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-13T09:03:54.518597+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"P1\": [\n    {\n      \"subject\": \"naive-bayes\",\n      \"predicate\": \"is_a\",\n      \"object\": \"classification\",\n      \"start\": 1,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"naive-bayes\",\n      \"predicate\": \"uses\",\n      \"object\": \"generative\",\n      \"start\": 4,\n      \"end\": 4\n    },\n    {\n      \"subject\": \"naive-bayes\",\n      \"predicate\": \"used_for\",\n      \"object\": \"text-classification\",\n      \"start\": 9,\n      \"end\": 9\n    }\n  ],\n  \"P2\": [\n    {\n      \"subject\": \"conditional-independence\",\n      \"predicate\": \"represents\",\n      \"object\": \"naive-bayes\",\n      \"start\": 14,\n      \"end\": 14\n    }\n  ],\n  \"P3\": [\n    {\n      \"subject\": \"naive-bayes\",\n      \"predicate\": \"evaluated_by\",\n      \"object\": \"posterior\",\n      \"start\": 3,\n      \"end\": 3\n    }\n  ],\n  \"P4\": [\n    {\n      \"subject\": \"naive-bayes\",\n      \"predicate\": \"uses\",\n      \"object\": \"probability\",\n      \"start\": 2,\n      \"end\": 2\n    }\n  ],\n  \"P5\": [\n    {\n      \"subject\": \"naive-bayes\",\n      \"predicate\": \"requires\",\n      \"object\": \"prior\",\n      \"start\": 6,\n      \"end\": 6\n    }\n  ],\n  \"P6\": [\n    {\n      \"subject\": \"naive-bayes\",\n      \"predicate\": \"trained_by\",\n      \"object\": \"mle\",\n      \"start\": 3,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"naive-bayes\",\n      \"predicate\": \"uses\",\n      \"object\": \"likelihood\",\n      \"start\": 7,\n      \"end\": 7\n    },\n    {\n      \"subject\": \"naive-bayes\",\n      \"predicate\": \"uses\",\n      \"object\": \"conditional-probability\",\n      \"start\": 7,\n      \"end\": 7\n    }\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794560652,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 499,
+      "prompt_tokens": 1668,
+      "total_tokens": 2167,
+      "prompt_tokens_details": {
+        "cached_tokens": 275
+      }
+    },
+    "id": "chatcmpl-zZyxDd5OeQiGas3xUNF3K7EoB9xsfoMx",
+    "timings": {
+      "cache_n": 275,
+      "prompt_n": 1393,
+      "prompt_ms": 1792.228,
+      "prompt_per_token_ms": 1.2865958363244796,
+      "prompt_per_second": 777.2448594710048,
+      "predicted_n": 499,
+      "predicted_ms": 14532.52,
+      "predicted_per_token_ms": 29.181767068273093,
+      "predicted_per_second": 34.26797279480778
+    }
+  },
+  "completed_at": "2026-11-13T09:04:12.237467+00:00",
+  "elapsed_s": 17.71886380000069
+}

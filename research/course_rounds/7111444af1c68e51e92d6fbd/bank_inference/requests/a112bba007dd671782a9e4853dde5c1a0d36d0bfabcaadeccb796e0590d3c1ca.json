@@ -1,0 +1,123 @@
+{
+  "id": "a112bba007dd671782a9e4853dde5c1a0d36d0bfabcaadeccb796e0590d3c1ca",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核两道题。只依据原文判断参考答案、必要得分点是否全部有据，题干是否清晰完整。多证据题检查是否确需两页。比较题检查双方依据。缺失依据、因果编造或图示仅有OCR均不应判supported。用简短中文说明原因。这是自主Silver审核。"
+      },
+      {
+        "role": "user",
+        "content": "{\"pages\": {\"S1\": \"NLP研究方法\\n基于机器学习的方法\\n数据构建\\n数据预处理\\n特征构建\\n模型学习\\n词语切分\\n句法分析\\n词义消歧\\n特征抽取\\n命名实体\\n停用词去除\\n语义角色\\n识别\\n标注\\n特征表示\\n机器学习\\n词干提取\\n关系抽取\\n分布式表示\\n模型\\n训练语料\\n指代消解\\n语义分析\\n词性标注\\n特征选择\\n词汇分析\\n结构分析\\n特征工程\\n外部知识\\nPage 103\", \"S2\": \"自然语言处理\\n自然语言处理\\n(Natural Language Processing, NLP)旨\\n在探索实现人与计算机之间用自然语言进行有效交流的理论与\\n方法。\\n---吴立德《大规模文本处理》\\n能够理解自然语言的意义\\n--自然语言理解\\n(Natural Language Understanding \\nNLU)\\n以自然语言文本来表达给定的意图、思想等\\n--自然语言生成\\n(Natural Language Generation,\\nNLG)\\nPage 22\"}, \"questions\": {\"first\": {\"question\": \"什么是自然语言处理（NLP）？\", \"answer\": \"自然语言处理（NLP）是探索实现人与计算机之间用自然语言进行有效交流的理论与方法。\", \"points\": [{\"source\": \"S2\", \"quote\": \"自然语言处理(Natural Language Processing, NLP)旨在探索实现人与计算机之间用自然语言进行有效交流的理论与方法。\", \"keyword\": \"自然语言处理\"}, {\"source\": \"S2\", \"quote\": \"自然语言理解(Natural Language Understanding NLU)\", \"keyword\": \"自然语言理解\"}]}, \"second\": {\"question\": \"自然语言处理包含哪些主要任务？\", \"answer\": \"自然语言处理包含自然语言理解、自然语言生成等主要任务。\", \"points\": [{\"source\": \"S2\", \"quote\": \"能够理解自然语言的意义--自然语言理解(Natural Language Understanding NLU)\", \"keyword\": \"自然语言理解\"}, {\"source\": \"S2\", \"quote\": \"以自然语言文本来表达给定的意图、思想等--自然语言生成(Natural Language Generation,NLG)\", \"keyword\": \"自然语言生成\"}]}}, \"types\": [\"definition\", \"comparison\"]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 512,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:12:13.341915+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"题干明确，答案直接引用了S2中的原文，且关键词‘自然语言处理’和‘自然语言理解’均在原文中出现。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"题干明确，答案引用了S2中的原文，关键词‘自然语言理解’和‘自然语言生成’均在原文中出现。\"}}"
+        }
+      }
+    ],
+    "created": 1794125538,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 101,
+      "prompt_tokens": 576,
+      "total_tokens": 677,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-wqyy4IFsm2SO5Aihze6RP4BJqnlFIqnR",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 573,
+      "prompt_ms": 856.056,
+      "prompt_per_token_ms": 1.4939895287958116,
+      "prompt_per_second": 669.3487341949592,
+      "predicted_n": 101,
+      "predicted_ms": 2965.21,
+      "predicted_per_token_ms": 29.6521,
+      "predicted_per_second": 33.72442423976717
+    }
+  },
+  "completed_at": "2026-11-08T08:12:18.348309+00:00",
+  "elapsed_s": 5.0063863999967
+}

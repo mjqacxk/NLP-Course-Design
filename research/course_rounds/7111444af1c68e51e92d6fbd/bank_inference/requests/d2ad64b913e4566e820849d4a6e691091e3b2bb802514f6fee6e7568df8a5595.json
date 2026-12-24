@@ -1,0 +1,123 @@
+{
+  "id": "d2ad64b913e4566e820849d4a6e691091e3b2bb802514f6fee6e7568df8a5595",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核两道题。只依据原文判断参考答案、必要得分点是否全部有据，题干是否清晰完整。多证据题检查是否确需两页。比较题检查双方依据。缺失依据、因果编造或图示仅有OCR均不应判supported。用简短中文说明原因。这是自主Silver审核。"
+      },
+      {
+        "role": "user",
+        "content": "{\"pages\": {\"S1\": \"Word2vec模型\\n基 于Hierarchical Softmax\\nKCBOW模型\\nv(Conteart(w)1) v(Contert(w)2)\\nv(Contert(w)2e)\\nInput Layer\\nsummation\\nXw\\nProjection Layer\\n38\\nOutput Layer\\n23\\ndy\\n喜欢\\n观看\\n巴西\\nSample: (Contert(w), w)\\nPage 47\\n足球\\n世界杯\", \"S2\": \"RNN模型架构\\nRNN架构的语言模型\\ng(4) = P(α(5)|the students opened their)\\nbooks\\nlaptops\\n输出概率分布\\nj)t( = softmax(Uh(t) + b2) E RIVl\\nZOO\\n隐层\\nh(1)\\nh(2)\\nh(0)\\nh(3)\\nh(4)\\nh)t( =\\nWh\\nWh\\nWh\\no(Wnh(t-1) + Wee(t) + b1)\\nWe\\nWe\\nWe\\nWe\\nwordembeddings\\ne)1(\\ne)2(\\ne/3(\\ne/4(\\ne)t( = Ex(t)\\none-hot向量\\nThe\\nStudents\\nopened\\ntheir\\nX(t)RIVI\\n512(\\nx4(\\nPage 19\"}, \"questions\": {\"first\": {\"question\": \"Word2vec模型中，Hierarchical Softmax与KCBOW模型在输入层的结构有何不同？\", \"answer\": \"Hierarchical Softmax使用二叉树结构进行分类，而KCBOW模型采用向量加权方式。\", \"points\": [{\"source\": \"S1\", \"quote\": \"v(Conteart(w)1) v(Contert(w)2)\", \"keyword\": \"Conteart(w)\"}, {\"source\": \"S1\", \"quote\": \"Input Layer\", \"keyword\": \"Input Layer\"}]}, \"second\": {\"question\": \"RNN模型中，隐层的输出如何影响下一个时间步的输入？\", \"answer\": \"隐层的输出通过权重矩阵Wh与前一时间步的隐层状态相乘，再与当前输入向量相加，得到下一个时间步的隐层状态。\", \"points\": [{\"source\": \"S2\", \"quote\": \"h(t) = Wh * h(t-1) + We * e(t) + b1\", \"keyword\": \"h(t)\"}]}}, \"types\": [\"principle\", \"multi_evidence\"]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 512,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:21:43.325092+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": false, \"clear\": true, \"reason\": \"原文未明确说明KCBOW模型的输入层结构，仅提到输入层的存在，无法判断其与Hierarchical Softmax的差异。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"原文明确说明隐层输出通过权重矩阵Wh与前一时间步的隐层状态相乘，再与当前输入向量相加，得到下一个时间步的隐层状态。\"}}"
+        }
+      }
+    ],
+    "created": 1794126108,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 108,
+      "prompt_tokens": 628,
+      "total_tokens": 736,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-8KIaAfzoDDq60OFyyXlGknB72GEwrHNL",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 625,
+      "prompt_ms": 907.024,
+      "prompt_per_token_ms": 1.4512384,
+      "prompt_per_second": 689.0666619626382,
+      "predicted_n": 108,
+      "predicted_ms": 3113.842,
+      "predicted_per_token_ms": 29.10132710280374,
+      "predicted_per_second": 34.36269406090611
+    }
+  },
+  "completed_at": "2026-11-08T08:21:48.492546+00:00",
+  "elapsed_s": 5.167439300013939
+}

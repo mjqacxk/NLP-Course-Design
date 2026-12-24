@@ -1,0 +1,80 @@
+{
+  "id": "651f6d832299a7e8715c91be",
+  "frozen_at": "2026-11-05T12:11:56.508911+00:00",
+  "spec": {
+    "config": {
+      "schema": "source-context-lexical-study-v1",
+      "development_domains": [
+        "agriculture",
+        "cs",
+        "legal",
+        "mix"
+      ],
+      "development_exposure": "All four source-QA domains were previously evaluated with document BM25; development data only.",
+      "candidate": "doc_chunk_rrf",
+      "primary_comparator": "chunk_bm25",
+      "secondary_comparator": "doc_bm25",
+      "chunking": {
+        "unit": "unicode_nonwhitespace_word",
+        "size": 200,
+        "overlap": 40
+      },
+      "retrieval": {
+        "query_terms": 32,
+        "document_candidates": 40,
+        "chunk_candidates": 200,
+        "top_k": 5,
+        "rrf_k": 60,
+        "weights": [
+          0.5,
+          0.5
+        ]
+      },
+      "selection": "Single prespecified RRF candidate; no hyperparameter search; publish all three methods.",
+      "outcomes": [
+        "source_context_hit_at_1",
+        "source_context_hit_at_5",
+        "reciprocal_source_context_rank_at_5"
+      ],
+      "primary_outcome": "reciprocal_source_context_rank_at_5",
+      "uncertainty": {
+        "unit": "connected components of questions sharing any supplied source document",
+        "draws": 5000,
+        "seed": 20261105,
+        "method": "percentile cluster bootstrap"
+      },
+      "heldout": {
+        "domain": "biology",
+        "repository": "TommyChien/UltraDomain",
+        "revision": "aa8a51d523f8fc3c5a0ab90dd16b7f6b9dbb5d0d",
+        "file": {
+          "name": "biology.jsonl",
+          "bytes": 122936134,
+          "sha256": "956be930984366556cbca7e98aba4abfd7dfa8b3f33897743c9711043268e570"
+        }
+      },
+      "overlap_policy": "Exclude heldout questions with identical normalized question text or any exact development source-context hash; preserve exclusions.",
+      "interpretation": "Auxiliary source-context retrieval only. Existing RRF, not a novel LightRAG algorithm; not generated-answer accuracy or the original paper 500 queries.",
+      "reference": {
+        "title": "Reciprocal rank fusion outperforms condorcet and individual rank learning methods",
+        "doi": "10.1145/1571941.1572114",
+        "url": "https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf"
+      },
+      "model_requests_authorized": 0
+    },
+    "development_version": "d4c93ac3bb186217cb20d3ad",
+    "development_manifest_sha256": "e60a99a1e4f922904eb3571f31df9f910c26f9bd2b1576d92c05274068e8af6b",
+    "code": {
+      "research/lexical_study.py": "1b8458385bd845d1d1bbe82969802ca20a70b2dbef750475d66899fc11106a62",
+      "research/public_benchmark.py": "e9bb1926cf897b39d5ef6591990c217a2b778c9fdd1c796a456e1144b8a6ef2f",
+      "research/paper_protocol.py": "a328c4ea36dee8cf35e14044575ece92d8aec4aab615eb7d80cea50cddd976a1"
+    },
+    "environment": {
+      "python": "3.13.5",
+      "sqlite": "3.45.3",
+      "numpy": "2.5.4"
+    }
+  },
+  "holdout_raw_preexisted": false,
+  "model_requests": 0
+}

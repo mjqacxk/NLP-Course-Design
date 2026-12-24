@@ -1,0 +1,479 @@
+{
+  "id": "1af4f6eafdfbd6300170bdaec877f6718144b88a594f56f733813408bfe21f5c",
+  "request_key": "5ae9d124926febe96aefe459a150efdd5325abaf0fc4df0de59b3f672e28e850",
+  "attempt": 1,
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "从NLP课件中抽取明确的知识关系。只使用提供的实体ID、关系类型和原文行号。每条关系必须由同一页的一段连续原文明示，subject和object都必须在该段出现。start/end是原文行号，包含首尾，最多20行。不要把同页出现视为语义关系。不要根据常识补充，不从问句、练习题或目录推断事实。关系方向必须准确。is_a=A属于B；part_of=A是B的组成部分；uses=A使用B；used_for=A用于任务B；predicts=A预测B；outputs=A输出B；takes_input=A接收B作为输入；mitigates=A缓解B；contrasts_with=原文对比A和B；represents=A表示B；evaluated_by=A用指标B评价；trained_by=A用方法B训练；extends=A扩展自B；stores=A存储B；requires=A依赖B。候选记忆和细胞状态不是LSTM的额外门；不要把缓解问题改成保证解决问题。JSON每个P编号对应该页的关系数组。逐页处理，只能用该页列出的实体ID。每页最多三条最重要的明示关系；无直接关系则该页返回空数组。"
+      },
+      {
+        "role": "user",
+        "content": "{\"entities\": [{\"id\": \"context\", \"label\": \"上下文\"}, {\"id\": \"cooccurrence\", \"label\": \"共现矩阵\"}, {\"id\": \"corpus\", \"label\": \"语料库\"}, {\"id\": \"emnlp\", \"label\": \"EMNLP\"}, {\"id\": \"glove\", \"label\": \"GloVe\"}, {\"id\": \"natural-language\", \"label\": \"自然语言\"}, {\"id\": \"nlp\", \"label\": \"自然语言处理\"}, {\"id\": \"probability\", \"label\": \"概率\"}, {\"id\": \"semantics\", \"label\": \"语义\"}, {\"id\": \"word\", \"label\": \"词汇\"}, {\"id\": \"word-vector\", \"label\": \"词向量\"}, {\"id\": \"word2vec\", \"label\": \"Word2vec\"}], \"pages\": [{\"id\": \"P1\", \"concepts_present\": [\"context\", \"cooccurrence\", \"corpus\", \"emnlp\", \"glove\", \"natural-language\", \"nlp\", \"probability\", \"semantics\"], \"lines\": {\"1\": \"GloVe模型\", \"2\": \"Table 1: Co-occurrence probabilities for target words ice and steam with selected context words from a 6\", \"3\": \"billion token corpus. Only in the ratio does noise from non-discriminative words like water and fashion\", \"4\": \"cancel out, so that large values (much greater than 1) correlate well with properties specific to ice, and\", \"5\": \"small values (much less than 1) correlate well with properties specific of steam.\", \"6\": \"k = gas\", \"7\": \"k = solid\", \"8\": \"ProbabilityandRatio\", \"9\": \"k = water\", \"10\": \"k=fashion\", \"11\": \"P(k|ice)\", \"12\": \"1.9 × 10-4\", \"13\": \"6.6 × 10-5\", \"14\": \"3.0 × 10-3\", \"15\": \"1.7 × 10-5\", \"16\": \"P(k|steam)\", \"17\": \"2.2 × 10-5\", \"18\": \"7.8 × 10-4\", \"19\": \"2.2 × 10-3\", \"20\": \"1.8 × 10-5\", \"21\": \"8.9\", \"22\": \"1.36\", \"23\": \"8.5 × 10-2\", \"24\": \"P(klice)/P(k|steam)\", \"25\": \"0.96\", \"26\": \"以ice,steam为例，这两个词的关系可以通过他们与某个词\", \"27\": \"共现的概率比值得到。\", \"28\": \"因此，两个词间的语义关系不应该只看两个词的共现率，\", \"29\": \"而应该引入第三个词。\", \"30\": \"Pik\", \"31\": \"F(wi,wj,Wk) :\", \"32\": \"Pjk\", \"33\": \"Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP),pages 1532-1543,\", \"34\": \"，Page 41\", \"35\": \"October25-29,2014,Doha,Qatar.2014AssociationforComputationalLinguistics\"}}, {\"id\": \"P2\", \"concepts_present\": [\"emnlp\", \"glove\", \"natural-language\", \"nlp\", \"probability\", \"word-vector\"], \"lines\": {\"1\": \"GloVe模型\", \"2\": \"Pik\", \"3\": \"F(wi,Wj,Wk) =\", \"4\": \"Pjk\", \"5\": \"词向量空问应该是线性结构的，因此\", \"6\": \"Pik\", \"7\": \"F(wi - Wj,Wk)\", \"8\": \"Pjk\", \"9\": \"函数的输入是两个向量，左边是简单的概率比值，也就是一个数。\", \"10\": \"为了不影响向量空间的线性结构，\", \"11\": \"Pik\", \"12\": \"((wi - wj)Twk)\", \"13\": \"=Pik\", \"14\": \"Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP),pages 1532-1543,\", \"15\": \"Page52\", \"16\": \"October25-29,2014,Doha,Qatar.2014AssociationforComputationalLinguistics\"}}, {\"id\": \"P3\", \"concepts_present\": [\"context\", \"emnlp\", \"glove\", \"natural-language\", \"nlp\"], \"lines\": {\"1\": \"GloVe模型\", \"2\": \"由于中心词和上下文词在文本中可以随时交换角色，因此\", \"3\": \"我们的建模公式应该满足对称性\", \"4\": \"F(wI wk)\", \"5\": \"令分子分母相等，\", \"6\": \"Xik\", \"7\": \"F(w,Wk) = Pik =\", \"8\": \"Xi\", \"9\": \"上式中，F=exp，两边取对数可得：\", \"10\": \"w, wk = log(Pik) = log(Xik) - log(X;) .\", \"11\": \"Proceedings of the 2014Conference on Empirical Methods in Natural Language Processing (EMNLP),pages 1532-1543,\", \"12\": \"Page 43\", \"13\": \"October25-29,2014,Doha,Qatar.2014AssociationforComputationalLinguistics\"}}, {\"id\": \"P4\", \"concepts_present\": [\"emnlp\", \"glove\", \"natural-language\", \"nlp\"], \"lines\": {\"1\": \"GloVe模型\", \"2\": \"w; wk = log(Pik) = log(Xik) - log(X) .\", \"3\": \"由 于 log(X;)\", \"4\": \"与单词无关bi因此可以使用。\", \"5\": \"w, Wk + bi + bk = log(Xik) .\", \"6\": \"1.0\", \"7\": \"0.8\", \"8\": \"0.6\", \"9\": \"Z f (Xi) (wT wj + bi + bj - log Xi)?,\", \"10\": \"f(Xii)\", \"11\": \"i,j=1\", \"12\": \"0.2\", \"13\": \"0.0\", \"14\": \"max\", \"15\": \"Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP),pages 1532-1543,\", \"16\": \" Page 54\", \"17\": \"October25-29,2014,Doha,Qatar.2014AssociationforComputationalLinguistics\"}}, {\"id\": \"P5\", \"concepts_present\": [\"word\", \"word-vector\", \"word2vec\"], \"lines\": {\"1\": \"Word2vec模型\", \"2\": \"词向量的应用\", \"3\": \"请输入词语<exit退出>：中国\", \"4\": \"请输入词语<exit退出>：旅游\", \"5\": \"请输入词语<exit退出>：钓鱼岛\", \"6\": \"请输入词语<exit退出>：苹果\", \"7\": \"大陆\", \"8\": \"观光\", \"9\": \"钓鱼台\", \"10\": \"0.66763467\", \"11\": \"三星\", \"12\": \"0.65619475\", \"13\": \"0.6219264\", \"14\": \"0.7224437\", \"15\": \"中共\", \"16\": \"量点\", \"17\": \"钓岛\", \"18\": \"0.57856727\", \"19\": \"微软\", \"20\": \"0.60212\", \"21\": \"0.6123347\", \"22\": \"0.7101249\", \"23\": \"共产党\", \"24\": \"南海\", \"25\": \"0.56305367\", \"26\": \"陆客\", \"27\": \"0.59477097\", \"28\": \"Apple\", \"29\": \"0.6018163\", \"30\": \"0.66682446\", \"31\": \"解放军\", \"32\": \"领土\", \"33\": \"0.55761635\", \"34\": \"旅行\", \"35\": \"0.51753837\", \"36\": \"0.5677106\", \"37\": \"iPhone50.62021097\", \"38\": \"台湾\", \"39\": \"领海\", \"40\": \"0.5368497\", \"41\": \"0.4928774\", \"42\": \"0.557839\", \"43\": \"Google\", \"44\": \"0.597368\", \"45\": \"反攻\", \"46\": \"岛屿\", \"47\": \"0.5271177\", \"48\": \"赏樱\", \"49\": \"0.4853142\", \"50\": \"0.5571045\", \"51\": \"iPadnini\", \"52\": \"0.5609188\", \"53\": \"日本\", \"54\": \"游玩\", \"55\": \"0.52199984\", \"56\": \"0.5103535\", \"57\": \"0.47854927\", \"58\": \"新机\", \"59\": \"0.559093\", \"60\": \"王文莹\", \"61\": \"渔权\", \"62\": \"观光客\", \"63\": \"0.49295437\", \"64\": \"0.51974636\", \"65\": \"0.47229362\", \"66\": \"库克\", \"67\": \"0.5589176\", \"68\": \"内地\", \"69\": \"主权\", \"70\": \"行程\", \"71\": \"0.48557448\", \"72\": \"0.51943743\", \"73\": \"0.46729872\", \"74\": \"宏达电\", \"75\": \"0.555409\", \"76\": \"东海\", \"77\": \"参观\", \"78\": \"0.48428434\", \"79\": \"0.5077874\", \"80\": \"0.4613399\", \"81\": \"产品\", \"82\": \"0.55437565\", \"83\": \"Page 55\"}}, {\"id\": \"P6\", \"concepts_present\": [\"word\", \"word-vector\", \"word2vec\"], \"lines\": {\"1\": \"Word2vec模型\", \"2\": \"词向量的应用\", \"3\": \"请输入词语<exit退出》：中国，北京，日本\", \"4\": \"请输入词语<exit退出>：中国北京法国\", \"5\": \"请输入词语<exit退出》：家庭，孩子，学校\", \"6\": \"中国北京-法国\", \"7\": \"中国+北京-日本：\", \"8\": \"家庭·孩子-学校\", \"9\": \"东京\", \"10\": \"巴黎\", \"11\": \"老师\", \"12\": \"0.6188478\", \"13\": \"0.7990697\", \"14\": \"0.948024\", \"15\": \"外海\", \"16\": \"伦敦\", \"17\": \"国中\", \"18\": \"0.4843038\", \"19\": \"0.7614885\", \"20\": \"0.76681674\", \"21\": \"广东\", \"22\": \"义大利\", \"23\": \"学生\", \"24\": \"0-45942163\", \"25\": \"0.7026581\", \"26\": \"0.73207045\", \"27\": \"安倍\", \"28\": \"纽约\", \"29\": \"0.6534368\", \"30\": \"高中\", \"31\": \"0-44709134\", \"32\": \"0.7140167\", \"33\": \"参拜\", \"34\": \"德国\", \"35\": \"0-44158116\", \"36\": \"0.6426668\", \"37\": \"小孩\", \"38\": \"0.70768154\", \"39\": \"派出\", \"40\": \"首都\", \"41\": \"小胶\", \"42\": \"0-43384194\", \"43\": \"0.6354907\", \"44\": \"0.692751\", \"45\": \"釜山\", \"46\": \"英国\", \"47\": \"0.4310615\", \"48\": \"0.6339937\", \"49\": \"上课\", \"50\": \"0.6889297\", \"51\": \"海域\", \"52\": \"西班牙\", \"53\": \"0.42759195\", \"54\": \"0.6326488\", \"55\": \"校方\", \"56\": \"0.687891\", \"57\": \"湖北\", \"58\": \"柏林\", \"59\": \"0-4272585\", \"60\": \"0.628184\", \"61\": \"家长\", \"62\": \"0.66356415\", \"63\": \"官邸\", \"64\": \"加拿大\", \"65\": \"0-42487407\", \"66\": \"0.6255576\", \"67\": \"高职\", \"68\": \"0.65407264\", \"69\": \"Page 56\"}}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 2304,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "P1": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "context",
+                      "cooccurrence",
+                      "corpus",
+                      "emnlp",
+                      "glove",
+                      "natural-language",
+                      "nlp",
+                      "probability",
+                      "semantics"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "context",
+                      "cooccurrence",
+                      "corpus",
+                      "emnlp",
+                      "glove",
+                      "natural-language",
+                      "nlp",
+                      "probability",
+                      "semantics"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P2": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "emnlp",
+                      "glove",
+                      "natural-language",
+                      "nlp",
+                      "probability",
+                      "word-vector"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "emnlp",
+                      "glove",
+                      "natural-language",
+                      "nlp",
+                      "probability",
+                      "word-vector"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P3": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "context",
+                      "emnlp",
+                      "glove",
+                      "natural-language",
+                      "nlp"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "context",
+                      "emnlp",
+                      "glove",
+                      "natural-language",
+                      "nlp"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P4": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "emnlp",
+                      "glove",
+                      "natural-language",
+                      "nlp"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "emnlp",
+                      "glove",
+                      "natural-language",
+                      "nlp"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P5": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "word",
+                      "word-vector",
+                      "word2vec"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "word",
+                      "word-vector",
+                      "word2vec"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P6": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "word",
+                      "word-vector",
+                      "word2vec"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "word",
+                      "word-vector",
+                      "word2vec"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-13T09:10:14.366167+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"P1\": [\n    {\n      \"subject\": \"cooccurrence\",\n      \"predicate\": \"used_for\",\n      \"object\": \"probability\",\n      \"start\": 2,\n      \"end\": 27\n    },\n    {\n      \"subject\": \"cooccurrence\",\n      \"predicate\": \"represents\",\n      \"object\": \"semantics\",\n      \"start\": 26,\n      \"end\": 29\n    },\n    {\n      \"subject\": \"glove\",\n      \"predicate\": \"trained_by\",\n      \"object\": \"emnlp\",\n      \"start\": 33,\n      \"end\": 35\n    }\n  ],\n  \"P2\": [\n    {\n      \"subject\": \"word-vector\",\n      \"predicate\": \"is_a\",\n      \"object\": \"probability\",\n      \"start\": 5,\n      \"end\": 7\n    },\n    {\n      \"subject\": \"word-vector\",\n      \"predicate\": \"is_a\",\n      \"object\": \"nlp\",\n      \"start\": 5,\n      \"end\": 7\n    },\n    {\n      \"subject\": \"word-vector\",\n      \"predicate\": \"is_a\",\n      \"object\": \"natural-language\",\n      \"start\": 5,\n      \"end\": 7\n    }\n  ],\n  \"P3\": [\n    {\n      \"subject\": \"glove\",\n      \"predicate\": \"extends\",\n      \"object\": \"emnlp\",\n      \"start\": 11,\n      \"end\": 13\n    },\n    {\n      \"subject\": \"glove\",\n      \"predicate\": \"uses\",\n      \"object\": \"context\",\n      \"start\": 2,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"glove\",\n      \"predicate\": \"uses\",\n      \"object\": \"natural-language\",\n      \"start\": 2,\n      \"end\": 3\n    }\n  ],\n  \"P4\": [\n    {\n      \"subject\": \"glove\",\n      \"predicate\": \"uses\",\n      \"object\": \"emnlp\",\n      \"start\": 14,\n      \"end\": 16\n    },\n    {\n      \"subject\": \"glove\",\n      \"predicate\": \"uses\",\n      \"object\": \"natural-language\",\n      \"start\": 14,\n      \"end\": 16\n    },\n    {\n      \"subject\": \"glove\",\n      \"predicate\": \"uses\",\n      \"object\": \"nlp\",\n      \"start\": 14,\n      \"end\": 16\n    }\n  ],\n  \"P5\": [\n    {\n      \"subject\": \"word2vec\",\n      \"predicate\": \"is_a\",\n      \"object\": \"word-vector\",\n      \"start\": 1,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"word2vec\",\n      \"predicate\": \"is_a\",\n      \"object\": \"word\",\n      \"start\": 1,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"word2vec\",\n      \"predicate\": \"is_a\",\n      \"object\": \"word-vector\",\n      \"start\": 1,\n      \"end\": 2\n    }\n  ],\n  \"P6\": [\n    {\n      \"subject\": \"word2vec\",\n      \"predicate\": \"is_a\",\n      \"object\": \"word-vector\",\n      \"start\": 1,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"word2vec\",\n      \"predicate\": \"is_a\",\n      \"object\": \"word\",\n      \"start\": 1,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"word2vec\",\n      \"predicate\": \"is_a\",\n      \"object\": \"word-vector\",\n      \"start\": 1,\n      \"end\": 2\n    }\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794561032,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 820,
+      "prompt_tokens": 3651,
+      "total_tokens": 4471,
+      "prompt_tokens_details": {
+        "cached_tokens": 275
+      }
+    },
+    "id": "chatcmpl-gNfyv0GfiqZCjBISpyUIAaFd61OtAg16",
+    "timings": {
+      "cache_n": 275,
+      "prompt_n": 3376,
+      "prompt_ms": 2193.695,
+      "prompt_per_token_ms": 0.649791172985782,
+      "prompt_per_second": 1538.9559624286876,
+      "predicted_n": 820,
+      "predicted_ms": 14265.474,
+      "predicted_per_token_ms": 17.418161172161174,
+      "predicted_per_second": 57.41134153691633
+    }
+  },
+  "completed_at": "2026-11-13T09:10:32.244322+00:00",
+  "elapsed_s": 17.878149099997245
+}

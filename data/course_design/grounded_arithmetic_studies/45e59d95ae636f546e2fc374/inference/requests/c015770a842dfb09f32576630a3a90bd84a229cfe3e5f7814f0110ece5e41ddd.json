@@ -1,0 +1,119 @@
+{
+  "id": "c015770a842dfb09f32576630a3a90bd84a229cfe3e5f7814f0110ece5e41ddd",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer using only the passage and numbered numeric spans. Bind each operand to the correct entity, attribute and unit in the question, using its numeric span ID. Return the operation and operand IDs. select returns one quantity; sum, multiply, average, minimum and maximum aggregate quantities; subtract is first minus second; absolute_difference is their positive difference; divide is first/second; count counts selected distinct occurrences; percent_complement is 100 minus the selected sum. For more/fewer or a gap between quantities, normally select absolute_difference and exactly two IDs. Also write your final numeric answer alone in answer. Use abstain and an empty answer when necessary."
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"How many years was it between the time John Smith left Virginia and the Indian Massacre of 1622?\", \"evidence\": [{\"id\": \"P1\", \"text\": \"The Indian Massacre of 1622 took place in the English Colony of Virginia, in what is now the United States, on Friday, 22 March 1622. John Smith, though he had not been in Virginia since 1609 and was not a first hand eyewitness, related in his History of Virginia that braves of the Powhatan \\\"came unarmed into our houses with deer, turkeys, fish, fruits, and other provisions to sell us\\\". The Powhatan grabbed any tools or weapons available and killed all English settlers they found, including men, women, and children of all ages.  Chief Opechancanough led a coordinated series of surprise attacks by the Powhatan Confederacy that killed 347 people, a quarter of the English population of the Virginia colony. Jamestown, founded in 1607, was the site of the first successful English settlement in North America, and was then the capital of the Colony of Virginia. Its tobacco economy led to constant expansion and seizure of Powhatan lands, which ultimately provoked a violent reaction.\"}], \"numeric_spans\": [{\"id\": \"N1\", \"source\": \"P1\", \"start\": 23, \"end\": 27, \"literal\": \"1622\", \"value\": \"1622\", \"unit\": \"\", \"context\": \"The Indian Massacre of 1622 took place in the English Colony of Virginia, in what is now the United States, on F\"}, {\"id\": \"N2\", \"source\": \"P1\", \"start\": 119, \"end\": 121, \"literal\": \"22\", \"value\": \"22\", \"unit\": \"\", \"context\": \"Colony of Virginia, in what is now the United States, on Friday, 22 March 1622. John Smith, though he had not been in Virginia since 1609 and was not a \"}, {\"id\": \"N3\", \"source\": \"P1\", \"start\": 128, \"end\": 132, \"literal\": \"1622\", \"value\": \"1622\", \"unit\": \"\", \"context\": \" Virginia, in what is now the United States, on Friday, 22 March 1622. John Smith, though he had not been in Virginia since 1609 and was not a first hand \"}, {\"id\": \"N4\", \"source\": \"P1\", \"start\": 187, \"end\": 191, \"literal\": \"1609\", \"value\": \"1609\", \"unit\": \"\", \"context\": \"March 1622. John Smith, though he had not been in Virginia since 1609 and was not a first hand eyewitness, related in his History of Virginia that braves \"}, {\"id\": \"N5\", \"source\": \"P1\", \"start\": 641, \"end\": 644, \"literal\": \"347\", \"value\": \"347\", \"unit\": \"\", \"context\": \"ries of surprise attacks by the Powhatan Confederacy that killed 347 people, a quarter of the English population of the Virginia colony. Jamestown, found\"}, {\"id\": \"N6\", \"source\": \"P1\", \"start\": 735, \"end\": 739, \"literal\": \"1607\", \"value\": \"1607\", \"unit\": \"\", \"context\": \"English population of the Virginia colony. Jamestown, founded in 1607, was the site of the first successful English settlement in North America, and was t\"}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "type": "string",
+              "enum": [
+                "select",
+                "sum",
+                "subtract",
+                "absolute_difference",
+                "multiply",
+                "divide",
+                "average",
+                "minimum",
+                "maximum",
+                "count",
+                "percent_complement",
+                "abstain"
+              ]
+            },
+            "operands": {
+              "type": "array",
+              "maxItems": 8,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "N1",
+                  "N2",
+                  "N3",
+                  "N4",
+                  "N5",
+                  "N6"
+                ]
+              }
+            },
+            "answer": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation",
+            "operands",
+            "answer"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-07T17:12:34.771602+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"operation\": \"subtract\", \"operands\": [\"N4\", \"N1\"], \"answer\": \"13\"}"
+        }
+      }
+    ],
+    "created": 1794071557,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 26,
+      "prompt_tokens": 994,
+      "total_tokens": 1020,
+      "prompt_tokens_details": {
+        "cached_tokens": 4
+      }
+    },
+    "id": "chatcmpl-sBWpGubvRhkrN9DoVIqM3axky3ygS1LV",
+    "timings": {
+      "cache_n": 4,
+      "prompt_n": 990,
+      "prompt_ms": 1310.949,
+      "prompt_per_token_ms": 1.3241909090909092,
+      "prompt_per_second": 755.1781190572631,
+      "predicted_n": 26,
+      "predicted_ms": 764.885,
+      "predicted_per_token_ms": 30.595399999999998,
+      "predicted_per_second": 32.68465194114148
+    }
+  },
+  "completed_at": "2026-11-07T17:12:37.671682+00:00",
+  "elapsed_s": 2.9000614999968093
+}

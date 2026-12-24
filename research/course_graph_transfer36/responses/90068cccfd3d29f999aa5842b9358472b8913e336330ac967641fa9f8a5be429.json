@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 160,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按题目顺序用中文简短回答。每项最多30字，末尾附直接支持它的一处或多处页码如[P2]。资料不足写证据不足。"
+   },
+   {
+    "role": "user",
+    "content": "请分别回答：LSTM 写入记忆由哪个门控制？记忆向隐藏状态输出时由哪个门控制？\n[P1] 长短时记忆网络LSTM\nRNN梯度消失问题\n，距离远的梯度会丢失，模型难以保留长距离信息\n隐层信息不断被改写\n(q + ()x *M + (t-)y um)o = (a)y\n用LSTM结构\n可以接收上一步的隐层信息\n也可以保留远距离信息\nPage63\n[P2] 长短时记忆网络LSTM\nRNN VS.LSTM\nWf\n· Forget gate (f): a vector (the same shape as c and h)\n• A value of zero means \"let nothing through\".\n· A value of one means \"let everything through!\"\nPage69\n[P3] 长短时记忆网络LSTM\nRNNVS.LSTM\n: Output gate (ot): decide what flows from the conveyor belt Ct-1 to\nthe state ht:\nht\ntanh\nht-1\nWo\nPage74\n[P4] 长短时记忆网络LSTM\n√LSTM总结\n· LSTM uses a “conveyor belt\" to get longer memory than SimpleRNN.\n: Each of the following blocks has a parameter matrix:\n• Forget gate.\n. Input gate.\n:Newvalues.\n. Output gate.\n·Numberofparameters:\n4 x shape(h) X [shape(h)+shape(x)]:\nPage77"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"a1\": \"LSTM写入记忆由输入门控制。[P2]\",\n  \"a2\": \"记忆向隐藏状态输出时由输出门控制。[P3]\"\n}"
+    }
+   }
+  ],
+  "created": 1796131302,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 48,
+   "prompt_tokens": 374,
+   "total_tokens": 422,
+   "prompt_tokens_details": {
+    "cached_tokens": 47
+   }
+  },
+  "id": "chatcmpl-3WToFDvMmBMb3Ci0eXbf1YqG0YI81w7d",
+  "timings": {
+   "cache_n": 47,
+   "prompt_n": 327,
+   "prompt_ms": 352.335,
+   "prompt_per_token_ms": 1.0774770642201834,
+   "prompt_per_second": 928.0940014474861,
+   "predicted_n": 48,
+   "predicted_ms": 919.424,
+   "predicted_per_token_ms": 19.562212765957447,
+   "predicted_per_second": 51.1189614367256
+  }
+ }
+}

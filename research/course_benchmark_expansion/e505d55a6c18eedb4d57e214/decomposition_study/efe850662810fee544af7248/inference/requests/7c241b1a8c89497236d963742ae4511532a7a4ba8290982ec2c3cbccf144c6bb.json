@@ -1,0 +1,89 @@
+{
+  "id": "7c241b1a8c89497236d963742ae4511532a7a4ba8290982ec2c3cbccf144c6bb",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "把复合NLP课程问题改写成两条互补的中文搜索查询，每条独立、自足，保留该子问题涉及的技术名词。若是比较题，每条分别针对一个对象及问题所问维度；若需要多步，分别检索定位线索和最终所问的属性。不要回答问题、补充可能答案、猜测数字或指定课件页码，不使用外部知识。只输出两条简洁查询。"
+      },
+      {
+        "role": "user",
+        "content": "掩码词预测和逐字符 RNN 文本生成都输出概率。前者如何使用这个分布训练，后者如何使用分布扩展文本？"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 220,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "string"
+            },
+            "second": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T14:15:31.064634+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"first\": \"掩码词预测中如何利用概率分布进行模型训练\",\n  \"second\": \"逐字符 RNN 文本生成中如何通过概率分布扩展文本序列\"\n}"
+        }
+      }
+    ],
+    "created": 1794147332,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 46,
+      "prompt_tokens": 138,
+      "total_tokens": 184,
+      "prompt_tokens_details": {
+        "cached_tokens": 99
+      }
+    },
+    "id": "chatcmpl-wZMxPDl2qOnjOsLn7gpeoXF6Ru7Fk7nR",
+    "timings": {
+      "cache_n": 99,
+      "prompt_n": 39,
+      "prompt_ms": 139.097,
+      "prompt_per_token_ms": 3.566589743589744,
+      "prompt_per_second": 280.3798787896216,
+      "predicted_n": 46,
+      "predicted_ms": 1158.744,
+      "predicted_per_token_ms": 25.749866666666666,
+      "predicted_per_second": 38.8351525444792
+    }
+  },
+  "completed_at": "2026-11-08T14:15:32.597141+00:00",
+  "elapsed_s": 1.5324989999935497
+}

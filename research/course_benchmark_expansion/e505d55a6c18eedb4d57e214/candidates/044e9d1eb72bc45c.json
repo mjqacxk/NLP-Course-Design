@@ -1,0 +1,105 @@
+[
+  {
+    "id": "044e9d1eb72bc45c-1",
+    "scope": "new_course",
+    "label": "autonomous_silver",
+    "human_gold": false,
+    "question": "在语言模型中，如何通过最大似然估计来计算硬币投掷的参数？请说明过程和原理。",
+    "answer": "通过最大似然估计，我们计算硬币投掷中正面（head）出现的概率。假设硬币投掷是独立同分布的（i.i.d），则参数P(head)可以通过训练数据中的频率估计。具体来说，如果在N次投掷中，head出现了k次，则P(head) = k/N。训练目标是最大化对数似然函数，即最大化logP(D)，其中D是训练数据。",
+    "type": "cross_chapter",
+    "bridge": "i.i.d",
+    "points": [
+      {
+        "source": "P1",
+        "claim": "训练目标：对数似然函数 = argmax logP(D)",
+        "keyword": "对数似然函数",
+        "quote": "参数:\nP(head) = 0\n条件：投掷硬币是独立同分布的（i.i.d)\n训练目标：对数似然函数\n = argmax P(D) = argmax logP(D)",
+        "span": {
+          "start": 49,
+          "end": 130,
+          "text": "参数:\nP(head) = 0\n条件：投掷硬币是独立同分布的（i.i.d)\n训练目标：对数似然函数\n = argmax P(D) = argmax logP(D)"
+        }
+      },
+      {
+        "source": "P1",
+        "claim": "P(tail) = k/N",
+        "keyword": "k/N",
+        "quote": "P(tail)\nktimes\n\"k/N\"\nN-k times\n\"(N-k)/N\"",
+        "span": {
+          "start": 151,
+          "end": 191,
+          "text": "P(tail)\nktimes\n\"k/N\"\nN-k times\n\"(N-k)/N\""
+        }
+      }
+    ],
+    "sources": {
+      "P1": {
+        "chunk_id": "3f1edd12a1b250a72f6edccb-p11",
+        "document_id": "3f1edd12a1b250a72f6edccb",
+        "page_start": 11,
+        "page_end": 11,
+        "name": "lec7 Language Model.pdf",
+        "title": "最简单的概率模型",
+        "text": "最简单的概率模型\n训练数据：D=({y1,Y2,,yn}\n训练样本：yiE(head,tail)\n参数:\nP(head) = 0\n条件：投掷硬币是独立同分布的（i.i.d)\n训练目标：对数似然函数\n = argmax P(D) = argmax logP(D)\nMLE\nP(head)\nhead\nti\nP(tail)\nktimes\n\"k/N\"\nN-k times\n\"(N-k)/N\"\nRepresentprobabilityby\nOutcomeofrandomevents\ncountingrelativefrequency\nPage II",
+        "document_sha256": "3f1edd12a1b250a72f6edccbe89288edac056abe51777dc9981feb61dfc1909b",
+        "printed_slide": null,
+        "url": "/api/documents/3f1edd12a1b250a72f6edccb/file#page=11"
+      }
+    },
+    "reasons": [
+      "cross_chapter_evidence_missing"
+    ]
+  },
+  {
+    "id": "044e9d1eb72bc45c-2",
+    "scope": "new_course",
+    "label": "autonomous_silver",
+    "human_gold": false,
+    "question": "在HMM中，如何解决零概率问题？请说明模型平滑的原理和应用。",
+    "answer": "在HMM中，零概率问题指的是某些状态转移或观测概率为零的情况，这会导致模型无法正确估计概率。为了解决这个问题，模型平滑（smoothing）被用来调整概率估计，使其更合理。模型平滑通过引入先验知识或使用拉普拉斯平滑（Laplace smoothing）来避免零概率问题，从而提高模型的泛化能力。",
+    "type": "cross_chapter",
+    "bridge": "模型平滑",
+    "points": [
+      {
+        "source": "P2",
+        "claim": "MLE估计中的问题：零概率问题",
+        "keyword": "零概率问题",
+        "quote": "模型平滑\nMLE估计中的问题：零概率问题\n举例，测试文档d=(x1,x2,…,xn),计算其类别为\nc=China的概率\nC=China",
+        "span": {
+          "start": 0,
+          "end": 68,
+          "text": "模型平滑\nMLE估计中的问题：零概率问题\n举例，测试文档d=(x1,x2,…,xn),计算其类别为\nc=China的概率\nC=China"
+        }
+      },
+      {
+        "source": "P2",
+        "claim": "参数来源于 P(cld) α 训练集",
+        "keyword": "参数来源于",
+        "quote": "参数来源于\nP(cld) α\n训练集\n1<k≤n\nP(TAIPEIChina)-P(JOIN|China)-P(WTO|China)",
+        "span": {
+          "start": 125,
+          "end": 191,
+          "text": "参数来源于\nP(cld) α\n训练集\n1<k≤n\nP(TAIPEIChina)-P(JOIN|China)-P(WTO|China)"
+        }
+      }
+    ],
+    "sources": {
+      "P2": {
+        "chunk_id": "cef883af535b9e87897092bb-p30",
+        "document_id": "cef883af535b9e87897092bb",
+        "page_start": 30,
+        "page_end": 30,
+        "name": "lec6 HMM_CRF.pdf",
+        "title": "模型平滑",
+        "text": "模型平滑\nMLE估计中的问题：零概率问题\n举例，测试文档d=(x1,x2,…,xn),计算其类别为\nc=China的概率\nC=China\nX2=AND\nXi=BEIJING\nX3=TAIPEI\nX4=JOIN\nX5=WTO\nP(tklc)\nP(c)\n参数来源于\nP(cld) α\n训练集\n1<k≤n\nP(TAIPEIChina)-P(JOIN|China)-P(WTO|China)\nPage 30",
+        "document_sha256": "cef883af535b9e87897092bbee8140910ac58dc4cb0ee4994aadab7198ccaf07",
+        "printed_slide": 30,
+        "url": "/api/documents/cef883af535b9e87897092bb/file#page=30"
+      }
+    },
+    "reasons": [
+      "missing_literal_anchor",
+      "cross_chapter_evidence_missing"
+    ]
+  }
+]

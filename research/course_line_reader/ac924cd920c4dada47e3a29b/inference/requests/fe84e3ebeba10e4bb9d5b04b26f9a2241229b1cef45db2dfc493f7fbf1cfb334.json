@@ -1,0 +1,149 @@
+{
+  "id": "fe84e3ebeba10e4bb9d5b04b26f9a2241229b1cef45db2dfc493f7fbf1cfb334",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "只使用所给课件。将问题的两个要求分别填在 first、second。每项写具体、简短的结论 statement，在 source 选一个来源，在 start 和 end 写包含支持结论的原文行号（首尾都包含，最多连续6行）。注意对象、条件、监督标签和推理方向。不要用相似主题代替证据。找不到直接支持时，写空字符串和0。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"如果给深度学习 NER 框架加入预训练的分布式词向量，课件列举了哪些可用方法？它们应放在框架哪一层？\", \"search_hints\": [\"深度学习 NER 框架中加入预训练的分布式词向量有哪些可用方法？\", \"预训练的分布式词向量在深度学习 NER 框架中应部署在哪一层？\"], \"evidence\": {\"E1\": \"1 分布式词向量概述\\n2 获得wordembedding的方法\\n3 1.预训练的word embedding\\n4 Word2vec (Mikolov et al)\\n5 https://code.google.com/archive/p/word2vec/\\n6 Glove (Pennington, Socher, Manning)\\n7 http://nlp.stanford.edu/projects/glove/\\n8 2.用神经网络模型训练\\n9 Word2vec (skip-gram, CBOW)\\n10 Glove\\n11 Page 37\", \"E2\": \"1 分布式词向量概述\\n2 Word2vec的优点\\n3 流行的embedding方法\\n4 训练起来很快\\n5 开源代码\\n6 两个实现模型\\n7 Skip-gram\\n8  CBOW: Continuous Bag of Words\\n9 Page 38\", \"E3\": \"1 预训练语言模型\\n2 预训练十微调\\n3 对模型进行预训练，将预训练模型应用于下游任务时，\\n4 不需要了解太多的任务细节，不需要设计特定的神经\\n5 网络结构，只需要“微调”预训练模型，即使用具体\\n6 任务的标注数据在预训练语言模型上进行监督训练，\\n7 就可以取得显著的性能提升。\\n8 MNLI\\n9 NER\\n10 NSP\\n11 Mask LM\\n12 Mask LM\\n13 SQuAD\\n14 Start/EndSpan\\n15 BERT\\n16 BERT\\n17 Masked SentenceA\\n18 Question\\n19 Masked SentenceB\\n20 Paragraph\\n21 Unilabeled SentenceAandBPair\\n22 QuestionAnswerPair\\n23 Pre-training\\n24 Fine-Tuning\\n25 Page 33\", \"E4\": \"1 分布式词向量概述\\n2 分布式词向量表示法（distributedrepresentation）\\n3 该表示法通常称为\\n4  word embedding, dense vector, ...\\n5 维度低(50~1000)\\n6 密度高dense(绝大多数是非0的）\\n7 用word2vec模型学习\\n8 0.2\\n9 cuatro (four)\\n10 0.15\\n11 ofour\\n12 ouno (one)\\n13 0.1\\n14 0.05\\n15 ofive\\n16 Ocinco (five)\\n17 oone\\n18 0.1\\n19 otres (three)\\n20 0.05\\n21 0.2\\n22 -0.1\\n23 -0.3\\n24 othree\\n25 0.15\\n26 -0.4\\n27 0.2\\n28 0.5\\n29 -0251\\n30 odos (two)\\n31 two\\n32 0.2\\n33 0.7\\n34 0.4\\n35 0.2\\n36 0.1\\n37 0.3\\n38 0.4\\n39 0.5\\n40 0.6\\n41 0.6\\n42 0.8\\n43 1.2\\n44 Page 35\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 512,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "statement": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "E1",
+                    "E2",
+                    "E3",
+                    "E4"
+                  ]
+                },
+                "start": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "end": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "statement",
+                "source",
+                "start",
+                "end"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "statement": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "E1",
+                    "E2",
+                    "E3",
+                    "E4"
+                  ]
+                },
+                "start": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "end": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "statement",
+                "source",
+                "start",
+                "end"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T12:57:54.725256+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"first\": {\n    \"statement\": \"预训练的分布式词向量可以通过预训练语言模型获得。\",\n    \"source\": \"E3\",\n    \"start\": 3,\n    \"end\": 6\n  },\n  \"second\": {\n    \"statement\": \"预训练的分布式词向量应部署在深度学习 NER 框架的预训练层。\",\n    \"source\": \"E3\",\n    \"start\": 3,\n    \"end\": 6\n  }\n}"
+        }
+      }
+    ],
+    "created": 1794229079,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 108,
+      "prompt_tokens": 936,
+      "total_tokens": 1044,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-lGrebdwNGSWP3wR322rZEclgzGmAbYov",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 933,
+      "prompt_ms": 1441.485,
+      "prompt_per_token_ms": 1.545,
+      "prompt_per_second": 647.2491909385113,
+      "predicted_n": 108,
+      "predicted_ms": 3079.656,
+      "predicted_per_token_ms": 28.781831775700933,
+      "predicted_per_second": 34.74414025462584
+    }
+  },
+  "completed_at": "2026-11-09T12:57:59.692067+00:00",
+  "elapsed_s": 4.966803600022104
+}

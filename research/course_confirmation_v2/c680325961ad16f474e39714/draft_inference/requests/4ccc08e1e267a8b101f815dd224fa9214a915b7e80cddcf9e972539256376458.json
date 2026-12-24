@@ -1,0 +1,88 @@
+{
+  "id": "4ccc08e1e267a8b101f815dd224fa9214a915b7e80cddcf9e972539256376458",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核NLP课程短答题。只批准技术相关、题干独立明确且参考片段直接答全的题。拒绝人物履历、时效性数据、离题例子、损坏OCR、孤立标题、语义不完整或问原理却只给例子的答案。语言不同可以批准，答案必须有确定含义。只返回批准的页码。"
+      },
+      {
+        "role": "user",
+        "content": "[{\"page\": 60, \"question\": \"什么是输入表示中的[CLS]和[SEP]？\", \"answer\": \"[CLS]\\ncalculus is a branch of math\\n[SEP]\\npanda is native to\\n[MASK]\\ncentral china\"}]"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 120,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "approved_pages": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "approved_pages"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T11:38:06.734426+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"approved_pages\": [60]}"
+        }
+      }
+    ],
+    "created": 1794224288,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 9,
+      "prompt_tokens": 149,
+      "total_tokens": 158,
+      "prompt_tokens_details": {
+        "cached_tokens": 88
+      }
+    },
+    "id": "chatcmpl-0tzLdV7PtYnoawB2khL8nMEATTGVZ6ME",
+    "timings": {
+      "cache_n": 88,
+      "prompt_n": 61,
+      "prompt_ms": 259.434,
+      "prompt_per_token_ms": 4.253016393442623,
+      "prompt_per_second": 235.1272385269471,
+      "predicted_n": 9,
+      "predicted_ms": 286.184,
+      "predicted_per_token_ms": 35.773,
+      "predicted_per_second": 27.954043552399853
+    }
+  },
+  "completed_at": "2026-11-09T11:38:08.391055+00:00",
+  "elapsed_s": 1.65661760000512
+}

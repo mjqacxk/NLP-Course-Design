@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 160,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按题目顺序用中文简短回答。每项最多30字，末尾附直接支持它的一处或多处页码如[P2]。资料不足写证据不足。"
+   },
+   {
+    "role": "user",
+    "content": "请分别回答：独热表示的向量维度由什么决定？RNN 短文本分类代码中的嵌入维度为多少？\n[P1] 分布式词向量概述\n最简单的词向量方式是独热码，即用一个与词典大小\n相同的向量来表示每个词。每个词向量的分量只有一\n个为1，其他全为0，为1的位置就对应着该词在词典\n中的位置\n\"话筒\"=[0001000000000000...]\n\"麦克\"=[0000000010000000..]\n离散型向量表示文本的问题\n特征词多，向量维度大(IV|= 20,000～ 50,000)\n稀疏 (most elements are zero)\nPage 34\n[P2] RNN文本分类\n句子分类（sentenceclassification）\n例如，短文本情感分类\npositive\n如何计算\n句子编码？\n0000\n句子编码\n最基础的办法：\n使用最后一个\n隐层向量\n--------enjoyed--the----movie\noverall\ntot\nPage53\n[P3] RNN文本分类\n√句子分类（sentenceclassification）\n例如，短文本情感分类\npositive\n如何计算\n句子编码？\n句子编码\n更好的办法：\n按位取最大\n各隐层向量均值\n目目目目\noverall\nenjoyed--the---\n-movie\ntot\nPage 54\n[P4] RNN文本分类\n句子分类（sentenceclassification）\n，例如，短文本情感分类\npositive\n如何计算\n句子编码？\n0000\n句子编码\n最基础的办法\n使用最后一个\n隐层向量\n.-------enjoyed--the----movie\noverall.\ntot\nPage6"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"a1\": \"词典大小\",\n  \"a2\": \"证据不足\"\n}"
+    }
+   }
+  ],
+  "created": 1796131349,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 29,
+   "prompt_tokens": 456,
+   "total_tokens": 485,
+   "prompt_tokens_details": {
+    "cached_tokens": 317
+   }
+  },
+  "id": "chatcmpl-eq1O1HvcpZxKolDgbnIpZmgo3P23av5V",
+  "timings": {
+   "cache_n": 317,
+   "prompt_n": 139,
+   "prompt_ms": 226.809,
+   "prompt_per_token_ms": 1.6317194244604316,
+   "prompt_per_second": 612.8504600787447,
+   "predicted_n": 29,
+   "predicted_ms": 587.319,
+   "predicted_per_token_ms": 20.97567857142857,
+   "predicted_per_second": 47.67426219822618
+  }
+ }
+}

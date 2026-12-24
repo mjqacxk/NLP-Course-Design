@@ -1,0 +1,89 @@
+{
+  "id": "e2c915e2bffe500e476bb228271359dff59593ac02252b2b2839e66e59e62fe4",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "把复合NLP课程问题改写成两条互补的中文搜索查询，每条独立、自足，保留该子问题涉及的技术名词。若是比较题，每条分别针对一个对象及问题所问维度；若需要多步，分别检索定位线索和最终所问的属性。不要回答问题、补充可能答案、猜测数字或指定课件页码，不使用外部知识。只输出两条简洁查询。"
+      },
+      {
+        "role": "user",
+        "content": "句子级事件识别得到触发词和参与者后，要把每条关系存入最简单的关系数据库图谱。识别阶段的两个信息单元是什么？存储记录用哪三列？"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 220,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "string"
+            },
+            "second": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T14:15:54.592040+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{ \"first\": \"句子级事件识别中触发词和参与者属于哪两个信息单元？\", \"second\": \"事件关系存储时需要哪三列数据用于构建关系数据库图谱？\" }"
+        }
+      }
+    ],
+    "created": 1794147356,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 44,
+      "prompt_tokens": 147,
+      "total_tokens": 191,
+      "prompt_tokens_details": {
+        "cached_tokens": 99
+      }
+    },
+    "id": "chatcmpl-dZbd8JuGVVHP8o9yX64qlcssejRWzRqu",
+    "timings": {
+      "cache_n": 99,
+      "prompt_n": 48,
+      "prompt_ms": 143.248,
+      "prompt_per_token_ms": 2.9843333333333333,
+      "prompt_per_second": 335.08321233106227,
+      "predicted_n": 44,
+      "predicted_ms": 1149.252,
+      "predicted_per_token_ms": 26.726790697674417,
+      "predicted_per_second": 37.415640782004296
+    }
+  },
+  "completed_at": "2026-11-08T14:15:56.114465+00:00",
+  "elapsed_s": 1.522407500015106
+}

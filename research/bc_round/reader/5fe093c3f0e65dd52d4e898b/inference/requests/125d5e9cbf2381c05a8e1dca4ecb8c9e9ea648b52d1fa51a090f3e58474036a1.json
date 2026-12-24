@@ -1,0 +1,193 @@
+{
+  "id": "125d5e9cbf2381c05a8e1dca4ecb8c9e9ea648b52d1fa51a090f3e58474036a1",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "根据课件片段、题目与必要得分点，逐份评审答案。只把答案明确、正确表达的事实标为命中。不能仅因关键词出现就判命中。两个事实都要求表达时，不接受只答一边。判 unsupported=true 当且仅当有重要事实缺乏所给参考原文支持。不要给模型名或排序。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"课程例子中，训练普通 RNN 句子分类器使用什么形式的监督？RLHF 流程的奖励函数又从什么形式的标注学习？\", \"reference_points\": {\"P1\": {\"claim\": \"分类用句子与类别标签。\", \"quote\": \"将所有句子及其标签存入矩阵\\n搭建模型model=SequentialO，加网络层\\n定义损失model.compile\\n训练model.fit\"}, \"P2\": {\"claim\": \"奖励函数从回答排序中学习。\", \"quote\": \"标注人员对答索\\n质量进行排序\\n使用有监督训练\\nC>A>B=D\\n方法对模型进行\\n大模型\\n对模型数据结果\\n进行评判\\n奖励函数\\n训练奖励函数模\"}}, \"answers\": {\"A1\": \"1. 训练普通 RNN 句子分类器使用的是有监督学习形式的监督。在训练过程中，每个句子都有对应的标签，模型通过输入句子的特征向量进行预测，并根据预测结果与真实标签的差异进行损失函数的计算和优化。这种监督形式是通过标签数据直接指导模型学习。\\n\\n[SOURCE document=e3f2faa98075ed9e45cd0882 pages=56-56]\\n\\n2. RLHF 流程的奖励函数从人类反馈的标注学习。在 RLHF 中，奖励函数是通过人类对模型输出的反馈来训练的，这些反馈通常以标注的形式存在，用于指导模型生成更符合人类期望的输出。奖励函数的构建依赖于这些标注数据，以调整模型的行为和输出。\\n\\n[SOURCE document=c2a94755bf8706ff1bc4568b pages=83-83]\", \"A2\": \"训练普通 RNN 句子分类器使用的是有监督学习，而 RLHF 流程的奖励函数从有监督的标注中学习。\\n\\n[SOURCE document=e3f2faa98075ed9e45cd0882 pages=56-56] [SOURCE document=e3f2faa98075ed9e45cd0882 pages=55-55] [SOURCE document=e3f2faa98075ed9e45cd0882 pages=53-53]\", \"A3\": \"1. 训练普通 RNN 句子分类器使用的是有监督学习形式的监督。\\n\\n[SOURCE document=e3f2faa98075ed9e45cd0882 pages=56-56] [SOURCE document=e3f2faa98075ed9e45cd0882 pages=53-53]\\n\\n2. RLHF 流程的奖励函数从有监督训练的标注学习。\\n\\n[SOURCE document=c2a94755bf8706ff1bc4568b pages=83-83] [SOURCE document=c2a94755bf8706ff1bc4568b pages=85-85]\", \"A4\": \"训练普通RNN句子分类器使用的是有标签的数据形式的监督，而RLHF流程的奖励函数从有标注的反馈数据学习。\\n\\n[SOURCE document=c2a94755bf8706ff1bc4568b pages=83-83] [SOURCE document=94e0449a6093183121a3aea0 pages=32-32] [SOURCE document=e3f2faa98075ed9e45cd0882 pages=56-56]\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 510,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "A1": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A2": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A3": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A4": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "A1",
+            "A2",
+            "A3",
+            "A4"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T15:32:17.439713+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"A1\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"答案正确引用了参考文档中的信息，明确指出了训练普通 RNN 句子分类器使用的是有监督学习形式的监督，并且说明了奖励函数从人类反馈的标注学习。两个事实都得到了支持。\"}, \"A2\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"答案正确引用了参考文档中的信息，明确指出了训练普通 RNN 句子分类器使用的是有监督学习，而 RLHF 流程的奖励函数从有监督的标注中学习。两个事实都得到了支持。\"}, \"A3\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"答案正确引用了参考文档中的信息，明确指出了训练普通 RNN 句子分类器使用的是有监督学习形式的监督，而 RLHF 流程的奖励函数从有监督训练的标注学习。两个事实都得到了支持。\"}, \"A4\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"答案正确引用了参考文档中的信息，明确指出了训练普通 RNN 句子分类器使用的是有标签的数据形式的监督，而 RLHF 流程的奖励函数从有标注的反馈数据学习。两个事实都得到了支持。\"}}"
+        }
+      }
+    ],
+    "created": 1794151958,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 309,
+      "prompt_tokens": 922,
+      "total_tokens": 1231,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-zRJnJTK3617rqjfZtDn5kvYOO9mDaYAi",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 919,
+      "prompt_ms": 1181.217,
+      "prompt_per_token_ms": 1.2853286180631123,
+      "prompt_per_second": 778.0111529041658,
+      "predicted_n": 309,
+      "predicted_ms": 9076.695,
+      "predicted_per_token_ms": 29.46978896103896,
+      "predicted_per_second": 33.93305602975533
+    }
+  },
+  "completed_at": "2026-11-08T15:32:38.204752+00:00",
+  "elapsed_s": 20.765037199977087
+}

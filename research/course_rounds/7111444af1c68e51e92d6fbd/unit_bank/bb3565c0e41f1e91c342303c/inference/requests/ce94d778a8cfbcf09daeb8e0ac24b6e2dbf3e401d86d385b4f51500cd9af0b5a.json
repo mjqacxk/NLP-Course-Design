@@ -1,0 +1,144 @@
+{
+  "id": "ce94d778a8cfbcf09daeb8e0ac24b6e2dbf3e401d86d385b4f51500cd9af0b5a",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核问题自足性、参考答案每个事实和选中单元的支持关系。不能仅因为词相同就判支持。无因果依据时不得支持原因解释。图表数字或角色关系不明时判不支持。每项简短说明。自主Silver标签。"
+      },
+      {
+        "role": "user",
+        "content": "{\"questions\": {\"first\": {\"question\": \"在S1-3单元中，维特根斯坦如何理解儿童学习语言的过程？\", \"answer\": \"维特根斯坦发现儿童学习语言不是通过逻辑，而是在模仿、玩耍、祈求、命令和游戏中掌握语言的使用。\", \"type\": \"definition\", \"unit_id\": \"S1-3\", \"keyword\": \"模仿、玩耍、祈求、命令、游戏中\"}, \"second\": {\"question\": \"在S1-12单元中，维特根斯坦对手势的理解是什么？\", \"answer\": \"一个手势没有映射任何现实事实，却拥有明确的社会含义。\", \"type\": \"definition\", \"unit_id\": \"S1-12\", \"keyword\": \"手势、现实事实、社会含义\"}, \"roles\": {\"supported\": true, \"unit_id\": \"S1-3\", \"first_question\": \"维特根斯坦如何理解儿童学习语言的过程？\", \"first_value\": \"模仿、玩耍、祈求、命令、游戏中\", \"second_question\": \"在S1-12单元中，维特根斯坦对手势的理解是什么？\", \"second_value\": \"手势、现实事实、社会含义\"}}, \"evidence\": {\"first\": \"当小学教师时的挫败：语言不是冷冰冰的逻辑\\n>维特根斯坦试图用他的逻辑理论去理解儿童的学习过\\n程。但他惊奇地发现：孩子们学习语言，根本不是在\", \"second\": \"一一个手势没有映\\n射任何现实事实，却拥有明确的社会含义。\\nPage 37\", \"roles\": \"当小学教师时的挫败：语言不是冷冰冰的逻辑\\n>维特根斯坦试图用他的逻辑理论去理解儿童的学习过\\n程。但他惊奇地发现：孩子们学习语言，根本不是在\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 640,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "roles": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second",
+            "roles"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:34:12.818859+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"问题中提到的‘模仿、玩耍、祈求、命令、游戏中’直接对应了维特根斯坦对儿童语言学习过程的理解，且在证据中明确提到‘孩子们学习语言，根本不是在逻辑中，而是在模仿、玩耍、祈求、命令和游戏中掌握语言的使用’，因此支持关系成立。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"问题中提到的‘手势、现实事实、社会含义’与证据中‘一个手势没有映射任何现实事实，却拥有明确的社会含义’直接对应，因此支持关系成立。\"}, \"roles\": {\"supported\": true, \"clear\": true, \"reason\": \"两个问题分别对应S1-3和S1-12单元，且各自的问题和答案均在证据中得到明确支持，因此角色支持关系成立。\"}}"
+        }
+      }
+    ],
+    "created": 1794126860,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 201,
+      "prompt_tokens": 466,
+      "total_tokens": 667,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-bjdnBRiG4zhnEuuZ2RQQFffkunnhk37u",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 463,
+      "prompt_ms": 752.315,
+      "prompt_per_token_ms": 1.6248704103671707,
+      "prompt_per_second": 615.4336946624751,
+      "predicted_n": 201,
+      "predicted_ms": 5896.805,
+      "predicted_per_token_ms": 29.484025000000003,
+      "predicted_per_second": 33.91667182482717
+    }
+  },
+  "completed_at": "2026-11-08T08:34:20.567374+00:00",
+  "elapsed_s": 7.748500999994576
+}

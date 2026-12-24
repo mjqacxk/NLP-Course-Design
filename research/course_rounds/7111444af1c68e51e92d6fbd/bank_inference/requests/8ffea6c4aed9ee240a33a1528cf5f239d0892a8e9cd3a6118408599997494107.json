@@ -1,0 +1,123 @@
+{
+  "id": "8ffea6c4aed9ee240a33a1528cf5f239d0892a8e9cd3a6118408599997494107",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核两道题。只依据原文判断参考答案、必要得分点是否全部有据，题干是否清晰完整。多证据题检查是否确需两页。比较题检查双方依据。缺失依据、因果编造或图示仅有OCR均不应判supported。用简短中文说明原因。这是自主Silver审核。"
+      },
+      {
+        "role": "user",
+        "content": "{\"pages\": {\"S1\": \"预训练语言模型\\n静态词向量\\n优点：简单直接（容易调用）、一劳永逸（一次训练，\\n随时可用）、推断速度快。\\n缺点：静态的（无法表示多义词），难以更新。\\nPython\\nPython\\n飞机\\n飞机\\nPage31\", \"S2\": \"长短时记忆网络LSTM\\nRNN优化\\nStack of 2states.\\nPassed to the upper RNN layer.\\nho\\nX1\\nX2\\nX3\\nXt\\nlove\\nthe\\nmuch\\nPage 81\"}, \"questions\": {\"first\": {\"question\": \"请解释什么是预训练语言模型，并说明其优点和缺点。\", \"answer\": \"预训练语言模型是一种通过大量文本数据训练得到的模型，能够理解语言结构和语义。其优点包括简单直接、一劳永逸、推断速度快；缺点是静态的，无法表示多义词，难以更新。\", \"points\": [{\"source\": \"S1\", \"quote\": \"静态词向量\\n优点：简单直接（容易调用）、一劳永逸（一次训练，随时可用）、推断速度快。\\n缺点：静态的（无法表示多义词），难以更新。\", \"keyword\": \"静态词向量\"}]}, \"second\": {\"question\": \"请比较预训练语言模型与长短时记忆网络（LSTM）在处理序列数据时的差异。\", \"answer\": \"预训练语言模型是通过大量文本数据训练得到的，具有静态词向量，适合处理长文本但难以表示多义词；而LSTM是RNN的优化版本，通过Stack of 2 states处理序列数据，能够捕捉长期依赖，但计算复杂度较高。\", \"points\": [{\"source\": \"S1\", \"quote\": \"静态词向量\\n优点：简单直接（容易调用）、一劳永逸（一次训练，随时可用）、推断速度快。\\n缺点：静态的（无法表示多义词），难以更新。\", \"keyword\": \"静态词向量\"}, {\"source\": \"S2\", \"quote\": \"RNN优化\\nStack of 2states.\\nPassed to the upper RNN layer.\", \"keyword\": \"RNN优化\"}]}}, \"types\": [\"definition\", \"comparison\"]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 512,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:23:19.634253+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"题干清晰，答案依据S1中的静态词向量部分，正确解释了预训练语言模型及其优缺点。\"}, \"second\": {\"supported\": false, \"clear\": true, \"reason\": \"答案中提到LSTM是RNN的优化版本，但原文S2仅提到LSTM是RNN优化，未明确说明其处理序列数据的差异，因此比较不充分。\"}}"
+        }
+      }
+    ],
+    "created": 1794126205,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 105,
+      "prompt_tokens": 581,
+      "total_tokens": 686,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-vKZfo4XRgRO58NEs7ICKHq3wOT7gSVjY",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 578,
+      "prompt_ms": 1550.498,
+      "prompt_per_token_ms": 2.682522491349481,
+      "prompt_per_second": 372.7834540902342,
+      "predicted_n": 105,
+      "predicted_ms": 3568.376,
+      "predicted_per_token_ms": 34.31130769230769,
+      "predicted_per_second": 29.144910738106073
+    }
+  },
+  "completed_at": "2026-11-08T08:23:25.987748+00:00",
+  "elapsed_s": 6.353479699988384
+}

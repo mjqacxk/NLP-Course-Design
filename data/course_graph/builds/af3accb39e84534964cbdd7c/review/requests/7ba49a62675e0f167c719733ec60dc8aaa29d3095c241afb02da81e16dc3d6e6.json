@@ -1,0 +1,123 @@
+{
+  "id": "7ba49a62675e0f167c719733ec60dc8aaa29d3095c241afb02da81e16dc3d6e6",
+  "request_key": "f0dcaa5e1c9f1ba9258570429dad8ce456f23fe5a3c05d08977a42cd820e7bb3",
+  "attempt": 1,
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8780/v1/chat/completions",
+  "request_json": {
+    "model": "qwen25-3b-instruct-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是NLP课程图谱审校员。逐条核对指定关系是否由quote直接支持，包括主客体、关系类型和方向。只根据quote，不用外部常识补足缺失信息。仅同页出现、目录列举、问句或表达含糊不算支持。属于关系与组成关系不同；候选状态不是LSTM的门；比较不表示因果；用于与使用的方向不同。supported=原文支持整个关系；unsupported=原文矛盾或方向错误；uncertain=缺乏直接依据。对每个关系ID给且仅给一个判定，不遗漏，不新增ID。"
+      },
+      {
+        "role": "user",
+        "content": "{\"relations\": [{\"id\": \"011daa85365bc00986a8\", \"subject\": \"Transformer\", \"predicate\": \"使用\", \"object\": \"自注意力\", \"quote\": \"Self-attention+全连接网络=Transformer\"}, {\"id\": \"563550c92e3ddc72c849\", \"subject\": \"Transformer\", \"predicate\": \"使用\", \"object\": \"上下文\", \"quote\": \"Self-attention+全连接网络=Transformer\\nFC\\nFC\\nFC\\nFC\\nwith\\ncontext\"}, {\"id\": \"66047ab8a2635fb04300\", \"subject\": \"Tanh\", \"predicate\": \"用于\", \"object\": \"注意力机制\", \"quote\": \"注意力计算方式\\nDot-product\\n.b= \\ntanh\"}, {\"id\": \"443e1ac94d4e543212e9\", \"subject\": \"Tanh\", \"predicate\": \"用于\", \"object\": \"Transformer\", \"quote\": \"Transformer模型\\n注意力计算方式\\nDot-product\\n.b= \\ntanh\"}, {\"id\": \"c008688cf509b11275ad\", \"subject\": \"Tanh\", \"predicate\": \"用于\", \"object\": \"注意力机制\", \"quote\": \"注意力计算方式\\nDot-product\\n2.b= \\ntanh\"}, {\"id\": \"24e8dc9533f55e994c8c\", \"subject\": \"Tanh\", \"predicate\": \"用于\", \"object\": \"Transformer\", \"quote\": \"Transformer模型\\n注意力计算方式\\nDot-product\\n2.b= \\ntanh\"}, {\"id\": \"94515da0ca1921c95c15\", \"subject\": \"自注意力\", \"predicate\": \"属于\", \"object\": \"注意力机制\", \"quote\": \"Self-attention\"}, {\"id\": \"1525bc936dd57b313a83\", \"subject\": \"自注意力\", \"predicate\": \"属于\", \"object\": \"Transformer\", \"quote\": \"Transformer模型\\nSelf-attention\"}, {\"id\": \"f8f668a852e3814cf8f6\", \"subject\": \"查询向量（Query）\", \"predicate\": \"属于\", \"object\": \"注意力机制\", \"quote\": \"Self-attention\\nα1,3 = ql. k3\\nα1,2 = ql . k2\\nα1,4 = q1. k4\\nα1,2\\nα1,3\\nα1,4\\nattentionscore\\nk2 key\\nquery\"}, {\"id\": \"fa656931bc1b74d88d8c\", \"subject\": \"自注意力\", \"predicate\": \"属于\", \"object\": \"注意力机制\", \"quote\": \"Self-attention\"}, {\"id\": \"06979bc7fd2baaea6b5a\", \"subject\": \"自注意力\", \"predicate\": \"属于\", \"object\": \"Transformer\", \"quote\": \"Transformer模型\\nSelf-attention\"}, {\"id\": \"45f5e1ca7103d17b7658\", \"subject\": \"Transformer\", \"predicate\": \"使用\", \"object\": \"自注意力\", \"quote\": \"Transformer模型\\nSelf-attention\"}, {\"id\": \"8f12f4025339f88bac8a\", \"subject\": \"自注意力\", \"predicate\": \"用于\", \"object\": \"注意力机制\", \"quote\": \"Self-attention\"}, {\"id\": \"fa2af3b65b2ae2b64076\", \"subject\": \"自注意力\", \"predicate\": \"组成部分\", \"object\": \"Transformer\", \"quote\": \"Transformer模型\\nSelf-attention\"}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "repeat_penalty": 1.12,
+    "max_tokens": 1024,
+    "stream": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "verdicts": {
+              "type": "array",
+              "maxItems": 14,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "enum": [
+                      "011daa85365bc00986a8",
+                      "563550c92e3ddc72c849",
+                      "66047ab8a2635fb04300",
+                      "443e1ac94d4e543212e9",
+                      "c008688cf509b11275ad",
+                      "24e8dc9533f55e994c8c",
+                      "94515da0ca1921c95c15",
+                      "1525bc936dd57b313a83",
+                      "f8f668a852e3814cf8f6",
+                      "fa656931bc1b74d88d8c",
+                      "06979bc7fd2baaea6b5a",
+                      "45f5e1ca7103d17b7658",
+                      "8f12f4025339f88bac8a",
+                      "fa2af3b65b2ae2b64076"
+                    ]
+                  },
+                  "verdict": {
+                    "type": "string",
+                    "enum": [
+                      "supported",
+                      "unsupported",
+                      "uncertain"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "verdict"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "verdicts"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-13T09:44:21.791622+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdicts\": [{\"id\": \"011daa85365bc00986a8\", \"verdict\": \"supported\"}, {\"id\": \"563550c92e3ddc72c849\", \"verdict\": \"supported\"}, {\"id\": \"66047ab8a2635fb04300\", \"verdict\": \"unsupported\"}, {\"id\": \"443e1ac94d4e543212e9\", \"verdict\": \"supported\"}, {\"id\": \"c008688cf509b11275ad\", \"verdict\": \"supported\"}, {\"id\": \"24e8dc9533f55e994c8c\", \"verdict\": \"supported\"}, {\"id\": \"94515da0ca1921c95c15\", \"verdict\": \"supported\"}, {\"id\": \"1525bc936dd57b313a83\", \"verdict\": \"supported\"}, {\"id\": \"f8f668a852e3814cf8f6\", \"verdict\": \"unsupported\"}, {\"id\": \"fa656931bc1b74d88d8c\", \"verdict\": \"supported\"}, {\"id\": \"06979bc7fd2baaea6b5a\", \"verdict\": \"supported\"}, {\"id\": \"45f5e1ca7103d17b7658\", \"verdict\": \"supported\"}, {\"id\": \"8f12f4025339f88bac8a\", \"verdict\": \"unsupported\"}, {\"id\": \"fa2af3b65b2ae2b64076\", \"verdict\": \"supported\"}]}"
+        }
+      }
+    ],
+    "created": 1794563080,
+    "model": "qwen25-3b-instruct-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 429,
+      "prompt_tokens": 991,
+      "total_tokens": 1420,
+      "prompt_tokens_details": {
+        "cached_tokens": 142
+      }
+    },
+    "id": "chatcmpl-w4VmCWJyVZ4xISpgtV0sVOIUWNfJq4MF",
+    "timings": {
+      "cache_n": 142,
+      "prompt_n": 849,
+      "prompt_ms": 2310.362,
+      "prompt_per_token_ms": 2.7212744405182567,
+      "prompt_per_second": 367.474880559843,
+      "predicted_n": 429,
+      "predicted_ms": 14849.903,
+      "predicted_per_token_ms": 34.69603504672897,
+      "predicted_per_second": 28.821737084747287
+    }
+  },
+  "completed_at": "2026-11-13T09:44:40.015287+00:00",
+  "elapsed_s": 18.22365659999923
+}

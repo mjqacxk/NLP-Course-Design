@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 160,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按题目顺序用中文简短回答。每项最多30字，末尾附直接支持它的一处或多处页码如[P2]。资料不足写证据不足。"
+   },
+   {
+    "role": "user",
+    "content": "请分别回答：单一三元组表执行复杂查询时常重复使用哪种连接？垂直表按三元组的哪一列分表？\n[P1] 前序知识\n概率图模型\n贝叶斯网络中三个结点之间典型依赖关系如下图：\nX1\nX2\nX3\nX1\nX3\nX1\n同父结构\n顺序结构\nV型结构\nPage 8\n[P2] 基于属性表的知识图谱存储\n虽然属性表的效率相较于三元组表在一定程度上有所提升，\n但是知识图谱的数据往往具备稀疏性，因此基于属性表的存\n储方案可能会包含大量空值，造成存储空间的极大浪费。\n，此外，属性表的存储方案还依赖于人的设计，哪些属性需要\n合并在一张表中，需要根据知识图谱需求和实际关系联合考\n虑。\nPage20\n[P3] 基于属性表的知识图谱存储\n这种方法缺点是对于具备多个属性的实体，往往需要对多个表进行\n插入操作，操作效率低。\n对于属性不确定的查询，垂直表也不能很好的处理\n例如，查询“科比·布莱恩特和洛杉矶湖人队的关系”，就需要检\n索所有表才能得到结果，这类查询的检索性能较差。\nPage22\n[P4] 知识图谱的表示与存储\n在图数据库技术还不成熟的初期，关系型数据库因其成熟的技术架\n构，成为知识图谱存储的首选方案。但是关系型数据库却并不善于\n处理“关系”，在关系型数据库上进行图数据上的多跳查询，会产\n生大量的连接操作，其计算复杂度随着查询的跳数增多呈指数级增\n长。\n图数据库则充分利用图的结构对数据进行建模，将一张图对应到一\n个邻接列表，再基于这个邻接列表建立索引，优化关联查询。\n>例如，查询“获得NBAFinals MVP荣誉的球员效力于哪个俱乐部”，只要依\n次对\"NBAFinalsMVP\"\n\"NBA总决赛MVP\"、\n“科比·布莱恩特\n三个节点的邻居节点进行检索即可。\n随着相关技术和工具的逐渐成熟，图数据库已逐渐成为知识图谱存\n储和查询引擎搭建的基础设施。\nPage 25"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"内连接\", \"a2\": \"实体ID列\" }"
+    }
+   }
+  ],
+  "created": 1796131331,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 24,
+   "prompt_tokens": 553,
+   "total_tokens": 577,
+   "prompt_tokens_details": {
+    "cached_tokens": 51
+   }
+  },
+  "id": "chatcmpl-Umm2Ng2n0kYokoVXQ55pkDGOuIJKr5EI",
+  "timings": {
+   "cache_n": 51,
+   "prompt_n": 502,
+   "prompt_ms": 421.756,
+   "prompt_per_token_ms": 0.8401513944223107,
+   "prompt_per_second": 1190.2616678838,
+   "predicted_n": 24,
+   "predicted_ms": 522.866,
+   "predicted_per_token_ms": 22.733304347826085,
+   "predicted_per_second": 43.988325880818415
+  }
+ }
+}

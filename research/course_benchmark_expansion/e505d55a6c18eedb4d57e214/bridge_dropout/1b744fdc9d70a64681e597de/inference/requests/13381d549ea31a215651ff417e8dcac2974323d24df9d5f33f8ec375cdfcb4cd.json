@@ -1,0 +1,107 @@
+{
+  "id": "13381d549ea31a215651ff417e8dcac2974323d24df9d5f33f8ec375cdfcb4cd",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "只依据课程原文回答两个子问题。first_answer与second_answer填人类可读的简短事实，不能填片段编号。first_citation与second_citation才填支持相应事实的编号。若某一部分缺证据，对应两个字段都留空。例如原文E7写“狗是哺乳动物”，若问题问狗属哪类动物，answer填“哺乳动物”，citation填“E7”。不得引用外部知识。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"“实体作节点、关系作边”的数据库是什么？用其结构化知识回答自然语言问题的任务叫什么？\", \"excerpts\": {\"E199b38\": \"KnowledgeBaseQuestionAnswering，KBQA）也称\\nKnowledge Graph Question Answering（KGQA），旨在以知识库为\\n知识源来回答自然语言问题\", \"E44ffcb\": \"Knowledge graph\\n A type of databases, entities from nodes and relations\\nform edges\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 256,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first_answer": {
+              "type": "string"
+            },
+            "second_answer": {
+              "type": "string"
+            },
+            "first_citation": {
+              "type": "string",
+              "enum": [
+                "",
+                "E44ffcb",
+                "E199b38"
+              ]
+            },
+            "second_citation": {
+              "type": "string",
+              "enum": [
+                "",
+                "E44ffcb",
+                "E199b38"
+              ]
+            }
+          },
+          "required": [
+            "first_answer",
+            "second_answer",
+            "first_citation",
+            "second_citation"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T14:23:19.921272+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first_answer\": \"知识图谱\", \"second_answer\": \"知识库问答\", \"first_citation\": \"E44ffcb\", \"second_citation\": \"E199b38\"}"
+        }
+      }
+    ],
+    "created": 1794147802,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 45,
+      "prompt_tokens": 215,
+      "total_tokens": 260,
+      "prompt_tokens_details": {
+        "cached_tokens": 106
+      }
+    },
+    "id": "chatcmpl-EfNIemGKnCXDit4R4nSBJEORBpJ8ANRS",
+    "timings": {
+      "cache_n": 106,
+      "prompt_n": 109,
+      "prompt_ms": 293.819,
+      "prompt_per_token_ms": 2.695587155963303,
+      "prompt_per_second": 370.9766897307526,
+      "predicted_n": 45,
+      "predicted_ms": 1202.004,
+      "predicted_per_token_ms": 27.318272727272724,
+      "predicted_per_second": 36.605535422511075
+    }
+  },
+  "completed_at": "2026-11-08T14:23:22.492917+00:00",
+  "elapsed_s": 2.571629000012763
+}

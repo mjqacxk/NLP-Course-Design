@@ -1,0 +1,101 @@
+{
+  "id": "4b3b93e6ef10bcf6058ed2463a46be1e46d121587b33440f70f6a9f731e023ea",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "逐字段核对课件。选择能够直接证明该字段值的原文片段编号。必须核对主体、字段名称、方向和单位。选项出现于原文仅代表字符串存在，与当前字段无关、来源对象不同、只在页码中出现、或无法确定时输出 NONE。例如问尺寸时，含数量但无尺寸关系的片段应选 NONE。每个 field_id 恰好返回一个选项编号，不要抄写文本，也不要凭常识补全。"
+      },
+      {
+        "role": "user",
+        "content": "{\"pages\": [{\"text\": \"NLP的行业应用\\nSpeech recognition\\n Recognizing a spoken language and transforming it into a\\ntext\\nSiri.\\nYourwishis\\nits command\\nSiri lets youuseyourvoiceto send\\nmessages,schedulemeetings，place\\nphonecalls,andmore.AskSiritodo\\nthingsjustbytalkingthe wayyoutalk.\\nSiriunderstandswhatyousay,knowswhat\\nyoumean,andeventalksback.Sirilisso\\neasytouseanddoessomuch,you'llkeep\\nfindingmore and more ways to use it.\\nPage 36\", \"fields\": [{\"field_id\": \"speech-base\", \"question\": \"语音识别的输出形式是什么？\", \"options\": [{\"id\": \"S1\", \"text\": \"text\", \"context\": \"ion\\n Recognizing a spoken language and transforming it into a\\ntext\\nSiri.\\nYourwishis\\nits command\\nSiri lets youuseyourvoiceto send\"}]}]}, {\"text\": \"知识回顾\\nInformation extraction (IE)\\n Obtain structured information from unstructured texts\\nEntities\\nRelation\\nextract\\nform\\nUnstructured\\nStructured\\ntexts\\ninformation\\nEvents\\nSentiments\\nPage 10\", \"fields\": [{\"field_id\": \"extraction-base\", \"question\": \"Information extraction 输出哪一种信息？\", \"options\": [{\"id\": \"S1\", \"text\": \"structured information\", \"context\": \"知识回顾\\nInformation extraction (IE)\\n Obtain structured information from unstructured texts\\nEntities\\nRelation\\nextract\\nform\\nUnstru\"}, {\"id\": \"S2\", \"text\": \"unstructured texts\", \"context\": \"formation extraction (IE)\\n Obtain structured information from unstructured texts\\nEntities\\nRelation\\nextract\\nform\\nUnstructured\\nStructured\\ntexts\\n\"}]}]}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 320,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "field_id": {
+                    "type": "string"
+                  },
+                  "choice": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "field_id",
+                  "choice"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "fields"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T03:32:55.446540+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"fields\": [{\"field_id\": \"speech-base\", \"choice\": \"S1\"}, {\"field_id\": \"extraction-base\", \"choice\": \"S1\"}]}"
+        }
+      }
+    ],
+    "created": 1794108778,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 36,
+      "prompt_tokens": 517,
+      "total_tokens": 553,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-79cuEoDN0SuFjGhJN5FDiT2ItuE9W80j",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 514,
+      "prompt_ms": 827.359,
+      "prompt_per_token_ms": 1.609647859922179,
+      "prompt_per_second": 621.253893412654,
+      "predicted_n": 36,
+      "predicted_ms": 1077.986,
+      "predicted_per_token_ms": 30.7996,
+      "predicted_per_second": 32.4679541292744
+    }
+  },
+  "completed_at": "2026-11-08T03:32:58.127122+00:00",
+  "elapsed_s": 2.6805840999877546
+}

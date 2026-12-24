@@ -1,0 +1,453 @@
+{
+  "id": "fcad8fe1fe8b65f1db0b9777c1940c54560756ee6eecfab9e4851629fa019bbd",
+  "request_key": "003c23acc7dca45efb687deb157228e229dc9b688c1ad844c0ceca22a27aa57c",
+  "attempt": 1,
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "从NLP课件中抽取明确的知识关系。只使用提供的实体ID、关系类型和原文行号。每条关系必须由同一页的一段连续原文明示，subject和object都必须在该段出现。start/end是原文行号，包含首尾，最多20行。不要把同页出现视为语义关系。不要根据常识补充，不从问句、练习题或目录推断事实。关系方向必须准确。is_a=A属于B；part_of=A是B的组成部分；uses=A使用B；used_for=A用于任务B；predicts=A预测B；outputs=A输出B；takes_input=A接收B作为输入；mitigates=A缓解B；contrasts_with=原文对比A和B；represents=A表示B；evaluated_by=A用指标B评价；trained_by=A用方法B训练；extends=A扩展自B；stores=A存储B；requires=A依赖B。候选记忆和细胞状态不是LSTM的额外门；不要把缓解问题改成保证解决问题。JSON每个P编号对应该页的关系数组。逐页处理，只能用该页列出的实体ID。每页最多三条最重要的明示关系；无直接关系则该页返回空数组。"
+      },
+      {
+        "role": "user",
+        "content": "{\"entities\": [{\"id\": \"backoff\", \"label\": \"回退平滑（Back-off）\"}, {\"id\": \"hidden-state\", \"label\": \"隐状态\"}, {\"id\": \"hmm\", \"label\": \"隐马尔可夫模型（HMM）\"}, {\"id\": \"observation\", \"label\": \"观测序列\"}, {\"id\": \"probability\", \"label\": \"概率\"}, {\"id\": \"transition\", \"label\": \"状态转移概率\"}, {\"id\": \"viterbi\", \"label\": \"维特比算法（Viterbi）\"}], \"pages\": [{\"id\": \"P1\", \"concepts_present\": [\"hmm\", \"observation\", \"probability\", \"viterbi\"], \"lines\": {\"1\": \"Viterbi算法\", \"2\": \"HMM的问题2\", \"3\": \"在给定模型μ和观察序列O的条件下求概率最大的状\", \"4\": \"态序列:\", \"5\": \"=argmax p)QlO, μ(\", \"6\": \"Viterbi算法：动态搜索最优状态序列\", \"7\": \"S1\", \"8\": \"S2\", \"9\": \"SN-1\", \"10\": \"Page 74\"}}, {\"id\": \"P2\", \"concepts_present\": [\"observation\", \"probability\", \"viterbi\"], \"lines\": {\"1\": \"Viterbi算法\", \"2\": \"Viterbi算法\", \"3\": \" Viterbi变量St(i）是一个概率。取值为在时间t时，模\", \"4\": \"型沿着某一条路径到达状态qt=S,，并输出观察序列\", \"5\": \"0=0102...0t的最大概率:\", \"6\": \"8,() =\", \"7\": \"max\", \"8\": \"(91,92...., qt=S, OO2 ... O.] μ)\", \"9\": \"1,q2,..., qt-\", \"10\": \"S1\", \"11\": \"S2\", \"12\": \"SN-1\", \"13\": \"SN\", \"14\": \"Page 75\"}}, {\"id\": \"P3\", \"concepts_present\": [\"probability\", \"viterbi\"], \"lines\": {\"1\": \"Viterbi算法\", \"2\": \" (1)初始化\", \"3\": \" 概率 i(i)=πib;(O1),1≤i≤N\", \"4\": \"概率最大的路径变量\", \"5\": \"i(i)=0（记录路径参数)\", \"6\": \"81(1)\", \"7\": \"bi(01)\", \"8\": \"b2(01)\", \"9\": \"T2\", \"10\": \"TN-1\", \"11\": \"bn-1(01)\", \"12\": \"TN\", \"13\": \"b(01)\", \"14\": \"81(N)\", \"15\": \"Page 76\"}}, {\"id\": \"P4\", \"concepts_present\": [\"backoff\", \"viterbi\"], \"lines\": {\"1\": \"Viterbi算法\", \"2\": \"(2)递推计算:\", \"3\": \"归纳计算，记忆回退路径\", \"4\": \"S, (j) = max[8-1(i) ·aj; ] b, (O),\", \"5\": \"2≤t≤T, 1≤j≤N\", \"6\": \"1≤i<N\", \"7\": \"t(j) =argmax[8-i(i)·aj].b,(O.), 2≤t≤T, 1≤i≤N\", \"8\": \"I≤i<N\", \"9\": \"St-1G)\", \"10\": \"St-1(i)\", \"11\": \"Page 78\"}}, {\"id\": \"P5\", \"concepts_present\": [\"hidden-state\", \"transition\", \"viterbi\"], \"lines\": {\"1\": \"Viterbi算法\", \"2\": \"举例：前述天气问题\", \"3\": \">模型\", \"4\": \"①隐藏的状态：S={Sunny, Cloudy, Rainy};\", \"5\": \"②观察状态：海藻湿度Q={Dry,Dryish,Damp,Soggy\", \"6\": \"③隐藏状态初始状态序列元：\", \"7\": \"Sunny\", \"8\": \"Cloudy\", \"9\": \"Rainy\", \"10\": \"0.63\", \"11\": \"0.17\", \"12\": \"0.20\", \"13\": \"④状态转移矩阵A\", \"14\": \"③发射矩阵B:\", \"15\": \"Sunny\", \"16\": \"Cloudy\", \"17\": \"Rainy\", \"18\": \"Dry\", \"19\": \"Damp\", \"20\": \"Dryish\", \"21\": \"Soggy\", \"22\": \"Sunny\", \"23\": \"0.5\", \"24\": \"0.375\", \"25\": \"0.125\", \"26\": \"Sunny\", \"27\": \"0.2\", \"28\": \"0.15\", \"29\": \"0.6\", \"30\": \"0.05\", \"31\": \"Cloudy\", \"32\": \"0.125\", \"33\": \"0.25\", \"34\": \"0.625\", \"35\": \"Cloudy\", \"36\": \"0.25\", \"37\": \"0.25\", \"38\": \"0.25\", \"39\": \"0.25\", \"40\": \"Rainy\", \"41\": \"0.25\", \"42\": \"0.375\", \"43\": \"0.375\", \"44\": \"Rainy\", \"45\": \"0.35\", \"46\": \"0.10\", \"47\": \"0.05\", \"48\": \"0.5\", \"49\": \"Page 83\"}}, {\"id\": \"P6\", \"concepts_present\": [\"hidden-state\", \"probability\", \"viterbi\"], \"lines\": {\"1\": \"Viterbi算法\", \"2\": \"问题：\", \"3\": \"对于观察到的序列O=[o1:Dry,o2:Damp,o3:Soggy},求\", \"4\": \"最可能隐藏序列\", \"5\": \"解：\", \"6\": \"（1）Dayl由于是初始状态，i(i）=π;b;(O1)\", \"7\": \"P1(Sunny)=81(1) = π1b1(01)=0.63*0.6;\", \"8\": \"P1(Cloudy)=S1(2) = π2b2(01) =0.17*0.25;\", \"9\": \"P1(Rainy)=S1(3)= π3b3(01) = 0.20*0.05;\", \"10\": \"max{8i(1), 81(2),i(3)),得到P1(Sunny)最大,\", \"11\": \"得出第1天\", \"12\": \"Sunny的概率最大。\", \"13\": \"Page 84\"}}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 2304,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "P1": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "hmm",
+                      "observation",
+                      "probability",
+                      "viterbi"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "hmm",
+                      "observation",
+                      "probability",
+                      "viterbi"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P2": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "observation",
+                      "probability",
+                      "viterbi"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "observation",
+                      "probability",
+                      "viterbi"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P3": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "probability",
+                      "viterbi"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "probability",
+                      "viterbi"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P4": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "backoff",
+                      "viterbi"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "backoff",
+                      "viterbi"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P5": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "hidden-state",
+                      "transition",
+                      "viterbi"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "hidden-state",
+                      "transition",
+                      "viterbi"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P6": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "hidden-state",
+                      "probability",
+                      "viterbi"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "hidden-state",
+                      "probability",
+                      "viterbi"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-13T09:06:35.116293+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"P1\": [\n    {\n      \"subject\": \"viterbi\",\n      \"predicate\": \"used_for\",\n      \"object\": \"probability\",\n      \"start\": 1,\n      \"end\": 10\n    },\n    {\n      \"subject\": \"viterbi\",\n      \"predicate\": \"outputs\",\n      \"object\": \"probability\",\n      \"start\": 5,\n      \"end\": 10\n    },\n    {\n      \"subject\": \"viterbi\",\n      \"predicate\": \"predicts\",\n      \"object\": \"probability\",\n      \"start\": 5,\n      \"end\": 10\n    }\n  ],\n  \"P2\": [\n    {\n      \"subject\": \"viterbi\",\n      \"predicate\": \"used_for\",\n      \"object\": \"probability\",\n      \"start\": 1,\n      \"end\": 10\n    },\n    {\n      \"subject\": \"viterbi\",\n      \"predicate\": \"outputs\",\n      \"object\": \"probability\",\n      \"start\": 5,\n      \"end\": 10\n    },\n    {\n      \"subject\": \"viterbi\",\n      \"predicate\": \"predicts\",\n      \"object\": \"probability\",\n      \"start\": 5,\n      \"end\": 10\n    }\n  ],\n  \"P3\": [\n    {\n      \"subject\": \"viterbi\",\n      \"predicate\": \"used_for\",\n      \"object\": \"probability\",\n      \"start\": 1,\n      \"end\": 10\n    },\n    {\n      \"subject\": \"viterbi\",\n      \"predicate\": \"outputs\",\n      \"object\": \"probability\",\n      \"start\": 5,\n      \"end\": 10\n    },\n    {\n      \"subject\": \"viterbi\",\n      \"predicate\": \"predicts\",\n      \"object\": \"probability\",\n      \"start\": 5,\n      \"end\": 10\n    }\n  ],\n  \"P4\": [\n    {\n      \"subject\": \"backoff\",\n      \"predicate\": \"part_of\",\n      \"object\": \"viterbi\",\n      \"start\": 2,\n      \"end\": 11\n    }\n  ],\n  \"P5\": [\n    {\n      \"subject\": \"viterbi\",\n      \"predicate\": \"used_for\",\n      \"object\": \"hidden-state\",\n      \"start\": 1,\n      \"end\": 10\n    },\n    {\n      \"subject\": \"viterbi\",\n      \"predicate\": \"used_for\",\n      \"object\": \"transition\",\n      \"start\": 1,\n      \"end\": 10\n    },\n    {\n      \"subject\": \"viterbi\",\n      \"predicate\": \"used_for\",\n      \"object\": \"hidden-state\",\n      \"start\": 4,\n      \"end\": 10\n    }\n  ],\n  \"P6\": [\n    {\n      \"subject\": \"viterbi\",\n      \"predicate\": \"used_for\",\n      \"object\": \"probability\",\n      \"start\": 1,\n      \"end\": 10\n    },\n    {\n      \"subject\": \"viterbi\",\n      \"predicate\": \"outputs\",\n      \"object\": \"probability\",\n      \"start\": 6,\n      \"end\": 10\n    },\n    {\n      \"subject\": \"viterbi\",\n      \"predicate\": \"predicts\",\n      \"object\": \"probability\",\n      \"start\": 6,\n      \"end\": 10\n    }\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794560809,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 738,
+      "prompt_tokens": 1878,
+      "total_tokens": 2616,
+      "prompt_tokens_details": {
+        "cached_tokens": 275
+      }
+    },
+    "id": "chatcmpl-YQvJwedDXykPhNbILTvKeVMkMXLFtBC8",
+    "timings": {
+      "cache_n": 275,
+      "prompt_n": 1603,
+      "prompt_ms": 971.407,
+      "prompt_per_token_ms": 0.6059931378665003,
+      "prompt_per_second": 1650.1837026086903,
+      "predicted_n": 738,
+      "predicted_ms": 11762.998,
+      "predicted_per_token_ms": 15.96064857530529,
+      "predicted_per_second": 62.654095495043016
+    }
+  },
+  "completed_at": "2026-11-13T09:06:49.093065+00:00",
+  "elapsed_s": 13.97676379999757
+}

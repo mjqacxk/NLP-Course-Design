@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 240,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按顺序分别简答两个问题；每项末尾用[P1]这样的编号注明直接支持该项的课件。证据不足请说明。"
+   },
+   {
+    "role": "user",
+    "content": "（1）Transformer这个名字的由来是什么？\n（2）课件的 BPE 示例初始化时，使用什么特殊符号表示词尾？\n[P1] 英语Tokenizer介绍\nBPE\nE（Byte-PairEncoding）字节对编码算法\n假设我们的训练语料库只有以下单词（后跟词频）：\n\"1ow\"：5次\n‧\"lower\"：2次\n\"newest\"：6次\n口\"widest\"：3次\nStepl:基础词表与初始化（词尾加结束符</w>)\nl o w</w>(5),low er</w>\n(2),newest\n</w> (6), w i d e s t </w>(3)\n初始词表：{l，o，w，e，r，n，s，t，i，d，</w>)\nPage 26\n[P2] 英语Tokenizer介绍\nBPE\nE（Byte-Pair Encoding）‘\n字节对编码算法\n迭代合并\n(Merge)\n统计最高频连续字符对：e Ｓ 出现了 6 ＋ 3 = 9 次，合并\n为 es。\n再统计：es t 出现了 6 ＋ 3 = 9次 ，合并为 est。\n再统计：est </w>出现了9次，合并为 est</w>。\n再统计：l o 出现了 $5 ＋ 2 = 7$ 次 $\\rightarrow$ 合\n并为 lo，再到 low..:\n口直到达到预设词表大小\nPage 27\n[P3] Transformer模型\nAttentionisallyouneed\n八位作者当时的目标是“一个更快更好的翻译模型”，没人预见它会成\n为后来一切大语言模型的底座。名字Transformer取得很朴素，就是\n“把表示一层层变换”的意思。六位作者后来各立门户一一Character.AI、\nCohere、Adept、SakanaAI、Inceptive的创始团队里都有这张作者列表\n上的人\nPage16\n[P4] Transformer面试题\n思考一下这些面试题：\n√1.自注意力公式是什么？为什么除以vdk？\n■2.为什么用多头而不是单头？参数量会变吗？\n3.Transformer为什么需要位置编码？正弦编码有什么性质？\n4.位置编码为什么是相加而不是拼接？\n5.Encoder和Decoder的结构区别?Decoder为什么要mask?\n6.mask怎么实现?\n7.LayerNorm和 BatchNorm 的区别？为什么 Transformer 用 LN?\n8.残差连接的作用？去掉会怎样？\n9.Transformer相比RNN的优势到底在哪?\nPage64"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"Transformer这个名字的由来是什么？\",\n    \"a2\": \"课件的 BPE 示例初始化时，使用什么特殊符号表示词尾？\" }"
+    }
+   }
+  ],
+  "created": 1796133815,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 45,
+   "prompt_tokens": 622,
+   "total_tokens": 667,
+   "prompt_tokens_details": {
+    "cached_tokens": 81
+   }
+  },
+  "id": "chatcmpl-7Tcwu65h706EWzd3HQ0Ddt7qtrIqJaVb",
+  "timings": {
+   "cache_n": 81,
+   "prompt_n": 541,
+   "prompt_ms": 358.696,
+   "prompt_per_token_ms": 0.6630240295748614,
+   "prompt_per_second": 1508.240961705734,
+   "predicted_n": 45,
+   "predicted_ms": 851.609,
+   "predicted_per_token_ms": 19.35475,
+   "predicted_per_second": 51.666903473307585
+  }
+ }
+}

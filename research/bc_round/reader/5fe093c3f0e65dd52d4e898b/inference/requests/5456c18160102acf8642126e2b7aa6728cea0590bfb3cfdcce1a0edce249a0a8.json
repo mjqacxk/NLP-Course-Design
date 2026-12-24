@@ -1,0 +1,193 @@
+{
+  "id": "5456c18160102acf8642126e2b7aa6728cea0590bfb3cfdcce1a0edce249a0a8",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "根据课件片段、题目与必要得分点，逐份评审答案。只把答案明确、正确表达的事实标为命中。不能仅因关键词出现就判命中。两个事实都要求表达时，不接受只答一边。判 unsupported=true 当且仅当有重要事实缺乏所给参考原文支持。不要给模型名或排序。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"普通预训练模型迁移到一个有标签的新任务时用什么样本更新？对齐阶段训练奖励函数使用哪种标注？\", \"reference_points\": {\"P1\": {\"claim\": \"下游微调使用具体任务的标注数据。\", \"quote\": \"只需要“微调”预训练模型，即使用具体\\n任务的标注数据在预训练语言模型上进行监督训练\"}, \"P2\": {\"claim\": \"奖励函数从输出比较排序获得监督。\", \"quote\": \"评价人员根据模型的\\n输出结果进行对比评价，确定模型输出的结果排序，并利用\\n该评分训练奖励函数\"}}, \"answers\": {\"A1\": \"1. 普通预训练模型迁移到一个有标签的新任务时使用有标签的样本进行监督训练。\\n\\n[SOURCE document=e3f2faa98075ed9e45cd0882 pages=33-33]\\n\\n2. 对齐阶段训练奖励函数使用有监督训练的标注。\\n\\n[SOURCE document=c2a94755bf8706ff1bc4568b pages=85-85]\", \"A2\": \"普通预训练模型迁移到有标签的新任务时使用有标签的样本进行监督训练，对齐阶段训练奖励函数使用人工标注的评分。\\n\\n[SOURCE document=e3f2faa98075ed9e45cd0882 pages=33-33] [SOURCE document=c2a94755bf8706ff1bc4568b pages=84-84]\", \"A3\": \"普通预训练模型迁移到有标签的新任务时使用有标签的样本进行监督训练，对齐阶段训练奖励函数使用人工标注的评分。\\n\\n[SOURCE document=e3f2faa98075ed9e45cd0882 pages=33-33] [SOURCE document=c2a94755bf8706ff1bc4568b pages=84-84]\", \"A4\": \"1. 普通预训练模型迁移到一个有标签的新任务时使用有标签的样本进行监督训练。\\n\\n[SOURCE document=e3f2faa98075ed9e45cd0882 pages=33-33]\\n\\n2. 对齐阶段训练奖励函数使用无标注的指令数据进行训练。\\n\\n[SOURCE document=c2a94755bf8706ff1bc4568b pages=84-84]\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 510,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "A1": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A2": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A3": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A4": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "A1",
+            "A2",
+            "A3",
+            "A4"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T15:41:09.727725+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"A1\": {\"supported_points\": [\"P1\"], \"unsupported\": false, \"reason\": \"答案中第一点明确引用了P1中的内容，即使用具体任务的标注数据进行监督训练，与P1的claim一致。第二点引用了P2中的内容，即奖励函数使用有监督训练的标注，与P2的claim一致。\"}, \"A2\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"答案中第一点引用了P1中的内容，即使用具体任务的标注数据进行监督训练，与P1的claim一致。第二点引用了P2中的内容，即奖励函数使用人工标注的评分，与P2的claim一致。\"}, \"A3\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"答案中第一点引用了P1中的内容，即使用具体任务的标注数据进行监督训练，与P1的claim一致。第二点引用了P2中的内容，即奖励函数使用人工标注的评分，与P2的claim一致。\"}, \"A4\": {\"supported_points\": [\"P1\"], \"unsupported\": true, \"reason\": \"答案中第一点引用了P1中的内容，即使用具体任务的标注数据进行监督训练，与P1的claim一致。第二点引用了P2中的内容，但P2的claim是奖励函数使用有监督训练的标注，而答案中提到的是使用无标注的指令数据进行训练，这与P2的claim不符，因此该部分不支持。\"}}"
+        }
+      }
+    ],
+    "created": 1794152481,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 342,
+      "prompt_tokens": 670,
+      "total_tokens": 1012,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-WBrdkJOmqVJfyoFcChdCgeWo5h3U3t6r",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 667,
+      "prompt_ms": 900.947,
+      "prompt_per_token_ms": 1.3507451274362818,
+      "prompt_per_second": 740.3321172055626,
+      "predicted_n": 342,
+      "predicted_ms": 10106.183,
+      "predicted_per_token_ms": 29.636900293255135,
+      "predicted_per_second": 33.74172029142951
+    }
+  },
+  "completed_at": "2026-11-08T15:41:21.815851+00:00",
+  "elapsed_s": 12.087862500018673
+}

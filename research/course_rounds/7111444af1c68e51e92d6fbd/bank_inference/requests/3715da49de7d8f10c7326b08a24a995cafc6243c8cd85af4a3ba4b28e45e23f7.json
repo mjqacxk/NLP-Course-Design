@@ -1,0 +1,123 @@
+{
+  "id": "3715da49de7d8f10c7326b08a24a995cafc6243c8cd85af4a3ba4b28e45e23f7",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核两道题。只依据原文判断参考答案、必要得分点是否全部有据，题干是否清晰完整。多证据题检查是否确需两页。比较题检查双方依据。缺失依据、因果编造或图示仅有OCR均不应判supported。用简短中文说明原因。这是自主Silver审核。"
+      },
+      {
+        "role": "user",
+        "content": "{\"pages\": {\"S1\": \"前序知识\\n概率图模型\\n顺序结构\\n顺序结构：给定中间节点X1的取值，则X2与X3\\n条件独立，即：\\nP(X2, X3 X1)= P(X2 / X1)P(X3 [ X1)\\n当节点×1未知时，信息可以顺畅流动。\\n×2和×3可以互相影响。\\nX2\\nX3\\n顺序结构\", \"S2\": \"Markov模型举例\\n状态转移概率矩阵A为：\\ncloud\\nsun\\nrain\\n[0.50\\n0.375\\nsun\\n0.125\\ncloud\\n0.25\\n0.125\\n0.625\\nrain L0.25\\n0.375\\n0.375\\n假设第一天为晴天，初始状态\\ncloud\\nsun\\nrain\\n元 = [1.0\\n0.0\\n0.0]\\nPage 46\"}, \"questions\": {\"first\": {\"question\": \"在概率图模型中，顺序结构的条件独立性如何体现？\", \"answer\": \"在顺序结构中，给定中间节点X1的取值，X2和X3条件独立，即P(X2, X3 | X1) = P(X2 | X1)P(X3 | X1)。\", \"points\": [{\"source\": \"S1\", \"quote\": \"给定中间节点X1的取值，则X2与X3条件独立，即：P(X2, X3 | X1)= P(X2 / X1)P(X3 [ X1)\", \"keyword\": \"条件独立\"}, {\"source\": \"S1\", \"quote\": \"当节点×1未知时，信息可以顺畅流动。\", \"keyword\": \"信息流动\"}]}, \"second\": {\"question\": \"在Markov模型中，状态转移概率矩阵A如何表示不同天气状态之间的转移概率？\", \"answer\": \"状态转移概率矩阵A表示不同天气状态之间的转移概率，例如从晴天到云的转移概率为0.125，从晴天到雨的转移概率为0.25。\", \"points\": [{\"source\": \"S2\", \"quote\": \"状态转移概率矩阵A为：\\ncloud\\nsun\\nrain\\n[0.50\\n0.375\\nsun\\n0.125\\ncloud\\n0.25\\n0.125\\n0.625\\nrain L0.25\\n0.375\\n0.375\", \"keyword\": \"状态转移概率矩阵\"}, {\"source\": \"S2\", \"quote\": \"假设第一天为晴天，初始状态元 = [1.0\\n0.0\\n0.0]\", \"keyword\": \"初始状态\"}]}}, \"types\": [\"principle\", \"multi_evidence\"]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 512,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:18:24.097924+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"题干明确询问顺序结构的条件独立性，答案直接引用了S1中的原文，准确描述了条件独立性的定义。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"题干询问状态转移概率矩阵如何表示天气状态转移，答案引用了S2中的矩阵数据，正确指出了晴天到云和雨的转移概率。\"}}"
+        }
+      }
+    ],
+    "created": 1794125909,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 102,
+      "prompt_tokens": 712,
+      "total_tokens": 814,
+      "prompt_tokens_details": {
+        "cached_tokens": 184
+      }
+    },
+    "id": "chatcmpl-csL3GNNgdj4WFn6mhxBtvsRVqJqlkrit",
+    "timings": {
+      "cache_n": 184,
+      "prompt_n": 528,
+      "prompt_ms": 852.309,
+      "prompt_per_token_ms": 1.614221590909091,
+      "prompt_per_second": 619.493634350922,
+      "predicted_n": 102,
+      "predicted_ms": 2986.239,
+      "predicted_per_token_ms": 29.566722772277227,
+      "predicted_per_second": 33.8218072967368
+    }
+  },
+  "completed_at": "2026-11-08T08:18:29.111786+00:00",
+  "elapsed_s": 5.013858399994206
+}

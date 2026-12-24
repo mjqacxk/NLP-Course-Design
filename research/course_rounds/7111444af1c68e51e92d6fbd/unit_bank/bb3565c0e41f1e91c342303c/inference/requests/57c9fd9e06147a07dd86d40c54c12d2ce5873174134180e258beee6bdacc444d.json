@@ -1,0 +1,144 @@
+{
+  "id": "57c9fd9e06147a07dd86d40c54c12d2ce5873174134180e258beee6bdacc444d",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核问题自足性、参考答案每个事实和选中单元的支持关系。不能仅因为词相同就判支持。无因果依据时不得支持原因解释。图表数字或角色关系不明时判不支持。每项简短说明。自主Silver标签。"
+      },
+      {
+        "role": "user",
+        "content": "{\"questions\": {\"first\": {\"question\": \"在S1单元中，哪一单元明确区分了输入与输出角色？\", \"answer\": \"S1-0\", \"type\": \"definition\", \"unit_id\": \"S1-0\", \"keyword\": \"ACCURATE\"}, \"second\": {\"question\": \"在S1单元中，哪一单元明确区分了条件与结果角色？\", \"answer\": \"S1-6\", \"type\": \"definition\", \"unit_id\": \"S1-6\", \"keyword\": \"RULES\"}, \"roles\": {\"supported\": true, \"unit_id\": \"S1-0\", \"first_question\": \"S1-0\", \"first_value\": \"ACCURATE\", \"second_question\": \"S1-6\", \"second_value\": \"RULES\"}}, \"evidence\": {\"first\": \"ACCURATE\\nBASED\\nMODESMLY\", \"second\": \"RULES\\nDERSTANDINGANSWERS\\n:ANSWERS\", \"roles\": \"ACCURATE\\nBASED\\nMODESMLY\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 640,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "roles": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second",
+            "roles"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:41:50.044102+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": false, \"clear\": false, \"reason\": \"S1-0中的'ACCURATE'未明确区分输入与输出角色，仅描述了准确性，缺乏对角色的明确区分。\"}, \"second\": {\"supported\": false, \"clear\": false, \"reason\": \"S1-6中的'RULES'未明确区分条件与结果角色，仅描述了规则，缺乏对角色的明确区分。\"}, \"roles\": {\"supported\": false, \"clear\": false, \"reason\": \"S1-0和S1-6中的关键词未直接对应到输入与输出、条件与结果的明确区分，缺乏明确的单元间关系支持。\"}}"
+        }
+      }
+    ],
+    "created": 1794127315,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 149,
+      "prompt_tokens": 303,
+      "total_tokens": 452,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-irJELhiCx1NO7PTm4ipsLTT5mKUA8hfz",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 300,
+      "prompt_ms": 551.085,
+      "prompt_per_token_ms": 1.83695,
+      "prompt_per_second": 544.3806309371512,
+      "predicted_n": 149,
+      "predicted_ms": 4395.247,
+      "predicted_per_token_ms": 29.697614864864867,
+      "predicted_per_second": 33.67273784613242
+    }
+  },
+  "completed_at": "2026-11-08T08:41:55.290508+00:00",
+  "elapsed_s": 5.246395399997709
+}

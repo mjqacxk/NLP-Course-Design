@@ -1,0 +1,131 @@
+{
+  "id": "e90e2870af2b4bfdaa9efd5a36017c7a483cba2252b3fd2d8669411c6ee5575f",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "根据提供的课程原文回答题目，不得用模型记忆补全缺失的课件信息。先把解决题目必需的两项具体信息分别填入 first 和 second，每项用短语写入 fact，source 填支持它的原文ID。信息缺失时 source 和 fact 都写空字符串。然后按题设把这两项信息组合，进行必要的计算或规则应用，在 answer 填简短最终结果。注意区分课件原例和题设修改后的计数，区分窗口长度与步长，区分总向量数与保留数。必要信息缺失则 answer 写空字符串。有证据的一项仍应填写。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"做一个均分练习：把大模型训练课件给出的 GPT-3 层数，按 Transformer 课件的 BLOOM 示例所用流水线组数均分。每组分到几层？\", \"evidence\": [{\"id\": \"E1\", \"text\": \"大模型的第一性原理\\nGPT-3(2020-05/06)\\n规模定律的公开验证，和API时代的开始\\n项目\\n内容\\nLanguageModels areFew-Shot Learners(arXiv\\n论文\\n2020-05-28,NeurlPS2020)\\n参数量\\n1750亿，96层，12288维，96头，序列长2048\\nfew-shot是\\\"推理时的适配\\\"，模型权重不变，示例只作为\\n上下文。能力存在于模型里，任务只是”把宅唤醒。\\n实验现象：SuperGLUE：zero-shot明显弱于微调的\\nRoBERTa-large，但few-shot反超。\\n核心论点\\n不再改权重，只在prompt里放几个例子\\nPage 24\"}, {\"id\": \"E2\", \"text\": \"Transformer应用\\n大规模预训练语言模型\\n>BLoOM使用Megatron-DeepSpeed框架进行训练，主要包含两个部分：\\nMegatron-LM提供张量并行能力和数据加载原语；DeepSpeed提供ZeRO\\n优化器、模型流水线以及常规的分布式训练组件。通过这种方式可以实\\n现数据、张量和流水线三维并行。\\n模型的8个副本在总共384个GPU上并行训练\\n张里井行\\n（数据并行性=8）\\n数据并行\\n模型参数划分到4个GPU\\n（张至并行性=4）\\n流水线井行\\n模型的各层分布在12组GPU上\\n（流水线井行性=12）\\nPage 78\"}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "E1",
+                    "E2"
+                  ]
+                },
+                "fact": {
+                  "type": "string",
+                  "maxLength": 60
+                }
+              },
+              "required": [
+                "source",
+                "fact"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "E1",
+                    "E2"
+                  ]
+                },
+                "fact": {
+                  "type": "string",
+                  "maxLength": 60
+                }
+              },
+              "required": [
+                "source",
+                "fact"
+              ],
+              "additionalProperties": false
+            },
+            "answer": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "first",
+            "second",
+            "answer"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-07T16:50:36.407169+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"source\": \"E1\", \"fact\": \"96层\"}, \"second\": {\"source\": \"E2\", \"fact\": \"12\"}, \"answer\": \"每组分到8层\"}"
+        }
+      }
+    ],
+    "created": 1794070238,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 47,
+      "prompt_tokens": 589,
+      "total_tokens": 636,
+      "prompt_tokens_details": {
+        "cached_tokens": 149
+      }
+    },
+    "id": "chatcmpl-I2zkSvWUYYBihy0nEzj4Othj36JK2jge",
+    "timings": {
+      "cache_n": 149,
+      "prompt_n": 440,
+      "prompt_ms": 622.654,
+      "prompt_per_token_ms": 1.4151227272727274,
+      "prompt_per_second": 706.6524907894271,
+      "predicted_n": 47,
+      "predicted_ms": 1456.208,
+      "predicted_per_token_ms": 31.656695652173916,
+      "predicted_per_second": 31.588893894278836
+    }
+  },
+  "completed_at": "2026-11-07T16:50:38.679778+00:00",
+  "elapsed_s": 2.2726029000186827
+}

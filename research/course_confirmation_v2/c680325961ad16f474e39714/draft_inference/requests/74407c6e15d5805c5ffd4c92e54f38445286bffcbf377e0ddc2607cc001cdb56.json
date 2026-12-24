@@ -1,0 +1,88 @@
+{
+  "id": "74407c6e15d5805c5ffd4c92e54f38445286bffcbf377e0ddc2607cc001cdb56",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核NLP课程短答题。只批准技术相关、题干独立明确且参考片段直接答全的题。拒绝人物履历、时效性数据、离题例子、损坏OCR、孤立标题、语义不完整或问原理却只给例子的答案。语言不同可以批准，答案必须有确定含义。只返回批准的页码。"
+      },
+      {
+        "role": "user",
+        "content": "[{\"page\": 131, \"question\": \"PennTreeBank包含哪些内容？\", \"answer\": \"词项和句法标记。Syntactically annotated Brown, plus others incl. 1989 Wall Street Journal.\"}, {\"page\": 112, \"question\": \"语音歧义的主要原因是什么？\", \"answer\": \"语音歧义（PhoneticAmbiguity）主要体现在口语中，是由于语言中同音异义词（Homophone）、爆破音不完全、重音位置不明确等原因造成的。\"}]"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 120,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "approved_pages": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "approved_pages"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T11:37:46.679300+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"approved_pages\": [131, 112]}"
+        }
+      }
+    ],
+    "created": 1794224268,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 15,
+      "prompt_tokens": 214,
+      "total_tokens": 229,
+      "prompt_tokens_details": {
+        "cached_tokens": 89
+      }
+    },
+    "id": "chatcmpl-sDS8wqAxHCo8JZIgRl6Har1jxn8ySv9u",
+    "timings": {
+      "cache_n": 89,
+      "prompt_n": 125,
+      "prompt_ms": 322.76,
+      "prompt_per_token_ms": 2.58208,
+      "prompt_per_second": 387.28466972363367,
+      "predicted_n": 15,
+      "predicted_ms": 523.916,
+      "predicted_per_token_ms": 37.42257142857143,
+      "predicted_per_second": 26.721840905794053
+    }
+  },
+  "completed_at": "2026-11-09T11:37:48.695163+00:00",
+  "elapsed_s": 2.015854199999012
+}

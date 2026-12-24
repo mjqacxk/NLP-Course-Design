@@ -1,0 +1,12 @@
+{
+  "schema":"autonomous-public-local-v1",
+  "dataset":{"repository":"hotpotqa/hotpot_qa","revision":"1908d6afbbead072334abe2965f91bd2709910ab","config":"distractor","split":"validation","total":7405},
+  "sampling":{"validation":{"start":3000,"stop":4500,"count":100},"test":{"start":4500,"stop":6500,"count":200},"seed":"autonomous-local-v1","exclude_any_previous_candidate_title":true,"exclude_any_validation_candidate_title_from_test":true,"within_split_source_overlap":"retained and clustered in uncertainty estimates"},
+  "methods":["title_bm25","facet_bridge","attribute_evidence","oracle_support"],
+  "primary":{"candidate":"attribute_evidence","comparator":"facet_bridge","retrieval_metric":"joint_supporting_paragraph_hit_at_2","qa_metric":"answer_f1","scope":"sentence-evidence component, not full LightRAG or fullwiki"},
+  "local_generation":{"model":"qwen3-4b-q4km","context_tokens":8192,"output_tokens":192,"temperature":0,"seed":20261106,"thinking":false,"concurrency":1,"token_cap":900,"validation_qa":{"bridge":6,"comparison":6},"test_qa":{"bridge":12,"comparison":12},"course_judges":2,"paid_requests":0},
+  "qa_selection":"Deterministic question-ID hashing by type before retrieval outcomes. Official type labels used for cohort sampling and reporting only, not by evidence selection. Oracle is diagnostic and excluded from the primary method comparison.",
+  "uncertainty":{"draws":5000,"seed":20261106},
+  "review_policy":{"authorized_by":"user: 人工审核改为自主审核，可以自行搜索或生成验证集测试集，继续推进，算力就用本地的","public_reference":"dataset_publisher_human_annotations_with_automatic_integrity_checks","course_reference":"autonomous_silver_not_human_gold","course_split":"development_only","synthetic_test_questions":false,"test_adaptation":false},
+  "interpretation":"Prospectively frozen local open-model evidence selection/QA experiment. Public human source annotations remain publisher annotations; local model decisions are recorded as autonomous. No cloud inference, no claim of novel algorithm or original LightRAG paper reproduction."
+}

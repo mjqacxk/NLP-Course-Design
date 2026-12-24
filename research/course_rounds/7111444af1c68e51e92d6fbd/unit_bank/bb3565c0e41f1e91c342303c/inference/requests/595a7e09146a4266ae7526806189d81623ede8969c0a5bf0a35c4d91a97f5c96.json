@@ -1,0 +1,144 @@
+{
+  "id": "595a7e09146a4266ae7526806189d81623ede8969c0a5bf0a35c4d91a97f5c96",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核问题自足性、参考答案每个事实和选中单元的支持关系。不能仅因为词相同就判支持。无因果依据时不得支持原因解释。图表数字或角色关系不明时判不支持。每项简短说明。自主Silver标签。"
+      },
+      {
+        "role": "user",
+        "content": "{\"questions\": {\"first\": {\"question\": \"在S1单元中，神经网络被用来拟合什么类型的函数？\", \"answer\": \"神经网络可以拟合任意高阶函数F\", \"type\": \"definition\", \"unit_id\": \"S1-0\", \"keyword\": \"高阶函数\"}, \"second\": {\"question\": \"在S2单元中，哪种函数被描述为S型曲线函数，并且两端饱和？\", \"answer\": \">S型曲线函数，两端饱和\", \"type\": \"definition\", \"unit_id\": \"S2-3\", \"keyword\": \"S型曲线函数\"}, \"roles\": {\"supported\": true, \"unit_id\": \"S1-0\", \"first_question\": \"神经网络可以拟合任意高阶函数F\", \"first_value\": \"高阶函数\", \"second_question\": \">S型曲线函数，两端饱和\", \"second_value\": \"S型曲线函数\"}}, \"evidence\": {\"first\": \"NNLM模型(DNN)\\n神经网络可以拟合任意高阶函数F，可以用作拟\\n合函数F。\", \"second\": \">S型曲线函数，两端饱和\\n常见Sigmoid函数有\\n0.5\", \"roles\": \"NNLM模型(DNN)\\n神经网络可以拟合任意高阶函数F，可以用作拟\\n合函数F。\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 640,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "roles": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second",
+            "roles"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:40:50.566741+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"S1-0单元明确提到神经网络可以拟合任意高阶函数F，与答案中的'高阶函数'直接对应。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"S2-3单元描述了S型曲线函数的特性，即两端饱和，与答案中的'S型曲线函数'直接对应。\"}, \"roles\": {\"supported\": true, \"clear\": true, \"reason\": \"S1-0单元的'高阶函数'与第一问题的答案直接对应，S2-3单元的'S型曲线函数'与第二问题的答案直接对应。\"}}"
+        }
+      }
+    ],
+    "created": 1794127255,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 150,
+      "prompt_tokens": 360,
+      "total_tokens": 510,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-DvFmk48I0xYaLnmBaPbapqTxcR5RlU25",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 357,
+      "prompt_ms": 591.771,
+      "prompt_per_token_ms": 1.6576218487394956,
+      "prompt_per_second": 603.273901559894,
+      "predicted_n": 150,
+      "predicted_ms": 4427.054,
+      "predicted_per_token_ms": 29.71177181208054,
+      "predicted_per_second": 33.656693593527436
+    }
+  },
+  "completed_at": "2026-11-08T08:40:55.888106+00:00",
+  "elapsed_s": 5.3213649000099394
+}

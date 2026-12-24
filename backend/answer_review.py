@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field
 from .parsing import digest
 from .quality import fingerprint
 from .rag import MODES
+from .text_baseline import TEXT_METHODS
 from .store import now
 
 GRADES = {"correct": 1.0, "partial": 0.5, "incorrect": 0.0}
@@ -150,6 +151,81 @@ def resource_summary(rows):
     return result
 
 
+def read_formal_run(root, path):
+    from research.stage6_experiments import load_frozen
+
+    campaign = json.loads((path / "manifest.json").read_text("utf-8"))
+    methods = campaign.get("methods", campaign.get("modes", []))
+    if (
+        campaign.get("phase") not in (6, "rectification")
+        or campaign.get("run_type") != "formal"
+        or not methods
+        or len(set(methods)) != len(methods)
+        or any(m not in (*MODES, *TEXT_METHODS) for m in methods)
+    ):
+        raise ValueError("仅接入方法清单有效且绑定冻结题集的正式运行")
+    payload = {
+        k: v
+        for k, v in campaign.items()
+        if k not in {"plan_hash", "llm_budget_id", "embedding_budget_id"}
+    }
+    if fingerprint(payload)[:20] != campaign["plan_hash"]:
+        raise ValueError("实验清单哈希不匹配")
+    manifest, questions = load_frozen(root, campaign["dataset_version"])
+    if manifest["kind"] == "answerable":
+        from research.stage5_experiments import check_formal
+
+        check_formal(questions)
+        if any(q["question_type"] == "unanswerable" for q in questions):
+            raise ValueError("可答与拒答集合不能混入同一评分会话")
+    elif any(q["question_type"] != "unanswerable" for q in questions):
+        raise ValueError("拒答集合包含可答题")
+    if (
+        campaign["dataset_sha256"] != fingerprint(questions)
+        or campaign["dataset_file_sha256"] != manifest["dataset_sha256"]
+        or campaign["dataset_kind"] != manifest["kind"]
+        or campaign["index_id"] != manifest["index_id"]
+    ):
+        raise ValueError("运行与冻结金标准不匹配")
+    repeats = campaign.get("repeats")
+    if not isinstance(repeats, int) or isinstance(repeats, bool) or repeats < 1:
+        raise ValueError("重复次数无效")
+    rows, checks, seen = [], {}, set()
+    checks[str((path / "manifest.json").relative_to(root))] = digest(path / "manifest.json")
+    for file in sorted((path / "tasks").glob("*.json")):
+        row = json.loads(file.read_text("utf-8"))
+        key = (row["question_id"], row["mode"], row["repeat"])
+        if key in seen:
+            raise ValueError("运行含重复任务")
+        seen.add(key)
+        rows.append(row)
+        checks[str(file.relative_to(root))] = digest(file)
+    expected = {(q["id"], m, r) for q in questions for m in methods for r in range(repeats)}
+    if seen - expected:
+        raise ValueError("运行包含冻结题集之外的任务")
+    for r in rows:
+        if r.get("status") == "success" and (
+            r.get("index_id") != campaign["index_id"]
+            or r.get("question") != next(q["question"] for q in questions if q["id"] == r["question_id"])
+        ):
+            raise ValueError("成功答案与冻结题目或索引不匹配")
+    for qid, method, repeat in sorted(expected - seen):
+        q = next(q for q in questions if q["id"] == qid)
+        rows.append(
+            {
+                "question_id": qid,
+                "question": q["question"],
+                "question_type": q["question_type"],
+                "mode": method,
+                "repeat": repeat,
+                "status": "not_run",
+                "answer": "",
+                "citations": [],
+            }
+        )
+    return campaign, questions, rows, checks, any(scorable(r) for r in rows), len(expected)
+
+
 class AnswerReview:
     def __init__(self, settings):
         self.s = settings
@@ -172,78 +248,7 @@ class AnswerReview:
         return db
 
     def run_data(self, path):
-        from research.stage6_experiments import load_frozen
-
-        campaign = json.loads((path / "manifest.json").read_text("utf-8"))
-        methods = campaign.get("methods", campaign.get("modes", []))
-        if (
-            campaign.get("phase") not in (6, "rectification")
-            or campaign.get("run_type") != "formal"
-            or not methods
-            or len(set(methods)) != len(methods)
-            or any(m not in (*MODES, "bm25", "bge", "hybrid_text") for m in methods)
-        ):
-            raise ValueError("只接入冻结题集的五模式或整改强基线正式运行")
-        payload = {
-            k: v
-            for k, v in campaign.items()
-            if k not in {"plan_hash", "llm_budget_id", "embedding_budget_id"}
-        }
-        if fingerprint(payload)[:20] != campaign["plan_hash"]:
-            raise ValueError("实验清单哈希不匹配")
-        manifest, questions = load_frozen(self.s.root, campaign["dataset_version"])
-        if manifest["kind"] == "answerable":
-            from research.stage5_experiments import check_formal
-
-            check_formal(questions)
-            if any(q["question_type"] == "unanswerable" for q in questions):
-                raise ValueError("可答与拒答集合不能混入同一评分会话")
-        elif any(q["question_type"] != "unanswerable" for q in questions):
-            raise ValueError("拒答集合包含可答题")
-        if (
-            campaign["dataset_sha256"] != fingerprint(questions)
-            or campaign["dataset_file_sha256"] != manifest["dataset_sha256"]
-            or campaign["dataset_kind"] != manifest["kind"]
-            or campaign["index_id"] != manifest["index_id"]
-        ):
-            raise ValueError("运行与冻结金标准不匹配")
-        repeats = campaign.get("repeats")
-        if not isinstance(repeats, int) or isinstance(repeats, bool) or repeats < 1:
-            raise ValueError("重复次数无效")
-        rows, checks, seen = [], {}, set()
-        checks[str((path / "manifest.json").relative_to(self.s.root))] = digest(path / "manifest.json")
-        for file in sorted((path / "tasks").glob("*.json")):
-            row = json.loads(file.read_text("utf-8"))
-            key = (row["question_id"], row["mode"], row["repeat"])
-            if key in seen:
-                raise ValueError("运行含重复任务")
-            seen.add(key)
-            rows.append(row)
-            checks[str(file.relative_to(self.s.root))] = digest(file)
-        expected = {(q["id"], m, r) for q in questions for m in methods for r in range(repeats)}
-        if seen - expected:
-            raise ValueError("运行包含冻结题集之外的任务")
-        for r in rows:
-            if r.get("status") == "success" and (
-                r.get("index_id") != campaign["index_id"]
-                or r.get("question") != next(q["question"] for q in questions if q["id"] == r["question_id"])
-            ):
-                raise ValueError("成功答案与冻结题目或索引不匹配")
-        for qid, method, repeat in sorted(expected - seen):
-            q = next(q for q in questions if q["id"] == qid)
-            rows.append(
-                {
-                    "question_id": qid,
-                    "question": q["question"],
-                    "question_type": q["question_type"],
-                    "mode": method,
-                    "repeat": repeat,
-                    "status": "not_run",
-                    "answer": "",
-                    "citations": [],
-                }
-            )
-        return campaign, questions, rows, checks, any(scorable(r) for r in rows), len(expected)
+        return read_formal_run(self.s.root, path)
 
     def run_paths(self):
         return [
@@ -262,8 +267,12 @@ class AnswerReview:
                     ready=ready,
                     kind=campaign["dataset_kind"],
                     questions=len(questions),
+                    method_count=len(campaign.get("methods", campaign.get("modes", []))),
                     total_answers=total,
                     successful=sum(r.get("status") == "success" for r in rows),
+                    finished=bool(rows) and all(r.get("status") not in {
+                        "pending", "not_run", "unknown", "cancelled", "budget_stopped"
+                    } for r in rows),
                     message="可评分成功答案；全部失败/未完成任务保留在可靠性分母"
                     if ready
                     else "尚无可评分回答；计划任务与失败仍可核查",

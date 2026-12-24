@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 160,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按题目顺序用中文简短回答。每项最多30字，末尾附直接支持它的一处或多处页码如[P2]。资料不足写证据不足。"
+   },
+   {
+    "role": "user",
+    "content": "请分别回答：RNN 句子分类如何把短句补到固定长度？示例程序的嵌入维度是多少？\n[P1] RNN模型架构\nRNN架构\n循环神经网络（Recurrent Neural Network,RNN）常\n用于处理序列结构的数据，其特点是上一时刻的模型\n隐藏层状态会作为当前时刻模型的输入，每一时刻的\n隐藏层状态都会维护所有过去词的信息。\n循环神经网络语言模型不再基于马尔可夫假设，每个\n时刻的单词都会考虑到过去所有时刻的单词，词之间\n的依赖通过隐藏层状态来获取，这刚好解决了语言模\n型需要动态依赖的问题\nPage18\n[P2] RNN文本分类\n句子分类（sentenceclassification）\n例如，短文本情感分类\npositive\n如何计算\n句子编码？\n0000\n句子编码\n最基础的办法：\n使用最后一个\n隐层向量\n--------enjoyed--the----movie\noverall\ntot\nPage53\n[P3] RNN文本分类\nRNN进行文本分类任务\n统计语料中最长句子长度，设定RNN的输入长度\n√不够的需要PAD\n统计词典，确定输入one-hot的维度\n将所有句子及其标签存入矩阵\n搭建模型model=SequentialO，加网络层\n定义损失model.compile\n训练model.fit\n预测model.evaluate\nPage56\n[P4] 长短时记忆网络LSTM\nRNN梯度消失问题\n，距离远的梯度会丢失，模型难以保留长距离信息\n隐层信息不断被改写\n(q + ()x *M + (t-)y um)o = (a)y\n用LSTM结构\n可以接收上一步的隐层信息\n也可以保留远距离信息\nPage63"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"a1\": \"RNN通过填充（PAD）将短句补至固定长度，如[P3]。\",\n  \"a2\": \"示例程序的嵌入维度未明确说明，证据不足。\"\n}"
+    }
+   }
+  ],
+  "created": 1796128811,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 57,
+   "prompt_tokens": 437,
+   "total_tokens": 494,
+   "prompt_tokens_details": {
+    "cached_tokens": 51
+   }
+  },
+  "id": "chatcmpl-MfSvuQrLkuGta2TRNBsE6DQPvxzaSu4R",
+  "timings": {
+   "cache_n": 51,
+   "prompt_n": 386,
+   "prompt_ms": 360.763,
+   "prompt_per_token_ms": 0.9346191709844559,
+   "prompt_per_second": 1069.95451307368,
+   "predicted_n": 57,
+   "predicted_ms": 1162.069,
+   "predicted_per_token_ms": 20.75123214285714,
+   "predicted_per_second": 48.18990954926085
+  }
+ }
+}

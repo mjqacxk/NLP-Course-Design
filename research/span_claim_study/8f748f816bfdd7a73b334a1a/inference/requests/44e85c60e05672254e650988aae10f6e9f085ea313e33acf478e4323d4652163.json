@@ -1,0 +1,101 @@
+{
+  "id": "44e85c60e05672254e650988aae10f6e9f085ea313e33acf478e4323d4652163",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "逐字段核对课件。选择能够直接证明该字段值的原文片段编号。必须核对主体、字段名称、方向和单位。选项出现于原文仅代表字符串存在，与当前字段无关、来源对象不同、只在页码中出现、或无法确定时输出 NONE。例如问尺寸时，含数量但无尺寸关系的片段应选 NONE。每个 field_id 恰好返回一个选项编号，不要抄写文本，也不要凭常识补全。"
+      },
+      {
+        "role": "user",
+        "content": "{\"pages\": [{\"text\": \"Word2vec模型\\n哈夫曼树的构造过程：\\n合并两个节点权值最小的树，生成新树；\\n新树的权值为左右子树根节点权值之和；\\n从森林中删除选取的两颗树，并将新树加入森林;\\n重复上述步骤，直至森林中只剩一颗树。\\nPage 44\", \"fields\": [{\"field_id\": \"huffman-base\", \"question\": \"构造哈夫曼树每轮选择权值最小还是最大的树？\", \"options\": [{\"id\": \"S1\", \"text\": \"权值最小\", \"context\": \"Word2vec模型\\n哈夫曼树的构造过程：\\n合并两个节点权值最小的树，生成新树；\\n新树的权值为左右子树根节点权值之和；\\n从森林中删除选取的两颗树，并将新树加入森林;\\n重复上述步骤，直至森林\"}]}]}, {\"text\": \"预训练语言模型\\n预训练语言模型\\nELMo为代表的动态词向量模型开启了语言模型预训\\n练的大门，此后以GPT和BERT为代表的基于\\nTransformer的大规模预训练语言模型的出现，使得\\n自然语言处理全面进入了预训练微调范式新时代。\\nELMo\\nLstm\\nLstm\\nLstm\\nLstm\\nLstm\\nLstm\\nLstm\\nLstm\\nLstm\\nLstm\\nLstm\\nLstm\\nPage.32\", \"fields\": [{\"field_id\": \"elmo-base\", \"question\": \"这页说哪一个模型代表动态词向量并开启语言模型预训练？\", \"options\": [{\"id\": \"S1\", \"text\": \"ELMo\", \"context\": \"预训练语言模型\\n预训练语言模型\\nELMo为代表的动态词向量模型开启了语言模型预训\\n练的大门，此后以GPT和BERT为代表的基于\\nTransformer的大规模预训练\"}, {\"id\": \"S2\", \"text\": \"GPT\", \"context\": \"预训练语言模型\\n预训练语言模型\\nELMo为代表的动态词向量模型开启了语言模型预训\\n练的大门，此后以GPT和BERT为代表的基于\\nTransformer的大规模预训练语言模型的出现，使得\\n自然语言处理全面进入了预训练微调范式新时代\"}, {\"id\": \"S3\", \"text\": \"ELMo\", \"context\": \"ERT为代表的基于\\nTransformer的大规模预训练语言模型的出现，使得\\n自然语言处理全面进入了预训练微调范式新时代。\\nELMo\\nLstm\\nLstm\\nLstm\\nLstm\\nLstm\\nLstm\\nLstm\\nLstm\\nLstm\\nLstm\\nLstm\\nLstm\\nP\"}]}]}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 320,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "field_id": {
+                    "type": "string"
+                  },
+                  "choice": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "field_id",
+                  "choice"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "fields"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T03:33:28.177298+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"fields\": [{\"field_id\": \"huffman-base\", \"choice\": \"S1\"}, {\"field_id\": \"elmo-base\", \"choice\": \"S1\"}]}"
+        }
+      }
+    ],
+    "created": 1794108811,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 38,
+      "prompt_tokens": 717,
+      "total_tokens": 755,
+      "prompt_tokens_details": {
+        "cached_tokens": 117
+      }
+    },
+    "id": "chatcmpl-VV302RolnVDsnB3Yzw3VdzRlqpVRxtEt",
+    "timings": {
+      "cache_n": 117,
+      "prompt_n": 600,
+      "prompt_ms": 810.045,
+      "prompt_per_token_ms": 1.350075,
+      "prompt_per_second": 740.6995907634761,
+      "predicted_n": 38,
+      "predicted_ms": 1182.148,
+      "predicted_per_token_ms": 31.949945945945945,
+      "predicted_per_second": 31.298957490940225
+    }
+  },
+  "completed_at": "2026-11-08T03:33:31.316618+00:00",
+  "elapsed_s": 3.1393016999936663
+}

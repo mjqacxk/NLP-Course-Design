@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 240,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按顺序分别简答两个问题；每项末尾用[P1]这样的编号注明直接支持该项的课件。证据不足请说明。"
+   },
+   {
+    "role": "user",
+    "content": "（1）BART 对输入噪声进行重构的预训练方式归入哪类自编码器？\n（2）课件的 China 分类例子里，训练词表大小是 6。加一平滑后，Chinese 在 China 类与非 China 类的条件概率分别是多少？\n[P1] 模型平滑\nMLE估计中的问题：零概率问题\n举例，测试文档d=(x1,x2,…,xn),计算其类别为\nc=China的概率\nC=China\nX2=AND\nXi=BEIJING\nX3=TAIPEI\nX4=JOIN\nX5=WTO\nP(tklc)\nP(c)\n参数来源于\nP(cld) α\n训练集\n1<k≤n\nP(TAIPEIChina)-P(JOIN|China)-P(WTO|China)\nPage 30\n[P2] 模型平滑\nMLE估计中的问题：零概率问题\n举例，测试文档d=(x1,x2,…,xn),计算其类别为\nc=China的概率\nC=China\nX2=AND\nXi=BEIJING\nX3=TAIPEI\nX4=JOIN\nX5=WTO\nP(tklc)\nP(c)\n参数来源于\nP(cld) α\n训练集\n1<k≤n\nP(TAIPEIChina)-P(JOIN|China)-P(WTO|China)\nPage 30\n[P3] Transformer应用\nBART(Bidirectional andAuto-RegressiveTransformers)\n>BART的预训练过程采用的是对含有噪声的输入文本进行去噪重构方法，\n属于去噪自编码器（DenoisingAutoencoder）。BART使用双向编码对引\n入噪声的文本进行编码，单向的自回归解码器通过自回归方式顺序重构\n原始文本。BART的预训练任务主要关注如何引入噪声。BART模型使用\n了五种方式在输入文本上引入噪音：\n单词掩码（TokenMasking）：随机从输入文本中选择一些单词，\n将其替换为掩码（[MASKI）标记，类似于BERT。该噪声需要模型具\n备预测单个单词的能力。\nPage69\n[P4] Transformer应用\nBART(Bidirectional andAuto-RegressiveTransformers)\n>BART的预训练过程采用的是对含有噪声的输入文本进行去噪重构方法，\n属于去噪自编码器（DenoisingAutoencoder）。BART使用双向编码对引\n入噪声的文本进行编码，单向的自回归解码器通过自回归方式顺序重构\n原始文本。BART的预训练任务主要关注如何引入噪声。BART模型使用\n了五种方式在输入文本上引入噪音：\n单词掩码（TokenMasking）：随机从输入文本中选择一些单词，\n将其替换为掩码（[MASKI）标记，类似于BERT。该噪声需要模型具\n备预测单个单词的能力。\nPage 14"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"去噪自编码器\", \"a2\": \"0.125\" }"
+    }
+   }
+  ],
+  "created": 1796145677,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 30,
+   "prompt_tokens": 684,
+   "total_tokens": 714,
+   "prompt_tokens_details": {
+    "cached_tokens": 42
+   }
+  },
+  "id": "chatcmpl-D37r2dPVvuAQMhVfvNp0VXl05NxIE3vg",
+  "timings": {
+   "cache_n": 42,
+   "prompt_n": 642,
+   "prompt_ms": 476.607,
+   "prompt_per_token_ms": 0.7423785046728972,
+   "prompt_per_second": 1347.0217600664698,
+   "predicted_n": 30,
+   "predicted_ms": 1120.634,
+   "predicted_per_token_ms": 38.64255172413793,
+   "predicted_per_second": 25.878208228556336
+  }
+ }
+}

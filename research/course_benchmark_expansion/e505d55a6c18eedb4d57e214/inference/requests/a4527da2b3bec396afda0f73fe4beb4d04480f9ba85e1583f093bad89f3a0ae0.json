@@ -1,0 +1,114 @@
+{
+  "id": "a4527da2b3bec396afda0f73fe4beb4d04480f9ba85e1583f093bad89f3a0ae0",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是独立回合的课件题目审核员。只使用题目和列出的片段。逐题验证题干是否自然、自足、无歧义，答案及每一项得分点是否由对应片段完整支持。仅词项相同不代表支撑。检查题型，比较须有双方，原理须有机制。多证据题逐个设想去掉一个来源，判断是否会缺失必要事实。跨章是两章互补；真正多跳还需明确第一步所得概念支撑第二步，并列两章或并列定义不是多跳。数值公式如果符号不清、仅有图或缺条件则拒绝。把页码、单元、内部编号作为题干条件时拒绝。每题写明具体理由，不接受无据的推断。"
+      },
+      {
+        "role": "user",
+        "content": "{\"943b7a2d6424e09f-1\": {\"question\": \"Transformer模型中，为什么注意力机制被称作‘外挂’？请解释其背后的技术痛点。\", \"answer\": \"注意力机制被称作‘外挂’是因为它是在传统循环结构（如LSTM）基础上添加的改进方案，用于解决训练效率低和长距离依赖问题。传统循环结构必须按时间步依次计算，导致训练无法并行，GPU利用率低；而长距离依赖需要绕很长的路，影响效率。\", \"type\": \"principle\", \"bridge\": \"P1-1\", \"points\": [{\"claim\": \"循环结构必须按时间步依次计算，训练无法并行\", \"quote\": \"Transformer模型\\nAttentionisallyouneed\\n>Google2016年上线的神经机器翻译系统GNMT：LSTM编码器-解码器，\\n注意力是后加上的“外挂”。痛点很具体一一循环结构必须按时间步一\\n个接一个算，训练没法并行，堆再多GPU也吃不满；长距离依赖还要绕\", \"source\": \"P1\"}, {\"claim\": \"长距离依赖需要绕很长的路\", \"quote\": \"Transformer模型\\nAttentionisallyouneed\\n>Google2016年上线的神经机器翻译系统GNMT：LSTM编码器-解码器，\\n注意力是后加上的“外挂”。痛点很具体一一循环结构必须按时间步一\\n个接一个算，训练没法并行，堆再多GPU也吃不满；长距离依赖还要绕\", \"source\": \"P1\"}]}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 760,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "943b7a2d6424e09f-1": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "type_correct": {
+                  "type": "boolean"
+                },
+                "both_pages_needed": {
+                  "type": "boolean"
+                },
+                "chained_reasoning": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "type_correct",
+                "both_pages_needed",
+                "chained_reasoning",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "943b7a2d6424e09f-1"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T13:59:37.611208+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"943b7a2d6424e09f-1\": {\n    \"supported\": true,\n    \"clear\": true,\n    \"type_correct\": true,\n    \"both_pages_needed\": false,\n    \"chained_reasoning\": false,\n    \"reason\": \"题干自然、自足、无歧义，明确要求解释注意力机制被称为‘外挂’的原因及其背后的技术痛点。答案中的两个得分点（循环结构必须按时间步依次计算，训练无法并行；长距离依赖需要绕很长的路）均由题干提供的片段完整支持。题干未引用页码、单元或内部编号作为条件，符合要求。题型为原理类，且两个得分点均基于同一段落内容，未涉及跨章或多跳推理。\"\n  }\n}"
+        }
+      }
+    ],
+    "created": 1794146383,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 187,
+      "prompt_tokens": 530,
+      "total_tokens": 717,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-52fgr4yPfiKDyx4DUwafltWjBBSf0BE7",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 527,
+      "prompt_ms": 752.616,
+      "prompt_per_token_ms": 1.42811385199241,
+      "prompt_per_second": 700.2242843628092,
+      "predicted_n": 187,
+      "predicted_ms": 4736.594,
+      "predicted_per_token_ms": 25.465559139784947,
+      "predicted_per_second": 39.268723475138465
+    }
+  },
+  "completed_at": "2026-11-08T13:59:43.409182+00:00",
+  "elapsed_s": 5.797959899995476
+}

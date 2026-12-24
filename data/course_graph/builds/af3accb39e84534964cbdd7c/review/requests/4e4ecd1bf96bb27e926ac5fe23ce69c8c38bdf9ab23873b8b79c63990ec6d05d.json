@@ -1,0 +1,123 @@
+{
+  "id": "4e4ecd1bf96bb27e926ac5fe23ce69c8c38bdf9ab23873b8b79c63990ec6d05d",
+  "request_key": "a20fab88ca38d4028411065b9b5e03fe0ec365e27b0fad4871cd46fd7ea4c03f",
+  "attempt": 1,
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8780/v1/chat/completions",
+  "request_json": {
+    "model": "qwen25-3b-instruct-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是NLP课程图谱审校员。逐条核对指定关系是否由quote直接支持，包括主客体、关系类型和方向。只根据quote，不用外部常识补足缺失信息。仅同页出现、目录列举、问句或表达含糊不算支持。属于关系与组成关系不同；候选状态不是LSTM的门；比较不表示因果；用于与使用的方向不同。supported=原文支持整个关系；unsupported=原文矛盾或方向错误；uncertain=缺乏直接依据。对每个关系ID给且仅给一个判定，不遗漏，不新增ID。"
+      },
+      {
+        "role": "user",
+        "content": "{\"relations\": [{\"id\": \"61e1312c4d87fd5ce972\", \"subject\": \"Transformer\", \"predicate\": \"使用\", \"object\": \"掩码\", \"quote\": \"Transformer模型\\nOutput\\nProbabilities\\nSoftmax\\nLinear\\nAdd&Norm\\nFeed\\nForward\\nAdd&Norm\\nAdd&Norm\\nMulti-Head\\nFeed\\nAttention\\nForward\\nNx\\nAdd&Norm\\nNx\\nAdd&Norm\\nMasked\"}, {\"id\": \"67bc1c7b7838632762f6\", \"subject\": \"缩放点积注意力\", \"predicate\": \"属于\", \"object\": \"注意力机制\", \"quote\": \"ScaledDot-Product\\nAttention\"}, {\"id\": \"374411c0b8ff48b204b5\", \"subject\": \"Softmax\", \"predicate\": \"属于\", \"object\": \"注意力机制\", \"quote\": \"SoftMax\\nScaled Dot-Product\\nMask (opt.)\\nAttention\"}, {\"id\": \"9bc076e177c606ceb6c1\", \"subject\": \"掩码\", \"predicate\": \"属于\", \"object\": \"注意力机制\", \"quote\": \"Mask (opt.)\\nAttention\"}, {\"id\": \"4fa7652b03d5e13796a5\", \"subject\": \"多头注意力\", \"predicate\": \"使用\", \"object\": \"掩码\", \"quote\": \"decoder中的masked multi-head\\nSoftmax\\nattention和multi-head attention多了一\\nLinear\\n个masked，来遮挡t时刻的单词关注\"}, {\"id\": \"fdd9701403e215bf02de\", \"subject\": \"掩码\", \"predicate\": \"用于\", \"object\": \"解码器\", \"quote\": \"decoder中的masked multi-head\\nSoftmax\\nattention和multi-head attention多了一\\nLinear\\n个masked，来遮挡t时刻的单词关注\\nAdd&Norm\\n到t时刻之后的单词，正是有了这个\\nFeed\\nForward\"}, {\"id\": \"9aa3c0a496d6f87cdacf\", \"subject\": \"Softmax\", \"predicate\": \"用于\", \"object\": \"注意力机制\", \"quote\": \"Softmax\\nattention和multi-head attention多了一\\nLinear\\n个masked，来遮挡t时刻的单词关注\\nAdd&Norm\"}, {\"id\": \"9ea5e88c4f8b7d160c4f\", \"subject\": \"多头注意力\", \"predicate\": \"属于\", \"object\": \"注意力机制\", \"quote\": \"Multi-Head\\nFeed\\nAttention\"}, {\"id\": \"95653b99f3ce464760ca\", \"subject\": \"位置编码\", \"predicate\": \"属于\", \"object\": \"注意力机制\", \"quote\": \"Attention\\nPositional\\nPositional\\nEncoding\"}, {\"id\": \"bf569e24026e39ad259e\", \"subject\": \"Softmax\", \"predicate\": \"属于\", \"object\": \"注意力机制\", \"quote\": \"Softmax\\nLinear\\nAdd&Nom\\nFeed\\nForward\\nAdd&Norm\\nAdd&Nom\\nMulti-Head\\nFeed\\nAttention\"}, {\"id\": \"edd8bac47e3d45275b03\", \"subject\": \"自注意力\", \"predicate\": \"属于\", \"object\": \"注意力机制\", \"quote\": \"Self-attention的应用\"}, {\"id\": \"7c856fd98f66b23142c7\", \"subject\": \"多头注意力\", \"predicate\": \"属于\", \"object\": \"注意力机制\", \"quote\": \"Multi-Head\\nAttention\"}, {\"id\": \"5218fb8a980404d5e5e2\", \"subject\": \"位置编码\", \"predicate\": \"属于\", \"object\": \"注意力机制\", \"quote\": \"Attention\\nPositional\\nEncoding\"}, {\"id\": \"6175ba62f0c32a6ee9a0\", \"subject\": \"BERT\", \"predicate\": \"属于\", \"object\": \"Transformer\", \"quote\": \"Transformer的应用\\nBERT\"}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "repeat_penalty": 1.12,
+    "max_tokens": 1024,
+    "stream": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "verdicts": {
+              "type": "array",
+              "maxItems": 14,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "enum": [
+                      "61e1312c4d87fd5ce972",
+                      "67bc1c7b7838632762f6",
+                      "374411c0b8ff48b204b5",
+                      "9bc076e177c606ceb6c1",
+                      "4fa7652b03d5e13796a5",
+                      "fdd9701403e215bf02de",
+                      "9aa3c0a496d6f87cdacf",
+                      "9ea5e88c4f8b7d160c4f",
+                      "95653b99f3ce464760ca",
+                      "bf569e24026e39ad259e",
+                      "edd8bac47e3d45275b03",
+                      "7c856fd98f66b23142c7",
+                      "5218fb8a980404d5e5e2",
+                      "6175ba62f0c32a6ee9a0"
+                    ]
+                  },
+                  "verdict": {
+                    "type": "string",
+                    "enum": [
+                      "supported",
+                      "unsupported",
+                      "uncertain"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "verdict"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "verdicts"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-13T09:45:00.874545+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n    \"verdicts\": [\n        {\"id\": \"61e1312c4d87fd5ce972\", \"verdict\": \"unsupported\"},\n        {\"id\": \"67bc1c7b7838632762f6\", \"verdict\": \"supported\"},\n        {\"id\": \"374411c0b8ff48b204b5\", \"verdict\": \"supported\"},\n        {\"id\": \"9bc076e177c606ceb6c1\", \"verdict\": \"supported\"},\n        {\"id\": \"4fa7652b03d5e13796a5\", \"verdict\": \"supported\"},\n        {\"id\": \"fdd9701403e215bf02de\", \"verdict\": \"unsupported\"},\n        {\"id\": \"9aa3c0a496d6f87cdacf\", \"verdict\": \"supported\"},\n        {\"id\": \"9ea5e88c4f8b7d160c4f\", \"verdict\": \"supported\"},\n        {\"id\": \"95653b99f3ce464760ca\", \"verdict\": \"unsupported\"},\n        {\"id\": \"bf569e24026e39ad259e\", \"verdict\": \"unsupported\"},\n        {\"id\": \"edd8bac47e3d45275b03\", \"verdict\": \"supported\"},\n        {\"id\": \"7c856fd98f66b23142c7\", \"verdict\": \"supported\"},\n        {\"id\": \"5218fb8a980404d5e5e2\", \"verdict\": \"unsupported\"},\n        {\"id\": \"6175ba62f0c32a6ee9a0\", \"verdict\": \"supported\"}\n    ]\n}"
+        }
+      }
+    ],
+    "created": 1794563120,
+    "model": "qwen25-3b-instruct-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 450,
+      "prompt_tokens": 1071,
+      "total_tokens": 1521,
+      "prompt_tokens_details": {
+        "cached_tokens": 142
+      }
+    },
+    "id": "chatcmpl-sIGJB71Fj3HhMUSSx8HIX14l12QgnWY5",
+    "timings": {
+      "cache_n": 142,
+      "prompt_n": 929,
+      "prompt_ms": 2571.777,
+      "prompt_per_token_ms": 2.7683283100107645,
+      "prompt_per_second": 361.2288312711405,
+      "predicted_n": 450,
+      "predicted_ms": 15813.348,
+      "predicted_per_token_ms": 35.21903786191537,
+      "predicted_per_second": 28.393734204799642
+    }
+  },
+  "completed_at": "2026-11-13T09:45:20.301063+00:00",
+  "elapsed_s": 19.426510799996322
+}

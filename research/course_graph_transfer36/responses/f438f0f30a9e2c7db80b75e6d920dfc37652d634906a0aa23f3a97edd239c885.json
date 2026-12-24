@@ -1,0 +1,76 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 160,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按题目顺序用中文简短回答。每项最多30字，末尾附直接支持它的一处或多处页码如[P2]。资料不足写证据不足。"
+   },
+   {
+    "role": "user",
+    "content": "循环神经网络读更长句子时，时间步之间如何使用权重？\n[P1] RNN模型架构\nRNN架构\n循环神经网络（Recurrent Neural Network,RNN）常\n用于处理序列结构的数据，其特点是上一时刻的模型\n隐藏层状态会作为当前时刻模型的输入，每一时刻的\n隐藏层状态都会维护所有过去词的信息。\n循环神经网络语言模型不再基于马尔可夫假设，每个\n时刻的单词都会考虑到过去所有时刻的单词，词之间\n的依赖通过隐藏层状态来获取，这刚好解决了语言模\n型需要动态依赖的问题\nPage18\n[P2] RNN模型架构\n模型优点\n可以处理任意长度的输入\n第t时间的计算理论上可以用所有的历史信息\n对不同长度输入，模型大小是固定的（模型参数并无增减）\n每个时间步上的权重是同一个\n√缺点\n计算很慢（不能并行处理）\n√过长的历史信息导致模型难以奏效\n存在梯度消失和梯度爆炸的问题\nPage20\n[P3] RNN文本分类\nRNN丰语言模型\n接受任意长度的序列输入\n每一时间步上都应用相同权重\n很好的神经语言模型结构\n但是，除了LanguageModel，RNN有更多的用处\nPage51\n[P4] 主观题\n10分\nRNN与前馈网络的本质区别？为何能处理变长输入？"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"a1\": \"RNN在时间步间共享权重[P2].\"\n}"
+    }
+   }
+  ],
+  "created": 1796128802,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 25,
+   "prompt_tokens": 359,
+   "total_tokens": 384,
+   "prompt_tokens_details": {
+    "cached_tokens": 186
+   }
+  },
+  "id": "chatcmpl-a9fsqbrLzyrMmZOhwaYq3WGzjApo5Sg5",
+  "timings": {
+   "cache_n": 186,
+   "prompt_n": 173,
+   "prompt_ms": 174.188,
+   "prompt_per_token_ms": 1.0068670520231213,
+   "prompt_per_second": 993.179782763451,
+   "predicted_n": 25,
+   "predicted_ms": 555.334,
+   "predicted_per_token_ms": 23.138916666666663,
+   "predicted_per_second": 43.2172350333313
+  }
+ }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "77fe41c645a43a219cc145740e225e523aff54788df263f89f1731f82d2b9471",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核NLP课程短答题。只批准技术相关、题干独立明确且参考片段直接答全的题。拒绝人物履历、时效性数据、离题例子、损坏OCR、孤立标题、语义不完整或问原理却只给例子的答案。语言不同可以批准，答案必须有确定含义。只返回批准的页码。"
+      },
+      {
+        "role": "user",
+        "content": "[{\"page\": 23, \"question\": \"GPT-2的发布方式对后续大模型发布有何影响？\", \"answer\": \"2019-02那次“不发，也是第一次让公众意识到大模型能力可以是武器。\"}, {\"page\": 26, \"question\": \"ScalingLaw的定量确认中，模型性能与哪些因素呈现幂律关系？\", \"answer\": \"对于计算量C，模型参数量N，和数据大小D，当不受其他两\"}]"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 120,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "approved_pages": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "approved_pages"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T11:38:19.275491+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"approved_pages\": [23, 26]}"
+        }
+      }
+    ],
+    "created": 1794224300,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 13,
+      "prompt_tokens": 203,
+      "total_tokens": 216,
+      "prompt_tokens_details": {
+        "cached_tokens": 89
+      }
+    },
+    "id": "chatcmpl-WpJ4Jtem3454Rsl9dmgIGZtiZA9d91LN",
+    "timings": {
+      "cache_n": 89,
+      "prompt_n": 114,
+      "prompt_ms": 311.691,
+      "prompt_per_token_ms": 2.7341315789473684,
+      "prompt_per_second": 365.74684543345813,
+      "predicted_n": 13,
+      "predicted_ms": 400.466,
+      "predicted_per_token_ms": 33.372166666666665,
+      "predicted_per_second": 29.965090669370184
+    }
+  },
+  "completed_at": "2026-11-09T11:38:20.962405+00:00",
+  "elapsed_s": 1.686904100002721
+}

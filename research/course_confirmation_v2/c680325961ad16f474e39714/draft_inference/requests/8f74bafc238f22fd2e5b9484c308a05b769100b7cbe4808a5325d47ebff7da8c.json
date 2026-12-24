@@ -1,0 +1,88 @@
+{
+  "id": "8f74bafc238f22fd2e5b9484c308a05b769100b7cbe4808a5325d47ebff7da8c",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核NLP课程短答题。只批准技术相关、题干独立明确且参考片段直接答全的题。拒绝人物履历、时效性数据、离题例子、损坏OCR、孤立标题、语义不完整或问原理却只给例子的答案。语言不同可以批准，答案必须有确定含义。只返回批准的页码。"
+      },
+      {
+        "role": "user",
+        "content": "[{\"page\": 10, \"question\": \"激活函数的导函数的值域要在一个合适的区间内吗？\", \"answer\": \"激活函数的导函数的值域要在一个合适的区间内>不能太大也不能太小，否则会影响训练的效率和稳定性。\"}]"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 120,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "approved_pages": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "approved_pages"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T11:51:27.805343+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"approved_pages\": [10]}"
+        }
+      }
+    ],
+    "created": 1794225089,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 9,
+      "prompt_tokens": 154,
+      "total_tokens": 163,
+      "prompt_tokens_details": {
+        "cached_tokens": 89
+      }
+    },
+    "id": "chatcmpl-AWuSRAeqZrCWebdI8tDUiGmcwDaVhQi1",
+    "timings": {
+      "cache_n": 89,
+      "prompt_n": 65,
+      "prompt_ms": 310.636,
+      "prompt_per_token_ms": 4.779015384615385,
+      "prompt_per_second": 209.24812320529495,
+      "predicted_n": 9,
+      "predicted_ms": 346.067,
+      "predicted_per_token_ms": 43.258375,
+      "predicted_per_second": 23.11691088719814
+    }
+  },
+  "completed_at": "2026-11-09T11:51:29.728740+00:00",
+  "elapsed_s": 1.9233889000024647
+}

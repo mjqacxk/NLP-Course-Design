@@ -1,0 +1,109 @@
+{
+  "id": "1c7e26f2d35451870ac213435255a76910720322272f9a77b47ab1d23d157334",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你在做闭卷证据实验。根据提供的课件摘录作答，已知量来自题面。先在 facts 中分别写出本题用到的两条规则，每条规则写 source 和逐字连续 quote。只能使用给定摘录。缺少某条规则的原文就不填写该规则。只有两条规则均由不同课件摘录直接支持才写 final，否则 final 必须为空字符串。最终值遵守题面格式。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"本题先按 BPE 的第一轮选定一个字符对。候选频次为 ab=3、bc=8、cd=5。用该对频次作为第三棵树的权值，另有两棵树权值 7 和 10。按哈夫曼构造规则，第一次合并所得新树权值是多少？最终值只写整数。\", \"excerpts\": {}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 384,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "facts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "enum": [
+                      ""
+                    ]
+                  },
+                  "quote": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "source",
+                  "quote"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 2
+            },
+            "final": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "facts",
+            "final"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T12:49:04.825616+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"facts\": [], \"final\": \"0\"}"
+        }
+      }
+    ],
+    "created": 1794228549,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 11,
+      "prompt_tokens": 202,
+      "total_tokens": 213,
+      "prompt_tokens_details": {
+        "cached_tokens": 191
+      }
+    },
+    "id": "chatcmpl-TC1rX6V32z12U4ukJuVC5p4hua4JSpPb",
+    "timings": {
+      "cache_n": 191,
+      "prompt_n": 11,
+      "prompt_ms": 113.392,
+      "prompt_per_token_ms": 10.308363636363636,
+      "prompt_per_second": 97.00860730915761,
+      "predicted_n": 11,
+      "predicted_ms": 277.997,
+      "predicted_per_token_ms": 27.7997,
+      "predicted_per_second": 35.97161120443745
+    }
+  },
+  "completed_at": "2026-11-09T12:49:09.313624+00:00",
+  "elapsed_s": 4.48800090001896
+}

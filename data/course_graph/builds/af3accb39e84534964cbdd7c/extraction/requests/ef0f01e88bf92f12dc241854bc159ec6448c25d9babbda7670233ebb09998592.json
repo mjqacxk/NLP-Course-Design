@@ -1,0 +1,473 @@
+{
+  "id": "ef0f01e88bf92f12dc241854bc159ec6448c25d9babbda7670233ebb09998592",
+  "request_key": "009feea90fb766af29c5139ce0095c7d3a54d5f1bb70b6da0f89d0be74e93300",
+  "attempt": 1,
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "从NLP课件中抽取明确的知识关系。只使用提供的实体ID、关系类型和原文行号。每条关系必须由同一页的一段连续原文明示，subject和object都必须在该段出现。start/end是原文行号，包含首尾，最多20行。不要把同页出现视为语义关系。不要根据常识补充，不从问句、练习题或目录推断事实。关系方向必须准确。is_a=A属于B；part_of=A是B的组成部分；uses=A使用B；used_for=A用于任务B；predicts=A预测B；outputs=A输出B；takes_input=A接收B作为输入；mitigates=A缓解B；contrasts_with=原文对比A和B；represents=A表示B；evaluated_by=A用指标B评价；trained_by=A用方法B训练；extends=A扩展自B；stores=A存储B；requires=A依赖B。候选记忆和细胞状态不是LSTM的额外门；不要把缓解问题改成保证解决问题。JSON每个P编号对应该页的关系数组。逐页处理，只能用该页列出的实体ID。每页最多三条最重要的明示关系；无直接关系则该页返回空数组。"
+      },
+      {
+        "role": "user",
+        "content": "{\"entities\": [{\"id\": \"ambiguity\", \"label\": \"歧义\"}, {\"id\": \"annotation\", \"label\": \"标注\"}, {\"id\": \"chinese-segmentation\", \"label\": \"中文分词\"}, {\"id\": \"corpus\", \"label\": \"语料库\"}, {\"id\": \"crf\", \"label\": \"条件随机场（CRF）\"}, {\"id\": \"derivation\", \"label\": \"派生\"}, {\"id\": \"lemmatization\", \"label\": \"词形还原\"}, {\"id\": \"linguistics\", \"label\": \"语言学\"}, {\"id\": \"lstm\", \"label\": \"长短时记忆网络（LSTM）\"}, {\"id\": \"maximum-matching\", \"label\": \"最大匹配\"}, {\"id\": \"morpheme\", \"label\": \"语素\"}, {\"id\": \"normalization\", \"label\": \"词语规范化\"}, {\"id\": \"oov\", \"label\": \"未登录词\"}, {\"id\": \"pos\", \"label\": \"词性\"}, {\"id\": \"random-field\", \"label\": \"随机场\"}, {\"id\": \"stemming\", \"label\": \"词干提取\"}, {\"id\": \"tokenization\", \"label\": \"词语切分\"}, {\"id\": \"word\", \"label\": \"词汇\"}], \"pages\": [{\"id\": \"P1\", \"concepts_present\": [\"normalization\", \"tokenization\", \"word\"], \"lines\": {\"1\": \"词语规范化\", \"2\": \"词语切分\", \"3\": \"英语是印欧语系（Indo-Europeanlanguages）的典型代表，英语\", \"4\": \"句子中绝大部分单词之间都由空格或标点分割。\", \"5\": \"汉语为代表的汉藏语系（Sino-Tibetanlanguages）的语言中，单\", \"6\": \"词之间通常没有分隔符。因此在对文本进行分析前，通常需要将\", \"7\": \"句子切分为单词序列，称之为词语切分（Word Tokenization）。\", \"8\": \"英语切分会更容易，只需要注意一些特定的情形，比如：Hong\", \"9\": \"Kong，Head, Shoulders, Knees and Toes划分为一个词形。\", \"10\": \"中文切分更复杂。\", \"11\": \"武汉市/长江大桥/欢迎你！\", \"12\": \"武汉/市长/江大桥/欢迎你！\", \"13\": \"Page 12\"}}, {\"id\": \"P2\", \"concepts_present\": [\"lemmatization\", \"morpheme\", \"normalization\", \"word\"], \"lines\": {\"1\": \"词语规范化\", \"2\": \"词形还原（Lemmatization）\", \"3\": \"将词从各种形式还原\", \"4\": \"回词根。\", \"5\": \"例如：原始输入句：They are working on interesting tasks\", \"6\": \"词形还原后：they be work on interesting task\", \"7\": \"词形分析，将一个词分解为语素。\", \"8\": \"例如：土耳其语词汇uygarlastiramadiklarimizdanmissinizcasina是由以下10项变换组合而成[45]：\", \"9\": \"+la\", \"10\": \"+ama+dk\", \"11\": \"+lar +mz\", \"12\": \"+dan\", \"13\": \"+tr\", \"14\": \"+m\", \"15\": \"uygar\", \"16\": \"+snz +casna\", \"17\": \"civilized\", \"18\": \"+BEC +CAUS +NABL +PART +PL\", \"19\": \"+P1PL+ABL\", \"20\": \"+PAST+2PL+AsIf\", \"21\": \"Page 13\"}}, {\"id\": \"P3\", \"concepts_present\": [\"derivation\", \"normalization\", \"pos\", \"stemming\", \"word\"], \"lines\": {\"1\": \"词语规范化\", \"2\": \"对于某些语言，枚举所有词的词形变换难度极大。\", \"3\": \"例如：土耳其语词汇uygarlastiramadiklarimizdanmissinizcasina是由以下10项变换组合而成[45]：\", \"4\": \"+la\", \"5\": \"XP+\", \"6\": \"+lar +mz\", \"7\": \"+tr\", \"8\": \"+dan\", \"9\": \"+m\", \"10\": \"+ama\", \"11\": \"uygar\", \"12\": \"+snz +casna\", \"13\": \"civilized\", \"14\": \"+BEC +CAUS +NABL +PART +PL\", \"15\": \"+P1PL\", \"16\": \"+ABL\", \"17\": \"+PAST +2PL +AsIf\", \"18\": \"+BEC\", \"19\": \"“变成\\\"(become)\", \"20\": \"+CAUS\", \"21\": \"标识使役动词\", \"22\": \"+NABL\", \"23\": \"“不能”(not able)\", \"24\": \"+PART\", \"25\": \"过去分词\", \"26\": \"+PL\", \"27\": \"名词复数\", \"28\": \"+P1PL\", \"29\": \"第一人称复数所有格\", \"30\": \"+ABL\", \"31\": \"表来源的离格（ablative（from/among）casemaker)\", \"32\": \"+PAST\", \"33\": \"带过去时的间接引语（indirect/inferentialpast)\", \"34\": \"+AsIf\", \"35\": \"从限定动词（finiteverb)派生出的副词\", \"36\": \"因此，出现了词干提取（Stemming），目标是将具有词\", \"37\": \"性变化的词语还原为词干。 argued，arguing-\", \"38\": \"argu\"}}, {\"id\": \"P4\", \"concepts_present\": [\"chinese-segmentation\", \"corpus\", \"crf\", \"lstm\", \"maximum-matching\", \"normalization\", \"random-field\", \"word\"], \"lines\": {\"1\": \"目录\", \"2\": \"语言中的词汇\", \"3\": \"词语规范化\", \"4\": \"中文分词\", \"5\": \"中文分词概述\", \"6\": \"基于最大匹配的中文分词\", \"7\": \"基于线性链条件随机场的中文分词\", \"8\": \"基于感知器的中文分词\", \"9\": \"基于LSTM的中文分词\", \"10\": \"中文分词评价方法\", \"11\": \"中文分词语料库\", \"12\": \"词的本质\", \"13\": \"Page 15\"}}, {\"id\": \"P5\", \"concepts_present\": [\"ambiguity\", \"chinese-segmentation\", \"oov\"], \"lines\": {\"1\": \"中文分词\", \"2\": \"中文分词的困难主要来自三个方面：分词规范、\", \"3\": \"歧义切分和未登录词识别。\", \"4\": \"汉语中对词的界定：\", \"5\": \"例如：“二字或三字词，以及结合紧密、使用稳定的二字或\", \"6\": \"三字词组，一律为分词单位。\", \"7\": \"如何定量计算？\", \"8\": \"汉语中对词的具体界定目前还没有定论，大部分规定\", \"9\": \"都是通过举例和定性描述来体现的。\", \"10\": \"Page 17\"}}, {\"id\": \"P6\", \"concepts_present\": [\"annotation\", \"chinese-segmentation\", \"corpus\", \"linguistics\"], \"lines\": {\"1\": \"中文分词\", \"2\": \"北京大学计算语言学研究所《北京大学语料库加\", \"3\": \"工规范》\", \"4\": \"(1）人名（nr）：汉族方式的“姓”和“名”单独切分，，“姓标注为nrf“名标注为nrg。例如：\", \"5\": \"李/nrf明/nrg，欧阳/nrf洪涛/nrg;\", \"6\": \"(2）地名（ns)：国名不论长短，作为一个切分单位，地名后有“省”、“市”等单字的现代行政区\", \"7\": \"划名称时，不切分开，如果地名后的行政区划有两个以上的汉字，则将地名同行政区划名称\", \"8\": \"切开。例如：中华人民共和国/ns，上海市/ns，[深圳/ns特区/n]ns;\", \"9\": \"(3）机构名（nt)：一般是短语型的，较长，且含有地名或人名等专名，按照参考文献[47]给出的\", \"10\": \"规范需要先切分，再组合，加方括号标注为nt。例如：[中国/ns中文/n信息/n学会/n]nt，【复\", \"11\": \"旦/ns 大学/n]nt;\", \"12\": \"(4）数词与数量词组：基数、序数、小数、分数、百分数一律不予切分，约数，前加副词、形容词\", \"13\": \"或后加“来、多、左右”等助数词的应予切分。例如：一百二十三/m，约/d一百/m多/m万/m;\", \"14\": \"(5）时间词：年月日时分秒，按年、月、日、时、分、秒切分，“牛年、虎年等一律不予切分，标\", \"15\": \"注为t。例如：2021年/t9月/t16日/t，牛年/t;\", \"16\": \"(6）成语习语：四个字的成语或习用语为一个切分单位，除标注其词类标记i或1外，还要求根\", \"17\": \"据其在句子中的功能进一步标注子类，超过四个字的成语或习用语，一般不予切分，不分子\", \"18\": \"类。例如：胸有成竹/iv，近水楼台先得月/i;\", \"19\": \"Page 18\"}}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 2304,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "P1": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "normalization",
+                      "tokenization",
+                      "word"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "normalization",
+                      "tokenization",
+                      "word"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P2": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "lemmatization",
+                      "morpheme",
+                      "normalization",
+                      "word"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "lemmatization",
+                      "morpheme",
+                      "normalization",
+                      "word"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P3": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "derivation",
+                      "normalization",
+                      "pos",
+                      "stemming",
+                      "word"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "derivation",
+                      "normalization",
+                      "pos",
+                      "stemming",
+                      "word"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P4": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "chinese-segmentation",
+                      "corpus",
+                      "crf",
+                      "lstm",
+                      "maximum-matching",
+                      "normalization",
+                      "random-field",
+                      "word"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "chinese-segmentation",
+                      "corpus",
+                      "crf",
+                      "lstm",
+                      "maximum-matching",
+                      "normalization",
+                      "random-field",
+                      "word"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P5": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "ambiguity",
+                      "chinese-segmentation",
+                      "oov"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "ambiguity",
+                      "chinese-segmentation",
+                      "oov"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P6": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "annotation",
+                      "chinese-segmentation",
+                      "corpus",
+                      "linguistics"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "annotation",
+                      "chinese-segmentation",
+                      "corpus",
+                      "linguistics"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-13T09:02:08.348355+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"P1\": [\n    {\n      \"subject\": \"tokenization\",\n      \"predicate\": \"is_a\",\n      \"object\": \"word\",\n      \"start\": 7,\n      \"end\": 7\n    },\n    {\n      \"subject\": \"normalization\",\n      \"predicate\": \"is_a\",\n      \"object\": \"word\",\n      \"start\": 1,\n      \"end\": 1\n    },\n    {\n      \"subject\": \"tokenization\",\n      \"predicate\": \"is_a\",\n      \"object\": \"normalization\",\n      \"start\": 2,\n      \"end\": 2\n    }\n  ],\n  \"P2\": [\n    {\n      \"subject\": \"lemmatization\",\n      \"predicate\": \"is_a\",\n      \"object\": \"morpheme\",\n      \"start\": 7,\n      \"end\": 7\n    },\n    {\n      \"subject\": \"lemmatization\",\n      \"predicate\": \"is_a\",\n      \"object\": \"normalization\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"lemmatization\",\n      \"predicate\": \"is_a\",\n      \"object\": \"word\",\n      \"start\": 3,\n      \"end\": 3\n    }\n  ],\n  \"P3\": [\n    {\n      \"subject\": \"derivation\",\n      \"predicate\": \"is_a\",\n      \"object\": \"normalization\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"stemming\",\n      \"predicate\": \"is_a\",\n      \"object\": \"normalization\",\n      \"start\": 36,\n      \"end\": 36\n    },\n    {\n      \"subject\": \"derivation\",\n      \"predicate\": \"is_a\",\n      \"object\": \"pos\",\n      \"start\": 1,\n      \"end\": 1\n    }\n  ],\n  \"P4\": [\n    {\n      \"subject\": \"chinese-segmentation\",\n      \"predicate\": \"uses\",\n      \"object\": \"crf\",\n      \"start\": 7,\n      \"end\": 7\n    },\n    {\n      \"subject\": \"chinese-segmentation\",\n      \"predicate\": \"uses\",\n      \"object\": \"lstm\",\n      \"start\": 9,\n      \"end\": 9\n    },\n    {\n      \"subject\": \"chinese-segmentation\",\n      \"predicate\": \"uses\",\n      \"object\": \"maximum-matching\",\n      \"start\": 6,\n      \"end\": 6\n    }\n  ],\n  \"P5\": [\n    {\n      \"subject\": \"ambiguity\",\n      \"predicate\": \"contrasts_with\",\n      \"object\": \"oov\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"chinese-segmentation\",\n      \"predicate\": \"is_a\",\n      \"object\": \"oov\",\n      \"start\": 3,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"chinese-segmentation\",\n      \"predicate\": \"is_a\",\n      \"object\": \"ambiguity\",\n      \"start\": 2,\n      \"end\": 2\n    }\n  ],\n  \"P6\": [\n    {\n      \"subject\": \"annotation\",\n      \"predicate\": \"is_a\",\n      \"object\": \"linguistics\",\n      \"start\": 1,\n      \"end\": 1\n    },\n    {\n      \"subject\": \"annotation\",\n      \"predicate\": \"is_a\",\n      \"object\": \"corpus\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"chinese-segmentation\",\n      \"predicate\": \"is_a\",\n      \"object\": \"linguistics\",\n      \"start\": 1,\n      \"end\": 1\n    }\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794560557,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 827,
+      "prompt_tokens": 2488,
+      "total_tokens": 3315,
+      "prompt_tokens_details": {
+        "cached_tokens": 275
+      }
+    },
+    "id": "chatcmpl-5uStM7gch4ZPscu5tCzTn0xuzBOaLBvx",
+    "timings": {
+      "cache_n": 275,
+      "prompt_n": 2213,
+      "prompt_ms": 2709.819,
+      "prompt_per_token_ms": 1.2245002259376412,
+      "prompt_per_second": 816.6597104825082,
+      "predicted_n": 827,
+      "predicted_ms": 24901.555,
+      "predicted_per_token_ms": 30.147161016949152,
+      "predicted_per_second": 33.17061926453991
+    }
+  },
+  "completed_at": "2026-11-13T09:02:37.219405+00:00",
+  "elapsed_s": 28.87105860000156
+}

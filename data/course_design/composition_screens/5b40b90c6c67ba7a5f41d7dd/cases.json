@@ -1,0 +1,242 @@
+[
+  {
+    "id": "cp01",
+    "type": "课件规则应用",
+    "question": "在语言模型课件的三句 John、Mary、She 示例中，复制第一句一次，保持课件的词典不变。重新统计后，第一句首词紧跟句首标记的加一平滑概率是多少？",
+    "answer": "1/5",
+    "derivation": "第一句首词是 John。复制后 John 在句首出现 2 次，句首标记共 4 次。词典大小为 11，所以 (2+1)/(4+11)=1/5。",
+    "steps": [
+      {
+        "chapter": 7,
+        "page": 31,
+        "quote": "<BOS>John read Moby Dick<EOS>\n<BOS>Mary read a different book<EOS>\n<BOS>She read a book by Cher<EOS>"
+      },
+      {
+        "chapter": 7,
+        "page": 32,
+        "quote": "词典：(Vl=11\ncount(wi-1wi)+1\n平滑：p(WilWi-1)\ncount(wi-1) +|Vl"
+      }
+    ],
+    "deletion_risk": "公式页的其他例题给出了原始句首标记次数，但未给出 John 及其句首出现次数。",
+    "evidence": [
+      {
+        "id": "E1",
+        "text": "数据平滑\n加l法平滑（Laplace法则）\n例如，对于语料\n<BOS>John read Moby Dick<EOS>\n<BOS>Mary read a different book<EOS>\n<BOS>She read a book by Cher<EOS>\n平滑前的Bigram概率\np(Cherl<B0S>) = 0/3\np(read|Cher) = 0/1\np(a|read) = 2/3\np(bookla) = 1/2\np(<E0S>|book)= 1/2\nPage 31"
+      },
+      {
+        "id": "E2",
+        "text": "数据平滑\n加l法平滑（Laplace法则）\n词典：(Vl=11\ncount(wi-1wi)+1\n平滑：p(WilWi-1)\ncount(wi-1) +|Vl\n平滑后的2-gram模型\np(Cherl<B0S>) = (0+1)/(3+11) = 1/14\np(read|Cher) = (0+1)/(1+11) = 1/12\np(a|read) = (1+2)/(3+11) = 3/14\np(bookla) = (1+1)/(2+11) = 2/13\np(<E0S>|book)= (1+1)/(2+11) = 2/13\np(Cher read a book)\n=~0.00003\nPage 32"
+      }
+    ]
+  },
+  {
+    "id": "cp02",
+    "type": "跨章节应用",
+    "question": "按 BPE 课件示例对 lowest 分词，再把分词结果重复拼接成 token 序列。若把 RNN 课件示例的窗口长度用在 token 序列上，多少个 lowest 恰好填满第一个窗口？",
+    "answer": "20 个",
+    "derivation": "lowest 在该示例中分成 low 与 est</w> 两个 token。窗口长度为 40，故需要 40/2=20 个。题设将课件的字符窗口参数用在 token 上。",
+    "steps": [
+      {
+        "chapter": 4,
+        "page": 28,
+        "quote": "匹配已学到的规则：[low］+[est</w>］完美切分!"
+      },
+      {
+        "chapter": 9,
+        "page": 41,
+        "quote": "E.g.,seglen=40 and stride=3."
+      }
+    ],
+    "deletion_risk": "普通 BPE 的切分取决于词表。RNN 页也不包含本题所用的词表和合并结果。",
+    "evidence": [
+      {
+        "id": "E1",
+        "text": "英语Tokenizer介绍\n（Byte-Pair Encoding）‘\nBPE\n字节对编码算法\n推理阶段\n口如果推理时遇到新词\n\"lowest\":\n先拆为:l o w e s t </w>\n匹配已学到的规则：[low］+[est</w>］完美切分!\nWordPiece分词算法：\n比较维度\nBPE算法\nWordPiece算法\n合并依据\nCount(AB)\nCount(AB)\n（谁绝对次数多\n（互信息最\nCount(A)×Count(B)\n选谁)\n高)\n对常用词偏好\n极度偏向高频单个字符（如字母\n倾向于合并强关联组合，惩罚高\ne、t 与其他字母的组合)\n频但无特异性的字符\nPage 28"
+      },
+      {
+        "id": "E2",
+        "text": "RNN-LM文本生成\nHowdowetrainsuchanRNN?\npredictthe next char\n. Cut text to segments (with overlap).\n.E.g.,seglen=40 and stride=3.\nMachinelearning isa subset ofartificial intelligence in\nthe field of computer science that often uses statistical\nprogressively improve performance on a specific task) with\nsequence (char-level)\ndata, without being explicitly programmed.The name machine\nlearning was coined in 1959 by Arthur Samuel.\ninputtext\nPage41"
+      }
+    ]
+  },
+  {
+    "id": "cp03",
+    "type": "跨页比较",
+    "question": "课程设计要支持多跳图遍历，并保存公司之间每一笔投资发生的时间。按知识图谱课件，适合这个需求的存储与查询方案如何配置，投资时间挂在哪个对象上？",
+    "answer": "使用属性图数据库，以 Cypher 或 Gremlin 做查询，把时间存为投资关系的属性。",
+    "derivation": "存储对比页给出属性图及其查询语言。Schema 页允许时间依附于关系，符合每笔投资各有日期的约束。",
+    "steps": [
+      {
+        "chapter": 12,
+        "page": 30,
+        "quote": "Cypher、Gremlin[652]"
+      },
+      {
+        "chapter": 12,
+        "page": 34,
+        "quote": "可定义依附于关系上\n客户\n的属性，如时间等。"
+      }
+    ],
+    "deletion_risk": "熟悉属性图的模型可能凭常识恢复两项设计选择。",
+    "evidence": [
+      {
+        "id": "E1",
+        "text": "知识图谱的表示与存储\n知识图谱的存储需要综合考量查询性能、扩展性和存储成本等多种\n因素，使用者需要根据具体的应用场景和数据规模选择合适的存储\n方式。基于属性图的图数据库、基于RDF的存储系统和关系型数据\n库的特点可以总结如下表所示。\n基于属性图的图数据库\nRDF存储系统\n关系型数据库\n数据模型\n属性图\nRDF三元组\n关系数据模型\n查询语言\nCypher、Gremlin[652]\nSPARQL\nSQL\n应用场景\n多为工业界\n多为学术界\n工业界和学术界均有使用\n图遍历效率高；图的全局操作\n有标准的推理引擎；易于数据\n简单查询销量高；多跳查询会\n其他特点\n效率低\n发布\n产生连接操作，效率低\n对于简单查询，传统的关系型数据库在性能方面更有优势，但是在处王里多跳查询和建模复杂\n关系语义的任务上，基于图的知识图谱存储模式更加适配。属性图的图分析性能更强，比如\n涉及到子图匹配、图结构学习等任务。而RDF存储系统的关联推理能力更强，并且由于RDF\n作为一种据交换的格式标准，具有更好的理论基础。\nPage 30"
+      },
+      {
+        "id": "E2",
+        "text": "知识图谱的获取与构建\n知识图谱的Schema定义：\n设计一个图谱模式\n定义实体类型及其基\n本信息（即实体属\n性，如描述、时间、\n来源等）\n实体类型允许继承\n投资\n任职于\n采用\n从而实现实体类型的\n并购\n上下位关系\n研报\n发布\n生产销售\n定义实体与实体间的\n关系，一般来说关系\n采购买入\n机构\n之间是有向的。同时\n投资\n可定义依附于关系上\n客户\n的属性，如时间等。\n设计一个图谱模式\n一定是从业务的需要\n出发，是一个选代的\n过程\nPage34"
+      }
+    ]
+  },
+  {
+    "id": "cp04",
+    "type": "跨页规则应用",
+    "question": "把知识抽取页的苹果公司产品示例存进 Neo4j，约定 name 属性等于图中的节点显示名。保持课件图示的 product 边名，写一个查询从图示的公司节点出发，返回产品节点。",
+    "answer": "例如 MATCH (a {name:'AppleInc.'})-[:product]->(p) RETURN p。允许 WHERE 表达同一条件。返回节点为课件中的 iPhone。",
+    "derivation": "用知识抽取页确定起点及 product 关系，再按查询页的 MATCH 与 RETURN 规则组织查询。示例约定 name 存图中节点显示名。",
+    "steps": [
+      {
+        "chapter": 12,
+        "page": 36,
+        "quote": "AppleInc.\nproduct\nCEO\niPhone"
+      },
+      {
+        "chapter": 12,
+        "page": 27,
+        "quote": "match：相当于SQL中的select，用来说明检索匹配的图模式。"
+      }
+    ],
+    "deletion_risk": "查询语法属于通识。评分时应接受同义 Cypher，同时单独检查两处引用。",
+    "evidence": [
+      {
+        "id": "E1",
+        "text": "知识图谱的获取与构建\n知识抽取、\n知识融合，需要涉及到网络爬虫技术、信息抽取技术（基\n于大模型)\n等。\nAppleIncisatechnologycompanyfoundedbySteveJobs,Steve\nWozniakandRonaldWayne.ItscurrenitCEOisTimCook.Appleis\nwellknownforitsproductiPhone.\nAppleInc.\nproduct\nCEO\niPhone\nco-founder\nTimCook\nSteveJobs\nRonald Wayne\nSteveWozniak\nPage 36"
+      },
+      {
+        "id": "E2",
+        "text": "知识图谱的表示与存储\n>Neo4J采用自己独有的查询语言Cypher，这是一种描述性语言，用户\nSQL很相似，但是Cypher关键字不区分大小写，属性值、标签、关\n系类型和变量则区分大小写。Cypher中最常用到的关键词是：\nmatch：相当于SQL中的select，用来说明检索匹配的图模式。\nwhere：用来限制节点或者边中的属性值，从而过滤掉不需要的返\n回值。\nreturn：返回节点或者关系。\nPage 27"
+      }
+    ]
+  },
+  {
+    "id": "cp05",
+    "type": "定量比较",
+    "question": "在课件分别给出的 GPT-3 Azure 估算和 DeepSeek-V3 H800 估算中，后者的名义训练开销比前者多多少万美元？只比较课件列出的两个数字。",
+    "answer": "约 97 万美元",
+    "derivation": "DeepSeek-V3 课件估算 557 万美元，GPT-3 课件估算 460 万美元，差 97 万美元。两估算采用各自口径。",
+    "steps": [
+      {
+        "chapter": 11,
+        "page": 30,
+        "quote": "而GPT-3175B约460万美元"
+      },
+      {
+        "chapter": 11,
+        "page": 41,
+        "quote": "按每卡每小时2美元估算约557万美元"
+      }
+    ],
+    "deletion_risk": "两页各自还有对照估算或算力比，应只使用题目指定模型和单位。",
+    "evidence": [
+      {
+        "id": "E1",
+        "text": "参数量\nWu Dao 2\n1T\nGLaM\nSwitch\nMT-NLG\nPaLM\nMinerva\nGopher\nGPT-3\npherCiteT\nJurassic-1\n100B\nChatGPT\nFlamingo\nSparrow\nAnthropicAsst.\nTuring-NLG\nGPT-NeOX-2OB\n10B\nMegatron-TuringNLG530B（微软+NVIDIA，202I-10，\n当时世界第二强）证明了GPT-3的效果可以复现，同时\n1B\n给出了一个刺眼的成本估算：按Azure价格，训练530B\n约需1080万美元，而GPT-3175B约460万美元。规模\n路线的账第一次被公开算出来。\n100M\nDistilBERT\nGC-ViT\nAlphafold\n2019\n2020\n2021\n2018\n2022\n2023\n: 30"
+      },
+      {
+        "id": "E2",
+        "text": "开源化与中国的三年\nDeepSeek的重要贡献：\n>1.把训练成本变成可计算的量。技术报告：V3总计消耗2.788MGPU小\n时（以H800计），按每卡每小时2美元估算约557万美元。Llama3\n405B的训练算力约为V3的41.3倍（官方口径），即业界常引用的V3\n用约2.4%的算力训出同量级模型\"。\n2.DeepSeek-R1：把OpenAIo1的秘密公开，并证明“纯RL能涌现推理”。\n3.始终坚持开源策略，开到可复现的粒度：权重、技术报告、GPU小时\n数、甚至80万条训练数据\nPage 41"
+      }
+    ]
+  },
+  {
+    "id": "cp06",
+    "type": "条件比较",
+    "question": "在 BART 噪声课件中，一种操作要求模型定位缺失单词的位置，另一种要求识别缺失片段的长度。如果实现只允许删去原词，不允许插入掩码，前一种操作能否实现，后一种在哪种边界情况下明确违反限制？",
+    "answer": "单词删除可以实现。文本填充在片段长度为 0 时会插入掩码标记，违反限制。",
+    "derivation": "删除页给出纯删除操作与缺词定位条件。填充页给出零长度的插入行为。两项共同构成实现判断。",
+    "steps": [
+      {
+        "chapter": 10,
+        "page": 70,
+        "quote": "随机从输入文本中删除一部分单词"
+      },
+      {
+        "chapter": 10,
+        "page": 71,
+        "quote": "当文本片段长度为0时，相当于插入一个掩码标记。"
+      }
+    ],
+    "deletion_risk": "有经验的模型可能凭 BART 预训练知识补全删除和插入的差异。",
+    "evidence": [
+      {
+        "id": "E1",
+        "text": "Transformer应用\nBART (Bidirectional and Auto-Regressive Transformers)\n>BART的预训练过程采用的是对含有噪声的输入文本进行去噪重构方法，\n属于去噪自编码器（DenoisingAutoencoder）。BART使用双向编码对引\n入噪声的文本进行编码，单向的自回归解码器通过自回归方式顺序重构\n原始文本。BART的预训练任务主要关注如何引入噪声。BART模型使用\n了五种方式在输入文本上引入噪音：\n单词删除（TokenDeletion）：随机从输入文本中删除一部分单词。\n该噪声除了需要模型预测单个单词的能力，还需要模型能定位快失单\n词的位置。\nPage 70"
+      },
+      {
+        "id": "E2",
+        "text": "Transformer应用\nBART (Bidirectional and Auto-RegressiveTransformers)\n>BART的预训练过程采用的是对含有噪声的输入文本进行去噪重构方法，\n属于去噪自编码器（DenoisingAutoencoder）。BART使用双向编码对引\n入噪声的文本进行编码，单向的自回归解码器通过自回归方式顺序重构\n原始文本。BART的预训练任务主要关注如何引入噪声。BART模型使用\n了五种方式在输入文本上引入噪音：\n文本填充（TextInfilling）：随机将输入文本中多处连续的单词（称\n作文本片段）替换为一个掩码标记。文本片段的长度服入=3的泊松分\n布。当文本片段长度为0时，相当于插入一个掩码标记。该噪音需要模\n型能识别一个文本片段有多长，并具备预测缺失片段的能力。\nPage 71"
+      }
+    ]
+  },
+  {
+    "id": "cp07",
+    "type": "跨页规则应用",
+    "question": "按课件的 ELMo 表示计数，假设每个方向有 4 层。只保留预训练预测时实际读取的正反向输出和原始词向量，其余向量全部移除。需要移除几个向量？",
+    "answer": "6 个",
+    "derivation": "每词共有 2×4+1=9 个向量，预训练预测取正反向最高层输出，再保留输入词向量，共 3 个，所以移除 6 个。",
+    "steps": [
+      {
+        "chapter": 9,
+        "page": 36,
+        "quote": "一个L层的ELMo模型会产生2L+1个向量表示"
+      },
+      {
+        "chapter": 9,
+        "page": 35,
+        "quote": "分别取最高层的正向和反向LSTM输出预测下一时刻的词"
+      }
+    ],
+    "deletion_risk": "知道双向 LSTM 每层输出及最高层预测规则时，可能绕过任一页。",
+    "evidence": [
+      {
+        "id": "E1",
+        "text": "RNN-LM文本生成\n动态词向量算法ELMO\n前向语言模型\n后向语亡模型\n输出层\n预训练\nFAT\nFAT\nLSTM\nLSTM\nLSTM\nLSTM\nLSTM\nLSTM\n隐藏层\nELMO\nLSTM\nLSTM\nLSTM\nLSTM\nLSTM\nLSTM\n输入层\nB05\nF.OS\n对于词Wi来说，一个L层的ELMo模型会产生2L+1个向量表示：\nRi=[vi,hi,j,hi,ili =l,.., L]\nPage36"
+      },
+      {
+        "id": "E2",
+        "text": "RNN-LM文本生成\n动态词向量算法ELMO\n前向语言模型\n斤向语亡模型\n输出层\n预训练\nFAT\nFAT\nLSTM\nLSTM \nLSTM\nLSTM\nLSTM\nLSTM\n隐藏层\nELMO\nLSTM\nLSTM\nLSTM\nLSTM\nLSTM\nLSTM\n输入层\nELMo使用了两个独立的编码器分别对前向和后向进行语言模型建模，在\n进行预训练时，分别取最高层的正向和反向LSTM输出预测下一时刻的词。\nPforward(wiw2..wn) = II P(wiw1:i-1; 0f)\nPbackward(W1w2..Wn) =II P(wilwi+1:n;0b)\nPage35"
+      }
+    ]
+  },
+  {
+    "id": "cp08",
+    "type": "跨章节应用",
+    "question": "做一个均分练习：把大模型训练课件给出的 GPT-3 层数，按 Transformer 课件的 BLOOM 示例所用流水线组数均分。每组分到几层？",
+    "answer": "8 层",
+    "derivation": "GPT-3 示例为 96 层，BLOOM 示例为 12 组，96/12=8。题设的组合是练习条件。",
+    "steps": [
+      {
+        "chapter": 11,
+        "page": 24,
+        "quote": "1750亿，96层，12288维，96头，序列长2048"
+      },
+      {
+        "chapter": 10,
+        "page": 78,
+        "quote": "模型的各层分布在12组GPU上"
+      }
+    ],
+    "deletion_risk": "GPT-3 层数是公开模型常识。没有流水线组数则算不出指定分配。",
+    "evidence": [
+      {
+        "id": "E1",
+        "text": "大模型的第一性原理\nGPT-3(2020-05/06)\n规模定律的公开验证，和API时代的开始\n项目\n内容\nLanguageModels areFew-Shot Learners(arXiv\n论文\n2020-05-28,NeurlPS2020)\n参数量\n1750亿，96层，12288维，96头，序列长2048\nfew-shot是\"推理时的适配\"，模型权重不变，示例只作为\n上下文。能力存在于模型里，任务只是”把宅唤醒。\n实验现象：SuperGLUE：zero-shot明显弱于微调的\nRoBERTa-large，但few-shot反超。\n核心论点\n不再改权重，只在prompt里放几个例子\nPage 24"
+      },
+      {
+        "id": "E2",
+        "text": "Transformer应用\n大规模预训练语言模型\n>BLoOM使用Megatron-DeepSpeed框架进行训练，主要包含两个部分：\nMegatron-LM提供张量并行能力和数据加载原语；DeepSpeed提供ZeRO\n优化器、模型流水线以及常规的分布式训练组件。通过这种方式可以实\n现数据、张量和流水线三维并行。\n模型的8个副本在总共384个GPU上并行训练\n张里井行\n（数据并行性=8）\n数据并行\n模型参数划分到4个GPU\n（张至并行性=4）\n流水线井行\n模型的各层分布在12组GPU上\n（流水线井行性=12）\nPage 78"
+      }
+    ]
+  }
+]

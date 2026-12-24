@@ -1,0 +1,160 @@
+{
+  "id": "b5d4fff997ef84c8b27c8f49200d30ee1eb2a9cb53742db0f367aefb371551f7",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你在为NLP课程设计评测题。只依据给出的真实课件片段。输出自足、自然、能脱离这份输入直接提问的中文题干。不要提到单元、编号、上文、原文或页码。避免复述概念的标题作为完整得分点。每题给简明答案和必要得分点，每项写实际支持结论的片段编号、独立的事实表述和一段证据与答案中逐字共有的有辨识度的术语。原理题必须解释过程、机制或原因，比较题明确比较对象和维度，避免隐含的优劣结论。跨章题必须同时使用不同课件的两个片段。优先让第一步识别出的概念决定第二步要查的事实，保留明确的桥接概念。纯比较可归跨章，但不算多跳。每项关键事实分别引用对应片段；一段能独立回答就不要写成跨章题。数值公式题必须基于清晰的原文数字、带单位的量或可辨识的公式解释，不能从 OCR 猜测图形内容。缺少可靠依据时可少出题或返回空列表。每个指定类别和页的配额见任务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"最多四题，每页最多一题。优先出原理和对照，至少两种题型。找不到可自足的问题可以略过该页。\", \"categories\": [\"definition\", \"principle\", \"comparison\"], \"sources\": {\"P1\": \"lec1 Introduction to NLP_1.pdf\", \"P2\": \"lec2 Introduction to NLP_2.pdf\", \"P3\": \"lec1 Introduction to NLP_1.pdf\", \"P4\": \"lec2 Introduction to NLP_2.pdf\"}, \"fragments\": {\"P1-1\": \"信息抽取任务\\n（实体）\\nNamed entity recognition\\n Identifying pre-defined entity types in a sentence\\nNamed Entity Recognition:\", \"P1-4\": \"Identifying pre-defined entity types in a sentence\\nNamed Entity Recognition:\\nIThe Coronavirus spread is accelerating in Wuhan\\nPage 81\", \"P2-1\": \"NLP任务研究历史一一机器翻译\\n自然语言处理的研究历史可以追溯到1947年\\n1947年WarrenWeaver提出了利用计算机翻译人类语言\\n的可能\\n1949年发布《Translation》\", \"P2-4\": \"的可能\\n1949年发布《Translation》\\n（翻译）备忘录\\n1950年 Alan Turing 发表《Computing Machinery and\\nIntelligence》\", \"P2-7\": \"1950年 Alan Turing 发表《Computing Machinery and\\nIntelligence》\\n1954年GeorgetownUniversity与IBM合作的机器翻译演\\n示系统将60多个俄语句子翻译成英文\\n计算语言学（Computational Linguistics）概念被正式提\", \"P2-10\": \"示系统将60多个俄语句子翻译成英文\\n计算语言学（Computational Linguistics）概念被正式提\\n出，1962年ACL成立，1965年第一届国际计算语言学大\\n会（The International Conference on Computational\\nLinguistics, COLING)\", \"P2-13\": \"会（The International Conference on Computational\\nLinguistics, COLING)\\nPage 41\", \"P3-1\": \"信息抽取任务\\n（实体）\\nCo-references\\nfinds all expressions that refer to the same\\nentities in a text\", \"P3-4\": \"finds all expressions that refer to the same\\nentities in a text\\nInput\\nOutput\\nTim watched eight Harry Potter movies.\", \"P3-7\": \"Output\\nTim watched eight Harry Potter movies.\\n[Tim, he],\\nHe found the series fascinating.\\n[eight Harry Potter movies, the series]\", \"P3-10\": \"He found the series fascinating.\\n[eight Harry Potter movies, the series]\\n\\\" I had a very bad dinner at The\\n[I, Jennifer, She]\\nOcceanside.\\\", said Jennifer,“It was\", \"P3-13\": \"[I, Jennifer, She]\\nOcceanside.\\\", said Jennifer,“It was\\n[dinner, It]\\ntoo salty.\\\" She did not like the restaurant\\n[TheOcceanside,therestaurant,it]\", \"P3-16\": \"too salty.\\\" She did not like the restaurant\\n[TheOcceanside,therestaurant,it]\\nitself either, since it was very crowded.\\nPage 83\", \"P4-1\": \"自然语言\\n语言的基因\\n科学家对人类学习语言的过程做了深入\\n的研究。慕尼黑路德维希-马克西米利安\\n大学（慕尼黑大学）Wolfgang Enard教授\", \"P4-4\": \"的研究。慕尼黑路德维希-马克西米利安\\n大学（慕尼黑大学）Wolfgang Enard教授\\n发现了Foxp2基因。Foxp2基因（Forkhead\\nboxp2）即叉头框P2基因，是控制语言\\n能力发展的基因。在人类，FOXP2基因位\", \"P4-7\": \"boxp2）即叉头框P2基因，是控制语言\\n能力发展的基因。在人类，FOXP2基因位\\n于第7对染色体上。它是在许多其它具有\\n复杂发声、及发声学习能力的动物，例如\\n鸣禽中，也有发现。国\", \"P4-10\": \"复杂发声、及发声学习能力的动物，例如\\n鸣禽中，也有发现。国\\n因此该基因发生突\\n变会影响语言能力。\\nPage 6\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1600,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "questions": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "answer": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "definition",
+                      "principle",
+                      "comparison"
+                    ]
+                  },
+                  "bridge": {
+                    "type": "string"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "unit_id": {
+                          "type": "string",
+                          "enum": [
+                            "P1-1",
+                            "P1-4",
+                            "P2-1",
+                            "P2-4",
+                            "P2-7",
+                            "P2-10",
+                            "P2-13",
+                            "P3-1",
+                            "P3-4",
+                            "P3-7",
+                            "P3-10",
+                            "P3-13",
+                            "P3-16",
+                            "P4-1",
+                            "P4-4",
+                            "P4-7",
+                            "P4-10"
+                          ]
+                        },
+                        "claim": {
+                          "type": "string"
+                        },
+                        "keyword": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "unit_id",
+                        "claim",
+                        "keyword"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "question",
+                  "answer",
+                  "type",
+                  "bridge",
+                  "points"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "questions"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T13:44:35.839281+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"questions\": [\n  {\n    \"question\": \"请解释什么是命名实体识别（Named Entity Recognition）及其在信息抽取任务中的作用。\",\n    \"answer\": \"命名实体识别（Named Entity Recognition）是信息抽取任务中用于识别句子中预定义实体类型的任务。其作用是帮助从文本中提取特定类型的信息，如人名、地名、组织名等。\",\n    \"type\": \"principle\",\n    \"bridge\": \"信息抽取任务\",\n    \"points\": [\n      {\n        \"unit_id\": \"P1-1\",\n        \"claim\": \"Named Entity Recognition 是信息抽取任务中用于识别预定义实体类型的任务。\",\n        \"keyword\": \"Named Entity Recognition\"\n      },\n      {\n        \"unit_id\": \"P1-4\",\n        \"claim\": \"Named Entity Recognition 用于识别句子中的预定义实体类型。\",\n        \"keyword\": \"Identifying pre-defined entity types in a sentence\"\n      }\n    ]\n  },\n  {\n    \"question\": \"请比较命名实体识别（NER）与指代消解（Co-reference Resolution）在信息抽取任务中的异同。\",\n    \"answer\": \"命名实体识别（NER）用于识别句子中预定义实体类型，而指代消解（Co-reference Resolution）用于识别文本中指向同一实体的不同表达。两者都是信息抽取任务中的子任务，但关注点不同。\",\n    \"type\": \"comparison\",\n    \"bridge\": \"信息抽取任务\",\n    \"points\": [\n      {\n        \"unit_id\": \"P1-1\",\n        \"claim\": \"NER 用于识别预定义实体类型。\",\n        \"keyword\": \"Named Entity Recognition\"\n      },\n      {\n        \"unit_id\": \"P3-1\",\n        \"claim\": \"Co-reference Resolution 用于识别指向同一实体的不同表达。\",\n        \"keyword\": \"Co-references\"\n      }\n    ]\n  },\n  {\n    \"question\": \"请解释Foxp2基因与语言能力发展的关系，并说明其在人类和鸣禽中的发现。\",\n    \"answer\": \"Foxp2基因是控制语言能力发展的基因，位于人类第7对染色体上。该基因在许多具有复杂发声和发声学习能力的动物，如鸣禽中也有发现，表明该基因可能在语言能力发展中起作用。\",\n    \"type\": \"principle\",\n    \"bridge\": \"自然语言语言的基因\",\n    \"points\": [\n      {\n        \"unit_id\": \"P4-4\",\n        \"claim\": \"Foxp2基因是控制语言能力发展的基因。\",\n        \"keyword\": \"Foxp2基因（Forkhead boxp2）\"\n      },\n      {\n        \"unit_id\": \"P4-7\",\n        \"claim\": \"Foxp2基因在鸣禽中也有发现，表明其可能与发声学习能力相关。\",\n        \"keyword\": \"复杂发声、及发声学习能力的动物\"\n      }\n    ]\n  },\n  {\n    \"question\": \"请比较1950年Alan Turing发表的《Computing Machinery and Intelligence》与1954年Georgetown University与IBM合作的机器翻译演示系统在自然语言处理发展中的意义。\",\n    \"answer\": \"1950年Alan Turing发表的《Computing Machinery and Intelligence》提出了计算语言学的理论基础，而1954年Georgetown University与IBM合作的机器翻译演示系统展示了机器翻译的实际应用，两者都是自然语言处理发展史上的重要里程碑。\",\n    \"type\": \"comparison\",\n    \"bridge\": \"NLP任务研究历史\",\n    \"points\": [\n      {\n        \"unit_id\": \"P2-4\",\n        \"claim\": \"1950年Alan Turing发表的《Computing Machinery and Intelligence》提出了计算语言学的理论基础。\",\n        \"keyword\": \"Computing Machinery and Intelligence\"\n      },\n      {\n        \"unit_id\": \"P2-7\",\n        \"claim\": \"1954年Georgetown University与IBM合作的机器翻译演示系统展示了机器翻译的实际应用。\",\n        \"keyword\": \"机器翻译演示系统\"\n      }\n    ]\n  }\n]}"
+        }
+      }
+    ],
+    "created": 1794145494,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 873,
+      "prompt_tokens": 1246,
+      "total_tokens": 2119,
+      "prompt_tokens_details": {
+        "cached_tokens": 345
+      }
+    },
+    "id": "chatcmpl-qRKJeZvlXTDyk6TOtdVU02WC6hpE2YQP",
+    "timings": {
+      "cache_n": 345,
+      "prompt_n": 901,
+      "prompt_ms": 1181.923,
+      "prompt_per_token_ms": 1.3117902330743618,
+      "prompt_per_second": 762.3170037303614,
+      "predicted_n": 873,
+      "predicted_ms": 16930.96,
+      "predicted_per_token_ms": 19.41623853211009,
+      "predicted_per_second": 51.503281562297715
+    }
+  },
+  "completed_at": "2026-11-08T13:44:54.250128+00:00",
+  "elapsed_s": 18.41081820000545
+}

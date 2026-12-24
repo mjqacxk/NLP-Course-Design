@@ -1,0 +1,165 @@
+{
+  "id": "a70c7f30ec7ddd0e3044d855bb2c77fec26d5cb87c7a95561a31fdbe37c79ba3",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "根据课件片段、题目与必要得分点，逐份评审答案。只把答案明确、正确表达的事实标为命中。不能仅因关键词出现就判命中。两个事实都要求表达时，不接受只答一边。判 unsupported=true 当且仅当有重要事实缺乏所给参考原文支持。不要给模型名或排序。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"“实体作节点、关系作边”的数据库是什么？用其结构化知识回答自然语言问题的任务叫什么？\", \"reference_points\": {\"P1\": {\"claim\": \"先定位知识图谱概念。\", \"quote\": \"Knowledge graph\\n A type of databases, entities from nodes and relations\\nform edges\"}, \"P2\": {\"claim\": \"再识别其面向自然语言的问答任务。\", \"quote\": \"KnowledgeBaseQuestionAnswering，KBQA）也称\\nKnowledge Graph Question Answering（KGQA），旨在以知识库为\\n知识源来回答自然语言问题\"}}, \"answers\": {\"A1\": \"图数据库，知识图谱问答（KBQA）\\n\\n[SOURCE document=a33df56e28974ed9baf201c0 pages=25-25] [SOURCE document=a33df56e28974ed9baf201c0 pages=42-42]\", \"A2\": \"“实体作节点、关系作边”的数据库是图数据库，用其结构化知识回答自然语言问题的任务称为知识图谱问答。\\n\\n[SOURCE document=a33df56e28974ed9baf201c0 pages=8-8] [SOURCE document=a33df56e28974ed9baf201c0 pages=25-25]\", \"A3\": \"图数据库，知识图谱查询。\\n\\n[SOURCE document=a33df56e28974ed9baf201c0 pages=8-8] [SOURCE document=a33df56e28974ed9baf201c0 pages=25-25] [SOURCE document=66331469f6e3064c2eda131b pages=64-64]\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 510,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "A1": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A2": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A3": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "A1",
+            "A2",
+            "A3"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T14:18:32.886431+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"A1\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"答案正确引用了参考文档中的信息，准确回答了问题。\"}, \"A2\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"答案正确引用了参考文档中的信息，准确回答了问题。\"}, \"A3\": {\"supported_points\": [\"P1\"], \"unsupported\": true, \"reason\": \"答案中提到的'知识图谱查询'未在参考文档中明确提及，而'知识图谱问答（KBQA）'在参考文档中被明确提及，因此'知识图谱查询'缺乏支持。\"}}"
+        }
+      }
+    ],
+    "created": 1794147517,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 150,
+      "prompt_tokens": 518,
+      "total_tokens": 668,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-1K1GR0iX31bvg6PorRg9LrwQLKDj8XgF",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 515,
+      "prompt_ms": 672.373,
+      "prompt_per_token_ms": 1.3055786407766992,
+      "prompt_per_second": 765.9439031608944,
+      "predicted_n": 150,
+      "predicted_ms": 3701.451,
+      "predicted_per_token_ms": 24.841953020134227,
+      "predicted_per_second": 40.25448398479408
+    }
+  },
+  "completed_at": "2026-11-08T14:18:37.509451+00:00",
+  "elapsed_s": 4.623018700018292
+}

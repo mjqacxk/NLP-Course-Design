@@ -1,0 +1,88 @@
+{
+  "id": "8e33347d7790c1f9da7e40d6c1be1ff7d7b3d39356ba95f5baa65d5f4d997f05",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核NLP课程短答题。只批准技术相关、题干独立明确且参考片段直接答全的题。拒绝人物履历、时效性数据、离题例子、损坏OCR、孤立标题、语义不完整或问原理却只给例子的答案。语言不同可以批准，答案必须有确定含义。只返回批准的页码。"
+      },
+      {
+        "role": "user",
+        "content": "[{\"page\": 36, \"question\": \"维特根斯坦如何理解儿童学习语言的过程？\", \"answer\": \"孩子们学习语言，根本不是在而是在模仿、玩要、祈求、命令和游戏中掌握语言的使用。\"}, {\"page\": 13, \"question\": \"词形还原的定义是什么？\", \"answer\": \"将词从各种形式还原回词根。\"}, {\"page\": 35, \"question\": \"维特根斯坦如何描述传统哲学问题的根源？\", \"answer\": \"传统哲学家们陷入了一种迷思：他们试图用用来描述经验事实”的语言，去描述“超越经验事实”的东西。\"}]"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 120,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "approved_pages": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "approved_pages"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T11:45:13.348489+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"approved_pages\": [36, 13, 35]}"
+        }
+      }
+    ],
+    "created": 1794224715,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 17,
+      "prompt_tokens": 239,
+      "total_tokens": 256,
+      "prompt_tokens_details": {
+        "cached_tokens": 89
+      }
+    },
+    "id": "chatcmpl-RkTJbStkGy2bSzy2l5ILKgQCewht1d85",
+    "timings": {
+      "cache_n": 89,
+      "prompt_n": 150,
+      "prompt_ms": 396.115,
+      "prompt_per_token_ms": 2.640766666666667,
+      "prompt_per_second": 378.67790919303735,
+      "predicted_n": 17,
+      "predicted_ms": 512.157,
+      "predicted_per_token_ms": 32.0098125,
+      "predicted_per_second": 31.240420417957772
+    }
+  },
+  "completed_at": "2026-11-09T11:45:15.354995+00:00",
+  "elapsed_s": 2.006484500016086
+}

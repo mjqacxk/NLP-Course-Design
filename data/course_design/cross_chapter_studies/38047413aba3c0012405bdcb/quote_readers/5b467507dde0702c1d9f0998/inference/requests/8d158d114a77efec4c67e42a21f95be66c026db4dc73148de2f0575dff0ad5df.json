@@ -1,0 +1,131 @@
+{
+  "id": "8d158d114a77efec4c67e42a21f95be66c026db4dc73148de2f0575dff0ad5df",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是NLP课程学习助手，只使用提供的课件原文。按顺序分开处理两个小问。每小问先找一个能明确证明答案的原文片段，逐字抄到quote，给出对应的唯一source编号，再写简短answer。尽量只复制足够支持答案的一到两句，保留原来的措辞和数字，不做总结或翻译。证据不能证明该小问时，source和quote都写空字符串，answer只写“证据不足”。不要从模型记忆补齐，不要因为一个小问缺证据而拒绝另一个有证据的小问。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"Transformer 的课程示意图把 Self-attention 和哪类网络组合成基本结构；大模型训练课件把 GPT-1 的 Transformer 架构归为哪一种？\", \"evidence\": [{\"id\": \"C1\", \"text\": \"[SOURCE document=94e0449a6093183121a3aea0 pages=20-20 section=大模型发展历程]\\n大模型发展历程\\nTransformer之后，NLP卡在哪里？\\n2018-2020年，NLP进入了\\\"BERT范式\\\"：\\n-BERT（Google,2018-10 论文／2018-11发布）：Encoder-only，110M\\n/340M，用掩码语言模型（MLM）做自监督预训练，然后在下游任务上\\n微调一个分类头。11个NLU任务刷新纪录。\\n>-GPT-1（OpenAI,2018-06挂arXiv）：Decoder-only，117M，路线是\\\"\\n下一词预测十任务微调\\\"。\\n口－两条路线当时是竞争关系，很多人以为\\\"BERT赢了”。事实上在通用生成\\n能力这条赛道上，BERT范式后来被证明不适合直接堆规模。\\nPage20\"}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 400,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "p1": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "C1"
+                  ]
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "source",
+                "quote",
+                "answer"
+              ],
+              "additionalProperties": false
+            },
+            "p2": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "C1"
+                  ]
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "source",
+                "quote",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "p1",
+            "p2"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-07T14:54:37.191221+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"p1\": {\"source\": \"C1\", \"quote\": \"Transformer之后，NLP卡在哪里？\\n2018-2020年，NLP进入了\\\"BERT范式\\\"：\\n-BERT（Google,2018-10 论文／2018-11发布）：Encoder-only，110M\\n/340M，用掩码语言模型（MLM）做自监督预训练，然后在下游任务上\\n微调一个分类头。11个NLU任务刷新纪录。\\n>-GPT-1（OpenAI,2018-06挂arXiv）：Decoder-only，117M，路线是\\\"\\n下一词预测十任务微调\\\"。\", \"answer\": \"Transformer 的课程示意图把 Self-attention 和前馈网络（Feed-forward Network）组合成基本结构。大模型训练课件把 GPT-1 的 Transformer 架构归为 Decoder-only 架构。\"}, \"p2\": {\"source\": \"\", \"quote\": \"\", \"answer\": \"证据不足\"}}"
+        }
+      }
+    ],
+    "created": 1794063284,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 239,
+      "prompt_tokens": 433,
+      "total_tokens": 672,
+      "prompt_tokens_details": {
+        "cached_tokens": 187
+      }
+    },
+    "id": "chatcmpl-CpZ6DIW4Btnb4OATktozw7WGXjo7lVZ2",
+    "timings": {
+      "cache_n": 187,
+      "prompt_n": 246,
+      "prompt_ms": 347.849,
+      "prompt_per_token_ms": 1.414020325203252,
+      "prompt_per_second": 707.2034129751703,
+      "predicted_n": 239,
+      "predicted_ms": 6800.408,
+      "predicted_per_token_ms": 28.57314285714286,
+      "predicted_per_second": 34.99790012599244
+    }
+  },
+  "completed_at": "2026-11-07T14:54:44.664446+00:00",
+  "elapsed_s": 7.473583699989831
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="16" time="3.452" timestamp="2026-10-30T23:16:47.416915+08:00" hostname="LAPTOP-031M7JIN"><testcase classname="tests.test_core" name="test_upload_parse_duplicate_search_source_and_archive" time="0.254" /><testcase classname="tests.test_core" name="test_upload_validation[../escape.pdf-%PDF-1-400]" time="0.035" /><testcase classname="tests.test_core" name="test_upload_validation[a.exe-hello-400]" time="0.034" /><testcase classname="tests.test_core" name="test_upload_validation[bad.pdf-not a pdf-400]" time="0.034" /><testcase classname="tests.test_core" name="test_upload_size_and_local_origin" time="0.037" /><testcase classname="tests.test_core" name="test_changed_source_version_and_persistence" time="0.104" /><testcase classname="tests.test_core" name="test_chunking_and_model_version_isolation" time="0.106" /><testcase classname="tests.test_core" name="test_disabled_provider_never_calls_http" time="0.012" /><testcase classname="tests.test_core" name="test_job_recovery_preserves_live_process" time="0.055" /><testcase classname="tests.test_metrics" name="test_retrieval_deduplicates_ranked_pages" time="0.000" /><testcase classname="tests.test_metrics" name="test_answer_f1_and_missing_are_distinct" time="0.002" /><testcase classname="tests.test_metrics" name="test_pending_dataset_cannot_be_evaluated" time="0.010" /><testcase classname="tests.test_metrics" name="test_summary_keeps_missing_cost_and_failed_runs" time="0.001" /><testcase classname="tests.test_official_lightrag" name="test_official_index_modes_provenance_incremental_recovery_and_delete" time="1.574" /><testcase classname="tests.test_provider" name="test_http_stream_accounting_and_budget" time="0.011" /><testcase classname="tests.test_provider" name="test_embedding_dimension_mismatch_is_rejected" time="0.016"><failure message="AssertionError: assert 'Embedding 维度不匹配，期望 2，拒绝写入索引' == 'ValueError'&#10;  &#10;  - ValueError&#10;  + Embedding 维度不匹配，期望 2，拒绝写入索引">tmp_path = WindowsPath('D:/TEMP/pytest-of-邓先毅/pytest-235/test_embedding_dimension_misma0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000002144CD2DF40&gt;
+
+    async def test_embedding_dimension_mismatch_is_rejected(tmp_path, monkeypatch):
+        def handler(request):
+            return httpx.Response(200, json={"data": [{"index": 0, "embedding": [1, 2, 3]}]})
+        original = httpx.AsyncClient
+        monkeypatch.setattr(httpx, "AsyncClient", lambda **kwargs: original(transport=httpx.MockTransport(handler), **kwargs))
+        p = Provider(configured(tmp_path))
+        with pytest.raises(ValueError, match="维度"):
+            await p.embed(["fixture"])
+&gt;       assert p.events[0]["error"] == "ValueError"
+E       AssertionError: assert 'Embedding 维度不匹配，期望 2，拒绝写入索引' == 'ValueError'
+E         
+E         - ValueError
+E         + Embedding 维度不匹配，期望 2，拒绝写入索引
+
+tests\test_provider.py:52: AssertionError</failure></testcase></testsuite></testsuites>

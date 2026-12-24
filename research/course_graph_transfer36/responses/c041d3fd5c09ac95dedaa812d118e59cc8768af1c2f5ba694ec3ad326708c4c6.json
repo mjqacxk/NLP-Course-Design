@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 160,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按题目顺序用中文简短回答。每项最多30字，末尾附直接支持它的一处或多处页码如[P2]。资料不足写证据不足。"
+   },
+   {
+    "role": "user",
+    "content": "请分别回答：用 RNN 给短句分类时怎样补到设定长度？将分类改写成指令生成时，情感题应生成什么？\n[P1] RNN文本分类\n句子分类（sentenceclassification）\n例如，短文本情感分类\npositive\n如何计算\n句子编码？\n0000\n句子编码\n最基础的办法：\n使用最后一个\n隐层向量\n--------enjoyed--the----movie\noverall\ntot\nPage53\n[P2] RNN文本分类\n√句子分类（sentenceclassification）\n例如，短文本情感分类\npositive\n如何计算\n句子编码？\n句子编码\n更好的办法：\n注意力权重\noverall\nenjoyed--the----\n-movie\ntot\nPage55\n[P3] RNN文本分类\nRNN进行文本分类任务\n统计语料中最长句子长度，设定RNN的输入长度\n√不够的需要PAD\n统计词典，确定输入one-hot的维度\n将所有句子及其标签存入矩阵\n搭建模型model=SequentialO，加网络层\n定义损失model.compile\n训练model.fit\n预测model.evaluate\nPage56\n[P4] Transformer应用\n指令微调（解决大模型难以微调的问题）\n研究人员们提出了指令微调（InstructionFinetuning）\n方案，将大量各\n类型任务，统一为生成式自然语言理解框架，并构造训练语料进行微调\n例如，可以将情感倾向分析任务，通过如下指令，将贬义和褒义的分类问题\n转换到生成式自然语言理解框架：\nFor each snippet of text, label the sentiment of the text as positive or\nnegative.\nText: this film seems thirsty for reflection, itself taking on adolescent\nqualities.\nLabel:[positive/ negative]\nPage80"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"用RNN给短句分类时，不足的用PAD补到设定长度。[P3]\",\n\t\t\"a2\": \"情感题应生成情感标签，如positive或negative。[P4]\" }"
+    }
+   }
+  ],
+  "created": 1796128781,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 55,
+   "prompt_tokens": 427,
+   "total_tokens": 482,
+   "prompt_tokens_details": {
+    "cached_tokens": 183
+   }
+  },
+  "id": "chatcmpl-bl50f8qpDEnel1OiG0XOaSnECnK0On2J",
+  "timings": {
+   "cache_n": 183,
+   "prompt_n": 244,
+   "prompt_ms": 219.631,
+   "prompt_per_token_ms": 0.9001270491803278,
+   "prompt_per_second": 1110.9542824100424,
+   "predicted_n": 55,
+   "predicted_ms": 1366.991,
+   "predicted_per_token_ms": 25.314648148148148,
+   "predicted_per_second": 39.502820428225206
+  }
+ }
+}

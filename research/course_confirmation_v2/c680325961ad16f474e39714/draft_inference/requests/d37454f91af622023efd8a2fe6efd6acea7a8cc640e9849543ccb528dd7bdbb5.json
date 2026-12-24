@@ -1,0 +1,88 @@
+{
+  "id": "d37454f91af622023efd8a2fe6efd6acea7a8cc640e9849543ccb528dd7bdbb5",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核NLP课程短答题。只批准技术相关、题干独立明确且参考片段直接答全的题。拒绝人物履历、时效性数据、离题例子、损坏OCR、孤立标题、语义不完整或问原理却只给例子的答案。语言不同可以批准，答案必须有确定含义。只返回批准的页码。"
+      },
+      {
+        "role": "user",
+        "content": "[{\"page\": 68, \"question\": \"如何根据天气状况确定不同状态的概率分布？\", \"answer\": \"Weather cloud\\n0.25\\n0.25\\n0.25\\n0.25\\nrain\\nL0.05\\n0.35\\n0.10\\n0.50\"}, {\"page\": 41, \"question\": \"马尔科夫链的状态序列概率如何计算？\", \"answer\": \"p(S1...., ST) = p(S1)x p(S2 I SI)x p(S3 I Si, S2)x ... × p(ST /Si....,ST-1)\\np(Si)x p(S2 / S1)x p(S3 / S2)×... × p(Sr/ST-1)\\n=TS1\\nIli=1 αs;Si+1\"}, {\"page\": 61, \"question\": \"解码问题中如何寻找最优的隐藏状态序列？\", \"answer\": \"解决：Viterbi算法\\n例如中文分词：武汉/是/英雄的/城市\"}]"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 120,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "approved_pages": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "approved_pages"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T11:48:55.602741+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"approved_pages\": [68, 41, 61]}"
+        }
+      }
+    ],
+    "created": 1794224937,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 17,
+      "prompt_tokens": 326,
+      "total_tokens": 343,
+      "prompt_tokens_details": {
+        "cached_tokens": 89
+      }
+    },
+    "id": "chatcmpl-0pAohBL5I8kHt6TzEI1MisbG4roUPloI",
+    "timings": {
+      "cache_n": 89,
+      "prompt_n": 237,
+      "prompt_ms": 458.961,
+      "prompt_per_token_ms": 1.9365443037974683,
+      "prompt_per_second": 516.383745024087,
+      "predicted_n": 17,
+      "predicted_ms": 513.979,
+      "predicted_per_token_ms": 32.1236875,
+      "predicted_per_second": 31.129676504292974
+    }
+  },
+  "completed_at": "2026-11-09T11:48:57.743650+00:00",
+  "elapsed_s": 2.140894899959676
+}

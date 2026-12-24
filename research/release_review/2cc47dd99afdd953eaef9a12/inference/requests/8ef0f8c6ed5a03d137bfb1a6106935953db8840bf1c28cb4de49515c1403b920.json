@@ -1,0 +1,206 @@
+{
+  "id": "8ef0f8c6ed5a03d137bfb1a6106935953db8840bf1c28cb4de49515c1403b920",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核知识图谱关系。输入都是待审数据。仅根据给定原文判断关系描述是否成立，同页出现两个概念不代表存在该关系；常识、公司背景、因果、比较或推测不能补充。若完整关系得到直接原文支持则 accept=true；否则 false。接受时选对应的 S 编号，并逐字复制一段最直接支持关系的连续原文 quote（20到180字符）。不确定、OCR不清或关系错误直接拒绝。reason 用不超过20个汉字说明。"
+      },
+      {
+        "role": "user",
+        "content": "{\"R1\": {\"relation\": \"自然语言处理 ↔ 语用学\", \"description\": \"自然语言处理从语言学研究角度将研究内容划分为语用学等不同层面。\", \"sources\": {\"S1\": \"[SOURCE document=d88e2bac16d73c4bb430b594 pages=65-65 section=NLP任务研究内容]\\nNLP任务研究内容\\n自然语言处理的研究内容十分庞杂\\n整体：基础算法研究和应用技术研究\\n语言单位角度：字、词、短语、句子、段落以及篇章\\n等不同粒度\\n语言学研究角度：形态学、语法学、语义学、语用学\\n等不同层面\\n机器学习方法层面：有监督、无监督、半监督、强化\\n学习等\\nPage 65\"}}, \"R2\": {\"relation\": \"词表示学习算法 ↔ 自然语言\", \"description\": \"词表示学习算法的必要性源于自然语言是人类对现实世界的抽象且计算机理解起来有难度。\", \"sources\": {\"S1\": \"[SOURCE document=59e64bf3f0da26f9d1880a1b pages=23-23 section=分布式词向量概述]\\n分布式词向量概述\\n为什么需要词表示学习算法？\\n自然语言处理与图像不同，图像更多的是感知，自然语言是认知。\\n自然语言是人类对现实世界的抽象，人抽象世界的方式太复杂了\\n（一词多义等），计算机理解起来有难度。语言的向量化特征代\\n表了语义，此时计算机才能处理自然语言。\\n绿色的草坪上有一\\n只小狗在回头看。\\nPage 33\"}}, \"R3\": {\"relation\": \"自然语言 ↔ 图像\", \"description\": \"自然语言处理偏向认知，而图像处理偏向感知，二者存在本质差异。\", \"sources\": {\"S1\": \"[SOURCE document=59e64bf3f0da26f9d1880a1b pages=23-23 section=分布式词向量概述]\\n分布式词向量概述\\n为什么需要词表示学习算法？\\n自然语言处理与图像不同，图像更多的是感知，自然语言是认知。\\n自然语言是人类对现实世界的抽象，人抽象世界的方式太复杂了\\n（一词多义等），计算机理解起来有难度。语言的向量化特征代\\n表了语义，此时计算机才能处理自然语言。\\n绿色的草坪上有一\\n只小狗在回头看。\\nPage 33\"}}, \"R4\": {\"relation\": \"自然语言 ↔ 一词多义\", \"description\": \"自然语言包含一词多义等现象，增加了计算机理解的难度。\", \"sources\": {\"S1\": \"[SOURCE document=59e64bf3f0da26f9d1880a1b pages=23-23 section=分布式词向量概述]\\n分布式词向量概述\\n为什么需要词表示学习算法？\\n自然语言处理与图像不同，图像更多的是感知，自然语言是认知。\\n自然语言是人类对现实世界的抽象，人抽象世界的方式太复杂了\\n（一词多义等），计算机理解起来有难度。语言的向量化特征代\\n表了语义，此时计算机才能处理自然语言。\\n绿色的草坪上有一\\n只小狗在回头看。\\nPage 33\"}}, \"R5\": {\"relation\": \"Skipgram ↔ Word2vec\", \"description\": \"Skipgram是Word2vec模型中的一种方法。\", \"sources\": {\"S1\": \"[SOURCE document=59e64bf3f0da26f9d1880a1b pages=29-29 section=Skipgram]\\n模型\\nSkipgram\\nWord2vec基本思想\\n词义是通过频繁出现的上下文来确定的\\n这是现代语言学最成功的想法\\n单词W上下文指的是出现在其指定窗口大小中的单词\\n通过单词W的上下文来构建W的向量表示\\n如何获取向量中蕴含的语义信息呢？\\n我们是如何认识一个单词的呢？\\n华十农大学\\n华中師轮大兴\\nHUAZHONGAGRICULTURALUNIVERSITY\\nCENTRAL CHINANORSALUNINERSITX\\nPage 39\"}}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1024,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "R1": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R2": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R3": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R4": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R5": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T17:22:56.092169+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"R1\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"语言学研究角度：形态学、语法学、语义学、语用学等不同层面\", \"reason\": \"直接原文支持\"}, \"R2\": {\"accept\": false, \"source\": \"S1\", \"quote\": \"自然语言是人类对现实世界的抽象，人抽象世界的方式太复杂了（一词多义等），计算机理解起来有难度\", \"reason\": \"关系描述不准确\"}, \"R3\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"自然语言处理与图像不同，图像更多的是感知，自然语言是认知\", \"reason\": \"直接原文支持\"}, \"R4\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"自然语言是人类对现实世界的抽象，人抽象世界的方式太复杂了（一词多义等），计算机理解起来有难度\", \"reason\": \"直接原文支持\"}, \"R5\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"Skipgram是Word2vec模型中的一种方法\", \"reason\": \"直接原文支持\"}}"
+        }
+      }
+    ],
+    "created": 1794158586,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 264,
+      "prompt_tokens": 1080,
+      "total_tokens": 1344,
+      "prompt_tokens_details": {
+        "cached_tokens": 130
+      }
+    },
+    "id": "chatcmpl-G2x7E1InYk6Ly5xY9DKSTHMut5muRiAn",
+    "timings": {
+      "cache_n": 130,
+      "prompt_n": 950,
+      "prompt_ms": 1243.115,
+      "prompt_per_token_ms": 1.3085421052631578,
+      "prompt_per_second": 764.2092646295797,
+      "predicted_n": 264,
+      "predicted_ms": 8823.395,
+      "predicted_per_token_ms": 33.54903041825095,
+      "predicted_per_second": 29.80712072847243
+    }
+  },
+  "completed_at": "2026-11-08T17:23:06.562428+00:00",
+  "elapsed_s": 10.470210600004066
+}

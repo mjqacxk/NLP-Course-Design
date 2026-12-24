@@ -1,0 +1,151 @@
+{
+  "id": "da1775442d0a7eec91a0a5f0e11b0ab8c6c5e508963a3062693a4e205abfd18e",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你在为NLP课程设计评测题。只依据给出的真实课件片段。输出自足、自然、能脱离这份输入直接提问的中文题干。不要提到单元、编号、上文、原文或页码。避免复述概念的标题作为完整得分点。每题给简明答案和必要得分点，每项写实际支持结论的片段编号、独立的事实表述和一段证据与答案中逐字共有的有辨识度的术语。原理题必须解释过程、机制或原因，比较题明确比较对象和维度，避免隐含的优劣结论。跨章题必须同时使用不同课件的两个片段。优先让第一步识别出的概念决定第二步要查的事实，保留明确的桥接概念。纯比较可归跨章，但不算多跳。每项关键事实分别引用对应片段；一段能独立回答就不要写成跨章题。数值公式题必须基于清晰的原文数字、带单位的量或可辨识的公式解释，不能从 OCR 猜测图形内容。缺少可靠依据时可少出题或返回空列表。每个指定类别和页的配额见任务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"最多两题，须综合两个不同PDF。第一题优先做桥接。bridge写可在证据中找到的桥接术语，无桥接时写空串。\", \"categories\": [\"cross_chapter\"], \"sources\": {\"P1\": \"lec7 Language Model.pdf\", \"P2\": \"lec8 word2vec.pdf\"}, \"fragments\": {\"P1-1\": \"语言模型是什么\\n语言建模任务的数学表述\\n>一句话可表示为n个单词的序列:W=（W1,W2,...Wn）\\n语言建模任务需要计算这句话出现的概率P(W)，等\\n价地，给定上文预测下一个词P(WtlW1,,Wt-1)。\", \"P1-4\": \"语言建模任务需要计算这句话出现的概率P(W)，等\\n价地，给定上文预测下一个词P(WtlW1,,Wt-1)。\\n无损的计算方式：\\nP(w1,..., wn)= IIt-i P(wt | Wi,..., Wt-1\\n精确的概率是不可算的。\", \"P1-7\": \"P(w1,..., wn)= IIt-i P(wt | Wi,..., Wt-1\\n精确的概率是不可算的。\\n>词表IVI=5×10^4，一句话每个位置可以是任意词，\\n可能的句子总数5×10^4——当n=10时约1047\\n超过宇宙原子数。所以，任何语言模型都只能是近似。\", \"P1-10\": \"可能的句子总数5×10^4——当n=10时约1047\\n超过宇宙原子数。所以，任何语言模型都只能是近似。\\n由此衍生出一系列的问题：\\n这个概率怎么算、参数怎么学、算的时候能负担得起\\n多少计算量？\", \"P1-13\": \"这个概率怎么算、参数怎么学、算的时候能负担得起\\n多少计算量？\\nPage 18\", \"P2-1\": \"Word2vec模型\\n基于负采样的Word2Vec算法，抛弃掉了Softmax\\n的计算，使用对比学习构建词向量。\\nL\\\"()\\n0.\", \"P2-4\": \"L\\\"()\\n0.\\nw+w,\\n对比学习：将绝对的概率值转化为相对的概率大\\n小，即正例的输出概率要大于负例，此\", \"P2-7\": \"对比学习：将绝对的概率值转化为相对的概率大\\n小，即正例的输出概率要大于负例，此\\n时避免了使用softmax，而使用了\\nsigmoid。\\ng(w) =\", \"P2-10\": \"sigmoid。\\ng(w) =\\np(u|Contert(w))\\nUE(WUNEG(W)\\nLw(u) = l;\", \"P2-13\": \"UE(WUNEG(W)\\nLw(u) = l;\\np(u|Contert(w))\\nL\\\"(u) = 0\\nPage 48\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1600,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "questions": {
+              "type": "array",
+              "maxItems": 2,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "answer": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "cross_chapter"
+                    ]
+                  },
+                  "bridge": {
+                    "type": "string"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "unit_id": {
+                          "type": "string",
+                          "enum": [
+                            "P1-1",
+                            "P1-4",
+                            "P1-7",
+                            "P1-10",
+                            "P1-13",
+                            "P2-1",
+                            "P2-4",
+                            "P2-7",
+                            "P2-10",
+                            "P2-13"
+                          ]
+                        },
+                        "claim": {
+                          "type": "string"
+                        },
+                        "keyword": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "unit_id",
+                        "claim",
+                        "keyword"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "question",
+                  "answer",
+                  "type",
+                  "bridge",
+                  "points"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "questions"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T13:57:37.546163+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"questions\": [\n    {\n        \"question\": \"语言模型需要计算一句话出现的概率，但为什么无法精确计算？请结合课件中的两个片段说明原因。\",\n        \"answer\": \"语言模型需要计算一句话出现的概率，但无法精确计算的原因在于可能的句子总数过多。课件中提到，当句子长度为10时，词表大小为5×10^4，可能的句子总数约为10^47，远超过宇宙原子数，因此任何语言模型都只能是近似。这一结论来源于P1-7片段。此外，精确的概率计算不可行，因为需要计算所有可能的句子组合，这在计算上是不可行的，这一观点在P1-4片段中被明确指出。\",\n        \"type\": \"cross_chapter\",\n        \"bridge\": \"可能的句子总数\",\n        \"points\": [\n            {\n                \"unit_id\": \"P1-7\",\n                \"claim\": \"可能的句子总数超过宇宙原子数\",\n                \"keyword\": \"可能的句子总数\"\n            },\n            {\n                \"unit_id\": \"P1-4\",\n                \"claim\": \"精确的概率是不可算的\",\n                \"keyword\": \"精确的概率\"\n            }\n        ]\n    },\n    {\n        \"question\": \"Word2Vec模型如何避免使用Softmax计算？请结合课件中的两个片段说明其原理。\",\n        \"answer\": \"Word2Vec模型通过对比学习避免使用Softmax计算。课件中提到，对比学习将绝对的概率值转化为相对的概率大小，即正例的输出概率要大于负例，从而避免了使用Softmax，而改用Sigmoid函数。这一原理在P2-7片段中被明确说明，其中提到使用Sigmoid函数来处理概率比较。此外，对比学习通过正例和负例的对比来构建词向量，这一方法在P2-4片段中被描述为将绝对概率转化为相对概率。\",\n        \"type\": \"cross_chapter\",\n        \"bridge\": \"对比学习\",\n        \"points\": [\n            {\n                \"unit_id\": \"P2-7\",\n                \"claim\": \"使用Sigmoid函数代替Softmax\",\n                \"keyword\": \"Sigmoid函数\"\n            },\n            {\n                \"unit_id\": \"P2-4\",\n                \"claim\": \"将绝对概率转化为相对概率\",\n                \"keyword\": \"相对的概率\"\n            }\n        ]\n    }\n]}"
+        }
+      }
+    ],
+    "created": 1794146269,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 512,
+      "prompt_tokens": 938,
+      "total_tokens": 1450,
+      "prompt_tokens_details": {
+        "cached_tokens": 713
+      }
+    },
+    "id": "chatcmpl-EluQ8Z6Gy6udte0Moyi7rlrtJFRlsCqQ",
+    "timings": {
+      "cache_n": 713,
+      "prompt_n": 225,
+      "prompt_ms": 379.808,
+      "prompt_per_token_ms": 1.6880355555555555,
+      "prompt_per_second": 592.4045833684388,
+      "predicted_n": 512,
+      "predicted_ms": 10965.864,
+      "predicted_per_token_ms": 21.459616438356164,
+      "predicted_per_second": 46.599155342433576
+    }
+  },
+  "completed_at": "2026-11-08T13:57:49.076699+00:00",
+  "elapsed_s": 11.530530400021235
+}

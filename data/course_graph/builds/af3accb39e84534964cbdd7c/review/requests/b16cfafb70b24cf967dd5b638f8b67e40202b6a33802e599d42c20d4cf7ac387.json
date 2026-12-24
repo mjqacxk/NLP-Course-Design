@@ -1,0 +1,123 @@
+{
+  "id": "b16cfafb70b24cf967dd5b638f8b67e40202b6a33802e599d42c20d4cf7ac387",
+  "request_key": "6700513ef770f1e578fcd438fb379b89ed8593be5f0f74c5d29451cc31eba44f",
+  "attempt": 1,
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8780/v1/chat/completions",
+  "request_json": {
+    "model": "qwen25-3b-instruct-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是NLP课程图谱审校员。逐条核对指定关系是否由quote直接支持，包括主客体、关系类型和方向。只根据quote，不用外部常识补足缺失信息。仅同页出现、目录列举、问句或表达含糊不算支持。属于关系与组成关系不同；候选状态不是LSTM的门；比较不表示因果；用于与使用的方向不同。supported=原文支持整个关系；unsupported=原文矛盾或方向错误；uncertain=缺乏直接依据。对每个关系ID给且仅给一个判定，不遗漏，不新增ID。"
+      },
+      {
+        "role": "user",
+        "content": "{\"relations\": [{\"id\": \"6589aa939dfa0b919b04\", \"subject\": \"数据平滑\", \"predicate\": \"使用\", \"object\": \"Unigram\", \"quote\": \"Unigram语言模型\\n平滑（Add-αSmoothing），其中包含超参数α。\"}, {\"id\": \"7b8f4a472283f7dca325\", \"subject\": \"语言模型\", \"predicate\": \"使用\", \"object\": \"N-gram语言模型\", \"quote\": \"N-grami\\n语言模型\"}, {\"id\": \"f8f6fbfa6502396f9635\", \"subject\": \"概率\", \"predicate\": \"用于\", \"object\": \"N-gram语言模型\", \"quote\": \"N-grami\\n语言模型\\n应用1：音字转换问题\\n输 入 Pinyin-hua zhong nong ye da xue,\\n可能的汉字串CString：\\nsl=话中弄也大学?\\ns2=化中农也大学?\\ns3=华中农业大学?\\n利用LM的解决思路：\\n>计算P(CString|Pinyin)，取概率最大的CString\"}, {\"id\": \"29f554aad4090777fffc\", \"subject\": \"语言模型\", \"predicate\": \"使用\", \"object\": \"中文分词\", \"quote\": \"语言模型\\n应用2-汉语分词问题\"}, {\"id\": \"63ef2927b54e80663263\", \"subject\": \"N-gram语言模型\", \"predicate\": \"用于\", \"object\": \"中文分词\", \"quote\": \"N-grami\\n语言模型\\n应用2-汉语分词问题\"}, {\"id\": \"5bbdf23e6c5ed79d9083\", \"subject\": \"N-gram语言模型\", \"predicate\": \"用于\", \"object\": \"语言模型\", \"quote\": \"N-grami\\n语言模型\"}, {\"id\": \"915fd6e532f017b2a9b8\", \"subject\": \"N-gram语言模型\", \"predicate\": \"用于\", \"object\": \"语言模型\", \"quote\": \"N-grami\\n语言模型\\n应用2-汉语分词问题\\nbi-gram模型计算\"}, {\"id\": \"1d052524fe28605cec52\", \"subject\": \"生成式模型\", \"predicate\": \"属于\", \"object\": \"马尔可夫模型\", \"quote\": \"成出来，因此这些模型是生成模型。\\nW2\\nWn\\n一阶马尔可夫模型\\n二阶马尔可夫模型\"}, {\"id\": \"b7257ea0c50e2d28dcaa\", \"subject\": \"语言模型\", \"predicate\": \"属于\", \"object\": \"生成式模型\", \"quote\": \"语言模型能够按照一句话的每一个词逐一，增量的生\\n成出来，因此这些模型是生成模型。\"}, {\"id\": \"c2481b7c5b537d5c6307\", \"subject\": \"马尔可夫模型\", \"predicate\": \"属于\", \"object\": \"生成式模型\", \"quote\": \"成出来，因此这些模型是生成模型。\\nW2\\nWn\\n一阶马尔可夫模型\\n二阶马尔可夫模型\"}, {\"id\": \"e52b39fd36d1c3dc8b2b\", \"subject\": \"N-gram语言模型\", \"predicate\": \"用于\", \"object\": \"语音识别\", \"quote\": \"n-gram语言模型的应用非常广泛，最早期的应用是语\\n音识别、机器翻译等问题。\"}, {\"id\": \"5c9052677115d4548190\", \"subject\": \"N-gram语言模型\", \"predicate\": \"用于\", \"object\": \"机器翻译\", \"quote\": \"n-gram语言模型的应用非常广泛，最早期的应用是语\\n音识别、机器翻译等问题。\"}, {\"id\": \"a203bc47c823a2571b95\", \"subject\": \"N-gram语言模型\", \"predicate\": \"用于\", \"object\": \"语音识别\", \"quote\": \"n-gram语言模型的应用非常广泛，最早期的应用是语\\n音识别、机器翻译等问题。\\n哈尔滨工业大学王晓龙教授最早将其应用到音字转换\"}, {\"id\": \"1584dd5a5948987a7e4d\", \"subject\": \"Unigram\", \"predicate\": \"属于\", \"object\": \"概率\", \"quote\": \"bigram概率\\ncount(wi-1)\\n前面的bigram计数除以unigram计数\\nUnigram\"}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "repeat_penalty": 1.12,
+    "max_tokens": 1024,
+    "stream": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "verdicts": {
+              "type": "array",
+              "maxItems": 14,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "enum": [
+                      "6589aa939dfa0b919b04",
+                      "7b8f4a472283f7dca325",
+                      "f8f6fbfa6502396f9635",
+                      "29f554aad4090777fffc",
+                      "63ef2927b54e80663263",
+                      "5bbdf23e6c5ed79d9083",
+                      "915fd6e532f017b2a9b8",
+                      "1d052524fe28605cec52",
+                      "b7257ea0c50e2d28dcaa",
+                      "c2481b7c5b537d5c6307",
+                      "e52b39fd36d1c3dc8b2b",
+                      "5c9052677115d4548190",
+                      "a203bc47c823a2571b95",
+                      "1584dd5a5948987a7e4d"
+                    ]
+                  },
+                  "verdict": {
+                    "type": "string",
+                    "enum": [
+                      "supported",
+                      "unsupported",
+                      "uncertain"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "verdict"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "verdicts"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-13T09:37:38.889242+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"verdicts\": [\n    {\"id\": \"6589aa939dfa0b919b04\", \"verdict\": \"unsupported\"},\n    {\"id\": \"7b8f4a472283f7dca325\", \"verdict\": \"supported\"},\n    {\"id\": \"f8f6fbfa6502396f9635\", \"verdict\": \"supported\"},\n    {\"id\": \"29f554aad4090777fffc\", \"verdict\": \"supported\"},\n    {\"id\": \"63ef2927b54e80663263\", \"verdict\": \"supported\"},\n    {\"id\": \"5bbdf23e6c5ed79d9083\", \"verdict\": \"unsupported\"},\n    {\"id\": \"915fd6e532f017b2a9b8\", \"verdict\": \"unsupported\"},\n    {\"id\": \"1d052524fe28605cec52\", \"verdict\": \"supported\"},\n    {\"id\": \"b7257ea0c50e2d28dcaa\", \"verdict\": \"supported\"},\n    {\"id\": \"c2481b7c5b537d5c6307\", \"verdict\": \"supported\"},\n    {\"id\": \"e52b39fd36d1c3dc8b2b\", \"verdict\": \"supported\"},\n    {\"id\": \"5c9052677115d4548190\", \"verdict\": \"supported\"},\n    {\"id\": \"a203bc47c823a2571b95\", \"verdict\": \"supported\"},\n    {\"id\": \"1584dd5a5948987a7e4d\", \"verdict\": \"unsupported\"}\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794562678,
+    "model": "qwen25-3b-instruct-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 453,
+      "prompt_tokens": 1214,
+      "total_tokens": 1667,
+      "prompt_tokens_details": {
+        "cached_tokens": 142
+      }
+    },
+    "id": "chatcmpl-801bt5cmElUriIriTK11g0j4pZY6N109",
+    "timings": {
+      "cache_n": 142,
+      "prompt_n": 1072,
+      "prompt_ms": 2932.381,
+      "prompt_per_token_ms": 2.735430037313433,
+      "prompt_per_second": 365.5732321277488,
+      "predicted_n": 453,
+      "predicted_ms": 16714.305,
+      "predicted_per_token_ms": 36.97855088495575,
+      "predicted_per_second": 27.04270383961523
+    }
+  },
+  "completed_at": "2026-11-13T09:37:58.951878+00:00",
+  "elapsed_s": 20.062626500002807
+}

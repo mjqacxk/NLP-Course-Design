@@ -1,0 +1,193 @@
+{
+  "id": "2dc1e32138567743d480737a6d4dec92d9f97f7b70e89e7bf723ab5a739d0260",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "根据课件片段、题目与必要得分点，逐份评审答案。只把答案明确、正确表达的事实标为命中。不能仅因关键词出现就判命中。两个事实都要求表达时，不接受只答一边。判 unsupported=true 当且仅当有重要事实缺乏所给参考原文支持。不要给模型名或排序。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"应用中的下一词预测和课件的逐字符 RNN 生成，在每一步预测的单位和输出上有什么区别？\", \"reference_points\": {\"P1\": {\"claim\": \"下一词预测以词为输出单位。\", \"quote\": \"Word Prediction\\n Predicting the next word that is highly probable to be\\ntyped by the user\"}, \"P2\": {\"claim\": \"逐字符模型输出字符分布并从中采样。\", \"quote\": \"RNN outputs a distribution over the chars.\\n·Sample a char from it; we may get 't'\"}}, \"answers\": {\"A1\": \"应用中的下一词预测和课件的逐字符 RNN 生成在每一步预测的单位和输出上有以下区别：应用中的下一词预测以词为单位进行预测，而课件的逐字符 RNN 生成以字符为单位进行预测。应用中的下一词预测输出的是下一个词的概率分布，而课件的逐字符 RNN 生成输出的是下一个字符的概率分布。[SOURCE document=e3f2faa98075ed9e45cd0882 pages=43-43] [SOURCE document=3f1edd12a1b250a72f6edccb pages=62-62]\", \"A2\": \"1. 下一词预测在每一步预测的单位是词（word-level），而课件的逐字符 RNN 生成在每一步预测的单位是字符（char-level）。\\n\\n[SOURCE document=e3f2faa98075ed9e45cd0882 pages=43-43] [SOURCE document=3f1edd12a1b250a72f6edccb pages=44-44]\\n\\n2. 下一词预测的输出是下一个词的概率分布，而课件的逐字符 RNN 生成的输出是下一个字符的预测结果。\\n\\n[SOURCE document=3f1edd12a1b250a72f6edccb pages=62-62] [SOURCE document=3f1edd12a1b250a72f6edccb pages=44-44]\", \"A3\": \"1. 下一词预测在每一步预测的单位是单词，而课件中的逐字符 RNN 生成在每一步预测的单位是字符。\\n\\n[SOURCE document=3f1edd12a1b250a72f6edccb pages=62-62]\\n\\n2. 下一词预测的输出是下一个单词的概率分布，而课件中的逐字符 RNN 生成的输出是下一个字符的类别概率。\\n\\n[SOURCE document=e3f2faa98075ed9e45cd0882 pages=43-43] [SOURCE document=3f1edd12a1b250a72f6edccb pages=62-62]\", \"A4\": \"应用中的下一词预测和课件的逐字符 RNN 生成在每一步预测的单位和输出上有以下区别：应用中的下一词预测以词为单位进行预测，而课件的逐字符 RNN 生成以字符为单位进行预测。应用中的下一词预测输出的是下一个词的概率分布，而课件的逐字符 RNN 生成输出的是下一个字符的概率分布。[SOURCE document=e3f2faa98075ed9e45cd0882 pages=43-43] [SOURCE document=3f1edd12a1b250a72f6edccb pages=62-62]\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 510,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "A1": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A2": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A3": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A4": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "A1",
+            "A2",
+            "A3",
+            "A4"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T15:29:53.450746+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"A1\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"A1 correctly identifies that next-word prediction uses words as the prediction unit and that the character-level RNN generates characters as the prediction unit. It also correctly states that next-word prediction outputs a word probability distribution and the character-level RNN outputs a character probability distribution. Both claims are supported by the reference points.\"}, \"A2\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"A2 correctly identifies that next-word prediction uses words as the prediction unit and that the character-level RNN generates characters as the prediction unit. It also correctly states that next-word prediction outputs a word probability distribution and the character-level RNN outputs a character probability distribution. Both claims are supported by the reference points.\"}, \"A3\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"A3 correctly identifies that next-word prediction uses words as the prediction unit and that the character-level RNN generates characters as the prediction unit. It also correctly states that next-word prediction outputs a word probability distribution and the character-level RNN outputs a character probability distribution. Both claims are supported by the reference points.\"}, \"A4\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"A4 correctly identifies that next-word prediction uses words as the prediction unit and that the character-level RNN generates characters as the prediction unit. It also correctly states that next-word prediction outputs a word probability distribution and the character-level RNN outputs a character probability distribution. Both claims are supported by the reference points.\"}}"
+        }
+      }
+    ],
+    "created": 1794151813,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 353,
+      "prompt_tokens": 911,
+      "total_tokens": 1264,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-7aakRqlq1uWJU7cwv97DvwGyaFKRLRHJ",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 908,
+      "prompt_ms": 1183.436,
+      "prompt_per_token_ms": 1.3033436123348017,
+      "prompt_per_second": 767.2573759797741,
+      "predicted_n": 353,
+      "predicted_ms": 10425.125,
+      "predicted_per_token_ms": 29.616832386363637,
+      "predicted_per_second": 33.76458315847532
+    }
+  },
+  "completed_at": "2026-11-08T15:30:13.005146+00:00",
+  "elapsed_s": 19.554394900012994
+}

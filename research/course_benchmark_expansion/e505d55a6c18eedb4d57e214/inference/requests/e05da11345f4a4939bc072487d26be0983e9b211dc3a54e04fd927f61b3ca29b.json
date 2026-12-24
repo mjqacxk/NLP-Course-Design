@@ -1,0 +1,165 @@
+{
+  "id": "e05da11345f4a4939bc072487d26be0983e9b211dc3a54e04fd927f61b3ca29b",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你在为NLP课程设计评测题。只依据给出的真实课件片段。输出自足、自然、能脱离这份输入直接提问的中文题干。不要提到单元、编号、上文、原文或页码。避免复述概念的标题作为完整得分点。每题给简明答案和必要得分点，每项写实际支持结论的片段编号、独立的事实表述和一段证据与答案中逐字共有的有辨识度的术语。原理题必须解释过程、机制或原因，比较题明确比较对象和维度，避免隐含的优劣结论。跨章题必须同时使用不同课件的两个片段。优先让第一步识别出的概念决定第二步要查的事实，保留明确的桥接概念。纯比较可归跨章，但不算多跳。每项关键事实分别引用对应片段；一段能独立回答就不要写成跨章题。数值公式题必须基于清晰的原文数字、带单位的量或可辨识的公式解释，不能从 OCR 猜测图形内容。缺少可靠依据时可少出题或返回空列表。每个指定类别和页的配额见任务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"最多四题，每页最多一题。优先出原理和对照，至少两种题型。找不到可自足的问题可以略过该页。\", \"categories\": [\"definition\", \"principle\", \"comparison\"], \"sources\": {\"P1\": \"lec2 Introduction to NLP_2.pdf\", \"P2\": \"lec6 HMM_CRF.pdf\", \"P3\": \"lec1 Introduction to NLP_1.pdf\", \"P4\": \"lec5 HMM.pdf\"}, \"fragments\": {\"P1-1\": \"NLP基础任务：句法分析\\n(sentence-level)\\n Syntatic Parsing (Dependency Parsing)\\n Building the dependency tree of a sentence\\nex: I saw the man with a telescope\", \"P1-4\": \"Building the dependency tree of a sentence\\nex: I saw the man with a telescope\\ndependencies\\nroot (ROOT-0 , saw-2 )\\nnsubj (saw-2, I-1)\", \"P1-7\": \"root (ROOT-0 , saw-2 )\\nnsubj (saw-2, I-1)\\ndet ( man-4 , the-3 )\\ndobj ( saw-2 , man-4 )\\ncase (telescope-7 , with-5)\", \"P1-10\": \"dobj ( saw-2 , man-4 )\\ncase (telescope-7 , with-5)\\ndet (telescope-7 , a-6)\\nnmod ( saw-2 , telescope-7)\\n-nmod\", \"P1-13\": \"nmod ( saw-2 , telescope-7)\\n-nmod\\ndobj.\\ncase\\n+nsubj\", \"P2-1\": \"NB分类举例\\n步骤！\\n学习：估计朴素贝叶斯分类器的参数\\n预测：对测试文档进行分类\\ndocID\", \"P2-4\": \"预测：对测试文档进行分类\\ndocID\\nwords indocument\\nin c= China?\\ntraining set\", \"P2-7\": \"in c= China?\\ntraining set\\nChinese Beijing Chinese\\nyes\\nChinese Chinese Shanghai\", \"P2-10\": \"yes\\nChinese Chinese Shanghai\\nyes\\nChinese Macao\\nyes\", \"P2-13\": \"Chinese Macao\\nyes\\nTokyoJapanChinese\\nno\\nChinese Chinese Chinese Tokyo Japan\", \"P2-16\": \"no\\nChinese Chinese Chinese Tokyo Japan\\ntest set\\nP(tklc)\\nCmap = argmax P(c)\", \"P2-19\": \"P(tklc)\\nCmap = argmax P(c)\\n1≤k≤n\\nPage 25\", \"P3-1\": \"NLP基础任务：语义分析\\n（词级）\\nWord sense disambiguation\\n Figuring out the exact meaning of a word or entity\\nex: Time flies like an arrow\", \"P3-4\": \"Figuring out the exact meaning of a word or entity\\nex: Time flies like an arrow\\nNever trouble troubles till trouble troubles you.\\nI saw a man saw a saw with a saw.\\nobl.\", \"P3-7\": \"I saw a man saw a saw with a saw.\\nobl.\\ncase\\nfansu\\n+det\", \"P4-1\": \"NB分类举例\\n步骤！\\n学习：估计朴素贝叶斯分类器的参数\\n预测：对测试文档进行分类\\ndocID\", \"P4-4\": \"预测：对测试文档进行分类\\ndocID\\nwords indocument\\nin c= China?\\ntraining set\", \"P4-7\": \"in c= China?\\ntraining set\\nChinese Beijing Chinese\\nyes\\nChinese Chinese Shanghai\", \"P4-10\": \"yes\\nChinese Chinese Shanghai\\nyes\\nChinese Macao\\nyes\", \"P4-13\": \"Chinese Macao\\nyes\\nTokyoJapanChinese\\nno\\nChinese Chinese Chinese Tokyo Japan\", \"P4-16\": \"no\\nChinese Chinese Chinese Tokyo Japan\\ntest set\\nP(tklc)\\nCmap = argmax P(c)\", \"P4-19\": \"P(tklc)\\nCmap = argmax P(c)\\n1≤k≤n\\nPage 25\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1600,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "questions": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "answer": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "definition",
+                      "principle",
+                      "comparison"
+                    ]
+                  },
+                  "bridge": {
+                    "type": "string"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "unit_id": {
+                          "type": "string",
+                          "enum": [
+                            "P1-1",
+                            "P1-4",
+                            "P1-7",
+                            "P1-10",
+                            "P1-13",
+                            "P2-1",
+                            "P2-4",
+                            "P2-7",
+                            "P2-10",
+                            "P2-13",
+                            "P2-16",
+                            "P2-19",
+                            "P3-1",
+                            "P3-4",
+                            "P3-7",
+                            "P4-1",
+                            "P4-4",
+                            "P4-7",
+                            "P4-10",
+                            "P4-13",
+                            "P4-16",
+                            "P4-19"
+                          ]
+                        },
+                        "claim": {
+                          "type": "string"
+                        },
+                        "keyword": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "unit_id",
+                        "claim",
+                        "keyword"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "question",
+                  "answer",
+                  "type",
+                  "bridge",
+                  "points"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "questions"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T13:43:23.728801+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"questions\": [\n  {\n    \"question\": \"请解释依赖句法分析中，'nsubj'关系的含义，并举例说明。\",\n    \"answer\": \"在依赖句法分析中，'nsubj'表示主语关系，即句子中的主语与谓语动词之间的关系。例如，在句子'I saw the man with a telescope'中，'I'是动词'saw'的主语，因此'nsubj'关系连接'saw'和'I'。\",\n    \"type\": \"principle\",\n    \"bridge\": \"P1-1\",\n    \"points\": [\n      {\n        \"unit_id\": \"P1-1\",\n        \"claim\": \"依赖句法分析中，'nsubj'关系表示主语与谓语动词之间的关系\",\n        \"keyword\": \"nsubj\"\n      },\n      {\n        \"unit_id\": \"P1-4\",\n        \"claim\": \"在句子'I saw the man with a telescope'中，'I'是动词'saw'的主语\",\n        \"keyword\": \"nsubj\"\n      }\n    ]\n  },\n  {\n    \"question\": \"请比较朴素贝叶斯分类器在训练和预测阶段的步骤，并说明其核心原理。\",\n    \"answer\": \"朴素贝叶斯分类器在训练阶段通过计算每个类别的特征概率分布来估计参数；在预测阶段，对测试文档进行分类时，计算每个类别的条件概率并选择概率最大的类别。其核心原理是基于特征之间的独立性假设进行分类。\",\n    \"type\": \"principle\",\n    \"bridge\": \"P2-1\",\n    \"points\": [\n      {\n        \"unit_id\": \"P2-1\",\n        \"claim\": \"朴素贝叶斯分类器的训练阶段包括估计分类器的参数\",\n        \"keyword\": \"学习\"\n      },\n      {\n        \"unit_id\": \"P2-16\",\n        \"claim\": \"朴素贝叶斯分类器的预测阶段包括对测试文档进行分类\",\n        \"keyword\": \"预测\"\n      }\n    ]\n  },\n  {\n    \"question\": \"请说明词义消歧（Word sense disambiguation）的定义，并举例说明其应用场景。\",\n    \"answer\": \"词义消歧是指确定一个词在特定上下文中的确切含义。例如，在句子'Time flies like an arrow'中，'fly'可能表示“时间飞逝”或“飞行动物”，词义消歧需要根据上下文确定其具体含义。该技术常用于自然语言处理中的语义分析任务。\",\n    \"type\": \"definition\",\n    \"bridge\": \"P3-1\",\n    \"points\": [\n      {\n        \"unit_id\": \"P3-1\",\n        \"claim\": \"词义消歧是指确定一个词在特定上下文中的确切含义\",\n        \"keyword\": \"Word sense disambiguation\"\n      },\n      {\n        \"unit_id\": \"P3-4\",\n        \"claim\": \"在句子'Time flies like an arrow'中，'fly'可能表示不同的含义\",\n        \"keyword\": \"词义消歧\"\n      }\n    ]\n  },\n  {\n    \"question\": \"请比较HMM和CRF在序列标注任务中的异同，并说明其适用场景。\",\n    \"answer\": \"HMM和CRF都是用于序列标注的模型，但HMM基于马尔可夫链假设，适合处理短序列；CRF则通过条件随机场模型，更适合处理长序列和复杂依赖关系。HMM适用于简单序列标注，而CRF适用于需要考虑上下文的复杂任务。\",\n    \"type\": \"comparison\",\n    \"bridge\": \"P2-1\",\n    \"points\": [\n      {\n        \"unit_id\": \"P2-1\",\n        \"claim\": \"HMM和CRF都是用于序列标注的模型\",\n        \"keyword\": \"HMM\"\n      },\n      {\n        \"unit_id\": \"P2-16\",\n        \"claim\": \"CRF通过条件随机场模型，更适合处理长序列和复杂依赖关系\",\n        \"keyword\": \"CRF\"\n      }\n    ]\n  }\n]}"
+        }
+      }
+    ],
+    "created": 1794145422,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 890,
+      "prompt_tokens": 1189,
+      "total_tokens": 2079,
+      "prompt_tokens_details": {
+        "cached_tokens": 358
+      }
+    },
+    "id": "chatcmpl-xJrF07nOhQwrnSueDaNAH5GlvZpmXQDX",
+    "timings": {
+      "cache_n": 358,
+      "prompt_n": 831,
+      "prompt_ms": 1068.606,
+      "prompt_per_token_ms": 1.285927797833935,
+      "prompt_per_second": 777.6486375708166,
+      "predicted_n": 890,
+      "predicted_ms": 17461.905,
+      "predicted_per_token_ms": 19.64218785151856,
+      "predicted_per_second": 50.910825594343805
+    }
+  },
+  "completed_at": "2026-11-08T13:43:42.637710+00:00",
+  "elapsed_s": 18.908904199983226
+}

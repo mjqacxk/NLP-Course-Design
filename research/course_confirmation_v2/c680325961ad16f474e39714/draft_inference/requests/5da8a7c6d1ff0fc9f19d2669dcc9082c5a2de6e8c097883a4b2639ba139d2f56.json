@@ -1,0 +1,88 @@
+{
+  "id": "5da8a7c6d1ff0fc9f19d2669dcc9082c5a2de6e8c097883a4b2639ba139d2f56",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核NLP课程短答题。只批准技术相关、题干独立明确且参考片段直接答全的题。拒绝人物履历、时效性数据、离题例子、损坏OCR、孤立标题、语义不完整或问原理却只给例子的答案。语言不同可以批准，答案必须有确定含义。只返回批准的页码。"
+      },
+      {
+        "role": "user",
+        "content": "[{\"page\": 14, \"question\": \"词形变换在哪些语言中特别困难？\", \"answer\": \"对于某些语言，枚举所有词的词形变换难度极大。\"}]"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 120,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "approved_pages": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "approved_pages"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T11:45:19.073850+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"approved_pages\": [14]}"
+        }
+      }
+    ],
+    "created": 1794224720,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 9,
+      "prompt_tokens": 136,
+      "total_tokens": 145,
+      "prompt_tokens_details": {
+        "cached_tokens": 89
+      }
+    },
+    "id": "chatcmpl-BuFAcjS9oIe5J0UaocsS7mbITfC5UHEu",
+    "timings": {
+      "cache_n": 89,
+      "prompt_n": 47,
+      "prompt_ms": 240.411,
+      "prompt_per_token_ms": 5.115127659574468,
+      "prompt_per_second": 195.4985420800213,
+      "predicted_n": 9,
+      "predicted_ms": 356.793,
+      "predicted_per_token_ms": 44.599125,
+      "predicted_per_second": 22.421964556479526
+    }
+  },
+  "completed_at": "2026-11-09T11:45:20.860433+00:00",
+  "elapsed_s": 1.7865728000178933
+}

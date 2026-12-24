@@ -1,0 +1,521 @@
+{
+  "id": "5801b1189824e70e8684e6d8ae3e08dd0bdd37c9c9c888e016f22ee672ec3cef",
+  "request_key": "733b55336a3d804b2b482500c3d38031fcec4e0727324c7d7679fdd5a85eb115",
+  "attempt": 1,
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "从NLP课件中抽取明确的知识关系。只使用提供的实体ID、关系类型和原文行号。每条关系必须由同一页的一段连续原文明示，subject和object都必须在该段出现。start/end是原文行号，包含首尾，最多20行。不要把同页出现视为语义关系。不要根据常识补充，不从问句、练习题或目录推断事实。关系方向必须准确。is_a=A属于B；part_of=A是B的组成部分；uses=A使用B；used_for=A用于任务B；predicts=A预测B；outputs=A输出B；takes_input=A接收B作为输入；mitigates=A缓解B；contrasts_with=原文对比A和B；represents=A表示B；evaluated_by=A用指标B评价；trained_by=A用方法B训练；extends=A扩展自B；stores=A存储B；requires=A依赖B。候选记忆和细胞状态不是LSTM的额外门；不要把缓解问题改成保证解决问题。JSON每个P编号对应该页的关系数组。逐页处理，只能用该页列出的实体ID。每页最多三条最重要的明示关系；无直接关系则该页返回空数组。"
+      },
+      {
+        "role": "user",
+        "content": "{\"entities\": [{\"id\": \"autoencoding\", \"label\": \"自编码\"}, {\"id\": \"autoregressive\", \"label\": \"自回归\"}, {\"id\": \"bart\", \"label\": \"BART\"}, {\"id\": \"bert\", \"label\": \"BERT\"}, {\"id\": \"decoder\", \"label\": \"解码器\"}, {\"id\": \"decoding\", \"label\": \"解码\"}, {\"id\": \"denoising\", \"label\": \"去噪\"}, {\"id\": \"encoder\", \"label\": \"编码器\"}, {\"id\": \"mask\", \"label\": \"掩码\"}, {\"id\": \"pretraining\", \"label\": \"预训练\"}, {\"id\": \"semantics\", \"label\": \"语义\"}, {\"id\": \"transformer\", \"label\": \"Transformer\"}], \"pages\": [{\"id\": \"P1\", \"concepts_present\": [\"autoencoding\", \"autoregressive\", \"bart\", \"bert\", \"decoder\", \"decoding\", \"denoising\", \"encoder\", \"mask\", \"pretraining\", \"transformer\"], \"lines\": {\"1\": \"Transformer应用\", \"2\": \"BART(Bidirectional andAuto-RegressiveTransformers)\", \"3\": \">BART的预训练过程采用的是对含有噪声的输入文本进行去噪重构方法，\", \"4\": \"属于去噪自编码器（DenoisingAutoencoder）。BART使用双向编码对引\", \"5\": \"入噪声的文本进行编码，单向的自回归解码器通过自回归方式顺序重构\", \"6\": \"原始文本。BART的预训练任务主要关注如何引入噪声。BART模型使用\", \"7\": \"了五种方式在输入文本上引入噪音：\", \"8\": \"单词掩码（TokenMasking）：随机从输入文本中选择一些单词，\", \"9\": \"将其替换为掩码（[MASKI）标记，类似于BERT。该噪声需要模型具\", \"10\": \"备预测单个单词的能力。\", \"11\": \"Page69\"}}, {\"id\": \"P2\", \"concepts_present\": [\"autoencoding\", \"autoregressive\", \"bart\", \"decoder\", \"decoding\", \"denoising\", \"encoder\", \"pretraining\", \"transformer\"], \"lines\": {\"1\": \"Transformer应用\", \"2\": \"BART (Bidirectional and Auto-Regressive Transformers)\", \"3\": \">BART的预训练过程采用的是对含有噪声的输入文本进行去噪重构方法，\", \"4\": \"属于去噪自编码器（DenoisingAutoencoder）。BART使用双向编码对引\", \"5\": \"入噪声的文本进行编码，单向的自回归解码器通过自回归方式顺序重构\", \"6\": \"原始文本。BART的预训练任务主要关注如何引入噪声。BART模型使用\", \"7\": \"了五种方式在输入文本上引入噪音：\", \"8\": \"单词删除（TokenDeletion）：随机从输入文本中删除一部分单词。\", \"9\": \"该噪声除了需要模型预测单个单词的能力，还需要模型能定位快失单\", \"10\": \"词的位置。\", \"11\": \"Page 70\"}}, {\"id\": \"P3\", \"concepts_present\": [\"autoencoding\", \"autoregressive\", \"bart\", \"decoder\", \"decoding\", \"denoising\", \"encoder\", \"mask\", \"pretraining\", \"transformer\"], \"lines\": {\"1\": \"Transformer应用\", \"2\": \"BART (Bidirectional and Auto-RegressiveTransformers)\", \"3\": \">BART的预训练过程采用的是对含有噪声的输入文本进行去噪重构方法，\", \"4\": \"属于去噪自编码器（DenoisingAutoencoder）。BART使用双向编码对引\", \"5\": \"入噪声的文本进行编码，单向的自回归解码器通过自回归方式顺序重构\", \"6\": \"原始文本。BART的预训练任务主要关注如何引入噪声。BART模型使用\", \"7\": \"了五种方式在输入文本上引入噪音：\", \"8\": \"文本填充（TextInfilling）：随机将输入文本中多处连续的单词（称\", \"9\": \"作文本片段）替换为一个掩码标记。文本片段的长度服入=3的泊松分\", \"10\": \"布。当文本片段长度为0时，相当于插入一个掩码标记。该噪音需要模\", \"11\": \"型能识别一个文本片段有多长，并具备预测缺失片段的能力。\", \"12\": \"Page 71\"}}, {\"id\": \"P4\", \"concepts_present\": [\"autoencoding\", \"autoregressive\", \"bart\", \"decoder\", \"decoding\", \"denoising\", \"encoder\", \"pretraining\", \"semantics\", \"transformer\"], \"lines\": {\"1\": \"Transformer应用\", \"2\": \"BART (Bidirectional and Auto-Regressive Transformers)\", \"3\": \">BART的预训练过程采用的是对含有噪声的输入文本进行去噪重构方法，\", \"4\": \"属于去噪自编码器（DenoisingAutoencoder）。BART使用双向编码对引\", \"5\": \"入噪声的文本进行编码，单向的自回归解码器通过自回归方式顺序重构\", \"6\": \"原始文本。BART的预训练任务主要关注如何引入噪声。BART模型使用\", \"7\": \"了五种方式在输入文本上引入噪音：\", \"8\": \"句子排列变换（SentencePermutation）：对于一个完整的句子\", \"9\": \"根据句号将其分割为多个子句，随机打乱子句的顺序。该噪音需要模\", \"10\": \"型能一定程度上理解输大文本的语义，具备推理前后句关系的能力。\", \"11\": \"Page72\"}}, {\"id\": \"P5\", \"concepts_present\": [\"autoencoding\", \"autoregressive\", \"bart\", \"decoder\", \"decoding\", \"denoising\", \"encoder\", \"pretraining\", \"transformer\"], \"lines\": {\"1\": \"Transformer应用\", \"2\": \"BART (Bidirectional and Auto-Regressive Transformers)\", \"3\": \">BART的预训练过程采用的是对含有噪声的输入文本进行去噪重构方法，\", \"4\": \"属于去噪自编码器（DenoisingAutoencoder）。BART使用双向编码对引\", \"5\": \"入噪声的文本进行编码，单向的自回归解码器通过自回归方式顺序重构\", \"6\": \"原始文本。BART的预训练任务主要关注如何引入噪声。BART模型使用\", \"7\": \"了五种方式在输入文本上引入噪音：\", \"8\": \"文档旋转变换（DocumentRotation）：随机选择输入文本中的一\", \"9\": \"个单词，以该单词作为文档的开头，并旋转文档。该噪音需要模型具\", \"10\": \"备找到原始文本开头的能力。\", \"11\": \"Page73\"}}, {\"id\": \"P6\", \"concepts_present\": [\"mask\", \"transformer\"], \"lines\": {\"1\": \"Transformer应用\", \"2\": \"各类型加噪音方式示例\", \"3\": \"A-C.-E.\", \"4\": \"DE.ABC\", \"5\": \"C.DE.AB\", \"6\": \"单词掩码\", \"7\": \"句子排列变换\", \"8\": \"文档旋转变换\", \"9\": \"A.C.E.\", \"10\": \"A-.D-E.\", \"11\": \"ABC.DE\", \"12\": \"单词删除\", \"13\": \"文本填充\", \"14\": \"Page 74\"}}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 2304,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "P1": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "autoencoding",
+                      "autoregressive",
+                      "bart",
+                      "bert",
+                      "decoder",
+                      "decoding",
+                      "denoising",
+                      "encoder",
+                      "mask",
+                      "pretraining",
+                      "transformer"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "autoencoding",
+                      "autoregressive",
+                      "bart",
+                      "bert",
+                      "decoder",
+                      "decoding",
+                      "denoising",
+                      "encoder",
+                      "mask",
+                      "pretraining",
+                      "transformer"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P2": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "autoencoding",
+                      "autoregressive",
+                      "bart",
+                      "decoder",
+                      "decoding",
+                      "denoising",
+                      "encoder",
+                      "pretraining",
+                      "transformer"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "autoencoding",
+                      "autoregressive",
+                      "bart",
+                      "decoder",
+                      "decoding",
+                      "denoising",
+                      "encoder",
+                      "pretraining",
+                      "transformer"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P3": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "autoencoding",
+                      "autoregressive",
+                      "bart",
+                      "decoder",
+                      "decoding",
+                      "denoising",
+                      "encoder",
+                      "mask",
+                      "pretraining",
+                      "transformer"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "autoencoding",
+                      "autoregressive",
+                      "bart",
+                      "decoder",
+                      "decoding",
+                      "denoising",
+                      "encoder",
+                      "mask",
+                      "pretraining",
+                      "transformer"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P4": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "autoencoding",
+                      "autoregressive",
+                      "bart",
+                      "decoder",
+                      "decoding",
+                      "denoising",
+                      "encoder",
+                      "pretraining",
+                      "semantics",
+                      "transformer"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "autoencoding",
+                      "autoregressive",
+                      "bart",
+                      "decoder",
+                      "decoding",
+                      "denoising",
+                      "encoder",
+                      "pretraining",
+                      "semantics",
+                      "transformer"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P5": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "autoencoding",
+                      "autoregressive",
+                      "bart",
+                      "decoder",
+                      "decoding",
+                      "denoising",
+                      "encoder",
+                      "pretraining",
+                      "transformer"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "autoencoding",
+                      "autoregressive",
+                      "bart",
+                      "decoder",
+                      "decoding",
+                      "denoising",
+                      "encoder",
+                      "pretraining",
+                      "transformer"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P6": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "mask",
+                      "transformer"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "mask",
+                      "transformer"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-13T09:17:44.099341+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"P1\": [\n    {\n      \"subject\": \"bart\",\n      \"predicate\": \"is_a\",\n      \"object\": \"denoising\",\n      \"start\": 3,\n      \"end\": 4\n    },\n    {\n      \"subject\": \"bart\",\n      \"predicate\": \"is_a\",\n      \"object\": \"autoencoding\",\n      \"start\": 4,\n      \"end\": 5\n    },\n    {\n      \"subject\": \"denoising\",\n      \"predicate\": \"used_for\",\n      \"object\": \"pretraining\",\n      \"start\": 6,\n      \"end\": 7\n    }\n  ],\n  \"P2\": [\n    {\n      \"subject\": \"bart\",\n      \"predicate\": \"is_a\",\n      \"object\": \"autoencoding\",\n      \"start\": 3,\n      \"end\": 4\n    },\n    {\n      \"subject\": \"bart\",\n      \"predicate\": \"is_a\",\n      \"object\": \"denoising\",\n      \"start\": 4,\n      \"end\": 5\n    },\n    {\n      \"subject\": \"denoising\",\n      \"predicate\": \"used_for\",\n      \"object\": \"pretraining\",\n      \"start\": 6,\n      \"end\": 7\n    }\n  ],\n  \"P3\": [\n    {\n      \"subject\": \"bart\",\n      \"predicate\": \"is_a\",\n      \"object\": \"autoencoding\",\n      \"start\": 3,\n      \"end\": 4\n    },\n    {\n      \"subject\": \"bart\",\n      \"predicate\": \"is_a\",\n      \"object\": \"denoising\",\n      \"start\": 4,\n      \"end\": 5\n    },\n    {\n      \"subject\": \"denoising\",\n      \"predicate\": \"used_for\",\n      \"object\": \"pretraining\",\n      \"start\": 6,\n      \"end\": 7\n    }\n  ],\n  \"P4\": [\n    {\n      \"subject\": \"bart\",\n      \"predicate\": \"is_a\",\n      \"object\": \"autoencoding\",\n      \"start\": 3,\n      \"end\": 4\n    },\n    {\n      \"subject\": \"bart\",\n      \"predicate\": \"is_a\",\n      \"object\": \"denoising\",\n      \"start\": 4,\n      \"end\": 5\n    },\n    {\n      \"subject\": \"denoising\",\n      \"predicate\": \"used_for\",\n      \"object\": \"pretraining\",\n      \"start\": 6,\n      \"end\": 7\n    }\n  ],\n  \"P5\": [\n    {\n      \"subject\": \"bart\",\n      \"predicate\": \"is_a\",\n      \"object\": \"autoencoding\",\n      \"start\": 3,\n      \"end\": 4\n    },\n    {\n      \"subject\": \"bart\",\n      \"predicate\": \"is_a\",\n      \"object\": \"denoising\",\n      \"start\": 4,\n      \"end\": 5\n    },\n    {\n      \"subject\": \"denoising\",\n      \"predicate\": \"used_for\",\n      \"object\": \"pretraining\",\n      \"start\": 6,\n      \"end\": 7\n    }\n  ],\n  \"P6\": []\n}"
+        }
+      }
+    ],
+    "created": 1794561487,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 679,
+      "prompt_tokens": 1944,
+      "total_tokens": 2623,
+      "prompt_tokens_details": {
+        "cached_tokens": 275
+      }
+    },
+    "id": "chatcmpl-HCCgmGS7VLN0UkUA4ZINi06g0jUysbg0",
+    "timings": {
+      "cache_n": 275,
+      "prompt_n": 1669,
+      "prompt_ms": 2056.082,
+      "prompt_per_token_ms": 1.2319245056920312,
+      "prompt_per_second": 811.738053248849,
+      "predicted_n": 679,
+      "predicted_ms": 19916.574,
+      "predicted_per_token_ms": 29.375477876106196,
+      "predicted_per_second": 34.04199939206412
+    }
+  },
+  "completed_at": "2026-11-13T09:18:07.339889+00:00",
+  "elapsed_s": 23.24054459999752
+}

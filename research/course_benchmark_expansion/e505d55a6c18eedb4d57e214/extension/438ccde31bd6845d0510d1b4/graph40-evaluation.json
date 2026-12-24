@@ -1,0 +1,1006 @@
+[
+  {
+    "id": "curated-estimate-vs-smooth",
+    "scope": "graph40_diagnostic",
+    "type": "principle",
+    "question": "估计 N 元模型时，为什么增大 N 会让参数更多？如果部分词序列没出现过，数据平滑会怎样调整概率？",
+    "answer": "更长的历史有更多词序列组合，所以待估计的条件概率更多。平滑给零概率分配一部分概率质量，同时下调部分非零概率。",
+    "sources": {
+      "P1": {
+        "chunk_id": "3f1edd12a1b250a72f6edccb-p25",
+        "document_id": "3f1edd12a1b250a72f6edccb",
+        "page_start": 25,
+        "page_end": 25,
+        "name": "lec7 Language Model.pdf",
+        "title": "统计语言模型",
+        "text": "统计语言模型\n模型参数估计\n设词典大小为M，试估计N元模型要估计的参数(概\n率)空间大小。\n对于序列中第i个词，理论上词典中每一个词都可能\n出现在1~i-1的位置上，第i个词则有M(i-1)种历史情\n 估计的参数数目为：M＋M² ＋...＋ MN=(M(N+1)-\nM)/(M－1)，假定M=1000，N=4，则需要估计约\n1012=1万亿个参数，参数空间巨大！\nP (W1W2 ...Wr\n=P(w1)P(W2/W1)P(W3/WiW2) ...P(Wn/W1W2 ...Wn-1\nPage 25",
+        "document_sha256": "3f1edd12a1b250a72f6edccbe89288edac056abe51777dc9981feb61dfc1909b",
+        "printed_slide": 25,
+        "url": "/api/documents/3f1edd12a1b250a72f6edccb/file#page=25"
+      },
+      "P2": {
+        "chunk_id": "3f1edd12a1b250a72f6edccb-p29",
+        "document_id": "3f1edd12a1b250a72f6edccb",
+        "page_start": 29,
+        "page_end": 29,
+        "name": "lec7 Language Model.pdf",
+        "title": "数据平滑",
+        "text": "数据平滑\n数据平滑的基本思想\n调整最大似然估计的概率值，使零概率增值，使非零\n概率下调；消除零概率，改进模型的整体正确率。\nc(wi)\nUnigram\np(wi) =\nIcorpus\nBigram\np(wilwi-1) =\nc(Wi-1)\nPage 29",
+        "document_sha256": "3f1edd12a1b250a72f6edccbe89288edac056abe51777dc9981feb61dfc1909b",
+        "printed_slide": 29,
+        "url": "/api/documents/3f1edd12a1b250a72f6edccb/file#page=29"
+      }
+    },
+    "points": [
+      {
+        "source": "P1",
+        "claim": "词典大小 M 下，更长历史导致参数空间增长。",
+        "keyword": "参数空间",
+        "quote": "对于序列中第i个词，理论上词典中每一个词都可能\n出现在1~i-1的位置上，第i个词则有M(i-1)种历史情\n 估计的参数数目为：M＋M² ＋...＋ MN=(M(N+1)-\nM)/(M－1)，假定M=1000，N=4，则需要估计约\n1012=1万亿个参数，参数空间巨大",
+        "span": {
+          "start": 46,
+          "end": 180,
+          "text": "对于序列中第i个词，理论上词典中每一个词都可能\n出现在1~i-1的位置上，第i个词则有M(i-1)种历史情\n 估计的参数数目为：M＋M² ＋...＋ MN=(M(N+1)-\nM)/(M－1)，假定M=1000，N=4，则需要估计约\n1012=1万亿个参数，参数空间巨大"
+        }
+      },
+      {
+        "source": "P2",
+        "claim": "平滑使零概率上升、非零概率下调。",
+        "keyword": "概率",
+        "quote": "调整最大似然估计的概率值，使零概率增值，使非零\n概率下调；消除零概率，改进模型的整体正确率",
+        "span": {
+          "start": 15,
+          "end": 60,
+          "text": "调整最大似然估计的概率值，使零概率增值，使非零\n概率下调；消除零概率，改进模型的整体正确率"
+        }
+      }
+    ],
+    "bridge": "",
+    "multi_hop_candidate": false,
+    "review_route": "agent_literal_source_review",
+    "label": "autonomous_silver",
+    "human_gold": false,
+    "reviewed_at": "2026-11-08T14:00:39.142785+00:00",
+    "source_families": [
+      "lecture_7"
+    ],
+    "separate_lecture_families": false
+  },
+  {
+    "id": "curated-next-word-to-gpt",
+    "scope": "graph40_diagnostic",
+    "type": "cross_chapter",
+    "question": "如果语言建模的目标是给定上文预测下一个词，生成式 GPT 预训练时每个位置能依赖哪部分输入？",
+    "answer": "语言模型用前面的词预测下一个词。GPT 单向预训练每个位置只能依赖过去时刻的信息。",
+    "sources": {
+      "P1": {
+        "chunk_id": "3f1edd12a1b250a72f6edccb-p18",
+        "document_id": "3f1edd12a1b250a72f6edccb",
+        "page_start": 18,
+        "page_end": 18,
+        "name": "lec7 Language Model.pdf",
+        "title": "语言模型是什么",
+        "text": "语言模型是什么\n语言建模任务的数学表述\n>一句话可表示为n个单词的序列:W=（W1,W2,...Wn）\n语言建模任务需要计算这句话出现的概率P(W)，等\n价地，给定上文预测下一个词P(WtlW1,,Wt-1)。\n无损的计算方式：\nP(w1,..., wn)= IIt-i P(wt | Wi,..., Wt-1\n精确的概率是不可算的。\n>词表IVI=5×10^4，一句话每个位置可以是任意词，\n可能的句子总数5×10^4——当n=10时约1047\n超过宇宙原子数。所以，任何语言模型都只能是近似。\n由此衍生出一系列的问题：\n这个概率怎么算、参数怎么学、算的时候能负担得起\n多少计算量？\nPage 18",
+        "document_sha256": "3f1edd12a1b250a72f6edccbe89288edac056abe51777dc9981feb61dfc1909b",
+        "printed_slide": 18,
+        "url": "/api/documents/3f1edd12a1b250a72f6edccb/file#page=18"
+      },
+      "P2": {
+        "chunk_id": "c2a94755bf8706ff1bc4568b-p67",
+        "document_id": "c2a94755bf8706ff1bc4568b",
+        "page_start": 67,
+        "page_end": 67,
+        "name": "lec10 Transformer.pdf",
+        "title": "Transformer应用",
+        "text": "Transformer应用\n生成式预训练语言模型GPT\nGPT采用生成式预训练方法，单向意味着模型只能从左到右或从右到左\n对文本序列建模，Transformer的结构保证了输入文本每个位置只能依\n赖过去时刻的信息。\nVi=v,+v,\nh(L) = Transformer-Block(L) (h,\nP(wilw1, ., wi-1) = Softmax(Weh(L) + bout)\ncPT(w) = -log P(wilwo...wi-1; 0)\ni=1\nPage 67",
+        "document_sha256": "c2a94755bf8706ff1bc4568b102ec1f2682373272a8fbfc275e59a5e5852fa95",
+        "printed_slide": 67,
+        "url": "/api/documents/c2a94755bf8706ff1bc4568b/file#page=67"
+      }
+    },
+    "points": [
+      {
+        "source": "P1",
+        "claim": "下一词建模以此前的词为条件。",
+        "keyword": "下一个词",
+        "quote": "语言建模任务需要计算这句话出现的概率P(W)，等\n价地，给定上文预测下一个词P(WtlW1,,Wt-1)。\n无损的计算方式",
+        "span": {
+          "start": 52,
+          "end": 113,
+          "text": "语言建模任务需要计算这句话出现的概率P(W)，等\n价地，给定上文预测下一个词P(WtlW1,,Wt-1)。\n无损的计算方式"
+        }
+      },
+      {
+        "source": "P2",
+        "claim": "GPT 每个位置只依赖过去信息。",
+        "keyword": "过去时刻",
+        "quote": "GPT采用生成式预训练方法，单向意味着模型只能从左到右或从右到左\n对文本序列建模，Transformer的结构保证了输入文本每个位置只能依\n赖过去时刻的信息。",
+        "span": {
+          "start": 28,
+          "end": 107,
+          "text": "GPT采用生成式预训练方法，单向意味着模型只能从左到右或从右到左\n对文本序列建模，Transformer的结构保证了输入文本每个位置只能依\n赖过去时刻的信息。"
+        }
+      }
+    ],
+    "bridge": "",
+    "multi_hop_candidate": false,
+    "review_route": "agent_literal_source_review",
+    "label": "autonomous_silver",
+    "human_gold": false,
+    "reviewed_at": "2026-11-08T14:00:39.142785+00:00",
+    "source_families": [
+      "lecture_10",
+      "lecture_7"
+    ],
+    "separate_lecture_families": true
+  },
+  {
+    "id": "curated-rnn-context-vs-attention",
+    "scope": "graph40_diagnostic",
+    "type": "cross_chapter",
+    "question": "在 RNN 语言模型和点积自注意力中，前一个位置的隐藏状态与其他位置的 Key 分别起什么作用？",
+    "answer": "RNN 把上一时刻的隐藏状态作为当前时刻的输入以传递历史信息。点积自注意力用当前位置的 Query 与其他位置的 Key 点积，得到对应注意力分数。",
+    "sources": {
+      "P1": {
+        "chunk_id": "e3f2faa98075ed9e45cd0882-p18",
+        "document_id": "e3f2faa98075ed9e45cd0882",
+        "page_start": 18,
+        "page_end": 18,
+        "name": "lec9 RNN&LSTM.pdf",
+        "title": "RNN模型架构",
+        "text": "RNN模型架构\nRNN架构\n循环神经网络（Recurrent Neural Network,RNN）常\n用于处理序列结构的数据，其特点是上一时刻的模型\n隐藏层状态会作为当前时刻模型的输入，每一时刻的\n隐藏层状态都会维护所有过去词的信息。\n循环神经网络语言模型不再基于马尔可夫假设，每个\n时刻的单词都会考虑到过去所有时刻的单词，词之间\n的依赖通过隐藏层状态来获取，这刚好解决了语言模\n型需要动态依赖的问题\nPage18",
+        "document_sha256": "e3f2faa98075ed9e45cd088214ce98289819dc22a2d457dc7ab023cfe3905e3b",
+        "printed_slide": 18,
+        "url": "/api/documents/e3f2faa98075ed9e45cd0882/file#page=18"
+      },
+      "P2": {
+        "chunk_id": "c2a94755bf8706ff1bc4568b-p22",
+        "document_id": "c2a94755bf8706ff1bc4568b",
+        "page_start": 22,
+        "page_end": 22,
+        "name": "lec10 Transformer.pdf",
+        "title": "Transformer模型",
+        "text": "Transformer模型\nSelf-attention\nα1,3 = ql. k3\nα1,2 = ql . k2\nα1,4 = q1. k4\nα1,2\nα1,3\nα1,4\nattentionscore\nk2 key\nquery\nk3\nk4\nα2\nQ3\nq1 = Wqa1\nk2 = Wka2\nk3 = Wka3\nk4 = Wka4\nPage 22",
+        "document_sha256": "c2a94755bf8706ff1bc4568b102ec1f2682373272a8fbfc275e59a5e5852fa95",
+        "printed_slide": 22,
+        "url": "/api/documents/c2a94755bf8706ff1bc4568b/file#page=22"
+      }
+    },
+    "points": [
+      {
+        "source": "P1",
+        "claim": "前一个隐藏状态提供历史。",
+        "keyword": "隐藏层状态",
+        "quote": "上一时刻的模型\n隐藏层状态会作为当前时刻模型的输入，每一时刻的\n隐藏层状态都会维护所有过去词的信息",
+        "span": {
+          "start": 68,
+          "end": 117,
+          "text": "上一时刻的模型\n隐藏层状态会作为当前时刻模型的输入，每一时刻的\n隐藏层状态都会维护所有过去词的信息"
+        }
+      },
+      {
+        "source": "P2",
+        "claim": "Query 与 Key 点积得到位置间的注意力分数。",
+        "keyword": "attentionscore",
+        "quote": "α1,3 = ql. k3\nα1,2 = ql . k2\nα1,4 = q1. k4\nα1,2\nα1,3\nα1,4\nattentionscore",
+        "span": {
+          "start": 29,
+          "end": 101,
+          "text": "α1,3 = ql. k3\nα1,2 = ql . k2\nα1,4 = q1. k4\nα1,2\nα1,3\nα1,4\nattentionscore"
+        }
+      }
+    ],
+    "bridge": "",
+    "multi_hop_candidate": false,
+    "review_route": "agent_literal_source_review",
+    "label": "autonomous_silver",
+    "human_gold": false,
+    "reviewed_at": "2026-11-08T14:00:39.142785+00:00",
+    "source_families": [
+      "lecture_10",
+      "lecture_9"
+    ],
+    "separate_lecture_families": true
+  },
+  {
+    "id": "curated-encoder-multi-objective",
+    "scope": "graph40_diagnostic",
+    "type": "comparison",
+    "question": "课件列出了 BERT 的哪些预训练任务？生成式 GPT 预训练所用的文本预测遵循什么条件约束？",
+    "answer": "BERT 是 Transformer 编码器，课件给出掩码语言模型和上下句检测。GPT 是生成式单向建模，当前位置只用此前时刻的信息预测文本。",
+    "sources": {
+      "P1": {
+        "chunk_id": "c2a94755bf8706ff1bc4568b-p43",
+        "document_id": "c2a94755bf8706ff1bc4568b",
+        "page_start": 43,
+        "page_end": 43,
+        "name": "lec10 Transformer.pdf",
+        "title": "Transformer的应用",
+        "text": "Transformer的应用\nBERT\n结构：Transformer的编码器\nAdd&Norm\nFeed\n预训练任务：掩码语言模型（maskedlanguage\nForward\nmoedel），上下句检测(nextsentenceprediction)\nNx\nAdd&Norm\nMulti-Head\nAttention\nPositional\nEncoding\nInput\nEmbedding\n1.Devlin,Chang, Lee,and Toutanova.BERT:Pre-training of deep bidirectional transformersforlanguage\nunderstanding.InACL,2019.\nInputs",
+        "document_sha256": "c2a94755bf8706ff1bc4568b102ec1f2682373272a8fbfc275e59a5e5852fa95",
+        "printed_slide": null,
+        "url": "/api/documents/c2a94755bf8706ff1bc4568b/file#page=43"
+      },
+      "P2": {
+        "chunk_id": "c2a94755bf8706ff1bc4568b-p67",
+        "document_id": "c2a94755bf8706ff1bc4568b",
+        "page_start": 67,
+        "page_end": 67,
+        "name": "lec10 Transformer.pdf",
+        "title": "Transformer应用",
+        "text": "Transformer应用\n生成式预训练语言模型GPT\nGPT采用生成式预训练方法，单向意味着模型只能从左到右或从右到左\n对文本序列建模，Transformer的结构保证了输入文本每个位置只能依\n赖过去时刻的信息。\nVi=v,+v,\nh(L) = Transformer-Block(L) (h,\nP(wilw1, ., wi-1) = Softmax(Weh(L) + bout)\ncPT(w) = -log P(wilwo...wi-1; 0)\ni=1\nPage 67",
+        "document_sha256": "c2a94755bf8706ff1bc4568b102ec1f2682373272a8fbfc275e59a5e5852fa95",
+        "printed_slide": 67,
+        "url": "/api/documents/c2a94755bf8706ff1bc4568b/file#page=67"
+      }
+    },
+    "points": [
+      {
+        "source": "P1",
+        "claim": "BERT 用编码器，任务有掩码语言模型和上下句检测。",
+        "keyword": "掩码语言模型",
+        "quote": "结构：Transformer的编码器\nAdd&Norm\nFeed\n预训练任务：掩码语言模型（maskedlanguage\nForward\nmoedel），上下句检测(nextsentenceprediction",
+        "span": {
+          "start": 20,
+          "end": 125,
+          "text": "结构：Transformer的编码器\nAdd&Norm\nFeed\n预训练任务：掩码语言模型（maskedlanguage\nForward\nmoedel），上下句检测(nextsentenceprediction"
+        }
+      },
+      {
+        "source": "P2",
+        "claim": "GPT 只依赖过去时刻。",
+        "keyword": "过去时刻",
+        "quote": "GPT采用生成式预训练方法，单向意味着模型只能从左到右或从右到左\n对文本序列建模，Transformer的结构保证了输入文本每个位置只能依\n赖过去时刻的信息。",
+        "span": {
+          "start": 28,
+          "end": 107,
+          "text": "GPT采用生成式预训练方法，单向意味着模型只能从左到右或从右到左\n对文本序列建模，Transformer的结构保证了输入文本每个位置只能依\n赖过去时刻的信息。"
+        }
+      }
+    ],
+    "bridge": "",
+    "multi_hop_candidate": false,
+    "review_route": "agent_literal_source_review",
+    "label": "autonomous_silver",
+    "human_gold": false,
+    "reviewed_at": "2026-11-08T14:00:39.142785+00:00",
+    "source_families": [
+      "lecture_10"
+    ],
+    "separate_lecture_families": false
+  },
+  {
+    "id": "curated-normalization-and-smoothing",
+    "scope": "graph40_diagnostic",
+    "type": "cross_chapter",
+    "question": "N 元模型的数据平滑和 CRF 的全局归一化分别解决什么建模问题？",
+    "answer": "N 元平滑处理未见序列的零概率问题。CRF 相对 MEMM 用全局归一化缓解由局部归一化带来的标注偏置。",
+    "sources": {
+      "P1": {
+        "chunk_id": "3f1edd12a1b250a72f6edccb-p29",
+        "document_id": "3f1edd12a1b250a72f6edccb",
+        "page_start": 29,
+        "page_end": 29,
+        "name": "lec7 Language Model.pdf",
+        "title": "数据平滑",
+        "text": "数据平滑\n数据平滑的基本思想\n调整最大似然估计的概率值，使零概率增值，使非零\n概率下调；消除零概率，改进模型的整体正确率。\nc(wi)\nUnigram\np(wi) =\nIcorpus\nBigram\np(wilwi-1) =\nc(Wi-1)\nPage 29",
+        "document_sha256": "3f1edd12a1b250a72f6edccbe89288edac056abe51777dc9981feb61dfc1909b",
+        "printed_slide": 29,
+        "url": "/api/documents/3f1edd12a1b250a72f6edccb/file#page=29"
+      },
+      "P2": {
+        "chunk_id": "cef883af535b9e87897092bb-p86",
+        "document_id": "cef883af535b9e87897092bb",
+        "page_start": 86,
+        "page_end": 86,
+        "name": "lec6 HMM_CRF.pdf",
+        "title": "条件随机场模型CRF",
+        "text": "条件随机场模型CRF\n破解思路\n移除方向，走向无向图\n放弃有向边，引入无向边：\n将节点之间的有向状态转移边,替换为无向边。\n率，），\n引入全局归一化\n将MEMM的有向图与局部归一化改为无向图\n与全局归一化（全局配分函数$Z（X）S），彻\n底消除了标注偏执问题\nx 1:T\nPage 87",
+        "document_sha256": "cef883af535b9e87897092bbee8140910ac58dc4cb0ee4994aadab7198ccaf07",
+        "printed_slide": 87,
+        "url": "/api/documents/cef883af535b9e87897092bb/file#page=86"
+      }
+    },
+    "points": [
+      {
+        "source": "P1",
+        "claim": "平滑重分配概率避免零概率。",
+        "keyword": "零概率",
+        "quote": "调整最大似然估计的概率值，使零概率增值，使非零\n概率下调；消除零概率，改进模型的整体正确率",
+        "span": {
+          "start": 15,
+          "end": 60,
+          "text": "调整最大似然估计的概率值，使零概率增值，使非零\n概率下调；消除零概率，改进模型的整体正确率"
+        }
+      },
+      {
+        "source": "P2",
+        "claim": "CRF 以全局归一化处理标注偏置。",
+        "keyword": "全局归一化",
+        "quote": "引入全局归一化\n将MEMM的有向图与局部归一化改为无向图\n与全局归一化（全局配分函数$Z（X）S），彻\n底消除了标注偏执问题",
+        "span": {
+          "start": 67,
+          "end": 129,
+          "text": "引入全局归一化\n将MEMM的有向图与局部归一化改为无向图\n与全局归一化（全局配分函数$Z（X）S），彻\n底消除了标注偏执问题"
+        }
+      }
+    ],
+    "bridge": "",
+    "multi_hop_candidate": false,
+    "review_route": "agent_literal_source_review",
+    "label": "autonomous_silver",
+    "human_gold": false,
+    "reviewed_at": "2026-11-08T14:00:39.142785+00:00",
+    "source_families": [
+      "lecture_7",
+      "markov_and_crf"
+    ],
+    "separate_lecture_families": true
+  },
+  {
+    "id": "curated-hmm-vs-crf-input",
+    "scope": "graph40_diagnostic",
+    "type": "cross_chapter",
+    "question": "同样面对观察序列，HMM 的发射矩阵和线性链 CRF 的条件分布分别在给定什么时给出什么？",
+    "answer": "HMM 发射矩阵给出给定隐藏状态时观测状态的概率。CRF 的 P(Y|X) 给出在输入序列 X 已知时输出标签序列 Y 的条件分布。",
+    "sources": {
+      "P1": {
+        "chunk_id": "da04091fe83b6eab94525abb-p57",
+        "document_id": "da04091fe83b6eab94525abb",
+        "page_start": 57,
+        "page_end": 57,
+        "name": "lec5 HMM.pdf",
+        "title": "隐马尔科夫模型",
+        "text": "隐马尔科夫模型\n生成观测状态发射概率分布(B)\nbkj = P(oklqj),1≤j≤N, 1≤k≤M\nb;(k)≥0,ZK=ib;(k) =1 (观察状态概率相加为1)\n初始隐藏状态概率(元)\nπi= p(q1 = S), πi≥ 0,\nπi = 1\nPage 57",
+        "document_sha256": "da04091fe83b6eab94525abb8ada364a9a1fed3bf4b351419d2954a39dff4432",
+        "printed_slide": 57,
+        "url": "/api/documents/da04091fe83b6eab94525abb/file#page=57"
+      },
+      "P2": {
+        "chunk_id": "cef883af535b9e87897092bb-p89",
+        "document_id": "cef883af535b9e87897092bb",
+        "page_start": 89,
+        "page_end": 89,
+        "name": "lec6 HMM_CRF.pdf",
+        "title": "条件随机场模型CRF",
+        "text": "条件随机场模型CRF\n条件随机场\n（CRF）是马尔可夫随机场的特例\n它假设马尔可夫随机场中只有X和Y两种变量，X一\n般是给定的，而Y一般是在给定X条件下的输出。\n当X和Y有相同结构时，\nX = (C1, &2,..., T), Y = (y1, y2,..., yT)\nX和Y有相同结构的CRF就构成了线性链条件随机场。\nY t-1\nYT\nP(YIX)\nEwrfk(ut-1, yt,X,t)\nz(X)\nexp\nt=1\nx_1:T\nPage 90",
+        "document_sha256": "cef883af535b9e87897092bbee8140910ac58dc4cb0ee4994aadab7198ccaf07",
+        "printed_slide": 90,
+        "url": "/api/documents/cef883af535b9e87897092bb/file#page=89"
+      }
+    },
+    "points": [
+      {
+        "source": "P1",
+        "claim": "发射概率是给定隐藏状态的观测概率。",
+        "keyword": "发射概率分布",
+        "quote": "生成观测状态发射概率分布(B)\nbkj = P(oklqj),1≤j≤N, 1≤k≤M\nb;(k)≥0,ZK=ib;(k) =1 (观察状态概率相加为1",
+        "span": {
+          "start": 8,
+          "end": 84,
+          "text": "生成观测状态发射概率分布(B)\nbkj = P(oklqj),1≤j≤N, 1≤k≤M\nb;(k)≥0,ZK=ib;(k) =1 (观察状态概率相加为1"
+        }
+      },
+      {
+        "source": "P2",
+        "claim": "CRF 给定 X 建模 Y 的条件分布。",
+        "keyword": "给定",
+        "quote": "般是给定的，而Y一般是在给定X条件下的输出。\n当X和Y有相同结构时，\nX = (C1, &2,..., T), Y = (y1, y2,..., yT)\nX和Y有相同结构的CRF就构成了线性链条件随机场。\nY t-1\nYT\nP(YIX)",
+        "span": {
+          "start": 58,
+          "end": 176,
+          "text": "般是给定的，而Y一般是在给定X条件下的输出。\n当X和Y有相同结构时，\nX = (C1, &2,..., T), Y = (y1, y2,..., yT)\nX和Y有相同结构的CRF就构成了线性链条件随机场。\nY t-1\nYT\nP(YIX)"
+        }
+      }
+    ],
+    "bridge": "",
+    "multi_hop_candidate": false,
+    "review_route": "agent_literal_source_review",
+    "label": "autonomous_silver",
+    "human_gold": false,
+    "reviewed_at": "2026-11-08T14:00:39.142785+00:00",
+    "source_families": [
+      "markov_and_crf"
+    ],
+    "separate_lecture_families": false
+  },
+  {
+    "id": "curated-embeddings-vs-prediction",
+    "scope": "graph40_diagnostic",
+    "type": "cross_chapter",
+    "question": "Skip-gram 用上下文建立词向量，与语言建模中的下一词预测相比，任务的最终产物各是什么？",
+    "answer": "Skip-gram 利用指定窗口的上下文学习单词的向量表示。下一词语言建模输出给定历史词时下一个词的条件概率。",
+    "sources": {
+      "P1": {
+        "chunk_id": "59e64bf3f0da26f9d1880a1b-p29",
+        "document_id": "59e64bf3f0da26f9d1880a1b",
+        "page_start": 29,
+        "page_end": 29,
+        "name": "lec8 word2vec.pdf",
+        "title": "Skipgram",
+        "text": "模型\nSkipgram\nWord2vec基本思想\n词义是通过频繁出现的上下文来确定的\n这是现代语言学最成功的想法\n单词W上下文指的是出现在其指定窗口大小中的单词\n通过单词W的上下文来构建W的向量表示\n如何获取向量中蕴含的语义信息呢？\n我们是如何认识一个单词的呢？\n华十农大学\n华中師轮大兴\nHUAZHONGAGRICULTURALUNIVERSITY\nCENTRAL CHINANORSALUNINERSITX\nPage 39",
+        "document_sha256": "59e64bf3f0da26f9d1880a1b378f7f17c4954c0fc4e332690e49b88558f99256",
+        "printed_slide": 39,
+        "url": "/api/documents/59e64bf3f0da26f9d1880a1b/file#page=29"
+      },
+      "P2": {
+        "chunk_id": "3f1edd12a1b250a72f6edccb-p18",
+        "document_id": "3f1edd12a1b250a72f6edccb",
+        "page_start": 18,
+        "page_end": 18,
+        "name": "lec7 Language Model.pdf",
+        "title": "语言模型是什么",
+        "text": "语言模型是什么\n语言建模任务的数学表述\n>一句话可表示为n个单词的序列:W=（W1,W2,...Wn）\n语言建模任务需要计算这句话出现的概率P(W)，等\n价地，给定上文预测下一个词P(WtlW1,,Wt-1)。\n无损的计算方式：\nP(w1,..., wn)= IIt-i P(wt | Wi,..., Wt-1\n精确的概率是不可算的。\n>词表IVI=5×10^4，一句话每个位置可以是任意词，\n可能的句子总数5×10^4——当n=10时约1047\n超过宇宙原子数。所以，任何语言模型都只能是近似。\n由此衍生出一系列的问题：\n这个概率怎么算、参数怎么学、算的时候能负担得起\n多少计算量？\nPage 18",
+        "document_sha256": "3f1edd12a1b250a72f6edccbe89288edac056abe51777dc9981feb61dfc1909b",
+        "printed_slide": 18,
+        "url": "/api/documents/3f1edd12a1b250a72f6edccb/file#page=18"
+      }
+    },
+    "points": [
+      {
+        "source": "P1",
+        "claim": "输出学习得到的词向量。",
+        "keyword": "向量表示",
+        "quote": "单词W上下文指的是出现在其指定窗口大小中的单词\n通过单词W的上下文来构建W的向量表示",
+        "span": {
+          "start": 57,
+          "end": 99,
+          "text": "单词W上下文指的是出现在其指定窗口大小中的单词\n通过单词W的上下文来构建W的向量表示"
+        }
+      },
+      {
+        "source": "P2",
+        "claim": "给定历史预测下一词条件概率。",
+        "keyword": "预测下一个词",
+        "quote": "语言建模任务需要计算这句话出现的概率P(W)，等\n价地，给定上文预测下一个词P(WtlW1,,Wt-1)。\n无损的计算方式",
+        "span": {
+          "start": 52,
+          "end": 113,
+          "text": "语言建模任务需要计算这句话出现的概率P(W)，等\n价地，给定上文预测下一个词P(WtlW1,,Wt-1)。\n无损的计算方式"
+        }
+      }
+    ],
+    "bridge": "",
+    "multi_hop_candidate": false,
+    "review_route": "agent_literal_source_review",
+    "label": "autonomous_silver",
+    "human_gold": false,
+    "reviewed_at": "2026-11-08T14:00:39.142785+00:00",
+    "source_families": [
+      "lecture_7",
+      "lecture_8"
+    ],
+    "separate_lecture_families": true
+  },
+  {
+    "id": "curated-gate-meaning",
+    "scope": "graph40_diagnostic",
+    "type": "principle",
+    "question": "LSTM 遗忘门在某一维取 0 或 1 时，分别允许多少旧状态信息通过？",
+    "answer": "0 时该维的旧状态信息完全不通过，1 时全部通过。",
+    "sources": {
+      "P1": {
+        "chunk_id": "e3f2faa98075ed9e45cd0882-p69",
+        "document_id": "e3f2faa98075ed9e45cd0882",
+        "page_start": 69,
+        "page_end": 69,
+        "name": "lec9 RNN&LSTM.pdf",
+        "title": "长短时记忆网络LSTM",
+        "text": "长短时记忆网络LSTM\nRNN VS.LSTM\nWf\n· Forget gate (f): a vector (the same shape as c and h)\n• A value of zero means \"let nothing through\".\n· A value of one means \"let everything through!\"\nPage69",
+        "document_sha256": "e3f2faa98075ed9e45cd088214ce98289819dc22a2d457dc7ab023cfe3905e3b",
+        "printed_slide": 69,
+        "url": "/api/documents/e3f2faa98075ed9e45cd0882/file#page=69"
+      }
+    },
+    "points": [
+      {
+        "source": "P1",
+        "claim": "遗忘门 0 阻断，1 完全保留。",
+        "keyword": "Forget gate",
+        "quote": "Forget gate (f): a vector (the same shape as c and h)\n• A value of zero means \"let nothing through\".\n· A value of one means \"let everything through",
+        "span": {
+          "start": 29,
+          "end": 176,
+          "text": "Forget gate (f): a vector (the same shape as c and h)\n• A value of zero means \"let nothing through\".\n· A value of one means \"let everything through"
+        }
+      }
+    ],
+    "bridge": "",
+    "multi_hop_candidate": false,
+    "review_route": "agent_literal_source_review",
+    "label": "autonomous_silver",
+    "human_gold": false,
+    "reviewed_at": "2026-11-08T14:00:39.142785+00:00",
+    "source_families": [
+      "lecture_9"
+    ],
+    "separate_lecture_families": false
+  },
+  {
+    "id": "curated-negative-sampling",
+    "scope": "graph40_diagnostic",
+    "type": "comparison",
+    "question": "Word2vec 使用负采样后，与完整 Softmax 的目标有什么不同？课件用哪个函数计算正负样本的分数？",
+    "answer": "负采样用正例得分高于负例的对比目标代替对全词表的 Softmax 计算，使用 sigmoid。",
+    "sources": {
+      "P1": {
+        "chunk_id": "59e64bf3f0da26f9d1880a1b-p38",
+        "document_id": "59e64bf3f0da26f9d1880a1b",
+        "page_start": 38,
+        "page_end": 38,
+        "name": "lec8 word2vec.pdf",
+        "title": "Word2vec模型",
+        "text": "Word2vec模型\n基于负采样的Word2Vec算法，抛弃掉了Softmax\n的计算，使用对比学习构建词向量。\nL\"()\n0.\nw+w,\n对比学习：将绝对的概率值转化为相对的概率大\n小，即正例的输出概率要大于负例，此\n时避免了使用softmax，而使用了\nsigmoid。\ng(w) =\np(u|Contert(w))\nUE(WUNEG(W)\nLw(u) = l;\np(u|Contert(w))\nL\"(u) = 0\nPage 48",
+        "document_sha256": "59e64bf3f0da26f9d1880a1b378f7f17c4954c0fc4e332690e49b88558f99256",
+        "printed_slide": 48,
+        "url": "/api/documents/59e64bf3f0da26f9d1880a1b/file#page=38"
+      }
+    },
+    "points": [
+      {
+        "source": "P1",
+        "claim": "负采样关注正负样本相对得分，使用 sigmoid。",
+        "keyword": "sigmoid",
+        "quote": "基于负采样的Word2Vec算法，抛弃掉了Softmax\n的计算，使用对比学习构建词向量。\nL\"()\n0.\nw+w,\n对比学习：将绝对的概率值转化为相对的概率大\n小，即正例的输出概率要大于负例，此\n时避免了使用softmax，而使用了\nsigmoid。",
+        "span": {
+          "start": 11,
+          "end": 137,
+          "text": "基于负采样的Word2Vec算法，抛弃掉了Softmax\n的计算，使用对比学习构建词向量。\nL\"()\n0.\nw+w,\n对比学习：将绝对的概率值转化为相对的概率大\n小，即正例的输出概率要大于负例，此\n时避免了使用softmax，而使用了\nsigmoid。"
+        }
+      }
+    ],
+    "bridge": "",
+    "multi_hop_candidate": false,
+    "review_route": "agent_literal_source_review",
+    "label": "autonomous_silver",
+    "human_gold": false,
+    "reviewed_at": "2026-11-08T14:00:39.142785+00:00",
+    "source_families": [
+      "lecture_8"
+    ],
+    "separate_lecture_families": false
+  },
+  {
+    "id": "curated-hmm-weather",
+    "scope": "graph40_diagnostic",
+    "type": "definition",
+    "question": "在天气与海藻的 HMM 例子中，天气、海藻和初始分布 π 各对应什么？",
+    "answer": "天气是隐藏状态，海藻是观察状态。π 给出初始隐藏状态的概率。",
+    "sources": {
+      "P1": {
+        "chunk_id": "da04091fe83b6eab94525abb-p54",
+        "document_id": "da04091fe83b6eab94525abb",
+        "page_start": 54,
+        "page_end": 54,
+        "name": "lec5 HMM.pdf",
+        "title": "隐马尔科夫模型",
+        "text": "隐马尔科夫模型\n天气问题模型\n模型中的隐藏状态(天气)数为N，观察状态(海藻)为\n隐藏状态转移概率矩阵(A)\n隐藏状态生成观察状态概率矩阵(B)\n>观察矩阵又称发射矩阵\n隐藏初始状态元\nbik\nPage 54",
+        "document_sha256": "da04091fe83b6eab94525abb8ada364a9a1fed3bf4b351419d2954a39dff4432",
+        "printed_slide": 54,
+        "url": "/api/documents/da04091fe83b6eab94525abb/file#page=54"
+      },
+      "P2": {
+        "chunk_id": "da04091fe83b6eab94525abb-p57",
+        "document_id": "da04091fe83b6eab94525abb",
+        "page_start": 57,
+        "page_end": 57,
+        "name": "lec5 HMM.pdf",
+        "title": "隐马尔科夫模型",
+        "text": "隐马尔科夫模型\n生成观测状态发射概率分布(B)\nbkj = P(oklqj),1≤j≤N, 1≤k≤M\nb;(k)≥0,ZK=ib;(k) =1 (观察状态概率相加为1)\n初始隐藏状态概率(元)\nπi= p(q1 = S), πi≥ 0,\nπi = 1\nPage 57",
+        "document_sha256": "da04091fe83b6eab94525abb8ada364a9a1fed3bf4b351419d2954a39dff4432",
+        "printed_slide": 57,
+        "url": "/api/documents/da04091fe83b6eab94525abb/file#page=57"
+      }
+    },
+    "points": [
+      {
+        "source": "P1",
+        "claim": "天气隐藏，海藻可观察。",
+        "keyword": "观察状态",
+        "quote": "模型中的隐藏状态(天气)数为N，观察状态(海藻)为\n隐藏状态转移概率矩阵(A)\n隐藏状态生成观察状态概率矩阵(B)\n>观察矩阵又称发射矩阵\n隐藏初始状态",
+        "span": {
+          "start": 15,
+          "end": 91,
+          "text": "模型中的隐藏状态(天气)数为N，观察状态(海藻)为\n隐藏状态转移概率矩阵(A)\n隐藏状态生成观察状态概率矩阵(B)\n>观察矩阵又称发射矩阵\n隐藏初始状态"
+        }
+      },
+      {
+        "source": "P2",
+        "claim": "π 表示初始隐藏状态概率。",
+        "keyword": "初始隐藏状态概率",
+        "quote": "初始隐藏状态概率(元)\nπi= p(q1",
+        "span": {
+          "start": 86,
+          "end": 106,
+          "text": "初始隐藏状态概率(元)\nπi= p(q1"
+        }
+      }
+    ],
+    "bridge": "",
+    "multi_hop_candidate": false,
+    "review_route": "agent_literal_source_review",
+    "label": "autonomous_silver",
+    "human_gold": false,
+    "reviewed_at": "2026-11-08T14:00:39.142785+00:00",
+    "source_families": [
+      "markov_and_crf"
+    ],
+    "separate_lecture_families": false
+  },
+  {
+    "id": "curated-position-gap",
+    "scope": "graph40_diagnostic",
+    "type": "principle",
+    "question": "课件中 Self-attention 在区分词序时缺少什么信息？位置编码针对的就是哪个缺口？",
+    "answer": "缺少词在序列中的位置信息，位置编码用于补充每个位置的表示。",
+    "sources": {
+      "P1": {
+        "chunk_id": "c2a94755bf8706ff1bc4568b-p33",
+        "document_id": "c2a94755bf8706ff1bc4568b",
+        "page_start": 33,
+        "page_end": 33,
+        "name": "lec10 Transformer.pdf",
+        "title": "Transformer模型",
+        "text": "Transformer模型\nSelf-attention的缺点\n没有位置信息\nki\nsin(wk ·t),\nifi=2k)\nPt\ncos(wk · t),\nifi=2k+1\nPage 33",
+        "document_sha256": "c2a94755bf8706ff1bc4568b102ec1f2682373272a8fbfc275e59a5e5852fa95",
+        "printed_slide": 33,
+        "url": "/api/documents/c2a94755bf8706ff1bc4568b/file#page=33"
+      }
+    },
+    "points": [
+      {
+        "source": "P1",
+        "claim": "自注意力本身没有位置信息。",
+        "keyword": "位置信息",
+        "quote": "Self-attention的缺点\n没有位置信息",
+        "span": {
+          "start": 14,
+          "end": 38,
+          "text": "Self-attention的缺点\n没有位置信息"
+        }
+      }
+    ],
+    "bridge": "",
+    "multi_hop_candidate": false,
+    "review_route": "agent_literal_source_review",
+    "label": "autonomous_silver",
+    "human_gold": false,
+    "reviewed_at": "2026-11-08T14:00:39.142785+00:00",
+    "source_families": [
+      "lecture_10"
+    ],
+    "separate_lecture_families": false
+  },
+  {
+    "id": "curated-learning-to-decode",
+    "scope": "graph40_diagnostic",
+    "type": "comparison",
+    "question": "HMM 的参数学习和状态解码是两个不同问题，课件分别为它们列出哪个算法？",
+    "answer": "参数学习用 Baum–Welch 算法，状态解码用 Viterbi 算法。",
+    "sources": {
+      "P1": {
+        "chunk_id": "da04091fe83b6eab94525abb-p58",
+        "document_id": "da04091fe83b6eab94525abb",
+        "page_start": 58,
+        "page_end": 58,
+        "name": "lec5 HMM.pdf",
+        "title": "马尔科夫模型",
+        "text": "目录\n马尔科夫模型\n马尔科夫模型举例\n隐马尔科夫模型HMM\n最大炳马尔科夫模型MEMM\nHMM的三个问题和算法\nEvaluation:前向算法，后向算法\nLearning:Baum_Welch算法\nDecoding:viterbi算法\nPage 58",
+        "document_sha256": "da04091fe83b6eab94525abb8ada364a9a1fed3bf4b351419d2954a39dff4432",
+        "printed_slide": 58,
+        "url": "/api/documents/da04091fe83b6eab94525abb/file#page=58"
+      }
+    },
+    "points": [
+      {
+        "source": "P1",
+        "claim": "两任务的算法分别是 Baum–Welch 和 Viterbi。",
+        "keyword": "viterbi",
+        "quote": "Learning:Baum_Welch算法\nDecoding:viterbi算法",
+        "span": {
+          "start": 77,
+          "end": 117,
+          "text": "Learning:Baum_Welch算法\nDecoding:viterbi算法"
+        }
+      }
+    ],
+    "bridge": "",
+    "multi_hop_candidate": false,
+    "review_route": "agent_literal_source_review",
+    "label": "autonomous_silver",
+    "human_gold": false,
+    "reviewed_at": "2026-11-08T14:00:39.142785+00:00",
+    "source_families": [
+      "markov_and_crf"
+    ],
+    "separate_lecture_families": false
+  },
+  {
+    "id": "curated-long-history-compare",
+    "scope": "graph40_diagnostic",
+    "type": "cross_chapter",
+    "question": "N 元模型通过扩大历史窗口来利用更多词时遇到什么代价？RNN 语言模型通过什么结构传递历史？",
+    "answer": "历史越长，词序列组合越多，N 元模型的参数空间急剧增加。RNN 将上一时间步的隐藏状态作为下一时间步的输入，沿序列传递信息。",
+    "sources": {
+      "P1": {
+        "chunk_id": "3f1edd12a1b250a72f6edccb-p25",
+        "document_id": "3f1edd12a1b250a72f6edccb",
+        "page_start": 25,
+        "page_end": 25,
+        "name": "lec7 Language Model.pdf",
+        "title": "统计语言模型",
+        "text": "统计语言模型\n模型参数估计\n设词典大小为M，试估计N元模型要估计的参数(概\n率)空间大小。\n对于序列中第i个词，理论上词典中每一个词都可能\n出现在1~i-1的位置上，第i个词则有M(i-1)种历史情\n 估计的参数数目为：M＋M² ＋...＋ MN=(M(N+1)-\nM)/(M－1)，假定M=1000，N=4，则需要估计约\n1012=1万亿个参数，参数空间巨大！\nP (W1W2 ...Wr\n=P(w1)P(W2/W1)P(W3/WiW2) ...P(Wn/W1W2 ...Wn-1\nPage 25",
+        "document_sha256": "3f1edd12a1b250a72f6edccbe89288edac056abe51777dc9981feb61dfc1909b",
+        "printed_slide": 25,
+        "url": "/api/documents/3f1edd12a1b250a72f6edccb/file#page=25"
+      },
+      "P2": {
+        "chunk_id": "e3f2faa98075ed9e45cd0882-p18",
+        "document_id": "e3f2faa98075ed9e45cd0882",
+        "page_start": 18,
+        "page_end": 18,
+        "name": "lec9 RNN&LSTM.pdf",
+        "title": "RNN模型架构",
+        "text": "RNN模型架构\nRNN架构\n循环神经网络（Recurrent Neural Network,RNN）常\n用于处理序列结构的数据，其特点是上一时刻的模型\n隐藏层状态会作为当前时刻模型的输入，每一时刻的\n隐藏层状态都会维护所有过去词的信息。\n循环神经网络语言模型不再基于马尔可夫假设，每个\n时刻的单词都会考虑到过去所有时刻的单词，词之间\n的依赖通过隐藏层状态来获取，这刚好解决了语言模\n型需要动态依赖的问题\nPage18",
+        "document_sha256": "e3f2faa98075ed9e45cd088214ce98289819dc22a2d457dc7ab023cfe3905e3b",
+        "printed_slide": 18,
+        "url": "/api/documents/e3f2faa98075ed9e45cd0882/file#page=18"
+      }
+    },
+    "points": [
+      {
+        "source": "P1",
+        "claim": "扩大 N 会增加历史组合和参数量。",
+        "keyword": "参数空间",
+        "quote": "对于序列中第i个词，理论上词典中每一个词都可能\n出现在1~i-1的位置上，第i个词则有M(i-1)种历史情\n 估计的参数数目为：M＋M² ＋...＋ MN=(M(N+1)-\nM)/(M－1)，假定M=1000，N=4，则需要估计约\n1012=1万亿个参数，参数空间巨大",
+        "span": {
+          "start": 46,
+          "end": 180,
+          "text": "对于序列中第i个词，理论上词典中每一个词都可能\n出现在1~i-1的位置上，第i个词则有M(i-1)种历史情\n 估计的参数数目为：M＋M² ＋...＋ MN=(M(N+1)-\nM)/(M－1)，假定M=1000，N=4，则需要估计约\n1012=1万亿个参数，参数空间巨大"
+        }
+      },
+      {
+        "source": "P2",
+        "claim": "隐藏状态沿时序传递。",
+        "keyword": "隐藏层状态",
+        "quote": "上一时刻的模型\n隐藏层状态会作为当前时刻模型的输入，每一时刻的\n隐藏层状态都会维护所有过去词的信息",
+        "span": {
+          "start": 68,
+          "end": 117,
+          "text": "上一时刻的模型\n隐藏层状态会作为当前时刻模型的输入，每一时刻的\n隐藏层状态都会维护所有过去词的信息"
+        }
+      }
+    ],
+    "bridge": "",
+    "multi_hop_candidate": false,
+    "review_route": "agent_literal_source_review",
+    "label": "autonomous_silver",
+    "human_gold": false,
+    "reviewed_at": "2026-11-08T14:00:39.142785+00:00",
+    "source_families": [
+      "lecture_7",
+      "lecture_9"
+    ],
+    "separate_lecture_families": true
+  },
+  {
+    "id": "curated-cbow-optimization",
+    "scope": "graph40_diagnostic",
+    "type": "definition",
+    "question": "课件在 CBOW 架构旁列出哪两种优化方法？",
+    "answer": "Hierarchical Softmax（分层 Softmax）和 Negative Sampling（负采样）。",
+    "sources": {
+      "P1": {
+        "chunk_id": "59e64bf3f0da26f9d1880a1b-p31",
+        "document_id": "59e64bf3f0da26f9d1880a1b",
+        "page_start": 31,
+        "page_end": 31,
+        "name": "lec8 word2vec.pdf",
+        "title": "Word2vec模型",
+        "text": "Word2vec模型\nCBOW模型的优化方法\n 基 于Hierarchical Softmax\n基于Negative Sampling\nSoftmac(zi) =\nc=1 ezc\nProjection\nInput Layer\nHidden Layer\nOutput Layer\nLayer\nv(Contert(w)1)\nv(Conteat(w)2)\nconcatenate\nv(Conteat(w)n-1)\nSample: (Contert(w),w)\nXw\nYw\n本质都是为了避免计算词表维度的Softmax，因为涉及到庞大\n的指数加和。\nPage 41",
+        "document_sha256": "59e64bf3f0da26f9d1880a1b378f7f17c4954c0fc4e332690e49b88558f99256",
+        "printed_slide": 41,
+        "url": "/api/documents/59e64bf3f0da26f9d1880a1b/file#page=31"
+      }
+    },
+    "points": [
+      {
+        "source": "P1",
+        "claim": "CBOW 的两种优化为分层 Softmax 与负采样。",
+        "keyword": "Negative Sampling",
+        "quote": "CBOW模型的优化方法\n 基 于Hierarchical Softmax\n基于Negative Sampling",
+        "span": {
+          "start": 11,
+          "end": 67,
+          "text": "CBOW模型的优化方法\n 基 于Hierarchical Softmax\n基于Negative Sampling"
+        }
+      }
+    ],
+    "bridge": "",
+    "multi_hop_candidate": false,
+    "review_route": "agent_literal_source_review",
+    "label": "autonomous_silver",
+    "human_gold": false,
+    "reviewed_at": "2026-11-08T14:00:39.142785+00:00",
+    "source_families": [
+      "lecture_8"
+    ],
+    "separate_lecture_families": false
+  },
+  {
+    "id": "curated-crf-chain",
+    "scope": "graph40_diagnostic",
+    "type": "principle",
+    "question": "从一般 CRF 得到线性链 CRF 时，课件对变量结构加了什么限制？",
+    "answer": "将输入与输出组织成同样长度的一维序列，限定标签之间的结构为一维链条。",
+    "sources": {
+      "P1": {
+        "chunk_id": "cef883af535b9e87897092bb-p88",
+        "document_id": "cef883af535b9e87897092bb",
+        "page_start": 88,
+        "page_end": 88,
+        "name": "lec6 HMM_CRF.pdf",
+        "title": "条件随机场模型CRF",
+        "text": "条件随机场模型CRF\n马尔可夫随机场是随机场的特例，它假设随机场中某\n一个位置的赋值仅与和它相临位置的赋值有关，与其\n他相临位置无关。\n条件随机场（CRF）是马尔可夫随机场的特例，它假设\n马尔可夫随机场中只有X和Y两种变量，X一般是给定\n的，而Y一般是在给定X条件下的输出\n限定为条件分布P（YX）\n马尔可夫随机场（MRF）\n条件随机场（CRF)\n限定结构为一维链条\n条件随机场（CRF)\n线性链CRF\nPage 89",
+        "document_sha256": "cef883af535b9e87897092bbee8140910ac58dc4cb0ee4994aadab7198ccaf07",
+        "printed_slide": 89,
+        "url": "/api/documents/cef883af535b9e87897092bb/file#page=88"
+      },
+      "P2": {
+        "chunk_id": "cef883af535b9e87897092bb-p89",
+        "document_id": "cef883af535b9e87897092bb",
+        "page_start": 89,
+        "page_end": 89,
+        "name": "lec6 HMM_CRF.pdf",
+        "title": "条件随机场模型CRF",
+        "text": "条件随机场模型CRF\n条件随机场\n（CRF）是马尔可夫随机场的特例\n它假设马尔可夫随机场中只有X和Y两种变量，X一\n般是给定的，而Y一般是在给定X条件下的输出。\n当X和Y有相同结构时，\nX = (C1, &2,..., T), Y = (y1, y2,..., yT)\nX和Y有相同结构的CRF就构成了线性链条件随机场。\nY t-1\nYT\nP(YIX)\nEwrfk(ut-1, yt,X,t)\nz(X)\nexp\nt=1\nx_1:T\nPage 90",
+        "document_sha256": "cef883af535b9e87897092bbee8140910ac58dc4cb0ee4994aadab7198ccaf07",
+        "printed_slide": 90,
+        "url": "/api/documents/cef883af535b9e87897092bb/file#page=89"
+      }
+    },
+    "points": [
+      {
+        "source": "P1",
+        "claim": "结构限定为一维链条。",
+        "keyword": "一维链条",
+        "quote": "限定结构为一维链条\n条件随机场（CRF)\n线性链CRF",
+        "span": {
+          "start": 174,
+          "end": 201,
+          "text": "限定结构为一维链条\n条件随机场（CRF)\n线性链CRF"
+        }
+      },
+      {
+        "source": "P2",
+        "claim": "输入与输出是对齐的序列。",
+        "keyword": "相同结构",
+        "quote": "当X和Y有相同结构时，\nX = (C1, &2,..., T), Y = (y1, y2,..., yT)\nX和Y有相同结构的CRF就构成了线性链条件随机场",
+        "span": {
+          "start": 81,
+          "end": 159,
+          "text": "当X和Y有相同结构时，\nX = (C1, &2,..., T), Y = (y1, y2,..., yT)\nX和Y有相同结构的CRF就构成了线性链条件随机场"
+        }
+      }
+    ],
+    "bridge": "",
+    "multi_hop_candidate": false,
+    "review_route": "agent_literal_source_review",
+    "label": "autonomous_silver",
+    "human_gold": false,
+    "reviewed_at": "2026-11-08T14:00:39.142785+00:00",
+    "source_families": [
+      "markov_and_crf"
+    ],
+    "separate_lecture_families": false
+  },
+  {
+    "id": "curated-gnmt-attention-history",
+    "scope": "graph40_diagnostic",
+    "type": "principle",
+    "question": "课件把早期 GNMT 中的注意力形容为后来加上的模块。这个系统原本用什么编码器和解码器？循环主干的两个技术限制是什么？",
+    "answer": "原主干是 LSTM 编码器和解码器。循环计算依赖前一个时间步，难以在序列维度并行，且远距离信息需要经过多次状态传递。",
+    "sources": {
+      "P1": {
+        "chunk_id": "c2a94755bf8706ff1bc4568b-p13",
+        "document_id": "c2a94755bf8706ff1bc4568b",
+        "page_start": 13,
+        "page_end": 13,
+        "name": "lec10 Transformer.pdf",
+        "title": "Transformer模型",
+        "text": "Transformer模型\nAttentionisallyouneed\n>Google2016年上线的神经机器翻译系统GNMT：LSTM编码器-解码器，\n注意力是后加上的“外挂”。痛点很具体一一循环结构必须按时间步一\n个接一个算，训练没法并行，堆再多GPU也吃不满；长距离依赖还要绕\n很长的路。\n储备有两块：一是Bahdanau等人2014年已经证明注意力作为辅助机\n制有效；二是Jakob Uszkoreit（Google Research）从2016年起一直在\n想一个更激进的方案一一干脆扔掉RNN，让序列内部自注意力（self-\nattention）自己完成建模。\n2017年5月Facebook发了卷积版seq2seg（Gehring等人的fairseq论\n文），证明不用循环结构也能打赢LSTM。这相当于告诉Google的团队：\n循环不是必须的，那注意力为什么不行？\nPage 13",
+        "document_sha256": "c2a94755bf8706ff1bc4568b102ec1f2682373272a8fbfc275e59a5e5852fa95",
+        "printed_slide": 13,
+        "url": "/api/documents/c2a94755bf8706ff1bc4568b/file#page=13"
+      }
+    },
+    "points": [
+      {
+        "source": "P1",
+        "claim": "GNMT 用 LSTM 编解码器。循环使训练串行且长距离路径较长。",
+        "keyword": "LSTM编码器",
+        "quote": "Google2016年上线的神经机器翻译系统GNMT：LSTM编码器-解码器，\n注意力是后加上的“外挂”。痛点很具体一一循环结构必须按时间步一\n个接一个算，训练没法并行，堆再多GPU也吃不满；长距离依赖还要绕\n很长的路。",
+        "span": {
+          "start": 37,
+          "end": 147,
+          "text": "Google2016年上线的神经机器翻译系统GNMT：LSTM编码器-解码器，\n注意力是后加上的“外挂”。痛点很具体一一循环结构必须按时间步一\n个接一个算，训练没法并行，堆再多GPU也吃不满；长距离依赖还要绕\n很长的路。"
+        }
+      }
+    ],
+    "bridge": "",
+    "multi_hop_candidate": false,
+    "review_route": "agent_literal_source_review",
+    "label": "autonomous_silver",
+    "human_gold": false,
+    "reviewed_at": "2026-11-08T14:00:39.142785+00:00",
+    "source_families": [
+      "lecture_10"
+    ],
+    "separate_lecture_families": false
+  },
+  {
+    "id": "ec5c1b57ed9ac082-4",
+    "scope": "graph40_diagnostic",
+    "label": "autonomous_silver",
+    "human_gold": false,
+    "question": "自然语言处理中，为什么需要词表示学习算法？请解释词向量如何帮助计算机理解自然语言。",
+    "answer": "自然语言是人类对现实世界的抽象，人抽象世界的方式太复杂（一词多义等），计算机理解起来有难度。词向量通过向量化特征表示语义，使计算机能够处理自然语言。",
+    "type": "definition",
+    "bridge": "P2-1",
+    "points": [
+      {
+        "source": "P2",
+        "claim": "自然语言是人类对现实世界的抽象，人抽象世界的方式太复杂（一词多义等）",
+        "keyword": "一词多义",
+        "quote": "分布式词向量概述\n为什么需要词表示学习算法？\n自然语言处理与图像不同，图像更多的是感知，自然语言是认知。\n自然语言是人类对现实世界的抽象，人抽象世界的方式太复杂了\n（一词多义等），计算机理解起来有难度。语言的向量化特征代",
+        "span": {
+          "start": 0,
+          "end": 110,
+          "text": "分布式词向量概述\n为什么需要词表示学习算法？\n自然语言处理与图像不同，图像更多的是感知，自然语言是认知。\n自然语言是人类对现实世界的抽象，人抽象世界的方式太复杂了\n（一词多义等），计算机理解起来有难度。语言的向量化特征代"
+        }
+      },
+      {
+        "source": "P2",
+        "claim": "词向量通过向量化特征表示语义，使计算机能够处理自然语言",
+        "keyword": "向量化特征",
+        "quote": "自然语言是人类对现实世界的抽象，人抽象世界的方式太复杂了\n（一词多义等），计算机理解起来有难度。语言的向量化特征代\n表了语义，此时计算机才能处理自然语言。\n绿色的草坪上有一\n只小狗在回头看。",
+        "span": {
+          "start": 53,
+          "end": 148,
+          "text": "自然语言是人类对现实世界的抽象，人抽象世界的方式太复杂了\n（一词多义等），计算机理解起来有难度。语言的向量化特征代\n表了语义，此时计算机才能处理自然语言。\n绿色的草坪上有一\n只小狗在回头看。"
+        }
+      }
+    ],
+    "sources": {
+      "P2": {
+        "chunk_id": "59e64bf3f0da26f9d1880a1b-p23",
+        "document_id": "59e64bf3f0da26f9d1880a1b",
+        "page_start": 23,
+        "page_end": 23,
+        "name": "lec8 word2vec.pdf",
+        "title": "分布式词向量概述",
+        "text": "分布式词向量概述\n为什么需要词表示学习算法？\n自然语言处理与图像不同，图像更多的是感知，自然语言是认知。\n自然语言是人类对现实世界的抽象，人抽象世界的方式太复杂了\n（一词多义等），计算机理解起来有难度。语言的向量化特征代\n表了语义，此时计算机才能处理自然语言。\n绿色的草坪上有一\n只小狗在回头看。\nPage 33",
+        "document_sha256": "59e64bf3f0da26f9d1880a1b378f7f17c4954c0fc4e332690e49b88558f99256",
+        "printed_slide": 33,
+        "url": "/api/documents/59e64bf3f0da26f9d1880a1b/file#page=23"
+      }
+    },
+    "reasons": [],
+    "review": {
+      "supported": true,
+      "clear": true,
+      "type_correct": true,
+      "both_pages_needed": false,
+      "chained_reasoning": false,
+      "reason": "题干自然、自足，没有歧义。答案中的两个得分点都由P2中的片段完整支持。自然语言的抽象性和词向量的语义表示被明确解释。题型为定义题，符合要求。"
+    },
+    "reviewed_at": "2026-11-08T13:59:19.844222+00:00",
+    "multi_hop_candidate": false,
+    "eligible": true,
+    "review_status": "autonomous_approved",
+    "source_families": [
+      "lecture_8"
+    ],
+    "separate_lecture_families": false
+  }
+]

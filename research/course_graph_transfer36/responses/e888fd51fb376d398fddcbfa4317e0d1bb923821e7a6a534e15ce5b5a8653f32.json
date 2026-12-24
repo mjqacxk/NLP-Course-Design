@@ -1,0 +1,76 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 160,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按题目顺序用中文简短回答。每项最多30字，末尾附直接支持它的一处或多处页码如[P2]。资料不足写证据不足。"
+   },
+   {
+    "role": "user",
+    "content": "短文本分类示例的 LSTM 隐层大小是多少？\n[P1] 语言模型评价\n语言模型的比较\nModel\nPerplexity\nInterpolatedKneser-Ney5-gram(Chelbaetal.,2013)\n67.6\nn-gram model\nRNN-1024 + MaxEnt 9-gram (Chelba et al., 2013)\n51.3\nRNN-2048 + BlackOut sampling (Ji et al., 2015)\n68.3\nSparse Non-negative Matrixfactorization (Shazeer et\nIncreasingly\n52.9\nal., 2015)\ncomplexRNNs\nLSTM-2048(Jozefowicz et al.,2016)\n43.7\n2-layer LSTM-8192 (Jozefowicz et al., 2016)\n30\nOurssma71(LSTM-2048)\n43.9\nOurs large (2-1ayer LSTM-2048)\n39.8\n越低越好\nSource:https://research.fb.com/building-an-efficient-neural-language-model-over-a-billion-words/\nPage 57\n[P2] 语言模型回顾\n神经语言模型NNLM\n固定窗口大小的神经语言模型\nbooks\nlaptops\n输出概率分布\n9 = softmax(Uh + b2) e RlVl\n隐藏层(hiddenlayer)\nh= f(We+bi)\nwordembeddings串连接\ne = [e(1); e(2); e(3); e(4)]\nwords/one-hotvectors\nthe\nstudents\nopened\ntheir\nα(2)\na(1)\nα(3)\nx)1(, x)2(, x)3(, x)t(\nα(4)\nPage 7\n[P3] RNN文本分类\nCode\n网络结构\n#LSTMmodelpreparation，构建模型\nEMBEDDING_SIZE=128\nHIDDENLAYER SIZE=64\n#隐层大小\nmodel=Sequentialo\n#Sequential序贯模型，net通过ADD加入\nembLayer-Embedding(vocab_size,EMBEDDING_SIZE,input_length-MAX_SENTENCE_LENGTH)\nmodel.add（embLayer）#词表向量，vocab_size:2002;\nlstmCel1=LSTM(HIDDENLAYER_SIZE,dropout=0.25,recurrent_dropout=0.25)\nmodel.add(lstmCell)\nmodel.add（Dense（1））#全连接层\nmodel.add(Activation(\"sigmoid\"))\nPage 57\n[P4] 大模型的第一性原理\nGPT-3(2020-05/06)\n规模定律的公开验证，和API时代的开始\n项目\n内容\nLanguageModels areFew-Shot Learners(arXiv\n论文\n2020-05-28,NeurlPS2020)\n参数量\n1750亿，96层，12288维，96头，序列长2048\nfew-shot是\"推理时的适配\"，模型权重不变，示例只作为\n上下文。能力存在于模型里，任务只是”把宅唤醒。\n实验现象：SuperGLUE：zero-shot明显弱于微调的\nRoBERTa-large，但few-shot反超。\n核心论点\n不再改权重，只在prompt里放几个例子\nPage 24"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\"a1\": \"128[P3]\"}"
+    }
+   }
+  ],
+  "created": 1796131327,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 13,
+   "prompt_tokens": 822,
+   "total_tokens": 835,
+   "prompt_tokens_details": {
+    "cached_tokens": 47
+   }
+  },
+  "id": "chatcmpl-zjNm4RPtloReSMy5SNMkq0EhgnL9C1SN",
+  "timings": {
+   "cache_n": 47,
+   "prompt_n": 775,
+   "prompt_ms": 580.302,
+   "prompt_per_token_ms": 0.7487767741935484,
+   "prompt_per_second": 1335.511509524351,
+   "predicted_n": 13,
+   "predicted_ms": 296.814,
+   "predicted_per_token_ms": 24.7345,
+   "predicted_per_second": 40.42935980108754
+  }
+ }
+}

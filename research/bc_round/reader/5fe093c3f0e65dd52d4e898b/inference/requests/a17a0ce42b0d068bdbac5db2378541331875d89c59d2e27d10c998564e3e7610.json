@@ -1,0 +1,193 @@
+{
+  "id": "a17a0ce42b0d068bdbac5db2378541331875d89c59d2e27d10c998564e3e7610",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "根据课件片段、题目与必要得分点，逐份评审答案。只把答案明确、正确表达的事实标为命中。不能仅因关键词出现就判命中。两个事实都要求表达时，不接受只答一边。判 unsupported=true 当且仅当有重要事实缺乏所给参考原文支持。不要给模型名或排序。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"朴素贝叶斯文本分类器与 MEMM 分别建模哪种概率对象？\", \"reference_points\": {\"P1\": {\"claim\": \"朴素贝叶斯为生成式联合建模。\", \"quote\": \"一个生成式机器学习分类模型\\n贝叶斯公式\\nP(B|A)P(A)\\nP(A|B) =\\nP(B)\\nNB用于文本分类\\n设类别集合为C={c,}\\n给定文档d，它属于类别c的概率为：\\nP(dlc)P(c)\\nP(cld) =\\nP(d)\\nP(X,Y)\"}, \"P2\": {\"claim\": \"MEMM 对标签条件分布建模。\", \"quote\": \"MEMM属于判别模型，其建模的是条件概率分布\\nP(Y|X\"}}, \"answers\": {\"A1\": \"1. 朴素贝叶斯文本分类器建模的是生成式概率对象。\\n\\n[SOURCE document=cef883af535b9e87897092bb pages=18-18] [SOURCE document=da04091fe83b6eab94525abb pages=18-18]\\n\\n2. MEMM建模的是判别式概率对象。\\n\\n[SOURCE document=cef883af535b9e87897092bb pages=81-81] [SOURCE document=da04091fe83b6eab94525abb pages=61-61]\", \"A2\": \"朴素贝叶斯文本分类器建模的是联合概率分布，而MEMM建模的是条件概率分布。\\n\\n[SOURCE document=cef883af535b9e87897092bb pages=18-18] [SOURCE document=cef883af535b9e87897092bb pages=81-81]\", \"A3\": \"朴素贝叶斯文本分类器建模的是联合概率分布，而MEMM建模的是条件概率分布。\\n\\n[SOURCE document=cef883af535b9e87897092bb pages=18-18] [SOURCE document=cef883af535b9e87897092bb pages=81-81]\", \"A4\": \"1. 朴素贝叶斯文本分类器建模的是生成式概率对象。\\n\\n[SOURCE document=cef883af535b9e87897092bb pages=18-18] [SOURCE document=da04091fe83b6eab94525abb pages=18-18]\\n\\n2. MEMM建模的是判别式概率对象。\\n\\n[SOURCE document=cef883af535b9e87897092bb pages=80-80] [SOURCE document=da04091fe83b6eab94525abb pages=60-60]\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 510,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "A1": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A2": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A3": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A4": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "A1",
+            "A2",
+            "A3",
+            "A4"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T15:42:09.714567+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"A1\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"A1正确指出了朴素贝叶斯建模的是生成式概率对象，而MEMM建模的是判别式概率对象，这与P1和P2中的信息一致。\"}, \"A2\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"A2正确指出了朴素贝叶斯建模的是联合概率分布，而MEMM建模的是条件概率分布，这与P1和P2中的信息一致。\"}, \"A3\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"A3与A2内容相同，也正确指出了朴素贝叶斯建模的是联合概率分布，而MEMM建模的是条件概率分布，这与P1和P2中的信息一致。\"}, \"A4\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"A4正确指出了朴素贝叶斯建模的是生成式概率对象，而MEMM建模的是判别式概率对象，这与P1和P2中的信息一致。\"}}"
+        }
+      }
+    ],
+    "created": 1794152539,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 266,
+      "prompt_tokens": 796,
+      "total_tokens": 1062,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-wUREwM92r2aHfvYJCcBeNJRxqlmExday",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 793,
+      "prompt_ms": 1029.035,
+      "prompt_per_token_ms": 1.2976481715006307,
+      "prompt_per_second": 770.6249058584012,
+      "predicted_n": 266,
+      "predicted_ms": 7910.918,
+      "predicted_per_token_ms": 29.85252075471698,
+      "predicted_per_second": 33.49800870139218
+    }
+  },
+  "completed_at": "2026-11-08T15:42:19.786017+00:00",
+  "elapsed_s": 10.071441900014179
+}

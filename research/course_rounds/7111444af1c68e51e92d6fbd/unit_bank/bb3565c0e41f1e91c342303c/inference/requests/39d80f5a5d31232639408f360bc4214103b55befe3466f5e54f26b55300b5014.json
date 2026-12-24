@@ -1,0 +1,144 @@
+{
+  "id": "39d80f5a5d31232639408f360bc4214103b55befe3466f5e54f26b55300b5014",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核问题自足性、参考答案每个事实和选中单元的支持关系。不能仅因为词相同就判支持。无因果依据时不得支持原因解释。图表数字或角色关系不明时判不支持。每项简短说明。自主Silver标签。"
+      },
+      {
+        "role": "user",
+        "content": "{\"questions\": {\"first\": {\"question\": \"在知识图谱的构建过程中，实体类型及其基本信息的定义需要遵循什么原则？\", \"answer\": \"实体类型及其基本信息的定义必须从业务需求出发，是一个选代的过程。\", \"type\": \"definition\", \"unit_id\": \"S1-0\", \"keyword\": \"从业务的需要\"}, \"second\": {\"question\": \"在知识图谱中，如何确定文本中提到的实体身份？\", \"answer\": \"Entity linking (entity disambiguation) 用于确定文本中提到的实体身份。\", \"type\": \"definition\", \"unit_id\": \"S2-0\", \"keyword\": \"Entity linking\"}, \"roles\": {\"supported\": true, \"unit_id\": \"S1-0\", \"first_question\": \"定义实体类型及其基本信息的定义需要遵循什么原则？\", \"first_value\": \"从业务的需要\", \"second_question\": \"在知识图谱中，如何确定文本中提到的实体身份？\", \"second_value\": \"Entity linking\"}}, \"evidence\": {\"first\": \"知识图谱的获取与构建\\n知识图谱的Schema定义：\\n设计一个图谱模式\", \"second\": \"知识图谱相关技术\\nEntity linking (entity disambiguation)\\n Determines the identity of entity mentioned from text.\", \"roles\": \"知识图谱的获取与构建\\n知识图谱的Schema定义：\\n设计一个图谱模式\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 640,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "roles": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second",
+            "roles"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:29:47.603221+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"问题询问实体类型及基本信息定义的原则，答案明确指出需从业务需求出发，与证据中的‘设计一个图谱模式’相呼应，表明定义需基于业务需求，符合支持关系。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"问题询问如何确定实体身份，答案明确指出使用Entity linking，与证据中的‘Entity linking (entity disambiguation) Determines the identity of entity mentioned from text.’直接对应，支持关系成立。\"}, \"roles\": {\"supported\": true, \"clear\": true, \"reason\": \"角色关系中提到的‘知识图谱的获取与构建’和‘知识图谱的Schema定义’与问题及答案内容一致，明确支持。”}}}。</think>\" }}"
+        }
+      }
+    ],
+    "created": 1794126595,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 180,
+      "prompt_tokens": 384,
+      "total_tokens": 564,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-PQix7EMI4v5hlW2Z588r8sI42hVrt9yf",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 381,
+      "prompt_ms": 625.382,
+      "prompt_per_token_ms": 1.6414225721784776,
+      "prompt_per_second": 609.2276400663915,
+      "predicted_n": 180,
+      "predicted_ms": 5942.579,
+      "predicted_per_token_ms": 33.19876536312849,
+      "predicted_per_second": 30.12160208555915
+    }
+  },
+  "completed_at": "2026-11-08T08:29:55.305461+00:00",
+  "elapsed_s": 7.702231399976881
+}

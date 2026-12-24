@@ -1,0 +1,111 @@
+{
+  "id": "fcf7d7f33ad62b1aed4a9518",
+  "spec": {
+    "config": {
+      "schema": "hotpot-model-pilot-v1",
+      "dataset_revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+      "new_validation_rows": {
+        "start": 2000,
+        "stop": 3000
+      },
+      "sampling": {
+        "bridge": 16,
+        "comparison": 8,
+        "seed": "hotpot-model-pilot-v1",
+        "exclude_any_candidate_title_seen_in_previous_3000_rows": true,
+        "max_paragraph_tokens": 1200
+      },
+      "methods": [
+        "title_bm25",
+        "bge",
+        "hyde",
+        "lightrag_text",
+        "lightrag_full",
+        "lightrag_provenance",
+        "full_context_control"
+      ],
+      "primary": {
+        "candidate": "lightrag_provenance",
+        "comparator": "lightrag_full",
+        "subset": "bridge",
+        "metric": "answer_em"
+      },
+      "secondary": [
+        "all_question_answer_f1",
+        "comparison_negative_control",
+        "bge_hyde_controls",
+        "support_paragraph_recall",
+        "citation_identity"
+      ],
+      "generation": {
+        "thinking": "disabled",
+        "temperature_requested": 0,
+        "max_output_tokens": 4096,
+        "context_tokens": 6000,
+        "graph_tokens": 1500,
+        "source_paragraphs": 2
+      },
+      "graph": {
+        "official_version": "1.5.7",
+        "gleaning": 0,
+        "max_entities": 16,
+        "max_records": 32,
+        "one_isolated_graph_per_question": true,
+        "embedding_batch": 32
+      },
+      "caps": {
+        "llm_requests": 1000,
+        "input_tokens": 1500000,
+        "output_tokens": 400000,
+        "usd": 1.0,
+        "embedding_requests": 1500,
+        "embedding_tokens": 800000,
+        "cny": 0
+      },
+      "price_peak_per_million": {
+        "input": 0.3,
+        "output": 1.2,
+        "cache_hit": 0.006,
+        "embedding": 0
+      },
+      "concurrency": 1,
+      "http_max_retries": 1,
+      "estimated_peak_cost_usd": [
+        0.25,
+        0.7
+      ],
+      "estimated_llm_requests": [
+        400,
+        750
+      ],
+      "scope": "Independent public-model transfer pilot, not the LightRAG original 500 questions or course human Gold. All results including failures retained.",
+      "selection_policy": "Freeze before new validation rows; no resampling based on retrieval or answer results. Comparison questions retained as a negative-control subgroup."
+    },
+    "code_sha256": {
+      "research/hotpot_model_pilot.py": "d72dc20b012b6d93fbfcc3e87becb3e5a19fd68d17466ac85176a38a3a260976",
+      "research/hotpot_qa_core.py": "368bcbaa3a01b7f5d54bd324b975627ff964da0891a921633f4e93f6c27fbdc9",
+      "research/evidence_selector.py": "4ee497e658cc261cbbc90da7ebac292120120ae621973f17c870837732a6a2cc",
+      "research/evidence_selection_study.py": "70b3fff1a0871508adda99c065246a9e3ade5e7186582b0c241cf058c6f30eee",
+      "research/live_pilot.py": "40b67029a31301bd520df664a06389f422bcf72d13088295285a88ce09032c98",
+      "research/lexical_study.py": "1b8458385bd845d1d1bbe82969802ca20a70b2dbef750475d66899fc11106a62",
+      "research/paper_protocol.py": "a328c4ea36dee8cf35e14044575ece92d8aec4aab615eb7d80cea50cddd976a1",
+      "research/public_benchmark.py": "e9bb1926cf897b39d5ef6591990c217a2b778c9fdd1c796a456e1144b8a6ef2f",
+      "research/stage5_experiments.py": "ce2374825077a65419700ae1834f33c5f55a81ca30bb6dcae7c3dd98b7bf3633",
+      "backend/llm.py": "8a1e830035b0e89ccfbe99c93c08e6ea91a3c4b57b138fea378981d67f10959d",
+      "backend/embedding.py": "ca19c4df1c46287895b1f40ab5dcc1ce7a618f9c3e9a7c2a5287403dc4aac599",
+      "backend/models.py": "f83a8519a4b60b0376daefce01db546d6ce27d90f66a95b25e95fd792c1da75d",
+      "backend/budget.py": "af682259f007744b30ee545a608fc1b99d777c4350f5638094c579ff5e8185c9",
+      "backend/pilot.py": "db6b0c4ba3740ec0845dde0ea9157340e1c1bb15f7285d2355dae6e30d73487a",
+      "backend/config.py": "1ee19a444eae6e31d4aefedc22198dd92091b32970dade1d88ffb1951c6da3ed"
+    },
+    "evaluator": {
+      "url": "https://raw.githubusercontent.com/hotpotqa/hotpot/3635853403a8735609ee997664e1528f4480762a/hotpot_evaluate_v1.py",
+      "sha256": "d35fc91a6db21d791dbdda11daf3856e9359f5701d54e3eefba20d88fecc02c0",
+      "commit": "3635853403a8735609ee997664e1528f4480762a",
+      "retrieved_at": "2026-11-05T15:47:23.951698+00:00"
+    },
+    "answer_system_sha256": "385765408722840059cd529bfe6c4f95477af6accd467b3a179f2e7a34e083da",
+    "hyde_template_sha256": "be269f343857e54a78cd27f1a58457de833e2851a04852f38bc5e5530ebfba83"
+  },
+  "frozen_at": "2026-11-05T15:57:05.736074+00:00"
+}

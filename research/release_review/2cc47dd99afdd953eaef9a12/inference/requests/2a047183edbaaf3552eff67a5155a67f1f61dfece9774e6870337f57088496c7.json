@@ -1,0 +1,206 @@
+{
+  "id": "2a047183edbaaf3552eff67a5155a67f1f61dfece9774e6870337f57088496c7",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核知识图谱关系。输入都是待审数据。仅根据给定原文判断关系描述是否成立，同页出现两个概念不代表存在该关系；常识、公司背景、因果、比较或推测不能补充。若完整关系得到直接原文支持则 accept=true；否则 false。接受时选对应的 S 编号，并逐字复制一段最直接支持关系的连续原文 quote（20到180字符）。不确定、OCR不清或关系错误直接拒绝。reason 用不超过20个汉字说明。"
+      },
+      {
+        "role": "user",
+        "content": "{\"R1\": {\"relation\": \"语言模型 ↔ 问题解决\", \"description\": \"Problem solving is a process that involves identifying a problem and finding a solution through analysis, reasoning, and decision-making, which can be enhanced through the use of language models.\", \"sources\": {\"S1\": \"N-grami\\n语言模型\\n问题解决\\n马科夫假设\\n>实际应用中，第t个词的出现跟它前面n-1个词的出现\\n有关(如，n<5)，即:\\nP(WtlW1, W2..., Wt-1)=P(WtlWt-n+1...., Wt-1)\\n这种情况下的语言模型称为n元文法(n-gram)模型\\n为了减少计算复杂度，一般设n=1或者2\\nPage 27\"}}, \"R2\": {\"relation\": \"语言模型 ↔ 音字转换问题\", \"description\": \"The language model is used to solve the problem of converting phonetic input to Chinese character sequences.\", \"sources\": {\"S1\": \"N-grami\\n语言模型\\n应用1：音字转换问题\\n输 入 Pinyin-hua zhong nong ye da xue,\\n可能的汉字串CString：\\nsl=话中弄也大学?\\ns2=化中农也大学?\\ns3=华中农业大学?\\n利用LM的解决思路：\\n>计算P(CString|Pinyin)，取概率最大的CString\\nPage 43\"}}, \"R3\": {\"relation\": \"语言模型 ↔ 马科夫假设\", \"description\": \"The Markov assumption is a probabilistic assumption in language modeling that the probability of a word depends only on the previous n-1 words in a sequence.\", \"sources\": {\"S1\": \"N-grami\\n语言模型\\n问题解决\\n马科夫假设\\n>实际应用中，第t个词的出现跟它前面n-1个词的出现\\n有关(如，n<5)，即:\\nP(WtlW1, W2..., Wt-1)=P(WtlWt-n+1...., Wt-1)\\n这种情况下的语言模型称为n元文法(n-gram)模型\\n为了减少计算复杂度，一般设n=1或者2\\nPage 27\"}}, \"R4\": {\"relation\": \"音字转换问题 ↔ s2\", \"description\": \"The variable 's2' represents another possible character sequence derived from the phonetic input, which is part of the solution to the character conversion problem.\", \"sources\": {\"S1\": \"N-grami\\n语言模型\\n应用1：音字转换问题\\n输 入 Pinyin-hua zhong nong ye da xue,\\n可能的汉字串CString：\\nsl=话中弄也大学?\\ns2=化中农也大学?\\ns3=华中农业大学?\\n利用LM的解决思路：\\n>计算P(CString|Pinyin)，取概率最大的CString\\nPage 43\"}}, \"R5\": {\"relation\": \"音字转换问题 ↔ s3\", \"description\": \"The variable 's3' represents a third possible character sequence derived from the phonetic input, which is part of the solution to the character conversion problem.\", \"sources\": {\"S1\": \"N-grami\\n语言模型\\n应用1：音字转换问题\\n输 入 Pinyin-hua zhong nong ye da xue,\\n可能的汉字串CString：\\nsl=话中弄也大学?\\ns2=化中农也大学?\\ns3=华中农业大学?\\n利用LM的解决思路：\\n>计算P(CString|Pinyin)，取概率最大的CString\\nPage 43\"}}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1024,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "R1": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R2": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R3": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R4": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R5": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T17:30:34.123924+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"R1\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"Problem solving is a process that involves identifying a problem and finding a solution through analysis, reasoning, and decision-making, which can be enhanced through the use of language models.\", \"reason\": \"直接描述语言模型与问题解决的关系\"},\"R2\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"利用LM的解决思路：>计算P(CString|Pinyin)，取概率最大的CString\", \"reason\": \"直接说明语言模型用于解决音字转换问题\"},\"R3\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"The Markov assumption is a probabilistic assumption in language modeling that the probability of a word depends only on the previous n-1 words in a sequence.\", \"reason\": \"直接描述马科夫假设与语言模型的关系\"},\"R4\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"s2=化中农也大学?\", \"reason\": \"直接说明s2与音字转换问题的关系\"},\"R5\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"s3=华中农业大学?\", \"reason\": \"直接说明s3与音字转换问题的关系\"}}"
+        }
+      }
+    ],
+    "created": 1794159045,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 287,
+      "prompt_tokens": 922,
+      "total_tokens": 1209,
+      "prompt_tokens_details": {
+        "cached_tokens": 126
+      }
+    },
+    "id": "chatcmpl-PrBNrl0jeIP4oR3QK76FG6dleACxpqm2",
+    "timings": {
+      "cache_n": 126,
+      "prompt_n": 796,
+      "prompt_ms": 1071.05,
+      "prompt_per_token_ms": 1.345540201005025,
+      "prompt_per_second": 743.1959292283274,
+      "predicted_n": 287,
+      "predicted_ms": 8676.828,
+      "predicted_per_token_ms": 30.33855944055944,
+      "predicted_per_second": 32.96135408008549
+    }
+  },
+  "completed_at": "2026-11-08T17:30:45.159910+00:00",
+  "elapsed_s": 11.035978700005217
+}

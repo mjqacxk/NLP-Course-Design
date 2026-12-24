@@ -1,0 +1,123 @@
+{
+  "id": "1de88729413b44fa870c4c631b039b6f4f24142896bf521e577af47487b855ea",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核两道题。只依据原文判断参考答案、必要得分点是否全部有据，题干是否清晰完整。多证据题检查是否确需两页。比较题检查双方依据。缺失依据、因果编造或图示仅有OCR均不应判supported。用简短中文说明原因。这是自主Silver审核。"
+      },
+      {
+        "role": "user",
+        "content": "{\"pages\": {\"S1\": \"知识图谱简介\\n，2012年谷歌公司在提出知识图谱概念的同时，发布了其知识搜索产品\\n目前绝大部分搜索引擎都将知识图谱作为重要的底层支撑技术，对于很\\n多用户查询，也采用了基于知识图谱的问答算法直接回答用户问题。\\n立知·为你智能选取答案\\n金庸徐志摩关系\\n兄弟（表）\\n徐志摩大27岁1个月\\n金庸\\n徐志摩\\n搜狗百科\\n 13\\n反馈\\n针对“金庸和徐志摩是什么关系？”的问题，搜索引擎直接通过知识图谱给出了\\n“表兄弟\\\"-关系，并通过生日计算得到了他们的年纪差。\\nPage 6\", \"S2\": \"知识图谱问答语料库\\n数据集\\n知识图谱\\n语言\\n数据集规模\\nDBpedia\\n多语言\\nQALD\\n558\\n英语\\nWebQuestions\\nFreebase\\n5810\\n英语\\nSimpleQuestions\\nFreebase\\n10.8万\\n英语\\nWikipedia\\nMetaQA\\n40万\\nPage 43\"}, \"questions\": {\"first\": {\"question\": \"什么是知识图谱？\", \"answer\": \"知识图谱是一种结构化的数据存储方式，用于表示实体及其关系。\", \"points\": [{\"source\": \"S1\", \"quote\": \"2012年谷歌公司在提出知识图谱概念的同时，发布了其知识搜索产品\", \"keyword\": \"知识图谱\"}, {\"source\": \"S1\", \"quote\": \"目前绝大部分搜索引擎都将知识图谱作为重要的底层支撑技术\", \"keyword\": \"知识图谱\"}]}, \"second\": {\"question\": \"知识图谱问答系统如何利用知识图谱回答问题？\", \"answer\": \"知识图谱问答系统通过查询知识图谱中的实体和关系，直接回答用户的问题。\", \"points\": [{\"source\": \"S1\", \"quote\": \"针对“金庸和徐志摩是什么关系？”的问题，搜索引擎直接通过知识图谱给出了‘表兄弟’-关系\", \"keyword\": \"知识图谱\"}, {\"source\": \"S1\", \"quote\": \"搜狗百科\\n 13\\n反馈\", \"keyword\": \"知识图谱\"}]}}, \"types\": [\"definition\", \"comparison\"]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 512,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:11:31.687534+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"题干明确询问知识图谱的定义，答案中提到知识图谱是结构化的数据存储方式，用于表示实体及其关系，这在S1中有所提及。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"题干询问知识图谱问答系统如何利用知识图谱回答问题，答案中提到通过查询实体和关系直接回答问题，这在S1中关于金庸和徐志摩关系的案例中得到体现。\"}}"
+        }
+      }
+    ],
+    "created": 1794125497,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 123,
+      "prompt_tokens": 577,
+      "total_tokens": 700,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-pMVebHsDcjok14Sfv9lrVxuX6zBSDKPf",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 574,
+      "prompt_ms": 859.292,
+      "prompt_per_token_ms": 1.4970243902439024,
+      "prompt_per_second": 667.9917885887451,
+      "predicted_n": 123,
+      "predicted_ms": 3559.86,
+      "predicted_per_token_ms": 29.179180327868853,
+      "predicted_per_second": 34.27101065772249
+    }
+  },
+  "completed_at": "2026-11-08T08:11:37.174436+00:00",
+  "elapsed_s": 5.4868919999862555
+}

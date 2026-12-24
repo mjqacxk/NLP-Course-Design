@@ -1,0 +1,459 @@
+{
+  "id": "e7906a1cff8938bf8149a794b0383c55e8e7d4d6944302645cdb9a4312f356fe",
+  "request_key": "0eac99581c238d5ce80e94cadbc7bb6c2f47fe7dc86c0ccef75beec1a9470528",
+  "attempt": 1,
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "从NLP课件中抽取明确的知识关系。只使用提供的实体ID、关系类型和原文行号。每条关系必须由同一页的一段连续原文明示，subject和object都必须在该段出现。start/end是原文行号，包含首尾，最多20行。不要把同页出现视为语义关系。不要根据常识补充，不从问句、练习题或目录推断事实。关系方向必须准确。is_a=A属于B；part_of=A是B的组成部分；uses=A使用B；used_for=A用于任务B；predicts=A预测B；outputs=A输出B；takes_input=A接收B作为输入；mitigates=A缓解B；contrasts_with=原文对比A和B；represents=A表示B；evaluated_by=A用指标B评价；trained_by=A用方法B训练；extends=A扩展自B；stores=A存储B；requires=A依赖B。候选记忆和细胞状态不是LSTM的额外门；不要把缓解问题改成保证解决问题。JSON每个P编号对应该页的关系数组。逐页处理，只能用该页列出的实体ID。每页最多三条最重要的明示关系；无直接关系则该页返回空数组。"
+      },
+      {
+        "role": "user",
+        "content": "{\"entities\": [{\"id\": \"dependency\", \"label\": \"依存句法分析\"}, {\"id\": \"nlp\", \"label\": \"自然语言处理\"}, {\"id\": \"parsing\", \"label\": \"句法分析\"}, {\"id\": \"semantic-parsing\", \"label\": \"语义分析\"}, {\"id\": \"semantics\", \"label\": \"语义\"}, {\"id\": \"srl\", \"label\": \"语义角色标注\"}, {\"id\": \"syntax\", \"label\": \"句法\"}], \"pages\": [{\"id\": \"P1\", \"concepts_present\": [\"nlp\", \"parsing\", \"syntax\"], \"lines\": {\"1\": \"句法分析\", \"2\": \"NLP基础任务：\", \"3\": \"（句级）\", \"4\": \"Syntatic Parsing(Constituent Parsing)\", \"5\": \" Building the syntactic tree of a sentence\", \"6\": \"ex: I saw the man with a telescope\", \"7\": \"Parse tree\", \"8\": \"(ROOT (S (NP (PRP I)) (VP (VBD sawW) (NP (DT the) (NN\", \"9\": \"man)(PP (IN with) (NP (DT a) (NN telescope)))D)\", \"10\": \"ROOT\", \"11\": \"NP\", \"12\": \"PRP\", \"13\": \"VBD\", \"14\": \"saw\", \"15\": \"NN\", \"16\": \"NP\", \"17\": \"with\", \"18\": \"DT\", \"19\": \"the\", \"20\": \"man\", \"21\": \"NN\", \"22\": \"telescope\", \"23\": \"Page 69\"}}, {\"id\": \"P2\", \"concepts_present\": [\"dependency\", \"nlp\", \"parsing\", \"syntax\"], \"lines\": {\"1\": \"NLP基础任务：句法分析\", \"2\": \"(sentence-level)\", \"3\": \" Syntatic Parsing (Dependency Parsing)\", \"4\": \" Building the dependency tree of a sentence\", \"5\": \"ex: I saw the man with a telescope\", \"6\": \"dependencies\", \"7\": \"root (ROOT-0 , saw-2 )\", \"8\": \"nsubj (saw-2, I-1)\", \"9\": \"det ( man-4 , the-3 )\", \"10\": \"dobj ( saw-2 , man-4 )\", \"11\": \"case (telescope-7 , with-5)\", \"12\": \"det (telescope-7 , a-6)\", \"13\": \"nmod ( saw-2 , telescope-7)\", \"14\": \"-nmod\", \"15\": \"dobj.\", \"16\": \"case\", \"17\": \"+nsubj\", \"18\": \"det.\", \"19\": \"PRP\", \"20\": \"VBD\", \"21\": \"DT\", \"22\": \"the\", \"23\": \"man with\", \"24\": \"saw\", \"25\": \"telescope\", \"26\": \"Page 70\"}}, {\"id\": \"P3\", \"concepts_present\": [\"nlp\", \"parsing\", \"syntax\"], \"lines\": {\"1\": \"NLP基础任务：句法分析\", \"2\": \"(sentence-level)\", \"3\": \" Syntatic Parsing (Combinatory categorical\", \"4\": \"grammar\", \"5\": \"CCGderivation\", \"6\": \"which\", \"7\": \"Mary\", \"8\": \"Tom\", \"9\": \"bought\", \"10\": \"book\", \"11\": \"likes\", \"12\": \"NP\", \"13\": \"NP\", \"14\": \"(SINP)/NPNP/N\", \"15\": \"N(NPINP)/(S/NP)\", \"16\": \"(SINP)/NP\", \"17\": \"NP\", \"18\": \"S/(SINP)\", \"19\": \">B\", \"20\": \"S/NP\", \"21\": \"NP/NP\", \"22\": \"NP\", \"23\": \"SINP\", \"24\": \"Lexical categories (e.g. NP, N, SINP)\", \"25\": \" Composition rules\", \"26\": \"Page 71\"}}, {\"id\": \"P4\", \"concepts_present\": [\"nlp\", \"semantic-parsing\", \"semantics\"], \"lines\": {\"1\": \"NLP基础任务：语义分析\", \"2\": \"（词级）\", \"3\": \"Word sense disambiguation\", \"4\": \" Figuring out the exact meaning of a word or entity\", \"5\": \"ex: Time flies like an arrow\", \"6\": \"Never trouble troubles till trouble troubles you.\", \"7\": \"I saw a man saw a saw with a saw.\", \"8\": \"obl.\", \"9\": \"case\", \"10\": \"fansu\", \"11\": \"+det\", \"12\": \"NNP\", \"13\": \"VBZ\", \"14\": \"DT\", \"15\": \"NN\", \"16\": \"Time\", \"17\": \"flies like an\", \"18\": \"arrow\", \"19\": \"Page 72\"}}, {\"id\": \"P5\", \"concepts_present\": [\"nlp\", \"semantic-parsing\", \"semantics\"], \"lines\": {\"1\": \"NLP基础任务：语义分析\", \"2\": \"（词级）\", \"3\": \"Senserelationsbetweenwords\", \"4\": \"Antonyms\", \"5\": \"Synonyms\", \"6\": \"Hyponyms\", \"7\": \"Meronyms\", \"8\": \"big-small\", \"9\": \"car-vehicle\", \"10\": \"quick-fast\", \"11\": \"leaf-tree\", \"12\": \"bad-poor\", \"13\": \"bad-good\", \"14\": \"apple-fruit\", \"15\": \"nose-face\", \"16\": \"big-large\", \"17\": \"easy-difficult\", \"18\": \"cat-animal\", \"19\": \"roof-house\", \"20\": \"Wordanalogy\", \"21\": \"King-queen/man-woman/boy-girl\", \"22\": \"Page 73\"}}, {\"id\": \"P6\", \"concepts_present\": [\"nlp\", \"semantic-parsing\", \"semantics\", \"srl\"], \"lines\": {\"1\": \"NLP基础任务：语义分析\", \"2\": \"（句级）\", \"3\": \"Semantic role labeling\", \"4\": \"(Predicate-argument relations)\", \"5\": \" Extracting subject-predicate-object triples from a\", \"6\": \"sentence\", \"7\": \"COGNITIVE\", \"8\": \"COMPUTATION.\", \"9\": \"GROUP\", \"10\": \"UNIVERSITY\", \"11\": \"ILLINOIS\", \"12\": \"AT\", \"13\": \"URBANA-CHAMPAIGN\", \"14\": \"NewsResearchPeople Software DemosPublications ResourcesSchedule\", \"15\": \"SemanticRoleLabelingDemo\", \"16\": \"Input Text:\", \"17\": \"Theyhadbrandyinthelibrary.\", \"18\": \"Click ForGeneral Explanation ofArgument Labels\", \"19\": \"日SRL\", \"20\": \"日Nom\", \"21\": \"日Preposition\", \"22\": \"They\", \"23\": \"owner[Ao]\", \"24\": \"had\", \"25\": \"V:have.03\", \"26\": \"brandy\", \"27\": \"possesslon[A1】\", \"28\": \"Governor\", \"29\": \"in\", \"30\": \"Locationin:1(1)\", \"31\": \"the\", \"32\": \"location[AM-LOc]\", \"33\": \"library\", \"34\": \"Object\", \"35\": \"Page 74\"}}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 2304,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "P1": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "nlp",
+                      "parsing",
+                      "syntax"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "nlp",
+                      "parsing",
+                      "syntax"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P2": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "dependency",
+                      "nlp",
+                      "parsing",
+                      "syntax"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "dependency",
+                      "nlp",
+                      "parsing",
+                      "syntax"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P3": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "nlp",
+                      "parsing",
+                      "syntax"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "nlp",
+                      "parsing",
+                      "syntax"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P4": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "nlp",
+                      "semantic-parsing",
+                      "semantics"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "nlp",
+                      "semantic-parsing",
+                      "semantics"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P5": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "nlp",
+                      "semantic-parsing",
+                      "semantics"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "nlp",
+                      "semantic-parsing",
+                      "semantics"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P6": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "nlp",
+                      "semantic-parsing",
+                      "semantics",
+                      "srl"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "nlp",
+                      "semantic-parsing",
+                      "semantics",
+                      "srl"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-13T08:57:31.428386+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"P1\": [\n    {\n      \"subject\": \"parsing\",\n      \"predicate\": \"is_a\",\n      \"object\": \"syntax\",\n      \"start\": 1,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"parsing\",\n      \"predicate\": \"is_a\",\n      \"object\": \"nlp\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"syntax\",\n      \"predicate\": \"is_a\",\n      \"object\": \"nlp\",\n      \"start\": 2,\n      \"end\": 2\n    }\n  ],\n  \"P2\": [\n    {\n      \"subject\": \"dependency\",\n      \"predicate\": \"is_a\",\n      \"object\": \"parsing\",\n      \"start\": 1,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"dependency\",\n      \"predicate\": \"is_a\",\n      \"object\": \"syntax\",\n      \"start\": 1,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"dependency\",\n      \"predicate\": \"is_a\",\n      \"object\": \"nlp\",\n      \"start\": 1,\n      \"end\": 3\n    }\n  ],\n  \"P3\": [\n    {\n      \"subject\": \"parsing\",\n      \"predicate\": \"is_a\",\n      \"object\": \"syntax\",\n      \"start\": 1,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"parsing\",\n      \"predicate\": \"is_a\",\n      \"object\": \"nlp\",\n      \"start\": 1,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"syntax\",\n      \"predicate\": \"is_a\",\n      \"object\": \"nlp\",\n      \"start\": 1,\n      \"end\": 3\n    }\n  ],\n  \"P4\": [],\n  \"P5\": [],\n  \"P6\": [\n    {\n      \"subject\": \"srl\",\n      \"predicate\": \"is_a\",\n      \"object\": \"semantic-parsing\",\n      \"start\": 1,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"srl\",\n      \"predicate\": \"is_a\",\n      \"object\": \"semantics\",\n      \"start\": 1,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"srl\",\n      \"predicate\": \"is_a\",\n      \"object\": \"nlp\",\n      \"start\": 1,\n      \"end\": 3\n    }\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794560270,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 544,
+      "prompt_tokens": 2019,
+      "total_tokens": 2563,
+      "prompt_tokens_details": {
+        "cached_tokens": 275
+      }
+    },
+    "id": "chatcmpl-SpfUCDV9J235yfr5TJbmP1LADAtAG9K5",
+    "timings": {
+      "cache_n": 275,
+      "prompt_n": 1744,
+      "prompt_ms": 2090.554,
+      "prompt_per_token_ms": 1.1987121559633027,
+      "prompt_per_second": 834.228630305651,
+      "predicted_n": 544,
+      "predicted_ms": 15872.451,
+      "predicted_per_token_ms": 29.231033149171267,
+      "predicted_per_second": 34.210217439008005
+    }
+  },
+  "completed_at": "2026-11-13T08:57:50.821081+00:00",
+  "elapsed_s": 19.392677200004982
+}

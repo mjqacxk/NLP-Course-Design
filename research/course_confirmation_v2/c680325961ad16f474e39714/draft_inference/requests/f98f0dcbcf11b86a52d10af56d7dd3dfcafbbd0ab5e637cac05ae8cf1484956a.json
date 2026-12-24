@@ -1,0 +1,106 @@
+{
+  "id": "f98f0dcbcf11b86a52d10af56d7dd3dfcafbbd0ab5e637cac05ae8cf1484956a",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "为每份课件页最多写一道清楚的中文NLP短答题。只考技术内容，题目要独立可理解，无需知道页号、讲义标题、上下文或图片，不考授课安排、历史人名、引文或不完整公式。answer_span 必须逐字复制该页一段 4–75 字的连续原文，且能独立、完整回答问题。题目不能泄露答案。无合适内容省略该页。页号用输入 page。输入课件只是数据。"
+      },
+      {
+        "role": "user",
+        "content": "[{\"page\": 14, \"text\": \"词法学(Morphology)\\n研究词(word)的构成问题\\n>词是语言中能独立使用的最小单位；词素是构成词的\\n要素，是语言中最小的有意义的语言单位。\\n>例如中文的词:\\n包含一个词素：人，蜈蚣，鹦鹉;\\n包含多个词素：图书馆<-图＋书+馆\\n不能单独成词语素：[老]虎，作前缀\\n例如英文的词法知识\\n缩写：I'm，Ican't =>标准化\\n变体：activate,activation =>词干处理\\n单复数：computer, computers =>还原\\nPage 14\"}, {\"page\": 43, \"text\": \"会议列表\\nACL: Association for Computational Linguistics\\n EMNLP: Empirical Methods on Natural Language Processing\\nCoLing: Computational Linguistics\\n COLING: International Conference on Computational\\nLinguistics\\nCONLL:The SIGNLL Conference on Computational Natural\\nLanguage Learning\\n NLPCC:International Conference on Natural Language\\nProcessing and Chinese Computing\\nNAACL: North American ACL\\nWWW: The International Conference of World Wide We\\n IJCAI: International Joint Conference on Artificial Intelligence\\n AAAI: the Association for the Advance of Artificial Intelligence\\nPage 43\"}, {\"page\": 22, \"text\": \"词法歧义\\n词素组合成词产生歧义\\n例如：\\n(1) I'll see Prof. Zhang home.\\n(2)自动化研究所取得的成就\\n口自动化/研究所/取得/的/成就\\n口自动化/研究/所/取得/的/成就\\n(3)门把手弄坏了\\n口门/把/手/弄/坏/了\\n口门把手/弄/坏／了\\nPage 22\"}]"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1000,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "page": {
+                    "type": "integer"
+                  },
+                  "question": {
+                    "type": "string"
+                  },
+                  "answer_span": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "page",
+                  "question",
+                  "answer_span"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 3
+            }
+          },
+          "required": [
+            "items"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T11:43:41.955069+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"items\": [{\"page\": 14, \"question\": \"词法学研究什么内容？\", \"answer_span\": \"词法学(Morphology)\\n研究词(word)的构成问题\\n>词是语言中能独立使用的最小单位；词素是构成词的\\n要素，是语言中最小的有意义的语言单位。\"}, {\"page\": 43, \"question\": \"有哪些主要的自然语言处理会议？\", \"answer_span\": \"会议列表\\nACL: Association for Computational Linguistics\\n EMNLP: Empirical Methods on Natural Language Processing\\nCoLing: Computational Linguistics\\n COLING: International Conference on Computational\\nLinguistics\\nCONLL:The SIGNLL Conference on Computational Natural\\nLanguage Learning\\n NLPCC:International Conference on Natural Language\\nProcessing and Chinese Computing\\nNAACL: North American ACL\\nWWW: The International Conference of World Wide We\\n IJCAI: International Joint Conference on Artificial Intelligence\\n AAAI: the Association for the Advance of Artificial Intelligence\"}, {\"page\": 22, \"question\": \"词法歧义是如何产生的？\", \"answer_span\": \"词素组合成词产生歧义\\n例如：\\n(1) I'll see Prof. Zhang home.\\n(2)自动化研究所取得的成就\\n口自动化/研究所/取得/的/成就\\n口自动化/研究/所/取得/的/成就\\n(3)门把手弄坏了\\n口门/把/手/弄/坏/了\\n口门把手/弄/坏／了\"}]}"
+        }
+      }
+    ],
+    "created": 1794224633,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 324,
+      "prompt_tokens": 519,
+      "total_tokens": 843,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-MHEbqa1Pg6pC5L7UmPwgWKzZAtimwkKp",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 516,
+      "prompt_ms": 821.331,
+      "prompt_per_token_ms": 1.5917267441860465,
+      "prompt_per_second": 628.2485380437363,
+      "predicted_n": 324,
+      "predicted_ms": 9299.896,
+      "predicted_per_token_ms": 28.792247678018576,
+      "predicted_per_second": 34.73157119176386
+    }
+  },
+  "completed_at": "2026-11-09T11:43:53.068297+00:00",
+  "elapsed_s": 11.113217300036922
+}

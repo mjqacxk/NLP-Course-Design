@@ -1,0 +1,110 @@
+{
+  "id": "00fbb2dc941e3c50c061343a302f749257759b9775cf68bc6156143bd5306b7c",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你在做闭卷证据实验。根据提供的课件摘录作答，已知量来自题面。先在 facts 中分别写出本题用到的两条规则，每条规则写 source 和逐字连续 quote。只能使用给定摘录。缺少某条规则的原文就不填写该规则。只有两条规则均由不同课件摘录直接支持才写 final，否则 final 必须为空字符串。最终值遵守题面格式。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"前缀 a b c 的候选字符对频次为 ab=2、bc=9。只执行一轮 BPE，再将所得 token 前缀交给二元语言模型预测下一个 token。模型为这一步取哪个 token 作为历史？最终值只写 token。\", \"excerpts\": {\"P0b745a5\": \"bigram 模型(一阶马尔科夫假设\\n每个词的出现只跟其前面一个词有关，符合该假设的\\n序列称一阶马尔可夫链\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 384,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "facts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "enum": [
+                      "",
+                      "P0b745a5"
+                    ]
+                  },
+                  "quote": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "source",
+                  "quote"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 2
+            },
+            "final": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "facts",
+            "final"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T12:50:59.944869+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"facts\": [{\"source\": \"P0b745a5\", \"quote\": \"bigram 模型(一阶马尔科夫假设 每个词的出现只跟其前面一个词有关，符合该假设的 序列称一阶马尔可夫链\"}], \"final\": \"bc\"}"
+        }
+      }
+    ],
+    "created": 1794228668,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 72,
+      "prompt_tokens": 235,
+      "total_tokens": 307,
+      "prompt_tokens_details": {
+        "cached_tokens": 176
+      }
+    },
+    "id": "chatcmpl-wtDSvZJRuvhvHH1jys4x5QBKpIsD2Dyu",
+    "timings": {
+      "cache_n": 176,
+      "prompt_n": 59,
+      "prompt_ms": 124.661,
+      "prompt_per_token_ms": 2.112898305084746,
+      "prompt_per_second": 473.2835449739694,
+      "predicted_n": 72,
+      "predicted_ms": 1974.092,
+      "predicted_per_token_ms": 27.804112676056338,
+      "predicted_per_second": 35.96590229837312
+    }
+  },
+  "completed_at": "2026-11-09T12:51:08.143656+00:00",
+  "elapsed_s": 8.198821300000418
+}

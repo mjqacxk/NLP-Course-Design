@@ -1,0 +1,107 @@
+{
+  "id": "17ba0bebb6d1271b714531223349c05b64554a4a7b2fd46d366c65864712a562",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "只依据课程原文回答两个子问题。first_answer与second_answer填人类可读的简短事实，不能填片段编号。first_citation与second_citation才填支持相应事实的编号。若某一部分缺证据，对应两个字段都留空。例如原文E7写“狗是哺乳动物”，若问题问狗属哪类动物，answer填“哺乳动物”，citation填“E7”。不得引用外部知识。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"如果用 BPE 构建 token 词表，再用独热码表示其中一个 token，词表训练和向量构造各执行什么规则？\", \"excerpts\": {\"E8ee8f2\": \"统计文本中邻近字符对\\n(Bigram）出现的频次，把频次最高的字符对合并\\n(Merge）成一个新的Token，循环往复，直到达到预\\n设的词表大小\", \"Eb69581\": \"最简单的词向量方式是独热码，即用一个与词典大小\\n相同的向量来表示每个词。每个词向量的分量只有一\\n个为1，其他全为0，为1的位置就对应着该词在词典\\n中的位置\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 256,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first_answer": {
+              "type": "string"
+            },
+            "second_answer": {
+              "type": "string"
+            },
+            "first_citation": {
+              "type": "string",
+              "enum": [
+                "",
+                "E8ee8f2",
+                "Eb69581"
+              ]
+            },
+            "second_citation": {
+              "type": "string",
+              "enum": [
+                "",
+                "E8ee8f2",
+                "Eb69581"
+              ]
+            }
+          },
+          "required": [
+            "first_answer",
+            "second_answer",
+            "first_citation",
+            "second_citation"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T14:23:37.292944+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first_answer\": \"词表训练通过统计邻近字符对的频次，将频次最高的字符对合并成新的Token，直到达到预设的词表大小。\", \"second_answer\": \"向量构造使用独热码，每个词对应一个向量，其中仅有一个位置为1，其余为0。\", \"first_citation\": \"E8ee8f2\", \"second_citation\": \"Eb69581\"}"
+        }
+      }
+    ],
+    "created": 1794147821,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 98,
+      "prompt_tokens": 277,
+      "total_tokens": 375,
+      "prompt_tokens_details": {
+        "cached_tokens": 105
+      }
+    },
+    "id": "chatcmpl-f754TGBlF6pJu1P51nWd1Qb6gmFKbWL6",
+    "timings": {
+      "cache_n": 105,
+      "prompt_n": 172,
+      "prompt_ms": 393.975,
+      "prompt_per_token_ms": 2.2905523255813955,
+      "prompt_per_second": 436.5759248683292,
+      "predicted_n": 98,
+      "predicted_ms": 2641.035,
+      "predicted_per_token_ms": 27.227164948453606,
+      "predicted_per_second": 36.72802518709521
+    }
+  },
+  "completed_at": "2026-11-08T14:23:41.429046+00:00",
+  "elapsed_s": 4.136083200020948
+}

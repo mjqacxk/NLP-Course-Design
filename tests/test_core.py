@@ -27,6 +27,25 @@ def settings(tmp_path):
     return s
 
 
+def test_source_search_ranks_topic_coverage_above_generic_comparison(tmp_path):
+    app = create_app(settings(tmp_path))
+    store = app.state.store
+    topic = tmp_path / "topic.pdf"
+    topic.write_bytes(pdf_bytes("RNN and LSTM model comparison"))
+    noise = tmp_path / "quiz.pdf"
+    noise.write_bytes(pdf_bytes("Transformer quiz: differences, RNN, vs vs vs vs"))
+    for path in (topic, noise):
+        store.parse_document(store.register(path)["id"])
+    with TestClient(app) as client:
+        hits = client.get("/api/search", params={"q": "RNN 和 LSTM 有什么区别？"}).json()["results"]
+        filtered = client.get("/api/search", params={"q": "RNN", "doc_id": hits[0]["document_id"]}).json()
+    assert filtered["scope"]["page_count"] == filtered["scope"]["document_count"] == 1
+    assert filtered["results"][0]["document_id"] == hits[0]["document_id"]
+    assert [hit["name"] for hit in hits] == ["topic.pdf", "quiz.pdf"]
+    assert hits[0]["matched_terms"] == ["rnn", "lstm"] and hits[0]["rank"] == 1
+    assert hits[1]["topic_coverage"] == 0.5
+
+
 def test_upload_parse_duplicate_search_source_and_archive(tmp_path):
     s = settings(tmp_path)
     app = create_app(s)

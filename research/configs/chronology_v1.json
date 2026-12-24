@@ -1,0 +1,14 @@
+{
+  "schema":"local-grounded-chronology-v1",
+  "hypothesis":"Conservative typed comparisons over original, cited birth dates and film years can repair small-reader chronological errors without changing retrieval or adding model calls.",
+  "motivation":"All previous 36 local QA questions are development data. The prior 300-question dataset is exposed and is not reused as independent evidence.",
+  "dataset":{"repository":"hotpotqa/hotpot_qa","revision":"1908d6afbbead072334abe2965f91bd2709910ab","range":{"start":6500,"stop":7405}},
+  "sampling":{"seed":"grounded-chronology-v1","max_comparison":60,"min_comparison":12,"bridge_negative_control":"same count as comparison cohort","exclude_any_previously_seen_candidate_source":true,"selection_by_answer_or_method_score":false},
+  "methods":["original_reader","instructed_reader","untyped_dates","grounded_dates"],
+  "primary":{"candidate":"grounded_dates","comparator":"instructed_reader","subset":"comparison","metric":"answer_f1"},
+  "secondary":["all_balanced_questions","bridge_negative_controls","support_f1","joint_f1","date_proof_applicability","untyped_ablation","original_reader_control"],
+  "generation":{"model":"qwen3-4b-q4km","thinking":false,"temperature":0,"seed":20261106,"output_tokens":192,"evidence_tokens":900,"concurrency":1,"endpoint":"http://127.0.0.1:8777/v1/chat/completions"},
+  "scope":"Public distractor chronology-repair component; comparison is the prespecified target population. No fullwiki, complete LightRAG improvement, or novel algorithm claim.",
+  "accounting":{"paid_requests":0,"max_local_requests":256,"expected_max_local_requests":240,"derived_methods_additional_model_calls":0},
+  "selection_policy":"One fixed candidate and all controls. Keep failed tasks, ties, unsupported cases, negative controls and negative results. No tuning after reading fresh results. Independent means disjoint within recorded local workflow, not proof of absence from model pretraining."
+}

@@ -61,7 +61,7 @@ class TextBaseline:
         self.vectors = NanoVectorDB(self.manifest["dimension"], storage_file=str(folder / "vectors.json"))
 
     @classmethod
-    def build(cls, settings, store):
+    def build(cls, settings, store, *, allow_build=True):
         index = settings.data_dir / "indexes" / settings.index_id / settings.index_id
         vector_file = index / "vdb_chunks.json"
         payload = json.loads(vector_file.read_text("utf-8"))
@@ -94,6 +94,8 @@ class TextBaseline:
         folder = settings.data_dir / "text_indexes" / identity
         if (folder / "manifest.json").exists():
             return cls(folder)
+        if not allow_build:
+            raise ValueError("文本基线派生索引尚未就绪")
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "corpus.json").write_text(json.dumps(rows, ensure_ascii=False), "utf-8")
         shutil.copyfile(vector_file, folder / "vectors.json")

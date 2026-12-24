@@ -1,0 +1,88 @@
+{
+  "id": "45076e9ec3497b0678428816ffe52486ed21ab7402b55eb13ee8eb11af694d1f",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核NLP课程短答题。只批准技术相关、题干独立明确且参考片段直接答全的题。拒绝人物履历、时效性数据、离题例子、损坏OCR、孤立标题、语义不完整或问原理却只给例子的答案。语言不同可以批准，答案必须有确定含义。只返回批准的页码。"
+      },
+      {
+        "role": "user",
+        "content": "[{\"page\": 35, \"question\": \"ELMO使用了什么方法进行预训练？\", \"answer\": \"ELMO使用了两个独立的编码器分别对前向和后向进行语言模型建模，在进行预训练时，分别取最高层的正向和反向LSTM输出预测下一时刻的词。\"}]"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 120,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "approved_pages": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "approved_pages"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T11:52:49.355502+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"approved_pages\": [35]}"
+        }
+      }
+    ],
+    "created": 1794225171,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 9,
+      "prompt_tokens": 167,
+      "total_tokens": 176,
+      "prompt_tokens_details": {
+        "cached_tokens": 89
+      }
+    },
+    "id": "chatcmpl-lCqnvZx7jIrpi5WfxBmdb7z3cfTs6MoH",
+    "timings": {
+      "cache_n": 89,
+      "prompt_n": 78,
+      "prompt_ms": 298.488,
+      "prompt_per_token_ms": 3.826769230769231,
+      "prompt_per_second": 261.31703787086917,
+      "predicted_n": 9,
+      "predicted_ms": 344.376,
+      "predicted_per_token_ms": 43.047,
+      "predicted_per_second": 23.230422561386394
+    }
+  },
+  "completed_at": "2026-11-09T11:52:51.274547+00:00",
+  "elapsed_s": 1.9190281000337563
+}

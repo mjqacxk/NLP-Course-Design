@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 160,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按题目顺序用中文简短回答。每项最多30字，末尾附直接支持它的一处或多处页码如[P2]。资料不足写证据不足。"
+   },
+   {
+    "role": "user",
+    "content": "请分别回答：图谱完全依靠人工构建时容易出现哪种覆盖问题？用语言模型给一条词序列打分时，单词概率以哪些词作为历史？\n[P1] 统计语言模型概述\n语言模型（统计方法）\n任何语言片断都有存在的可能，只是可能性大小不同\n例如：坚决遏制疫情蔓延势头\ns1=(坚决,遏制,疫情,蔓延,势头)\ns2=(遏制，坚决，势头，疫情,蔓延)\nP(s1),P(s2),哪个概率更大?\n语言模型：计算一个句子或者一个词序列的概率。或\n者在已出现的单词序列条件下，预测下一个出现的单\n词的概率\nP(S) = P(W1, W2,.., Wn)\nPage 20\n[P2] N-grami\n语言模型\n问题解决\n马科夫假设\n>实际应用中，第t个词的出现跟它前面n-1个词的出现\n有关(如，n<5)，即:\nP(WtlW1, W2..., Wt-1)=P(WtlWt-n+1...., Wt-1)\n这种情况下的语言模型称为n元文法(n-gram)模型\n为了减少计算复杂度，一般设n=1或者2\nPage 27\n[P3] 知识回顾\n语言建模任务的数学表述\n一句话可表示为n个单词的序列:W=(W1,W2,..Wn），\n语言建模任务需要计算这句话出现的概率P(W)，等\n价地，给定上文预测下一个词P(WtlW1,.,Wt-1)。\n无损的计算方式：\nP(W1,..., Wn) = IIt=1 P(Wt I Wi,...,Wt-1)\n使用语言模型需要知道模型中所有的条件概率\n我们称之为模型的参数。假设词典大小为M，语\n言模型的参数空问大小是？\nPage 2\n[P4] 语言模型回顾\nN-gram语言模型\n基于假设：x(t+1)\n的出现概率依赖于前面出现的n-1个\nn+2)\n假设\nP(α(t+1), a(t),..., a(t-n+2)\n条件概率\nP(α(t),...,aα(t-n+2))\nα(t)\n(t-n+2)\ncount(α(t+1),\n近似统计\ncount(α(t),...,a(t-n+2))\nPage 5"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"图谱完全依靠人工构建时容易出现覆盖不全的问题。[P1]\",\n\t\t\"a2\": \"用语言模型给一条词序列打分时，单词概率以历史n-1个词作为依据。[P2]\" }"
+    }
+   }
+  ],
+  "created": 1796131340,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 62,
+   "prompt_tokens": 587,
+   "total_tokens": 649,
+   "prompt_tokens_details": {
+    "cached_tokens": 51
+   }
+  },
+  "id": "chatcmpl-nysBMZUjACFp4pYm4rgPHdP5CXWUNoLl",
+  "timings": {
+   "cache_n": 51,
+   "prompt_n": 536,
+   "prompt_ms": 489.045,
+   "prompt_per_token_ms": 0.9123973880597015,
+   "prompt_per_second": 1096.0136592747087,
+   "predicted_n": 62,
+   "predicted_ms": 1235.326,
+   "predicted_per_token_ms": 20.251245901639344,
+   "predicted_per_second": 49.379677914979524
+  }
+ }
+}

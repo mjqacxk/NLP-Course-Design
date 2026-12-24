@@ -1,0 +1,157 @@
+{
+  "id": "d6716b1209f83c8651e7965fbfd7a60c8fbf74830a50d19e0e5005c7195beae4",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你在为NLP课程设计评测题。只依据给出的真实课件片段。输出自足、自然、能脱离这份输入直接提问的中文题干。不要提到单元、编号、上文、原文或页码。避免复述概念的标题作为完整得分点。每题给简明答案和必要得分点，每项写实际支持结论的片段编号、独立的事实表述和一段证据与答案中逐字共有的有辨识度的术语。原理题必须解释过程、机制或原因，比较题明确比较对象和维度，避免隐含的优劣结论。跨章题必须同时使用不同课件的两个片段。优先让第一步识别出的概念决定第二步要查的事实，保留明确的桥接概念。纯比较可归跨章，但不算多跳。每项关键事实分别引用对应片段；一段能独立回答就不要写成跨章题。数值公式题必须基于清晰的原文数字、带单位的量或可辨识的公式解释，不能从 OCR 猜测图形内容。缺少可靠依据时可少出题或返回空列表。每个指定类别和页的配额见任务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"最多两题，每页最多一题。答复必须给出有依据的数值、范围或比例。keyword带数字和相应单位或符号。\", \"categories\": [\"numeric_formula\"], \"sources\": {\"P1\": \"lec9 RNN&LSTM.pdf\", \"P2\": \"lec5 HMM.pdf\", \"P3\": \"lec6 HMM_CRF.pdf\"}, \"fragments\": {\"P1-1\": \"语言模型回顾\\n神经语言模型NNLM\\n固定窗口大小的神经语言模型\\nbooks\\nlaptops\", \"P1-4\": \"books\\nlaptops\\n输出概率分布\\n9 = softmax(Uh + b2) e RlVl\\n隐藏层(hiddenlayer)\", \"P1-7\": \"9 = softmax(Uh + b2) e RlVl\\n隐藏层(hiddenlayer)\\nh= f(We+bi)\\nwordembeddings串连接\\ne = [e(1); e(2); e(3); e(4)]\", \"P1-10\": \"wordembeddings串连接\\ne = [e(1); e(2); e(3); e(4)]\\nwords/one-hotvectors\\nthe\\nstudents\", \"P1-16\": \"their\\nα(2)\\na(1)\\nα(3)\\nx)1(, x)2(, x)3(, x)t(\", \"P1-19\": \"α(3)\\nx)1(, x)2(, x)3(, x)t(\\nα(4)\\nPage 7\", \"P2-1\": \"马尔科夫模型\\n练习\\n一段文字中名词、动词、形容词三类词性出现的情况\\n可由三个状态的马尔可夫模型描述：\\n 状态集={s1:名词，s2：云\", \"P2-4\": \"可由三个状态的马尔可夫模型描述：\\n 状态集={s1:名词，s2：云\\n动词，s3：形容词}\\n状态之间的转移矩阵\\nS2\", \"P2-13\": \"A=[aj]=S20.5\\n0. 3\\n0. 2\\n0. 2\\ns3 Lo. 4\", \"P2-16\": \"0. 2\\ns3 Lo. 4\\n0. 4\\n如果在该段文字中某一句子的第一个词为名词，\\n那么根据这\", \"P2-19\": \"如果在该段文字中某一句子的第一个词为名词，\\n那么根据这\\n一模型M，在该句子中这三类词的出现顺序为O=\\n“名动形\\n名”的概率为?\", \"P2-22\": \"“名动形\\n名”的概率为?\\nP(O|M)=P(s1,s2,s3,s1|M)=?\\n(1*0.5*0.2*0.4)\\nPage 43\", \"P3-1\": \"NaiveBayes分类模型\\n参数计算\\n采用极大似然估计(MLE)，所有参数的估计都是基于\\n训练集\\n>Nc:类别c中的文档数目；N:文档总数\", \"P3-4\": \"训练集\\n>Nc:类别c中的文档数目；N:文档总数\\ncount(tk, c)\\nP(tklc)条件概率： P(tklc) =\\nZtev count(t,c)\", \"P3-7\": \"P(tklc)条件概率： P(tklc) =\\nZtev count(t,c)\\ncount(tk，)是类别c中的词条tk的个\\n多次出现要\\n计算多次)；V是训练集的特征词表\", \"P3-10\": \"多次出现要\\n计算多次)；V是训练集的特征词表\\ncount(tk, ) + 1\\nPage 23\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1600,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "questions": {
+              "type": "array",
+              "maxItems": 2,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "answer": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "numeric_formula"
+                    ]
+                  },
+                  "bridge": {
+                    "type": "string"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "unit_id": {
+                          "type": "string",
+                          "enum": [
+                            "P1-1",
+                            "P1-4",
+                            "P1-7",
+                            "P1-10",
+                            "P1-16",
+                            "P1-19",
+                            "P2-1",
+                            "P2-4",
+                            "P2-13",
+                            "P2-16",
+                            "P2-19",
+                            "P2-22",
+                            "P3-1",
+                            "P3-4",
+                            "P3-7",
+                            "P3-10"
+                          ]
+                        },
+                        "claim": {
+                          "type": "string"
+                        },
+                        "keyword": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "unit_id",
+                        "claim",
+                        "keyword"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "question",
+                  "answer",
+                  "type",
+                  "bridge",
+                  "points"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "questions"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T13:47:02.407800+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"questions\": [{\"question\": \"根据lec9 RNN&LSTM.pdf中P1-16的描述，计算在给定句子中，第一个词为名词的情况下，词性序列为‘名动形名’的概率是多少？\", \"answer\": \"0.04\", \"type\": \"numeric_formula\", \"bridge\": \"P1-16\", \"points\": [{\"unit_id\": \"P1-16\", \"claim\": \"转移概率计算\", \"keyword\": \"α(3), α(4), x)1(, x)2(, x)3(, x)t(\"}, {\"unit_id\": \"P1-19\", \"claim\": \"概率计算\", \"keyword\": \"α(3), x)1(, x)2(, x)3(, x)t(\"}, {\"unit_id\": \"P2-22\", \"claim\": \"概率计算\", \"keyword\": \"名动形名的概率为?\"}]}, {\"question\": \"根据lec6 HMM_CRF.pdf中P3-7的描述，计算在训练集中，某个词在某个类别中出现的次数为2次，而该类别总共有5个词的情况下，该词的条件概率是多少？\", \"answer\": \"0.4\", \"type\": \"numeric_formula\", \"bridge\": \"P3-7\", \"points\": [{\"unit_id\": \"P3-7\", \"claim\": \"条件概率计算\", \"keyword\": \"count(tk, ) + 1\"}, {\"unit_id\": \"P3-10\", \"claim\": \"条件概率计算\", \"keyword\": \"count(tk, ) + 1\"}]}]}"
+        }
+      }
+    ],
+    "created": 1794145632,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 366,
+      "prompt_tokens": 1120,
+      "total_tokens": 1486,
+      "prompt_tokens_details": {
+        "cached_tokens": 308
+      }
+    },
+    "id": "chatcmpl-A3yiJbLHkO3M1q3eNEMQx8g5Q6EcOscI",
+    "timings": {
+      "cache_n": 308,
+      "prompt_n": 812,
+      "prompt_ms": 1061.249,
+      "prompt_per_token_ms": 1.3069568965517242,
+      "prompt_per_second": 765.1361744510477,
+      "predicted_n": 366,
+      "predicted_ms": 8687.393,
+      "predicted_per_token_ms": 23.80107671232877,
+      "predicted_per_second": 42.01490596776271
+    }
+  },
+  "completed_at": "2026-11-08T13:47:12.420020+00:00",
+  "elapsed_s": 10.012214300018968
+}

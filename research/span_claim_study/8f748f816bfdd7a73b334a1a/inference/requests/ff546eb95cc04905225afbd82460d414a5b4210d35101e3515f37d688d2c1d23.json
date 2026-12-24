@@ -1,0 +1,101 @@
+{
+  "id": "ff546eb95cc04905225afbd82460d414a5b4210d35101e3515f37d688d2c1d23",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "逐字段核对课件。选择能够直接证明该字段值的原文片段编号。必须核对主体、字段名称、方向和单位。选项出现于原文仅代表字符串存在，与当前字段无关、来源对象不同、只在页码中出现、或无法确定时输出 NONE。例如问尺寸时，含数量但无尺寸关系的片段应选 NONE。每个 field_id 恰好返回一个选项编号，不要抄写文本，也不要凭常识补全。"
+      },
+      {
+        "role": "user",
+        "content": "{\"pages\": [{\"text\": \"中文分词歧义\\n组合型切分歧义\\n例如：他马上过来，\\n切分方式1：他」马上」过来\\n切分方式2：他1马1上「过来\\n真歧义\\n例如：白天鹅在水里游泳。\\n切分方式1：白天」鹅丨在」水「里「游泳\\n切分方式2：白天鹅1在1水1里1游泳\\nPage 20\", \"fields\": [{\"field_id\": \"swan-base\", \"question\": \"课件把白天鹅在水里游泳这一例子列在哪一类切分歧义？\", \"options\": [{\"id\": \"S1\", \"text\": \"组合型切分歧义\", \"context\": \"中文分词歧义\\n组合型切分歧义\\n例如：他马上过来，\\n切分方式1：他」马上」过来\\n切分方式2：他1马1上「过来\\n真歧义\\n例如：白天鹅在水里游泳。\\n切分方式1\"}, {\"id\": \"S2\", \"text\": \"真歧义\", \"context\": \"中文分词歧义\\n组合型切分歧义\\n例如：他马上过来，\\n切分方式1：他」马上」过来\\n切分方式2：他1马1上「过来\\n真歧义\\n例如：白天鹅在水里游泳。\\n切分方式1：白天」鹅丨在」水「里「游泳\\n切分方式2：白天鹅1在1水1里1游泳\\nPage 20\"}]}]}, {\"text\": \"隐马尔科夫模型\\nHMM三（五）要素\\n 模型记为:μ=(Q,O,A,B,π)或者μ=(A,B,π),其中\\n>O:{01,02.…,On}是状态集合，也称为观测序列\\n>Q:{q1,92..……,qm）称为隐藏序列\\n隐藏状态转移概率矩阵(A)\\naij = P(qilqi),1≤j≤N, 1≤k≤M\\nαij ≥ 0, Z=i αij = 1\\n（概率相加为1)\\nbik\\nPage56\", \"fields\": [{\"field_id\": \"hmm_q-base\", \"question\": \"HMM 的 Q 在该页被称为什么序列？\", \"options\": [{\"id\": \"S1\", \"text\": \"观测序列\", \"context\": \"）要素\\n 模型记为:μ=(Q,O,A,B,π)或者μ=(A,B,π),其中\\n>O:{01,02.…,On}是状态集合，也称为观测序列\\n>Q:{q1,92..……,qm）称为隐藏序列\\n隐藏状态转移概率矩阵(A)\\naij = P(qilqi),1≤j≤N, 1\"}, {\"id\": \"S2\", \"text\": \"隐藏序列\", \"context\": \"者μ=(A,B,π),其中\\n>O:{01,02.…,On}是状态集合，也称为观测序列\\n>Q:{q1,92..……,qm）称为隐藏序列\\n隐藏状态转移概率矩阵(A)\\naij = P(qilqi),1≤j≤N, 1≤k≤M\\nαij ≥ 0, Z=i αij = \"}]}]}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 320,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "field_id": {
+                    "type": "string"
+                  },
+                  "choice": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "field_id",
+                  "choice"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "fields"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T03:33:21.676649+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"fields\": [{\"field_id\": \"swan-base\", \"choice\": \"S2\"}, {\"field_id\": \"hmm_q-base\", \"choice\": \"S2\"}]}"
+        }
+      }
+    ],
+    "created": 1794108805,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 39,
+      "prompt_tokens": 849,
+      "total_tokens": 888,
+      "prompt_tokens_details": {
+        "cached_tokens": 117
+      }
+    },
+    "id": "chatcmpl-UWSBUUunBRZc1SLWAkCDWup3dtLPskd7",
+    "timings": {
+      "cache_n": 117,
+      "prompt_n": 732,
+      "prompt_ms": 942.625,
+      "prompt_per_token_ms": 1.2877390710382515,
+      "prompt_per_second": 776.5548335764488,
+      "predicted_n": 39,
+      "predicted_ms": 1207.808,
+      "predicted_per_token_ms": 31.78442105263158,
+      "predicted_per_second": 31.461954217888938
+    }
+  },
+  "completed_at": "2026-11-08T03:33:25.030376+00:00",
+  "elapsed_s": 3.353690199990524
+}

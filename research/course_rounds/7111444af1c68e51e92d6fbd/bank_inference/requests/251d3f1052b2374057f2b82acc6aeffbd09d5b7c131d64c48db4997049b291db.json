@@ -1,0 +1,123 @@
+{
+  "id": "251d3f1052b2374057f2b82acc6aeffbd09d5b7c131d64c48db4997049b291db",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核两道题。只依据原文判断参考答案、必要得分点是否全部有据，题干是否清晰完整。多证据题检查是否确需两页。比较题检查双方依据。缺失依据、因果编造或图示仅有OCR均不应判supported。用简短中文说明原因。这是自主Silver审核。"
+      },
+      {
+        "role": "user",
+        "content": "{\"pages\": {\"S1\": \"现在的大模型已经可以做到哪些事情了？\\nGPT-6 Astra, the world's most intelligent and\\naligned model.\\n GPT-6Astra结合了多年的研究成果，在预训练、强\\n化学习以及对齐算法方面都做出了重大创新。它在\\n计算机使用、浏览体验、软件工程、网络安全、科\\n学领域以及专业工作方面都处于领先地位\\nPage7\", \"S2\": \"NLP的行业应用\\n涵盖的技术和应用\\n应用技术\\n基础技术\\n应用系统\\n机器翻译\\n词法分析\\n·智能客服\\n句法分析\\n·自动问答\\n·搜索引擎\\n·情感分析\\n实体识别\\n·个人助理\\n信息抽取\\n·语义分析\\n·推荐系统\\n篇章分析\\n文本摘要\\n·舆情分析\\n文本蕴涵\\n语言模型\\n·知识图谱\\n资源建设\\nPage 47\"}, \"questions\": {\"first\": {\"question\": \"GPT-6 Astra 在哪些领域表现出色？\", \"answer\": \"GPT-6 Astra 在计算机使用、浏览体验、软件工程、网络安全、科学领域以及专业工作方面表现出色。\", \"points\": [{\"source\": \"S1\", \"quote\": \"GPT-6Astra结合了多年的研究成果，在预训练、强化学习以及对齐算法方面都做出了重大创新。它在计算机使用、浏览体验、软件工程、网络安全、科学领域以及专业工作方面都处于领先地位\", \"keyword\": \"领先地位\"}, {\"source\": \"S1\", \"quote\": \"GPT-6Astra结合了多年的研究成果，在预训练、强化学习以及对齐算法方面都做出了重大创新。它在计算机使用、浏览体验、软件工程、网络安全、科学领域以及专业工作方面都处于领先地位\", \"keyword\": \"领先地位\"}]}, \"second\": {\"question\": \"NLP技术在哪些应用中被使用？\", \"answer\": \"NLP技术被用于机器翻译、智能客服、自动问答、搜索引擎、情感分析、实体识别、个人助理、信息抽取、语义分析、推荐系统、篇章分析、文本摘要和舆情分析。\", \"points\": [{\"source\": \"S2\", \"quote\": \"NLP的行业应用涵盖的技术和应用应用技术基础技术应用系统机器翻译词法分析智能客服句法分析自动问答搜索引擎情感分析实体识别个人助理信息抽取语义分析推荐系统篇章分析文本摘要舆情分析文本蕴涵语言模型资源建设\", \"keyword\": \"应用系统\"}, {\"source\": \"S2\", \"quote\": \"NLP的行业应用涵盖的技术和应用应用技术基础技术应用系统机器翻译词法分析智能客服句法分析自动问答搜索引擎情感分析实体识别个人助理信息抽取语义分析推荐系统篇章分析文本摘要舆情分析文本蕴涵语言模型资源建设\", \"keyword\": \"应用系统\"}]}}, \"types\": [\"definition\", \"comparison\"]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 512,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:07:32.606172+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"题干明确询问GPT-6 Astra在哪些领域表现出色，答案直接引用了S1中的内容，明确指出计算机使用、浏览体验、软件工程、网络安全、科学领域以及专业工作，并且有关键词'领先地位'作为支持。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"题干询问NLP技术在哪些应用中被使用，答案列举了多个应用，这些应用均在S2中被提及，虽然原文中没有明确使用'应用'这个词，但'应用系统'作为关键词存在，且列举的应用均在原文中出现。\"}}"
+        }
+      }
+    ],
+    "created": 1794125259,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 150,
+      "prompt_tokens": 704,
+      "total_tokens": 854,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-T1pcZ9A5n2le2csRuG9sKkbr4VOc8EI0",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 701,
+      "prompt_ms": 1015.829,
+      "prompt_per_token_ms": 1.4491141226818829,
+      "prompt_per_second": 690.0767747327552,
+      "predicted_n": 150,
+      "predicted_ms": 4498.851,
+      "predicted_per_token_ms": 30.19363087248322,
+      "predicted_per_second": 33.119567640715374
+    }
+  },
+  "completed_at": "2026-11-08T08:07:39.209574+00:00",
+  "elapsed_s": 6.603384100017138
+}

@@ -1,0 +1,156 @@
+{
+ "request": {
+  "model": "qwen25-3b-instruct-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 320,
+  "messages": [
+   {
+    "role": "system",
+    "content": "Compare two anonymous answers to the same question. Do not infer method identities. Judge Comprehensiveness (coverage and relevant detail), Diversity (useful perspectives), Empowerment (understanding and informed judgment), and Overall. Evaluate content rather than length alone. Use Tie when neither is preferable. Explain each decision. These are preference judgments, not factual gold labels. Limit each explanation to 8 words."
+   },
+   {
+    "role": "user",
+    "content": "{\"question\": \"Compare the shelf life and storage requirements of aseptically packaged products with those of traditionally packaged products.\", \"Answer 1\": \"Aseptically packaged products, like UHT treated foods, have longer shelf lives (up to 2 years) and require no refrigeration, unlike traditionally packaged products which are more susceptible to spoilage and have shorter shelf lives. Aseptic packaging also avoids contamination during filling and uses irradiation to ensure sterility. However, traditional packaging may allow for better flavor development in some cases, like wine, which requires breathing. The evidence shows aseptic packaging is more stable but less flexible for certain products.\", \"Answer 2\": \"Aseptically packaged products, like cask wine, have a longer shelf life and do not require refrigeration, as they are preserved through aseptic processes. In contrast, traditionally packaged products typically have shorter shelf lives and may need refrigeration to prevent spoilage. However, the evidence is limited and does not provide specific details on the storage requirements or shelf life of traditionally packaged products.\"}"
+   }
+  ],
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "judgment",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "Comprehensiveness": {
+       "type": "object",
+       "properties": {
+        "winner": {
+         "type": "string",
+         "enum": [
+          "Answer 1",
+          "Answer 2",
+          "Tie"
+         ]
+        },
+        "explanation": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "winner",
+        "explanation"
+       ],
+       "additionalProperties": false
+      },
+      "Diversity": {
+       "type": "object",
+       "properties": {
+        "winner": {
+         "type": "string",
+         "enum": [
+          "Answer 1",
+          "Answer 2",
+          "Tie"
+         ]
+        },
+        "explanation": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "winner",
+        "explanation"
+       ],
+       "additionalProperties": false
+      },
+      "Empowerment": {
+       "type": "object",
+       "properties": {
+        "winner": {
+         "type": "string",
+         "enum": [
+          "Answer 1",
+          "Answer 2",
+          "Tie"
+         ]
+        },
+        "explanation": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "winner",
+        "explanation"
+       ],
+       "additionalProperties": false
+      },
+      "Overall": {
+       "type": "object",
+       "properties": {
+        "winner": {
+         "type": "string",
+         "enum": [
+          "Answer 1",
+          "Answer 2",
+          "Tie"
+         ]
+        },
+        "explanation": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "winner",
+        "explanation"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "Comprehensiveness",
+      "Diversity",
+      "Empowerment",
+      "Overall"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"Comprehensiveness\": {\"winner\": \"Answer 1\", \"explanation\": \"Details on aseptic vs traditional products.\"}, \"Diversity\": {\"winner\": \"Tie\", \"explanation\": \"Both mention different products.\"}, \"Empowerment\": {\"winner\": \"Answer 1\", \"explanation\": \"More detailed insights.\"}, \"Overall\": {\"winner\": \"Answer 1\", \"explanation\": \"More comprehensive and empowering.\"}}"
+    }
+   }
+  ],
+  "created": 1796146240,
+  "model": "qwen25-3b-instruct-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 119,
+   "prompt_tokens": 314,
+   "total_tokens": 433,
+   "prompt_tokens_details": {
+    "cached_tokens": 93
+   }
+  },
+  "id": "chatcmpl-qxdbDfAXSDWz4u5ocQebZ6jTcT4JZW9M",
+  "timings": {
+   "cache_n": 93,
+   "prompt_n": 221,
+   "prompt_ms": 464.431,
+   "prompt_per_token_ms": 2.101497737556561,
+   "prompt_per_second": 475.85109521112935,
+   "predicted_n": 119,
+   "predicted_ms": 3914.929,
+   "predicted_per_token_ms": 33.17736440677966,
+   "predicted_per_second": 30.14103193186901
+  }
+ }
+}

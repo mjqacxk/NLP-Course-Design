@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 160,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按题目顺序用中文简短回答。每项最多30字，末尾附直接支持它的一处或多处页码如[P2]。资料不足写证据不足。"
+   },
+   {
+    "role": "user",
+    "content": "请分别回答：语言模型比较不同分词方案时选择哪种概率的方案？加 α 平滑里的 α 是哪类参数？\n[P1] 统计语言模型概述\n语言模型（统计方法）\n任何语言片断都有存在的可能，只是可能性大小不同\n例如：坚决遏制疫情蔓延势头\ns1=(坚决,遏制,疫情,蔓延,势头)\ns2=(遏制，坚决，势头，疫情,蔓延)\nP(s1),P(s2),哪个概率更大?\n语言模型：计算一个句子或者一个词序列的概率。或\n者在已出现的单词序列条件下，预测下一个出现的单\n词的概率\nP(S) = P(W1, W2,.., Wn)\nPage 20\n[P2] N-grami\n语言模型\n问题解决\n马科夫假设\n>实际应用中，第t个词的出现跟它前面n-1个词的出现\n有关(如，n<5)，即:\nP(WtlW1, W2..., Wt-1)=P(WtlWt-n+1...., Wt-1)\n这种情况下的语言模型称为n元文法(n-gram)模型\n为了减少计算复杂度，一般设n=1或者2\nPage 27\n[P3] 数据平滑\n加l法平滑(Laplace法则）\n基本思想：每一个词的出现的次数都加1。\n例如，\n>对于Unigram，设wl,w2,w3 三个词的概率分别为：\n1/3,0,2/3，加1后情况则为？\n2/6, 1/6, 3/6\n对于2-gram\ncount(wi-iwi) + 1\np(wilwi-1) =\ncount(wi-1) + |Vl\n其中，V为语料库对应的词典\nPage 30\n[P4] Unigram语言模型\n平滑（Add-αSmoothing），其中包含超参数α。\n超参数：\n在训练过程中不会被训练的，预先定义好的参数。\n可以被调整，通过经验性的调整可以提升模型效果。\nAdd-α smoothing: introduces a hyper-parameter α\n(#W ED) + α\nPage 37"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"选择概率最大的分词方案。[P1]\",\n\t\t\"a2\": \"加 α 平滑中的 α 是超参数。[P4]\" }"
+    }
+   }
+  ],
+  "created": 1796131320,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 43,
+   "prompt_tokens": 532,
+   "total_tokens": 575,
+   "prompt_tokens_details": {
+    "cached_tokens": 51
+   }
+  },
+  "id": "chatcmpl-7xw5aShpxE3f6NpTDICpG8wpOiBMNOf1",
+  "timings": {
+   "cache_n": 51,
+   "prompt_n": 481,
+   "prompt_ms": 408.877,
+   "prompt_per_token_ms": 0.850056133056133,
+   "prompt_per_second": 1176.3929005544455,
+   "predicted_n": 43,
+   "predicted_ms": 1007.868,
+   "predicted_per_token_ms": 23.996857142857145,
+   "predicted_per_second": 41.672123730488515
+  }
+ }
+}

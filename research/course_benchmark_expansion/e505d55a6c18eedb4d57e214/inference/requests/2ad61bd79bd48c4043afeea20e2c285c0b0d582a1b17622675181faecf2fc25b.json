@@ -1,0 +1,162 @@
+{
+  "id": "2ad61bd79bd48c4043afeea20e2c285c0b0d582a1b17622675181faecf2fc25b",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你在为NLP课程设计评测题。只依据给出的真实课件片段。输出自足、自然、能脱离这份输入直接提问的中文题干。不要提到单元、编号、上文、原文或页码。避免复述概念的标题作为完整得分点。每题给简明答案和必要得分点，每项写实际支持结论的片段编号、独立的事实表述和一段证据与答案中逐字共有的有辨识度的术语。原理题必须解释过程、机制或原因，比较题明确比较对象和维度，避免隐含的优劣结论。跨章题必须同时使用不同课件的两个片段。优先让第一步识别出的概念决定第二步要查的事实，保留明确的桥接概念。纯比较可归跨章，但不算多跳。每项关键事实分别引用对应片段；一段能独立回答就不要写成跨章题。数值公式题必须基于清晰的原文数字、带单位的量或可辨识的公式解释，不能从 OCR 猜测图形内容。缺少可靠依据时可少出题或返回空列表。每个指定类别和页的配额见任务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"最多四题，每页最多一题。优先出原理和对照，至少两种题型。找不到可自足的问题可以略过该页。\", \"categories\": [\"definition\", \"principle\", \"comparison\"], \"sources\": {\"P1\": \"lec7 Language Model.pdf\", \"P2\": \"lec8 word2vec.pdf\", \"P3\": \"lec8 word2vec.pdf\", \"P4\": \"lec11 大语言模型训练.pdf\"}, \"fragments\": {\"P1-1\": \"统计语言模型\\n模型参数估计\\n设词典大小为M，试估计N元模型要估计的参数(概\\n率)空间大小。\\n对于序列中第i个词，理论上词典中每一个词都可能\", \"P1-4\": \"率)空间大小。\\n对于序列中第i个词，理论上词典中每一个词都可能\\n出现在1~i-1的位置上，第i个词则有M(i-1)种历史情\\n 估计的参数数目为：M＋M² ＋...＋ MN=(M(N+1)-\\nM)/(M－1)，假定M=1000，N=4，则需要估计约\", \"P1-7\": \"估计的参数数目为：M＋M² ＋...＋ MN=(M(N+1)-\\nM)/(M－1)，假定M=1000，N=4，则需要估计约\\n1012=1万亿个参数，参数空间巨大！\\nP (W1W2 ...Wr\\n=P(w1)P(W2/W1)P(W3/WiW2) ...P(Wn/W1W2 ...Wn-1\", \"P1-10\": \"P (W1W2 ...Wr\\n=P(w1)P(W2/W1)P(W3/WiW2) ...P(Wn/W1W2 ...Wn-1\\nPage 25\", \"P2-1\": \"分布式词向量概述\\n为什么需要词表示学习算法？\\n自然语言处理与图像不同，图像更多的是感知，自然语言是认知。\\n自然语言是人类对现实世界的抽象，人抽象世界的方式太复杂了\\n（一词多义等），计算机理解起来有难度。语言的向量化特征代\", \"P2-4\": \"自然语言是人类对现实世界的抽象，人抽象世界的方式太复杂了\\n（一词多义等），计算机理解起来有难度。语言的向量化特征代\\n表了语义，此时计算机才能处理自然语言。\\n绿色的草坪上有一\\n只小狗在回头看。\", \"P3-1\": \"Word2vec模型\\nCBOW模型的优化方法\\n 基 于Hierarchical Softmax\\n基于Negative Sampling\\nSoftmac(zi) =\", \"P3-4\": \"基于Negative Sampling\\nSoftmac(zi) =\\nc=1 ezc\\nProjection\\nInput Layer\", \"P3-7\": \"Projection\\nInput Layer\\nHidden Layer\\nOutput Layer\\nLayer\", \"P3-10\": \"Output Layer\\nLayer\\nv(Contert(w)1)\\nv(Conteat(w)2)\\nconcatenate\", \"P3-13\": \"v(Conteat(w)2)\\nconcatenate\\nv(Conteat(w)n-1)\\nSample: (Contert(w),w)\\nXw\", \"P3-16\": \"Sample: (Contert(w),w)\\nXw\\nYw\\n本质都是为了避免计算词表维度的Softmax，因为涉及到庞大\\n的指数加和。\", \"P3-19\": \"本质都是为了避免计算词表维度的Softmax，因为涉及到庞大\\n的指数加和。\\nPage 41\", \"P4-1\": \"大模型的第一性原理\\nGPT-1到GPT-3，OpenAI的三次赌注\\nGPT-1（2018-06）：把\\\"预训练+微调\\\"变成NLP的标准流程\\n项目\\n内容\", \"P4-4\": \"项目\\n内容\\nImproving Language Understanding by Generative Pre-\\n论文\\nTraining（Radford等）\", \"P4-7\": \"论文\\nTraining（Radford等）\\n架构\\nDecoder-onlyTransformer，12层，512维，16头\\n参数量\", \"P4-10\": \"Decoder-onlyTransformer，12层，512维，16头\\n参数量\\n1.17亿\\nBooksCorpus（英文书籍，约7ooo本），训练目标：\\n预训练语料\", \"P4-13\": \"BooksCorpus（英文书籍，约7ooo本），训练目标：\\n预训练语料\\n标准语言模型\\n在4个任务上各加一个线性输出层做有监督微调，再\\n下游活配\", \"P4-16\": \"在4个任务上各加一个线性输出层做有监督微调，再\\n下游活配\\nGPT-I现在看起来微不足道，但\\\"GenerativePre-Training\\n这七个字定义了之后所有工作的骨架。\\nPage 22\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1600,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "questions": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "answer": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "definition",
+                      "principle",
+                      "comparison"
+                    ]
+                  },
+                  "bridge": {
+                    "type": "string"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "unit_id": {
+                          "type": "string",
+                          "enum": [
+                            "P1-1",
+                            "P1-4",
+                            "P1-7",
+                            "P1-10",
+                            "P2-1",
+                            "P2-4",
+                            "P3-1",
+                            "P3-4",
+                            "P3-7",
+                            "P3-10",
+                            "P3-13",
+                            "P3-16",
+                            "P3-19",
+                            "P4-1",
+                            "P4-4",
+                            "P4-7",
+                            "P4-10",
+                            "P4-13",
+                            "P4-16"
+                          ]
+                        },
+                        "claim": {
+                          "type": "string"
+                        },
+                        "keyword": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "unit_id",
+                        "claim",
+                        "keyword"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "question",
+                  "answer",
+                  "type",
+                  "bridge",
+                  "points"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "questions"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T13:58:50.616001+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"questions\": [\n    {\n      \"question\": \"统计语言模型中，N元模型需要估计的参数空间大小如何计算？请给出公式并解释其含义。\",\n      \"answer\": \"参数空间大小的计算公式为：M + M² + ... + MN = (M(N+1) - M)/(M－1)，其中M是词典大小，N是元数。当M=1000，N=4时，参数空间大小约为1万亿。\",\n      \"type\": \"principle\",\n      \"bridge\": \"P1-1\",\n      \"points\": [\n        {\n          \"unit_id\": \"P1-1\",\n          \"claim\": \"N元模型需要估计的参数空间大小为M + M² + ... + MN\",\n          \"keyword\": \"参数空间大小\"\n        },\n        {\n          \"unit_id\": \"P1-4\",\n          \"claim\": \"当M=1000，N=4时，参数空间大小约为1万亿\",\n          \"keyword\": \"1万亿\"\n        }\n      ]\n    },\n    {\n      \"question\": \"Word2vec模型中，为什么需要使用Hierarchical Softmax或Negative Sampling？请解释其原理。\",\n      \"answer\": \"Hierarchical Softmax和Negative Sampling都是为了避免计算词表维度的Softmax，因为涉及到庞大的指数加和。它们通过降低计算复杂度来提高训练效率。\",\n      \"type\": \"principle\",\n      \"bridge\": \"P3-16\",\n      \"points\": [\n        {\n          \"unit_id\": \"P3-16\",\n          \"claim\": \"Hierarchical Softmax和Negative Sampling都是为了避免计算词表维度的Softmax\",\n          \"keyword\": \"避免计算词表维度的Softmax\"\n        },\n        {\n          \"unit_id\": \"P3-19\",\n          \"claim\": \"因为涉及到庞大的指数加和，所以需要使用这些方法来降低计算复杂度\",\n          \"keyword\": \"庞大的指数加和\"\n        }\n      ]\n    },\n    {\n      \"question\": \"GPT-1到GPT-3的训练方法中，预训练和微调的结合如何影响模型性能？请比较GPT-1和GPT-3的参数量和结构。\",\n      \"answer\": \"GPT-1到GPT-3的训练方法中，预训练和微调的结合使得模型能够更好地适应下游任务。GPT-1的参数量为1.17亿，结构为Decoder-only Transformer，12层，512维，16头。\",\n      \"type\": \"comparison\",\n      \"bridge\": \"P4-7\",\n      \"points\": [\n        {\n          \"unit_id\": \"P4-7\",\n          \"claim\": \"GPT-1的结构为Decoder-only Transformer，12层，512维，16头\",\n          \"keyword\": \"Decoder-only Transformer\"\n        },\n        {\n          \"unit_id\": \"P4-10\",\n          \"claim\": \"GPT-1的参数量为1.17亿\",\n          \"keyword\": \"1.17亿\"\n        }\n      ]\n    },\n    {\n      \"question\": \"自然语言处理中，为什么需要词表示学习算法？请解释词向量如何帮助计算机理解自然语言。\",\n      \"answer\": \"自然语言是人类对现实世界的抽象，人抽象世界的方式太复杂（一词多义等），计算机理解起来有难度。词向量通过向量化特征表示语义，使计算机能够处理自然语言。\",\n      \"type\": \"definition\",\n      \"bridge\": \"P2-1\",\n      \"points\": [\n        {\n          \"unit_id\": \"P2-1\",\n          \"claim\": \"自然语言是人类对现实世界的抽象，人抽象世界的方式太复杂（一词多义等）\",\n          \"keyword\": \"一词多义\"\n        },\n        {\n          \"unit_id\": \"P2-4\",\n          \"claim\": \"词向量通过向量化特征表示语义，使计算机能够处理自然语言\",\n          \"keyword\": \"向量化特征\"\n        }\n      ]\n    }\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794146349,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 897,
+      "prompt_tokens": 1394,
+      "total_tokens": 2291,
+      "prompt_tokens_details": {
+        "cached_tokens": 261
+      }
+    },
+    "id": "chatcmpl-ZdvAw887Xrk1WoIGguUqoULL3pZoVyg4",
+    "timings": {
+      "cache_n": 261,
+      "prompt_n": 1133,
+      "prompt_ms": 1410.957,
+      "prompt_per_token_ms": 1.2453283318623125,
+      "prompt_per_second": 803.0010836616565,
+      "predicted_n": 897,
+      "predicted_ms": 17504.24,
+      "predicted_per_token_ms": 19.535982142857144,
+      "predicted_per_second": 51.18759797626175
+    }
+  },
+  "completed_at": "2026-11-08T13:59:09.810474+00:00",
+  "elapsed_s": 19.19445650000125
+}

@@ -1,0 +1,149 @@
+{
+  "id": "61fbfe10767630947f7889101b7a4edf712d2132ee33059bb34d04e49661c439",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "只使用所给课件。将问题的两个要求分别填在 first、second。每项写具体、简短的结论 statement，在 source 选一个来源，在 start 和 end 写包含支持结论的原文行号（首尾都包含，最多连续6行）。注意对象、条件、监督标签和推理方向。不要用相似主题代替证据。找不到直接支持时，写空字符串和0。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"固定窗口 NNLM 的历史输入怎样组织？课件对加入自注意力的 RNN 总结了怎样的补充机制？\", \"search_hints\": [\"固定窗口 NNLM 的历史输入如何组织\", \"课件中加入自注意力的 RNN 采用何种补充机制\"], \"evidence\": {\"E1\": \"1 主观题\\n2 10分\\n3 RNN模型+注意力机制的过程应该是怎样的?\", \"E2\": \"1 语言模型回顾\\n2 神经语言模型NNLM（前馈）\\n3 基于窗口(window-based)\\n4 模型的输入是什么？输出又是什么？\\n5 0000\\n6 [the\\n7 students\\n8 open\\n9 Theirl\\n10 Page 6\", \"E3\": \"1 语言模型回顾\\n2 神经语言模型NNLM\\n3 固定窗口大小的神经语言模型\\n4 books\\n5 laptops\\n6 输出概率分布\\n7 9 = softmax(Uh + b2) e RlVl\\n8 隐藏层(hiddenlayer)\\n9 h= f(We+bi)\\n10 wordembeddings串连接\\n11 e = [e(1); e(2); e(3); e(4)]\\n12 words/one-hotvectors\\n13 the\\n14 students\\n15 opened\\n16 their\\n17 α(2)\\n18 a(1)\\n19 α(3)\\n20 x)1(, x)2(, x)3(, x)t(\\n21 α(4)\\n22 Page 7\", \"E4\": \"1 RNN模型回顾\\n2 自注意力机制\\n3 在2015年的ICLR会议上，「1]提出了注意力机制。「2]在LSTM模型上提出\\n4 了自注意力机制。\\n5 https:/ /v.qq.com/x/page/t0150rxggyf.html\\n6 1.\\n7 Bahdanau,Cho,&Bengio.Neural machinetranslationbyjointlylearning to alignand\\n8 translate.InICLR,2015.\\n9 2.\\n10 Cheng,Dong,&Lapata.LongShort-TermMemory-NetworksforMachineReading.In\\n11 EMNLP,2016.\\n12 Page 14\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 512,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "statement": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "E1",
+                    "E2",
+                    "E3",
+                    "E4"
+                  ]
+                },
+                "start": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "end": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "statement",
+                "source",
+                "start",
+                "end"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "statement": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "E1",
+                    "E2",
+                    "E3",
+                    "E4"
+                  ]
+                },
+                "start": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "end": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "statement",
+                "source",
+                "start",
+                "end"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T12:59:25.595471+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"first\": {\n    \"statement\": \"固定窗口 NNLM 的历史输入是按固定窗口大小的序列组织的。\",\n    \"source\": \"E2\",\n    \"start\": 3,\n    \"end\": 5\n  },\n  \"second\": {\n    \"statement\": \"加入自注意力的 RNN 通过自注意力机制对序列进行补充，以增强对长距离依赖的建模能力。\",\n    \"source\": \"E4\",\n    \"start\": 2,\n    \"end\": 4\n  }\n}"
+        }
+      }
+    ],
+    "created": 1794229170,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 115,
+      "prompt_tokens": 629,
+      "total_tokens": 744,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-lxrBufK9DstrgR8AfR6DMSnoeEWuWaO5",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 626,
+      "prompt_ms": 913.54,
+      "prompt_per_token_ms": 1.459329073482428,
+      "prompt_per_second": 685.2464040983427,
+      "predicted_n": 115,
+      "predicted_ms": 3186.659,
+      "predicted_per_token_ms": 27.95314912280702,
+      "predicted_per_second": 35.77414464490867
+    }
+  },
+  "completed_at": "2026-11-09T12:59:30.719604+00:00",
+  "elapsed_s": 5.124113700003363
+}

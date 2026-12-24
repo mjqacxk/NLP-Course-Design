@@ -1,0 +1,147 @@
+{
+  "id": "8b461ea3902a4dc7a635588d94b3fc07b8606c9236fcd9667ac424a11dccd5a5",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是独立回合的课件题目审核员。只使用题目和列出的片段。逐题验证题干是否自然、自足、无歧义，答案及每一项得分点是否由对应片段完整支持。仅词项相同不代表支撑。检查题型，比较须有双方，原理须有机制。多证据题逐个设想去掉一个来源，判断是否会缺失必要事实。跨章是两章互补；真正多跳还需明确第一步所得概念支撑第二步，并列两章或并列定义不是多跳。数值公式如果符号不清、仅有图或缺条件则拒绝。把页码、单元、内部编号作为题干条件时拒绝。每题写明具体理由，不接受无据的推断。"
+      },
+      {
+        "role": "user",
+        "content": "{\"ed92c846564c225b-1\": {\"question\": \"维特根斯坦在1947年为什么从剑桥辞职？\", \"answer\": \"维特根斯坦在1947年坚信‘哲学教授’是‘一份荒唐的工作’，因此从剑桥辞职，以专心思考和写作。\", \"type\": \"principle\", \"bridge\": \"哲学探索的兴趣\", \"points\": [{\"claim\": \"维特根斯坦留在三一学院教授哲学，并于1939年接替摩尔成为哲学教授。\", \"quote\": \"作为论文通过了由罗素和G.E.摩尔主持评审的博士\\n答辩后，留在三一学院教授哲学，并于1939年接替\\n摩尔成为哲学教授。\\n1947年，坚信“哲学教授”是“一份荒唐的工作”\\n的维特根斯坦从剑桥辞职，以专心思考、写作。\", \"source\": \"P1\"}, {\"claim\": \"1947年，坚信‘哲学教授’是‘一份荒唐的工作’的维特根斯坦从剑桥辞职，以专心思考、写作。\", \"quote\": \"1947年，坚信“哲学教授”是“一份荒唐的工作”\\n的维特根斯坦从剑桥辞职，以专心思考、写作。\\n1951年4月29日，身患前列腺癌的维特根斯坦在好\\n友比万（EdwardBevan）医生家中与世长辞。他在\\n逝世前的最后一句话是“告诉他们，我已经有过非\", \"source\": \"P1\"}]}, \"ed92c846564c225b-2\": {\"question\": \"Word2vec和Glove是哪种类型的词向量方法？\", \"answer\": \"Word2vec和Glove都是通过预训练的词向量方法获得词嵌入的手段。\", \"type\": \"principle\", \"bridge\": \"分布式词向量概述\", \"points\": [{\"claim\": \"获得wordembedding的方法1.预训练的word embedding Word2vec (Mikolov et al)\", \"quote\": \"分布式词向量概述\\n获得wordembedding的方法\\n1.预训练的word embedding\\nWord2vec (Mikolov et al)\\nhttps://code.google.com/archive/p/word2vec/\", \"source\": \"P2\"}, {\"claim\": \"Glove (Pennington, Socher, Manning) http://nlp.stanford.edu/projects/glove/\", \"quote\": \"Word2vec (Mikolov et al)\\nhttps://code.google.com/archive/p/word2vec/\\nGlove (Pennington, Socher, Manning)\\nhttp://nlp.stanford.edu/projects/glove/\\n2.用神经网络模型训练\", \"source\": \"P2\"}]}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 760,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ed92c846564c225b-1": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "type_correct": {
+                  "type": "boolean"
+                },
+                "both_pages_needed": {
+                  "type": "boolean"
+                },
+                "chained_reasoning": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "type_correct",
+                "both_pages_needed",
+                "chained_reasoning",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "ed92c846564c225b-2": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "type_correct": {
+                  "type": "boolean"
+                },
+                "both_pages_needed": {
+                  "type": "boolean"
+                },
+                "chained_reasoning": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "type_correct",
+                "both_pages_needed",
+                "chained_reasoning",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "ed92c846564c225b-1",
+            "ed92c846564c225b-2"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T13:39:33.144643+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"ed92c846564c225b-1\": {\n    \"supported\": true,\n    \"clear\": true,\n    \"type_correct\": true,\n    \"both_pages_needed\": false,\n    \"chained_reasoning\": false,\n    \"reason\": \"题干明确询问维特根斯坦在1947年辞职的原因，答案直接引用了文本中的明确陈述：‘坚信‘哲学教授’是‘一份荒唐的工作’’，并指出其辞职的动机。题干和答案均基于提供的文本片段，没有引入外部知识。得分点中的两个主张均直接来自文本，且相互支持，没有歧义。\"\n  },\n  \"ed92c846564c225b-2\": {\n    \"supported\": true,\n    \"clear\": true,\n    \"type_correct\": true,\n    \"both_pages_needed\": false,\n    \"chained_reasoning\": false,\n    \"reason\": \"题干询问Word2vec和Glove的类型，答案明确指出它们是‘预训练的词向量方法’，这与文本中提到的‘获得wordembedding的方法1.预训练的word embedding Word2vec (Mikolov et al)’和‘Glove (Pennington, Socher, Manning)’一致。两个得分点均直接来自文本，且没有引入外部知识，题干和答案均自然、自足，无歧义。\"\n  }\n}"
+        }
+      }
+    ],
+    "created": 1794145182,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 331,
+      "prompt_tokens": 798,
+      "total_tokens": 1129,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-OIMcJXRh6uzex25pGgwTiiiGSQst2u6N",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 795,
+      "prompt_ms": 1042.447,
+      "prompt_per_token_ms": 1.3112540880503143,
+      "prompt_per_second": 762.6286995885642,
+      "predicted_n": 331,
+      "predicted_ms": 7604.3,
+      "predicted_per_token_ms": 23.043333333333333,
+      "predicted_per_second": 43.396499349052505
+    }
+  },
+  "completed_at": "2026-11-08T13:39:42.090006+00:00",
+  "elapsed_s": 8.945352800015826
+}

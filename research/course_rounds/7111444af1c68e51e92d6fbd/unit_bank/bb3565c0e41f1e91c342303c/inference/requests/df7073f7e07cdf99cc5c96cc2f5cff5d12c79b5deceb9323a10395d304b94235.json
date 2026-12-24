@@ -1,0 +1,144 @@
+{
+  "id": "df7073f7e07cdf99cc5c96cc2f5cff5d12c79b5deceb9323a10395d304b94235",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核问题自足性、参考答案每个事实和选中单元的支持关系。不能仅因为词相同就判支持。无因果依据时不得支持原因解释。图表数字或角色关系不明时判不支持。每项简短说明。自主Silver标签。"
+      },
+      {
+        "role": "user",
+        "content": "{\"questions\": {\"first\": {\"question\": \"在S1单元中，哪种粒度的切分方式能够平衡语义明确性和灵活性？\", \"answer\": \"词级别 (Word level)\", \"type\": \"definition\", \"unit_id\": \"S1-9\", \"keyword\": \"词级别 (Word level)\"}, \"second\": {\"question\": \"在S1单元中，哪种粒度的切分方式能够处理未见过的派生词或错别字？\", \"answer\": \"字符级别 (Char level)\", \"type\": \"definition\", \"unit_id\": \"S1-18\", \"keyword\": \"字符级别 (Char level)\"}, \"roles\": {\"supported\": true, \"unit_id\": \"S1-9\", \"first_question\": \"词级别 (Word level)\", \"first_value\": \"词级别 (Word level)\", \"second_question\": \"字符级别 (Char level)\", \"second_value\": \"字符级别 (Char level)\"}}, \"evidence\": {\"first\": \"词级别 (Word\\n语义明确，序列长\\n[\\\"unhappiness\\\"]\", \"second\": \"词表极小（几十到\\n几手没有独立语义，\\n字符级别（Char\", \"roles\": \"词级别 (Word\\n语义明确，序列长\\n[\\\"unhappiness\\\"]\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 640,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "roles": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second",
+            "roles"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:34:30.493990+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"词级别 (Word level) 在S1-9中被明确描述为能平衡语义明确性和灵活性，且与问题直接对应。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"字符级别 (Char level) 在S1-18中被明确描述为能处理未见过的派生词或错别字，且与问题直接对应。\"}, \"roles\": {\"supported\": true, \"clear\": true, \"reason\": \"词级别 (Word level) 和字符级别 (Char level) 分别对应S1-9和S1-18，且与问题中的角色描述一致。\"}}"
+        }
+      }
+    ],
+    "created": 1794126876,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 157,
+      "prompt_tokens": 355,
+      "total_tokens": 512,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-EvplVzJnye6MPSMYGchTkXDEy6OaTzXE",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 352,
+      "prompt_ms": 613.699,
+      "prompt_per_token_ms": 1.743463068181818,
+      "prompt_per_second": 573.5710828924277,
+      "predicted_n": 157,
+      "predicted_ms": 4506.892,
+      "predicted_per_token_ms": 28.89033333333333,
+      "predicted_per_second": 34.61365393268798
+    }
+  },
+  "completed_at": "2026-11-08T08:34:36.636058+00:00",
+  "elapsed_s": 6.142056599986972
+}

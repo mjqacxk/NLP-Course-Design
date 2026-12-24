@@ -1,0 +1,88 @@
+{
+  "id": "e4649886e4222ffd953750f1d2821b8a9745e5a5d885d2bef28ee111bba1634a",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核NLP课程短答题。只批准技术相关、题干独立明确且参考片段直接答全的题。拒绝人物履历、时效性数据、离题例子、损坏OCR、孤立标题、语义不完整或问原理却只给例子的答案。语言不同可以批准，答案必须有确定含义。只返回批准的页码。"
+      },
+      {
+        "role": "user",
+        "content": "[{\"page\": 46, \"question\": \"状态转移概率矩阵A的结构是什么？\", \"answer\": \"状态转移概率矩阵A为：\\ncloud\\nsun\\nrain\\n[0.50\\n0.375\\nsun\\n0.125\\ncloud\\n0.25\\n0.125\\n0.625\\nrain L0.25\\n0.375\\n0.375\"}, {\"page\": 4, \"question\": \"硬模型和软模型在垃圾邮件分类中的区别是什么？\", \"answer\": \"硬模型（规则/决策树）：\\n>逻辑：如果邮件包含词汇“中奖”且“金额>10000”\\n则100%判定为垃圾邮件；否则为正常邮件。\"}]"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 120,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "approved_pages": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "approved_pages"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T11:46:03.312898+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"approved_pages\": [46, 4]}"
+        }
+      }
+    ],
+    "created": 1794224764,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 12,
+      "prompt_tokens": 270,
+      "total_tokens": 282,
+      "prompt_tokens_details": {
+        "cached_tokens": 88
+      }
+    },
+    "id": "chatcmpl-0UOr28i0EOMIK3VKklKgJ40Qsgmvhoej",
+    "timings": {
+      "cache_n": 88,
+      "prompt_n": 182,
+      "prompt_ms": 399.665,
+      "prompt_per_token_ms": 2.1959615384615385,
+      "prompt_per_second": 455.38138190734736,
+      "predicted_n": 12,
+      "predicted_ms": 371.62,
+      "predicted_per_token_ms": 33.78363636363636,
+      "predicted_per_second": 29.600129164199988
+    }
+  },
+  "completed_at": "2026-11-09T11:46:04.859945+00:00",
+  "elapsed_s": 1.547141700051725
+}

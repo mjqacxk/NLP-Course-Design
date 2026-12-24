@@ -1,0 +1,148 @@
+{
+  "id": "e0a95a0bfdac4cba930af957eb1840299f247599dccd725055422330a8332794",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你在为NLP课程设计评测题。只依据给出的真实课件片段。输出自足、自然、能脱离这份输入直接提问的中文题干。不要提到单元、编号、上文、原文或页码。避免复述概念的标题作为完整得分点。每题给简明答案和必要得分点，每项写实际支持结论的片段编号、独立的事实表述和一段证据与答案中逐字共有的有辨识度的术语。原理题必须解释过程、机制或原因，比较题明确比较对象和维度，避免隐含的优劣结论。跨章题必须同时使用不同课件的两个片段。优先让第一步识别出的概念决定第二步要查的事实，保留明确的桥接概念。纯比较可归跨章，但不算多跳。每项关键事实分别引用对应片段；一段能独立回答就不要写成跨章题。数值公式题必须基于清晰的原文数字、带单位的量或可辨识的公式解释，不能从 OCR 猜测图形内容。缺少可靠依据时可少出题或返回空列表。每个指定类别和页的配额见任务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"最多两题，须综合两个不同PDF。第一题优先做桥接。bridge写可在证据中找到的桥接术语，无桥接时写空串。\", \"categories\": [\"cross_chapter\"], \"sources\": {\"P1\": \"lec10 Transformer.pdf\", \"P2\": \"lec9 RNN&LSTM.pdf\"}, \"fragments\": {\"P1-1\": \"Transformer模型\\nAttentionisallyouneed\\n>Google2016年上线的神经机器翻译系统GNMT：LSTM编码器-解码器，\\n注意力是后加上的“外挂”。痛点很具体一一循环结构必须按时间步一\\n个接一个算，训练没法并行，堆再多GPU也吃不满；长距离依赖还要绕\", \"P1-4\": \"注意力是后加上的“外挂”。痛点很具体一一循环结构必须按时间步一\\n个接一个算，训练没法并行，堆再多GPU也吃不满；长距离依赖还要绕\\n很长的路。\\n储备有两块：一是Bahdanau等人2014年已经证明注意力作为辅助机\\n制有效；二是Jakob Uszkoreit（Google Research）从2016年起一直在\", \"P1-7\": \"储备有两块：一是Bahdanau等人2014年已经证明注意力作为辅助机\\n制有效；二是Jakob Uszkoreit（Google Research）从2016年起一直在\\n想一个更激进的方案一一干脆扔掉RNN，让序列内部自注意力（self-\\nattention）自己完成建模。\\n2017年5月Facebook发了卷积版seq2seg（Gehring等人的fairseq论\", \"P1-10\": \"attention）自己完成建模。\\n2017年5月Facebook发了卷积版seq2seg（Gehring等人的fairseq论\\n文），证明不用循环结构也能打赢LSTM。这相当于告诉Google的团队：\\n循环不是必须的，那注意力为什么不行？\\nPage 13\", \"P2-1\": \"RNN模型架构\\nRNN架构\\n循环神经网络（Recurrent Neural Network,RNN）常\\n用于处理序列结构的数据，其特点是上一时刻的模型\\n隐藏层状态会作为当前时刻模型的输入，每一时刻的\", \"P2-4\": \"用于处理序列结构的数据，其特点是上一时刻的模型\\n隐藏层状态会作为当前时刻模型的输入，每一时刻的\\n隐藏层状态都会维护所有过去词的信息。\\n循环神经网络语言模型不再基于马尔可夫假设，每个\\n时刻的单词都会考虑到过去所有时刻的单词，词之间\", \"P2-7\": \"循环神经网络语言模型不再基于马尔可夫假设，每个\\n时刻的单词都会考虑到过去所有时刻的单词，词之间\\n的依赖通过隐藏层状态来获取，这刚好解决了语言模\\n型需要动态依赖的问题\\nPage18\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1600,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "questions": {
+              "type": "array",
+              "maxItems": 2,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "answer": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "cross_chapter"
+                    ]
+                  },
+                  "bridge": {
+                    "type": "string"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "unit_id": {
+                          "type": "string",
+                          "enum": [
+                            "P1-1",
+                            "P1-4",
+                            "P1-7",
+                            "P1-10",
+                            "P2-1",
+                            "P2-4",
+                            "P2-7"
+                          ]
+                        },
+                        "claim": {
+                          "type": "string"
+                        },
+                        "keyword": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "unit_id",
+                        "claim",
+                        "keyword"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "question",
+                  "answer",
+                  "type",
+                  "bridge",
+                  "points"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "questions"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T13:58:17.928098+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"questions\": [{\"question\": \"Transformer模型中，为什么注意力机制被看作是‘外挂’？请结合RNN的局限性进行解释。\", \"answer\": \"注意力机制被看作是‘外挂’，是因为它是在RNN基础上添加的辅助机制，用于解决RNN在处理序列数据时的局限性。RNN的循环结构必须按时间步依次计算，导致训练无法并行，且难以处理长距离依赖。注意力机制允许模型在处理序列时，通过自注意力机制直接捕捉长距离依赖，从而提升模型性能。\", \"type\": \"cross_chapter\", \"bridge\": \"循环结构\", \"points\": [{\"unit_id\": \"P1-1\", \"claim\": \"RNN的循环结构必须按时间步依次计算，导致训练无法并行\", \"keyword\": \"循环结构\"}, {\"unit_id\": \"P1-1\", \"claim\": \"RNN的循环结构必须按时间步依次计算，导致训练无法并行\", \"keyword\": \"训练没法并行\"}, {\"unit_id\": \"P1-4\", \"claim\": \"注意力是后加上的‘外挂’\", \"keyword\": \"注意力是后加上的‘外挂’\"}]}]}"
+        }
+      }
+    ],
+    "created": 1794146305,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 264,
+      "prompt_tokens": 915,
+      "total_tokens": 1179,
+      "prompt_tokens_details": {
+        "cached_tokens": 315
+      }
+    },
+    "id": "chatcmpl-8CjnWyKhm0aiScoGOPt19308wS0Otj6F",
+    "timings": {
+      "cache_n": 315,
+      "prompt_n": 600,
+      "prompt_ms": 826.469,
+      "prompt_per_token_ms": 1.3774483333333334,
+      "prompt_per_second": 725.9800428086231,
+      "predicted_n": 264,
+      "predicted_ms": 6442.899,
+      "predicted_per_token_ms": 24.49771482889734,
+      "predicted_per_second": 40.82013391797698
+    }
+  },
+  "completed_at": "2026-11-08T13:58:25.440626+00:00",
+  "elapsed_s": 7.512525400001323
+}

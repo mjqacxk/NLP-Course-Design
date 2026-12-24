@@ -1,0 +1,114 @@
+{
+  "id": "44ee3409e740a4873ef18068a3ac9d22e1f059743e1b65d62257b571a62e5cef",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是独立回合的课件题目审核员。只使用题目和列出的片段。逐题验证题干是否自然、自足、无歧义，答案及每一项得分点是否由对应片段完整支持。仅词项相同不代表支撑。检查题型，比较须有双方，原理须有机制。多证据题逐个设想去掉一个来源，判断是否会缺失必要事实。跨章是两章互补；真正多跳还需明确第一步所得概念支撑第二步，并列两章或并列定义不是多跳。数值公式如果符号不清、仅有图或缺条件则拒绝。把页码、单元、内部编号作为题干条件时拒绝。每题写明具体理由，不接受无据的推断。"
+      },
+      {
+        "role": "user",
+        "content": "{\"553bc6e92495985e-1\": {\"question\": \"请解释语言习得机制（LAD）的工作流程，并说明其如何帮助儿童构建母语语法。\", \"answer\": \"语言习得机制（LAD）是一个内置于人类大脑中的理论化‘装置’或‘模块’，它负责处理语言输入。其工作流程包括接收输入、运用规则和生成语法。LAD接收来自外部环境的有限语言数据，运用内置的普遍语法作为分析工具，对这些数据进行假设、检验和归纳。最终，LAD帮助儿童构建出与所处环境相匹配的、具体的母语语法，从而获得流利使用该语言的能力。\", \"type\": \"principle\", \"bridge\": \"LAD\", \"points\": [{\"claim\": \"LAD是一个内置于人类大脑中的理论化‘装置’或‘模块’，它专门负责处理语言输入。\", \"quote\": \"语言习得机制(LanguageAcquisitionDevice)\\nLAD是一个内置于人类大脑中的理论化“装置”或“模块”，它专门\\n负责处理语言输入。它不是一个物理上可定位的器官，而是一套与生\\n俱来的认知能力。\\n工作流程：\", \"source\": \"P2\"}, {\"claim\": \"LAD接收来自外部环境的、有限的语言数据（即儿童听到的话语）。\", \"quote\": \"俱来的认知能力。\\n工作流程：\\n接收输入：LAD接收来自外部环境的、有限的语言数据（即儿童听到\\n的话语）。\\n运用规则：它运用内置的普遍语法作为分析工具，对这些数据进行假\", \"source\": \"P2\"}, {\"claim\": \"LAD帮助儿童构建出与所处环境相匹配的、具体的母语语法，从而获得流利使用该语言的能力。\", \"quote\": \"的话语）。\\n运用规则：它运用内置的普遍语法作为分析工具，对这些数据进行假\\n设、检验和归纳。\\n生成语法：最终，LAD帮助儿童构建出与所处环境相匹配的、具体的\\n母语语法，从而获得流利使用该语言的能力。\", \"source\": \"P2\"}]}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 760,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "553bc6e92495985e-1": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "type_correct": {
+                  "type": "boolean"
+                },
+                "both_pages_needed": {
+                  "type": "boolean"
+                },
+                "chained_reasoning": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "type_correct",
+                "both_pages_needed",
+                "chained_reasoning",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "553bc6e92495985e-1"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T13:40:04.135408+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"553bc6e92495985e-1\": {\n    \"supported\": true,\n    \"clear\": true,\n    \"type_correct\": true,\n    \"both_pages_needed\": false,\n    \"chained_reasoning\": false,\n    \"reason\": \"题干要求解释语言习得机制（LAD）的工作流程及其如何帮助儿童构建母语语法，这一问题自然、自足，且不涉及歧义。答案中的三个得分点均由题干中提供的片段完整支持：1. LAD是内置于人类大脑中的理论化‘装置’或‘模块’，专门负责处理语言输入；2. LAD接收来自外部环境的有限语言数据；3. LAD帮助儿童构建具体的母语语法，从而获得流利使用该语言的能力。这些得分点均在提供的片段中明确提及，并且没有依赖其他未提供的信息。题型为原理类问题，符合要求。答案中的每个得分点都由题干中提供的片段完整支持，没有依赖外部知识或未提供的信息。因此，该题符合所有审核标准。\"\n  }\n}"
+        }
+      }
+    ],
+    "created": 1794145211,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 251,
+      "prompt_tokens": 644,
+      "total_tokens": 895,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-VxayOoVd1fNvZF7yA0cuE78WcIOzq68j",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 641,
+      "prompt_ms": 810.223,
+      "prompt_per_token_ms": 1.2639984399375974,
+      "prompt_per_second": 791.1402169526167,
+      "predicted_n": 251,
+      "predicted_ms": 6056.231,
+      "predicted_per_token_ms": 24.224923999999998,
+      "predicted_per_second": 41.279799267894504
+    }
+  },
+  "completed_at": "2026-11-08T13:40:11.302950+00:00",
+  "elapsed_s": 7.167540099995676
+}

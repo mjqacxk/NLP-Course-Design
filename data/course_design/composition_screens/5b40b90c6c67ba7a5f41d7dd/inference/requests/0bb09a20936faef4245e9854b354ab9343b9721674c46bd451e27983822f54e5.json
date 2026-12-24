@@ -1,0 +1,96 @@
+{
+  "id": "0bb09a20936faef4245e9854b354ab9343b9721674c46bd451e27983822f54e5",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "根据提供的课程原文回答题目。对计算题使用课件给定的量，可根据题设计算。answer填写简短结果，citations填写实际使用的证据ID。缺少必要信息时，answer填写空字符串，citations填写空数组。不得用模型记忆补全缺失的课件信息。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"按课件的 ELMo 表示计数，假设每个方向有 4 层。只保留预训练预测时实际读取的正反向输出和原始词向量，其余向量全部移除。需要移除几个向量？\", \"evidence\": [{\"id\": \"E2\", \"text\": \"RNN-LM文本生成\\n动态词向量算法ELMO\\n前向语言模型\\n斤向语亡模型\\n输出层\\n预训练\\nFAT\\nFAT\\nLSTM\\nLSTM \\nLSTM\\nLSTM\\nLSTM\\nLSTM\\n隐藏层\\nELMO\\nLSTM\\nLSTM\\nLSTM\\nLSTM\\nLSTM\\nLSTM\\n输入层\\nELMo使用了两个独立的编码器分别对前向和后向进行语言模型建模，在\\n进行预训练时，分别取最高层的正向和反向LSTM输出预测下一时刻的词。\\nPforward(wiw2..wn) = II P(wiw1:i-1; 0f)\\nPbackward(W1w2..Wn) =II P(wilwi+1:n;0b)\\nPage35\"}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "answer": {
+              "type": "string"
+            },
+            "citations": {
+              "type": "array",
+              "maxItems": 1,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "E2"
+                ]
+              }
+            }
+          },
+          "required": [
+            "answer",
+            "citations"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-07T16:14:08.226588+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"answer\": \"16\", \"citations\": [\"E2\"]}"
+        }
+      }
+    ],
+    "created": 1794068049,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 16,
+      "prompt_tokens": 340,
+      "total_tokens": 356,
+      "prompt_tokens_details": {
+        "cached_tokens": 143
+      }
+    },
+    "id": "chatcmpl-90cJxd7nEV4J4BoWcungaZIsRldQG4EF",
+    "timings": {
+      "cache_n": 143,
+      "prompt_n": 197,
+      "prompt_ms": 480.029,
+      "prompt_per_token_ms": 2.436695431472081,
+      "prompt_per_second": 410.3918721577238,
+      "predicted_n": 16,
+      "predicted_ms": 424.443,
+      "predicted_per_token_ms": 28.2962,
+      "predicted_per_second": 35.3404344046197
+    }
+  },
+  "completed_at": "2026-11-07T16:14:09.399040+00:00",
+  "elapsed_s": 1.1724567999772262
+}

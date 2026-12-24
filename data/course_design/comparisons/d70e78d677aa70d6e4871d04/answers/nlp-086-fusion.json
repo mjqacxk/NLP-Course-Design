@@ -1,0 +1,500 @@
+{
+  "answer": "长历史需求、RNN隐藏状态、LSTM遗忘门与循环计算限制之间的联系可以这样解释：\n\n1. 长历史需求：RNN模型在处理序列数据时，需要维护所有过去词的信息，通过隐藏层状态来获取词之间的依赖。然而，对于信息较为复杂的长文本，固定长度的历史词并不能提供充分的信息，模型需要依赖较长的历史才能做出准确预测[SOURCE document=e3f2faa98075ed9e45cd0882 pages=16-16]。\n\n2. RNN隐藏状态：RNN模型的隐藏状态会作为当前时刻模型的输入，每一时刻的隐藏层状态都会维护所有过去词的信息。然而，这种设计在处理长序列时存在限制，因为循环结构必须按时间步一个接一个算，训练没法并行，堆再多GPU也吃不满[SOURCE document=c2a94755bf8706ff1bc4568b pages=13-13]。\n\n3. LSTM遗忘门：LSTM通过引入遗忘门来解决RNN在处理长序列时的计算限制。LSTM的遗忘门允许模型选择性地遗忘或保留过去的信息，从而更好地处理长距离依赖。LSTM的结构设计使得它能够更有效地处理长历史需求，而不会受到循环计算限制的影响[SOURCE document=e3f2faa98075ed9e45cd0882 pages=75-75]。\n\n4. 循环计算限制：RNN的循环结构导致训练时无法并行计算，这限制了模型的训练效率。而LSTM通过引入遗忘门和循环计算的改进，解决了这一问题，使得模型能够更有效地处理长历史需求，同时避免了循环计算的限制[SOURCE document=c2a94755bf8706ff1bc4568b pages=13-13]。\n\n综上所述，长历史需求要求模型能够处理较长的序列信息，RNN的隐藏状态维护了过去的信息，但其循环结构存在计算限制。LSTM通过引入遗忘门解决了这一问题，使得模型能够更有效地处理长历史需求，同时避免了循环计算的限制。",
+  "citations": [
+    {
+      "index_id": "88cd4d771166d7de",
+      "chunk_id": "chunk-9a93686494fd84b0b4cea4acafe854ba",
+      "document_id": "c2a94755bf8706ff1bc4568b",
+      "page_start": 13,
+      "page_end": 13,
+      "title": "Transformer模型",
+      "text": "[SOURCE document=c2a94755bf8706ff1bc4568b pages=13-13 section=Transformer模型]\nTransformer模型\nAttentionisallyouneed\n>Google2016年上线的神经机器翻译系统GNMT：LSTM编码器-解码器，\n注意力是后加上的“外挂”。痛点很具体一一循环结构必须按时间步一\n个接一个算，训练没法并行，堆再多GPU也吃不满；长距离依赖还要绕\n很长的路。\n储备有两块：一是Bahdanau等人2014年已经证明注意力作为辅助机\n制有效；二是Jakob Uszkoreit（Google Research）从2016年起一直在\n想一个更激进的方案一一干脆扔掉RNN，让序列内部自注意力（self-\nattention）自己完成建模。\n2017年5月Facebook发了卷积版seq2seg（Gehring等人的fairseq论\n文），证明不用循环结构也能打赢LSTM。这相当于告诉Google的团队：\n循环不是必须的，那注意力为什么不行？\nPage 13",
+      "name": "lec10 Transformer.pdf",
+      "url": "/api/documents/c2a94755bf8706ff1bc4568b/file#page=13"
+    },
+    {
+      "index_id": "88cd4d771166d7de",
+      "chunk_id": "chunk-7b960fab82a46b87be3d7a95db789119",
+      "document_id": "e3f2faa98075ed9e45cd0882",
+      "page_start": 16,
+      "page_end": 16,
+      "title": "RNN模型架构",
+      "text": "[SOURCE document=e3f2faa98075ed9e45cd0882 pages=16-16 section=RNN模型架构]\nRNN模型架构\n(2010）\nRNN动机\n在实际场景下，固定长度的历史词并不是总能提供充\n分的信息，对于信息较为复杂的长文本，模型需要依\n赖较长的历史才能做出准确预测。\n例如：与小明一起旅行游玩总是充满了惊喜，\n你永远不会知道他将要带你到哪里去。\nPage16",
+      "name": "lec9 RNN&LSTM.pdf",
+      "url": "/api/documents/e3f2faa98075ed9e45cd0882/file#page=16"
+    },
+    {
+      "index_id": "88cd4d771166d7de",
+      "chunk_id": "chunk-d39b7673060864664e79977a9123dbdc",
+      "document_id": "e3f2faa98075ed9e45cd0882",
+      "page_start": 75,
+      "page_end": 75,
+      "title": "长短时记忆网络LSTM",
+      "text": "[SOURCE document=e3f2faa98075ed9e45cd0882 pages=75-75 section=长短时记忆网络LSTM]\n长短时记忆网络LSTM\nRNN VS.LSTM\n· State (ht): the output of LSTM.\nht\ntanh\ntanh\nht\nTt\nTwo copies of ht\nPage 75",
+      "name": "lec9 RNN&LSTM.pdf",
+      "url": "/api/documents/e3f2faa98075ed9e45cd0882/file#page=75"
+    }
+  ],
+  "evidence": [
+    {
+      "index_id": "88cd4d771166d7de",
+      "chunk_id": "chunk-7b922e3be04fae37af7b6bcceb5901de",
+      "document_id": "e3f2faa98075ed9e45cd0882",
+      "page_start": 18,
+      "page_end": 18,
+      "title": "RNN模型架构",
+      "text": "[SOURCE document=e3f2faa98075ed9e45cd0882 pages=18-18 section=RNN模型架构]\nRNN模型架构\nRNN架构\n循环神经网络（Recurrent Neural Network,RNN）常\n用于处理序列结构的数据，其特点是上一时刻的模型\n隐藏层状态会作为当前时刻模型的输入，每一时刻的\n隐藏层状态都会维护所有过去词的信息。\n循环神经网络语言模型不再基于马尔可夫假设，每个\n时刻的单词都会考虑到过去所有时刻的单词，词之间\n的依赖通过隐藏层状态来获取，这刚好解决了语言模\n型需要动态依赖的问题\nPage18",
+      "name": "lec9 RNN&LSTM.pdf",
+      "url": "/api/documents/e3f2faa98075ed9e45cd0882/file#page=18"
+    },
+    {
+      "index_id": "88cd4d771166d7de",
+      "chunk_id": "chunk-9a93686494fd84b0b4cea4acafe854ba",
+      "document_id": "c2a94755bf8706ff1bc4568b",
+      "page_start": 13,
+      "page_end": 13,
+      "title": "Transformer模型",
+      "text": "[SOURCE document=c2a94755bf8706ff1bc4568b pages=13-13 section=Transformer模型]\nTransformer模型\nAttentionisallyouneed\n>Google2016年上线的神经机器翻译系统GNMT：LSTM编码器-解码器，\n注意力是后加上的“外挂”。痛点很具体一一循环结构必须按时间步一\n个接一个算，训练没法并行，堆再多GPU也吃不满；长距离依赖还要绕\n很长的路。\n储备有两块：一是Bahdanau等人2014年已经证明注意力作为辅助机\n制有效；二是Jakob Uszkoreit（Google Research）从2016年起一直在\n想一个更激进的方案一一干脆扔掉RNN，让序列内部自注意力（self-\nattention）自己完成建模。\n2017年5月Facebook发了卷积版seq2seg（Gehring等人的fairseq论\n文），证明不用循环结构也能打赢LSTM。这相当于告诉Google的团队：\n循环不是必须的，那注意力为什么不行？\nPage 13",
+      "name": "lec10 Transformer.pdf",
+      "url": "/api/documents/c2a94755bf8706ff1bc4568b/file#page=13"
+    },
+    {
+      "index_id": "88cd4d771166d7de",
+      "chunk_id": "chunk-7b960fab82a46b87be3d7a95db789119",
+      "document_id": "e3f2faa98075ed9e45cd0882",
+      "page_start": 16,
+      "page_end": 16,
+      "title": "RNN模型架构",
+      "text": "[SOURCE document=e3f2faa98075ed9e45cd0882 pages=16-16 section=RNN模型架构]\nRNN模型架构\n(2010）\nRNN动机\n在实际场景下，固定长度的历史词并不是总能提供充\n分的信息，对于信息较为复杂的长文本，模型需要依\n赖较长的历史才能做出准确预测。\n例如：与小明一起旅行游玩总是充满了惊喜，\n你永远不会知道他将要带你到哪里去。\nPage16",
+      "name": "lec9 RNN&LSTM.pdf",
+      "url": "/api/documents/e3f2faa98075ed9e45cd0882/file#page=16"
+    },
+    {
+      "index_id": "88cd4d771166d7de",
+      "chunk_id": "chunk-d39b7673060864664e79977a9123dbdc",
+      "document_id": "e3f2faa98075ed9e45cd0882",
+      "page_start": 75,
+      "page_end": 75,
+      "title": "长短时记忆网络LSTM",
+      "text": "[SOURCE document=e3f2faa98075ed9e45cd0882 pages=75-75 section=长短时记忆网络LSTM]\n长短时记忆网络LSTM\nRNN VS.LSTM\n· State (ht): the output of LSTM.\nht\ntanh\ntanh\nht\nTt\nTwo copies of ht\nPage 75",
+      "name": "lec9 RNN&LSTM.pdf",
+      "url": "/api/documents/e3f2faa98075ed9e45cd0882/file#page=75"
+    }
+  ],
+  "raw_retrieval": {
+    "status": "success",
+    "message": "Query processed successfully",
+    "data": {
+      "entities": [
+        {
+          "entity_name": "LSTM",
+          "entity_type": "concept",
+          "description": "长短时记忆网络，与RNN对比的模型。",
+          "source_id": "chunk-d39b7673060864664e79977a9123dbdc",
+          "file_path": "unknown_source",
+          "created_at": 1794027248
+        },
+        {
+          "entity_name": "RNN梯度消失问题",
+          "entity_type": "concept",
+          "description": "循环神经网络训练中梯度在反向传播过程中逐渐消失的问题，是文档讨论的主题之一。",
+          "source_id": "chunk-179579051797fa0094dbf850fc0df06e",
+          "file_path": "unknown_source",
+          "created_at": 1793384872
+        },
+        {
+          "entity_name": "Stacked RNN",
+          "entity_type": "method",
+          "description": "堆叠式循环神经网络结构，在文档中作为与LSTM相关的内容出现。",
+          "source_id": "chunk-9aeb0bd491a008d8e07ee8e6ecfa9a44",
+          "file_path": "unknown_source",
+          "created_at": 1794027248
+        },
+        {
+          "entity_name": "长短时记忆网络LSTM",
+          "entity_type": "concept",
+          "description": "一种用于处理序列数据的神经网络模型，在文档章节标题中被提及。<SEP>一种循环神经网络变体，文档以其为章节主题进行介绍，并与RNN进行对比。<SEP>一种循环神经网络变体，文档中以其为标题进行介绍，并与RNN进行对比。<SEP>一种循环神经网络变体，文档标题所指的主题，用于处理序列数据。<SEP>一种循环神经网络变体，用于处理序列数据，在文档第78页作为章节标题出现。",
+          "source_id": "chunk-179579051797fa0094dbf850fc0df06e<SEP>chunk-5142c59fc07a9ddbe257cb24072a4bd7<SEP>chunk-dc622c3d979361aefd33e2e35d546642<SEP>chunk-d39b7673060864664e79977a9123dbdc<SEP>chunk-9aeb0bd491a008d8e07ee8e6ecfa9a44",
+          "file_path": "unknown_source",
+          "created_at": 1793384918
+        },
+        {
+          "entity_name": "RNN优化",
+          "entity_type": "method",
+          "description": "针对循环神经网络(RNN)的优化方法，在文档中作为与LSTM相关的内容出现。",
+          "source_id": "chunk-9aeb0bd491a008d8e07ee8e6ecfa9a44",
+          "file_path": "unknown_source",
+          "created_at": 1793384918
+        },
+        {
+          "entity_name": "LSTM编码器-解码器",
+          "entity_type": "method",
+          "description": "GNMT采用的循环神经网络结构，必须按时间步逐个计算，训练无法并行，且长距离依赖路径较长。",
+          "source_id": "chunk-9a93686494fd84b0b4cea4acafe854ba",
+          "file_path": "unknown_source",
+          "created_at": 1794027248
+        },
+        {
+          "entity_name": "GNMT",
+          "entity_type": "artifact",
+          "description": "Google于2016年上线的神经机器翻译系统，采用LSTM编码器-解码器结构，注意力机制为后加的外挂组件。",
+          "source_id": "chunk-9a93686494fd84b0b4cea4acafe854ba",
+          "file_path": "unknown_source",
+          "created_at": 1794027248
+        },
+        {
+          "entity_name": "RNN",
+          "entity_type": "concept",
+          "description": "循环神经网络，在文档中作为与LSTM进行对比的对象。<SEP>循环神经网络，文档中将其与长短时记忆网络LSTM进行对比。<SEP>循环神经网络，在文档中与LSTM进行对比。",
+          "source_id": "chunk-5142c59fc07a9ddbe257cb24072a4bd7<SEP>chunk-dc622c3d979361aefd33e2e35d546642<SEP>chunk-d39b7673060864664e79977a9123dbdc",
+          "file_path": "unknown_source",
+          "created_at": 1793384906
+        },
+        {
+          "entity_name": "RNN模型架构",
+          "entity_type": "concept",
+          "description": "一种用于处理序列数据的神经网络模型架构，2010年提出，其动机在于解决固定长度历史词无法为复杂长文本提供充分信息的问题，使模型能够依赖较长的历史做出准确预测。<SEP>循环神经网络的架构设计，核心特点是隐藏层状态在时间步之间传递，使模型能够利用历史信息处理序列数据。",
+          "source_id": "chunk-7b960fab82a46b87be3d7a95db789119<SEP>chunk-7b922e3be04fae37af7b6bcceb5901de",
+          "file_path": "unknown_source",
+          "created_at": 1794027248
+        },
+        {
+          "entity_name": "遗忘门",
+          "entity_type": "concept",
+          "description": "LSTM中的门控机制，以向量形式存在，形状与c和h相同；值为零表示“不让任何信息通过”，值为一表示“让所有信息通过”。<SEP>LSTM中的门控机制，以向量f表示，形状与c和h相同；值为零表示“不让任何信息通过”，值为一表示“让所有信息通过”。",
+          "source_id": "chunk-5142c59fc07a9ddbe257cb24072a4bd7<SEP>chunk-dc622c3d979361aefd33e2e35d546642",
+          "file_path": "unknown_source",
+          "created_at": 1793384906
+        },
+        {
+          "entity_name": "小明",
+          "entity_type": "person",
+          "description": "文本示例中的人物，与说话者一起旅行游玩，其行为充满惊喜，让人无法预知他将要带人去往哪里。",
+          "source_id": "chunk-7b960fab82a46b87be3d7a95db789119",
+          "file_path": "unknown_source",
+          "created_at": 1793384840
+        }
+      ],
+      "relationships": [
+        {
+          "src_id": "LSTM",
+          "tgt_id": "长短时记忆网络LSTM",
+          "description": "长短时记忆网络LSTM即LSTM，文档标题与正文使用两种名称指代同一模型。",
+          "keywords": "全称与缩写,别名",
+          "weight": 1.0,
+          "source_id": "chunk-d39b7673060864664e79977a9123dbdc",
+          "file_path": "unknown_source",
+          "created_at": 1793384906
+        },
+        {
+          "src_id": "RNN梯度消失问题",
+          "tgt_id": "长短时记忆网络LSTM",
+          "description": "长短时记忆网络LSTM被提出用于应对循环神经网络中的梯度消失问题。",
+          "keywords": "关联,解决",
+          "weight": 1.0,
+          "source_id": "chunk-179579051797fa0094dbf850fc0df06e",
+          "file_path": "unknown_source",
+          "created_at": 1793384872
+        },
+        {
+          "src_id": "遗忘门",
+          "tgt_id": "长短时记忆网络LSTM",
+          "description": "遗忘门是长短时记忆网络LSTM的组成部分，用于控制信息通过。<SEP>遗忘门是长短时记忆网络LSTM中的门控机制之一。",
+          "keywords": "组成,门控机制",
+          "weight": 2.0,
+          "source_id": "chunk-5142c59fc07a9ddbe257cb24072a4bd7<SEP>chunk-dc622c3d979361aefd33e2e35d546642",
+          "file_path": "unknown_source",
+          "created_at": 1793384906
+        },
+        {
+          "src_id": "RNN优化",
+          "tgt_id": "长短时记忆网络LSTM",
+          "description": "长短时记忆网络LSTM与RNN优化在文档同一章节中并列出现，LSTM属于RNN的优化方向。",
+          "keywords": "优化,关联",
+          "weight": 1.0,
+          "source_id": "chunk-9aeb0bd491a008d8e07ee8e6ecfa9a44",
+          "file_path": "unknown_source",
+          "created_at": 1793384918
+        },
+        {
+          "src_id": "RNN",
+          "tgt_id": "长短时记忆网络LSTM",
+          "description": "文档以“RNN VS. LSTM”的形式将长短时记忆网络LSTM与RNN进行对比。<SEP>文档以“RNN VS. LSTM”为小标题，将长短时记忆网络LSTM与RNN进行对比。",
+          "keywords": "对比,模型比较",
+          "weight": 2.0,
+          "source_id": "chunk-5142c59fc07a9ddbe257cb24072a4bd7<SEP>chunk-dc622c3d979361aefd33e2e35d546642",
+          "file_path": "unknown_source",
+          "created_at": 1793384906
+        },
+        {
+          "src_id": "Stacked RNN",
+          "tgt_id": "长短时记忆网络LSTM",
+          "description": "长短时记忆网络LSTM与Stacked RNN在文档同一章节中并列出现，均涉及循环神经网络结构。",
+          "keywords": "关联,结构",
+          "weight": 1.0,
+          "source_id": "chunk-9aeb0bd491a008d8e07ee8e6ecfa9a44",
+          "file_path": "unknown_source",
+          "created_at": 1793384918
+        },
+        {
+          "src_id": "RNN模型架构",
+          "tgt_id": "小明",
+          "description": "RNN模型架构以与小明一起旅行游玩充满惊喜、无法预知目的地的例子，说明复杂长文本需要依赖较长历史信息才能准确预测。",
+          "keywords": "示例说明,长文本预测",
+          "weight": 1.0,
+          "source_id": "chunk-7b960fab82a46b87be3d7a95db789119",
+          "file_path": "unknown_source",
+          "created_at": 1793384840
+        },
+        {
+          "src_id": "The Cat Sat Mat",
+          "tgt_id": "长短时记忆网络LSTM",
+          "description": "文档以“the cat sat mat”词序列作为示例，用于说明LSTM所处理的序列数据。",
+          "keywords": "序列数据,示例",
+          "weight": 1.0,
+          "source_id": "chunk-9aeb0bd491a008d8e07ee8e6ecfa9a44",
+          "file_path": "unknown_source",
+          "created_at": 1793384918
+        },
+        {
+          "src_id": "RNN模型架构",
+          "tgt_id": "循环神经网络",
+          "description": "RNN模型架构是循环神经网络的架构设计，描述了其隐藏层状态的传递方式。",
+          "keywords": "架构组成,模型设计",
+          "weight": 1.0,
+          "source_id": "chunk-7b922e3be04fae37af7b6bcceb5901de",
+          "file_path": "unknown_source",
+          "created_at": 1793384840
+        },
+        {
+          "src_id": "LSTM",
+          "tgt_id": "RNN",
+          "description": "文档以“RNN VS. LSTM”为标题对两者进行比较。",
+          "keywords": "对比",
+          "weight": 1.0,
+          "source_id": "chunk-d39b7673060864664e79977a9123dbdc",
+          "file_path": "unknown_source",
+          "created_at": 1793384906
+        },
+        {
+          "src_id": "GNMT",
+          "tgt_id": "LSTM编码器-解码器",
+          "description": "GNMT采用LSTM编码器-解码器结构，注意力为后加的外挂。",
+          "keywords": "采用",
+          "weight": 1.0,
+          "source_id": "chunk-9a93686494fd84b0b4cea4acafe854ba",
+          "file_path": "unknown_source",
+          "created_at": 1793384459
+        },
+        {
+          "src_id": "LSTM",
+          "tgt_id": "State (ht)",
+          "description": "State (ht)被描述为LSTM的输出。",
+          "keywords": "输出",
+          "weight": 1.0,
+          "source_id": "chunk-d39b7673060864664e79977a9123dbdc",
+          "file_path": "unknown_source",
+          "created_at": 1793384906
+        },
+        {
+          "src_id": "循环神经网络",
+          "tgt_id": "隐藏层状态",
+          "description": "循环神经网络中上一时刻的隐藏层状态作为当前时刻模型的输入，每一时刻的隐藏层状态维护所有过去词的信息。",
+          "keywords": "信息维护,状态传递",
+          "weight": 1.0,
+          "source_id": "chunk-7b922e3be04fae37af7b6bcceb5901de",
+          "file_path": "unknown_source",
+          "created_at": 1793384840
+        },
+        {
+          "src_id": "GPT",
+          "tgt_id": "Transformer",
+          "description": "GPT依赖Transformer的结构来保证输入文本每个位置只能依赖过去时刻的信息。",
+          "keywords": "依赖,结构基础",
+          "weight": 1.0,
+          "source_id": "chunk-8a50fbc1c1814d35e878e02c72e35135",
+          "file_path": "unknown_source",
+          "created_at": 1793384515
+        }
+      ],
+      "chunks": [
+        {
+          "reference_id": "",
+          "content": "[SOURCE document=e3f2faa98075ed9e45cd0882 pages=18-18 section=RNN模型架构]\nRNN模型架构\nRNN架构\n循环神经网络（Recurrent Neural Network,RNN）常\n用于处理序列结构的数据，其特点是上一时刻的模型\n隐藏层状态会作为当前时刻模型的输入，每一时刻的\n隐藏层状态都会维护所有过去词的信息。\n循环神经网络语言模型不再基于马尔可夫假设，每个\n时刻的单词都会考虑到过去所有时刻的单词，词之间\n的依赖通过隐藏层状态来获取，这刚好解决了语言模\n型需要动态依赖的问题\nPage18",
+          "file_path": "unknown_source",
+          "chunk_id": "chunk-7b922e3be04fae37af7b6bcceb5901de"
+        },
+        {
+          "reference_id": "",
+          "content": "[SOURCE document=c2a94755bf8706ff1bc4568b pages=67-67 section=Transformer应用]\nTransformer应用\n生成式预训练语言模型GPT\nGPT采用生成式预训练方法，单向意味着模型只能从左到右或从右到左\n对文本序列建模，Transformer的结构保证了输入文本每个位置只能依\n赖过去时刻的信息。\nVi=v,+v,\nh(L) = Transformer-Block(L) (h,\nP(wilw1, ., wi-1) = Softmax(Weh(L) + bout)\ncPT(w) = -log P(wilwo...wi-1; 0)\ni=1\nPage 67",
+          "file_path": "unknown_source",
+          "chunk_id": "chunk-8a50fbc1c1814d35e878e02c72e35135"
+        },
+        {
+          "reference_id": "",
+          "content": "[SOURCE document=e3f2faa98075ed9e45cd0882 pages=16-16 section=RNN模型架构]\nRNN模型架构\n(2010）\nRNN动机\n在实际场景下，固定长度的历史词并不是总能提供充\n分的信息，对于信息较为复杂的长文本，模型需要依\n赖较长的历史才能做出准确预测。\n例如：与小明一起旅行游玩总是充满了惊喜，\n你永远不会知道他将要带你到哪里去。\nPage16",
+          "file_path": "unknown_source",
+          "chunk_id": "chunk-7b960fab82a46b87be3d7a95db789119"
+        },
+        {
+          "reference_id": "",
+          "content": "[SOURCE document=c2a94755bf8706ff1bc4568b pages=13-13 section=Transformer模型]\nTransformer模型\nAttentionisallyouneed\n>Google2016年上线的神经机器翻译系统GNMT：LSTM编码器-解码器，\n注意力是后加上的“外挂”。痛点很具体一一循环结构必须按时间步一\n个接一个算，训练没法并行，堆再多GPU也吃不满；长距离依赖还要绕\n很长的路。\n储备有两块：一是Bahdanau等人2014年已经证明注意力作为辅助机\n制有效；二是Jakob Uszkoreit（Google Research）从2016年起一直在\n想一个更激进的方案一一干脆扔掉RNN，让序列内部自注意力（self-\nattention）自己完成建模。\n2017年5月Facebook发了卷积版seq2seg（Gehring等人的fairseq论\n文），证明不用循环结构也能打赢LSTM。这相当于告诉Google的团队：\n循环不是必须的，那注意力为什么不行？\nPage 13",
+          "file_path": "unknown_source",
+          "chunk_id": "chunk-9a93686494fd84b0b4cea4acafe854ba"
+        },
+        {
+          "reference_id": "",
+          "content": "[SOURCE document=e3f2faa98075ed9e45cd0882 pages=75-75 section=长短时记忆网络LSTM]\n长短时记忆网络LSTM\nRNN VS.LSTM\n· State (ht): the output of LSTM.\nht\ntanh\ntanh\nht\nTt\nTwo copies of ht\nPage 75",
+          "file_path": "unknown_source",
+          "chunk_id": "chunk-d39b7673060864664e79977a9123dbdc"
+        },
+        {
+          "reference_id": "",
+          "content": "[SOURCE document=e3f2faa98075ed9e45cd0882 pages=62-62 section=长短时记忆网络LSTM]\n长短时记忆网络LSTM\nRNN梯度消失问题\nay(t)\nay(t)\n梯度：：\nJ(4) (0)\naWn\nSh(1)\nh(1)\nh(2)\nh(3)\nh(4)\nSh(2)\nah(3)\nSh(2)\ngj(4)\ngj(4)\nSh(3)\nSh(4)\ng(4)\nh(1)\nSh(1)\n(t)e\nSh(2)\nSh(2)\ngh(3)\nah(3)\nOh(4)\nPage 62",
+          "file_path": "unknown_source",
+          "chunk_id": "chunk-179579051797fa0094dbf850fc0df06e"
+        },
+        {
+          "reference_id": "",
+          "content": "[SOURCE document=e3f2faa98075ed9e45cd0882 pages=78-78 section=长短时记忆网络LSTM]\n长短时记忆网络LSTM\nRNN优化\nStacked RNN\nA\"\nthe\ncat\nsat\nmat\nPage78",
+          "file_path": "unknown_source",
+          "chunk_id": "chunk-9aeb0bd491a008d8e07ee8e6ecfa9a44"
+        },
+        {
+          "reference_id": "",
+          "content": "[SOURCE document=e3f2faa98075ed9e45cd0882 pages=68-68 section=长短时记忆网络LSTM]\n长短时记忆网络LSTM\nRNN VS.LSTM\nElementwisemultiplicationof2vectors\n0.9\nr0.51\n0.45\n0.2\n-0.5\n-0.5\n10.81\n-0.11\n-0.08-\noutput\n· Forget gate (f): a vector (the same shape as c and h)\n• A value of zero means \"let nothing through\".\n· A value of one means \"let everything through!\"\nPage68",
+          "file_path": "unknown_source",
+          "chunk_id": "chunk-5142c59fc07a9ddbe257cb24072a4bd7"
+        }
+      ],
+      "references": []
+    },
+    "metadata": {
+      "query_mode": "hybrid",
+      "keywords": {
+        "high_level": [
+          "RNN",
+          "LSTM",
+          "Transformer",
+          "long-term dependency",
+          "hidden state",
+          "forget gate",
+          "recurrent computation",
+          "limitation"
+        ],
+        "low_level": [
+          "RNN",
+          "LSTM",
+          "Transformer",
+          "long-term dependency",
+          "hidden state",
+          "forget gate",
+          "recurrent computation",
+          "limitation"
+        ]
+      },
+      "processing_info": {
+        "total_entities_found": 15,
+        "total_relations_found": 20,
+        "entities_after_truncation": 11,
+        "relations_after_truncation": 14,
+        "merged_chunks_count": 9,
+        "final_chunks_count": 8
+      }
+    }
+  },
+  "raw_answer": "{\n  \"answer\": \"长历史需求、RNN隐藏状态、LSTM遗忘门与循环计算限制之间的联系可以这样解释：\\n\\n1. 长历史需求：RNN模型在处理序列数据时，需要维护所有过去词的信息，通过隐藏层状态来获取词之间的依赖。然而，对于信息较为复杂的长文本，固定长度的历史词并不能提供充分的信息，模型需要依赖较长的历史才能做出准确预测[C3]。\\n\\n2. RNN隐藏状态：RNN模型的隐藏状态会作为当前时刻模型的输入，每一时刻的隐藏层状态都会维护所有过去词的信息。然而，这种设计在处理长序列时存在限制，因为循环结构必须按时间步一个接一个算，训练没法并行，堆再多GPU也吃不满[C2]。\\n\\n3. LSTM遗忘门：LSTM通过引入遗忘门来解决RNN在处理长序列时的计算限制。LSTM的遗忘门允许模型选择性地遗忘或保留过去的信息，从而更好地处理长距离依赖。LSTM的结构设计使得它能够更有效地处理长历史需求，而不会受到循环计算限制的影响[C4]。\\n\\n4. 循环计算限制：RNN的循环结构导致训练时无法并行计算，这限制了模型的训练效率。而LSTM通过引入遗忘门和循环计算的改进，解决了这一问题，使得模型能够更有效地处理长历史需求，同时避免了循环计算的限制[C2]。\\n\\n综上所述，长历史需求要求模型能够处理较长的序列信息，RNN的隐藏状态维护了过去的信息，但其循环结构存在计算限制。LSTM通过引入遗忘门解决了这一问题，使得模型能够更有效地处理长历史需求，同时避免了循环计算的限制。\",\n  \"citations\": [\"C3\", \"C2\", \"C4\"]\n}",
+  "parsed": {
+    "answer": "长历史需求、RNN隐藏状态、LSTM遗忘门与循环计算限制之间的联系可以这样解释：\n\n1. 长历史需求：RNN模型在处理序列数据时，需要维护所有过去词的信息，通过隐藏层状态来获取词之间的依赖。然而，对于信息较为复杂的长文本，固定长度的历史词并不能提供充分的信息，模型需要依赖较长的历史才能做出准确预测[C3]。\n\n2. RNN隐藏状态：RNN模型的隐藏状态会作为当前时刻模型的输入，每一时刻的隐藏层状态都会维护所有过去词的信息。然而，这种设计在处理长序列时存在限制，因为循环结构必须按时间步一个接一个算，训练没法并行，堆再多GPU也吃不满[C2]。\n\n3. LSTM遗忘门：LSTM通过引入遗忘门来解决RNN在处理长序列时的计算限制。LSTM的遗忘门允许模型选择性地遗忘或保留过去的信息，从而更好地处理长距离依赖。LSTM的结构设计使得它能够更有效地处理长历史需求，而不会受到循环计算限制的影响[C4]。\n\n4. 循环计算限制：RNN的循环结构导致训练时无法并行计算，这限制了模型的训练效率。而LSTM通过引入遗忘门和循环计算的改进，解决了这一问题，使得模型能够更有效地处理长历史需求，同时避免了循环计算的限制[C2]。\n\n综上所述，长历史需求要求模型能够处理较长的序列信息，RNN的隐藏状态维护了过去的信息，但其循环结构存在计算限制。LSTM通过引入遗忘门解决了这一问题，使得模型能够更有效地处理长历史需求，同时避免了循环计算的限制。",
+    "citations": [
+      "C3",
+      "C2",
+      "C4"
+    ]
+  },
+  "answer_receipt": "a2ee0f7114da553f511cce1e8bcd9433cc0159073e0a3ff70585800b3d84a002.json",
+  "method": "fusion",
+  "mode": "hybrid",
+  "index_id": "f9f7b4e0fcb402c3222b0b20",
+  "context": {
+    "context_tokens": 818,
+    "budget": 2800,
+    "skipped_chunk_ids": [
+      "chunk-9aeb0bd491a008d8e07ee8e6ecfa9a44",
+      "chunk-8a50fbc1c1814d35e878e02c72e35135",
+      "chunk-179579051797fa0094dbf850fc0df06e",
+      "chunk-5142c59fc07a9ddbe257cb24072a4bd7",
+      "chunk-e8b9794dce2e819157835af9f2aea117",
+      "chunk-694ae342d4e68d4235e85c1768b8f2dc",
+      "chunk-fb05651a9a879575a4681ee8cab84699",
+      "chunk-5c7d2b1e07aaaf8b623c274a2512f766",
+      "chunk-cc2b037bdbe456fcac27d138722b5e43",
+      "chunk-7bd86aec307f3e5a30c83401f63f832f",
+      "chunk-425f4dd819c8e3ad0cd6c89688b1b06b",
+      "chunk-c1b49d4ace8e56d21cf55edc7bd38bfc",
+      "chunk-812493acf6b701a0501ca9061f13b1b2",
+      "chunk-bdd172bdd4cc0a3387db8d62322c12f7",
+      "chunk-2191c6b2befbc31385931297140fea15",
+      "chunk-098036bbd96e7942f24bdd8d2f9e6694",
+      "chunk-94bb67876a081773b8e4969e3b74d6f4",
+      "chunk-7ec95585bd38999181f102fe1843fb26",
+      "chunk-dc622c3d979361aefd33e2e35d546642",
+      "chunk-2355a29c4c02c7c2ae8a5f9584b9ef2b",
+      "chunk-235f659815e7e2a87c44f41d2a963222",
+      "chunk-be2ded0bddc54b348c7791df7194505d",
+      "chunk-b46b56b31ea24c737454b569be2de371",
+      "chunk-99c2bb7e7c20c5244a73cd8c6474af6c",
+      "chunk-23c85cb611dd98c34774e3c237e7ceb8",
+      "chunk-bd26b68607f349217d13eafd2d51e2a3",
+      "chunk-45a8ad6ec581fa73e429493359f3939f",
+      "chunk-8ebf157d7e63eb3a8202f24198c22b4b",
+      "chunk-47addfae3696d8a5a955fc484fe60b5b",
+      "chunk-1a0625f597bd740d6a09859a98b9ae46",
+      "chunk-58b03e7620206c3c37e721f311f9c518",
+      "chunk-24582cb40b894be1ec8f09d3b39bbb11",
+      "chunk-d52b7033631db2e4ca112c5a89bb9d6d",
+      "chunk-d74e1f47fcb936398c9cda3d971dc902",
+      "chunk-09d653aa5deb3fa28754a19a96f8095f",
+      "chunk-3d1b3d38fc16e1749c962067b2dbd328"
+    ]
+  },
+  "scope": {
+    "kind": "knowledge_graph",
+    "pages": 40,
+    "index_id": "f9f7b4e0fcb402c3222b0b20"
+  },
+  "usage_before": {
+    "requests": 63,
+    "input_tokens_charged": 36745,
+    "output_tokens_charged": 3435,
+    "states": {
+      "success": 63
+    },
+    "caps": {
+      "requests": 600,
+      "input_tokens": 4915200,
+      "output_tokens": 500000
+    },
+    "paid_api_requests": 0
+  },
+  "usage_after": {
+    "requests": 66,
+    "input_tokens_charged": 38353,
+    "output_tokens_charged": 3920,
+    "states": {
+      "success": 66
+    },
+    "caps": {
+      "requests": 600,
+      "input_tokens": 4915200,
+      "output_tokens": 500000
+    },
+    "paid_api_requests": 0
+  },
+  "elapsed_s": 19.024948699996457,
+  "model": "qwen3-4b-q4km",
+  "paid_api_requests": 0,
+  "question_id": "nlp-086",
+  "question": "结合RNN与LSTM和Transformer两份课件，解释长历史需求、RNN隐藏状态、LSTM遗忘门与循环计算限制之间的联系。",
+  "completed_at": "2026-11-07T05:11:45.476433+00:00"
+}

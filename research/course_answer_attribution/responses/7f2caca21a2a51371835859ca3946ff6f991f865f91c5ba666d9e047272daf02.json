@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 240,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按顺序分别简答两个问题；每项末尾用[P1]这样的编号注明直接支持该项的课件。证据不足请说明。"
+   },
+   {
+    "role": "user",
+    "content": "（1）输入是句法或语义表示，输出是自然语言文本，这一步在文本生成中叫什么？\n（2）ELMO使用了什么方法进行预训练？\n[P1] 文本生成任务介绍\nRealization\n The generation of natural language text from\nsyntactic/semantic representations\nSemantic dependency graphs (logical forms) example:\ns[dcl]inp/np\nhave.03\n<IENSE>pres\nh1\n<Arg0>\n<Arg1>\nhe\npoint\nh2\np1\nNUM>S\n<Arg1>\n<Dety\n<GenRel>\nwant.01\n<TENSE>pres\nnp/n\n<Arg1>\nh3\nhe\nm1\nnp\nmake.03\ndu/dulqis\nLogical form for he has a point he wants to make, with gold standard CCG supertags for\neach node\nPage 96\n[P2] 文本生成任务介绍\nRealization（实现)\n从句法/语义表示生成自然语言文本\n语义依赖关系图（逻辑形式）示例：\ns[dci]np/np\nhave.03\n<TENSE>pres\nh1\n<Arg1>\nhe\npoint\np1\n<Det>\n<GenRe>\ns[dci]np/(s[to]np)\nwant.01\na1\nW1\n<IENSE>pres\n<Arg1>\nnp/n\nh3\nhe\nm1\ndu\nmake.03\ndu/dulals\nLogical form for he has a point he wants to make, with gold standard CCG supertags for\nPage 74\neach node\n[P3] 预训练语言模型\n预训练语言模型\nELMo为代表的动态词向量模型开启了语言模型预训\n练的大门，此后以GPT和BERT为代表的基于\nTransformer的大规模预训练语言模型的出现，使得\n自然语言处理全面进入了预训练微调范式新时代。\nELMo\nLstm\nLstm\nLstm\nLstm\nLstm\nLstm\nLstm\nLstm\nLstm\nLstm\nLstm\nLstm\nPage.32\n[P4] RNN-LM文本生成\n动态词向量算法ELMO\n前向语言模型\n斤向语亡模型\n输出层\n预训练\nFAT\nFAT\nLSTM\nLSTM \nLSTM\nLSTM\nLSTM\nLSTM\n隐藏层\nELMO\nLSTM\nLSTM\nLSTM\nLSTM\nLSTM\nLSTM\n输入层\nELMo使用了两个独立的编码器分别对前向和后向进行语言模型建模，在\n进行预训练时，分别取最高层的正向和反向LSTM输出预测下一时刻的词。\nPforward(wiw2..wn) = II P(wiw1:i-1; 0f)\nPbackward(W1w2..Wn) =II P(wilwi+1:n;0b)\nPage35"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"（1）输入是句法或语义表示，输出是自然语言文本，这一步在文本生成中叫什么？\",\n  \"a2\": \"（2）ELMO使用了什么方法进行预训练？\" }"
+    }
+   }
+  ],
+  "created": 1796145703,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 57,
+   "prompt_tokens": 698,
+   "total_tokens": 755,
+   "prompt_tokens_details": {
+    "cached_tokens": 42
+   }
+  },
+  "id": "chatcmpl-MKIcvsXa4jfm0WOYy6HqNTSt1NoIRQTe",
+  "timings": {
+   "cache_n": 42,
+   "prompt_n": 656,
+   "prompt_ms": 507.436,
+   "prompt_per_token_ms": 0.773530487804878,
+   "prompt_per_second": 1292.7738670492438,
+   "predicted_n": 57,
+   "predicted_ms": 1105.485,
+   "predicted_per_token_ms": 19.740803571428568,
+   "predicted_per_second": 50.65649918361624
+  }
+ }
+}

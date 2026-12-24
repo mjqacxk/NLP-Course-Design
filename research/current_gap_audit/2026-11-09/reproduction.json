@@ -1,0 +1,277 @@
+{
+  "at": "2026-11-09T13:26:43.802398+00:00",
+  "purpose": "Audit counterexamples, not fixed-behavior tests",
+  "probes": {
+    "quote_and_contract": {
+      "reproduced": true,
+      "evidence": {
+        "unsupported_claim_passes_format_contract": true,
+        "accepted_answer": "BERT has 999 trillion parameters.[SOURCE document=aaaaaaaaaaaaaaaaaaaaaaaa pages=1-1]",
+        "literal_quote_for_parameter_question": [
+          {
+            "source": "C1",
+            "quote": "BERT uses masked language modeling."
+          }
+        ],
+        "note": "Synthetic parser counterexample, not a measured hallucination rate."
+      }
+    },
+    "page_guard": {
+      "reproduced": true,
+      "evidence": {
+        "questions": [
+          "《lesson.pdf》PDF 物理第 1 页，请解释 BERT，仅使用这一页。",
+          "《lesson.pdf》PDF 物理第 1 页，请解释 BERT，仅使用这一页？",
+          "请只根据《lesson.pdf》第 1 页回答 BERT 是什么？"
+        ],
+        "page_guard_recognized": [
+          true,
+          false,
+          false
+        ]
+      }
+    },
+    "split_page_guard": {
+      "reproduced": true,
+      "evidence": {
+        "question": "（1）《lesson.pdf》PDF 物理第 1 页，请解释 BERT，仅使用这一页？\n（2）什么是注意力？",
+        "reader_calls": 2,
+        "requested_page": 1,
+        "returned_page": 2,
+        "method": "course_text_explicit_two_part"
+      }
+    },
+    "repair_sources_and_usage": {
+      "reproduced": true,
+      "evidence": {
+        "initial_cited_document": "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "repair_cited_document": "bbbbbbbbbbbbbbbbbbbbbbbb",
+        "new_source_revalidation_calls": 0,
+        "repair_model_calls": 1,
+        "reported_answer_cache_hit": true,
+        "reported_usage_after": {
+          "requests": 2
+        },
+        "separate_repair_usage": {
+          "requests": 1
+        },
+        "note": "Initial validated result is mocked; the real repair and release wrapper run."
+      }
+    },
+    "archived_graph": {
+      "reproduced": true,
+      "evidence": {
+        "catalog_document_removed": true,
+        "returned_citations": 1,
+        "returned_document_id": "577539ade43156e47b74a692",
+        "real_query_implementation": "CourseDemo.query"
+      }
+    },
+    "graph_manifest": {
+      "reproduced": true,
+      "evidence": {
+        "modified_sources_without_checksum_are_accepted": true,
+        "valid_serving_index_inherits_parent_not_ready": {
+          "enabled": true,
+          "ready": false,
+          "reason": "parent missing",
+          "index_id": "index",
+          "index": {
+            "release_id": "release",
+            "graph_sha256": "12c78a4a83ba275b4b6a8f9f3fae5ac023448fedd7f9ec3ab98cf342e8776509"
+          },
+          "reviewed": true,
+          "requests_used": 0
+        }
+      }
+    },
+    "concurrent_history": {
+      "reproduced": true,
+      "evidence": {
+        "histories": {
+          "question A": [
+            {
+              "role": "assistant",
+              "content": "previous answer"
+            },
+            {
+              "role": "user",
+              "content": "question A"
+            }
+          ],
+          "question B": [
+            {
+              "role": "assistant",
+              "content": "previous answer"
+            },
+            {
+              "role": "user",
+              "content": "question A"
+            }
+          ]
+        },
+        "first_run_state": "completed",
+        "persisted_metadata_keys": [
+          "answer_cache_hit",
+          "api_execution_version",
+          "citations",
+          "index_id",
+          "method",
+          "mode",
+          "model",
+          "policy",
+          "request_id",
+          "scope",
+          "timings",
+          "usage"
+        ],
+        "note": "Both requests reserve the same conversation before execution, without model calls."
+      }
+    },
+    "stale_owner": {
+      "reproduced": true,
+      "evidence": {
+        "no_task_exists_for_record": true,
+        "owner_pid_is_alive": 26924,
+        "state_after_recovery": "queued",
+        "note": "Models an orphan record whose PID belongs to a live process; does not claim actual PID reuse occurred."
+      }
+    },
+    "failed_cache": {
+      "reproduced": true,
+      "evidence": {
+        "transport_calls_after_two_attempts": 1,
+        "errors": [
+          "HTTPStatusError: Server error '503 Service Unavailable' for url 'http://127.0.0.1:8777/v1/chat/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503",
+          "RuntimeError: Failed or unknown local component retained; explicit reconciliation required"
+        ],
+        "ledger": {
+          "requests": 1,
+          "input_tokens_charged": 8192,
+          "output_tokens_charged": 10,
+          "states": {
+            "failed": 1
+          },
+          "caps": {
+            "requests": 1200,
+            "input_tokens": 8000000,
+            "output_tokens": 2000000
+          },
+          "paid_api_requests": 0
+        },
+        "note": "The second transport response would succeed but is never requested."
+      }
+    },
+    "json_race": {
+      "reproduced": true,
+      "evidence": {
+        "writers": 2,
+        "failures": [
+          "FileNotFoundError"
+        ],
+        "retained_value": {
+          "writer": 1
+        },
+        "note": "Controlled interleaving of two actual writes to the same shared .tmp filename."
+      }
+    },
+    "merged_diagnostics": {
+      "reproduced": true,
+      "evidence": {
+        "part_context_tokens": [
+          100,
+          200
+        ],
+        "reported_context_tokens": 100,
+        "reported_stage_timings": {
+          "total_s": 0.2
+        },
+        "second_part_stage_timings": {
+          "total_s": 0.1,
+          "retrieval_s": 0.02
+        }
+      }
+    },
+    "combined_catalog": {
+      "reproduced": true,
+      "evidence": {
+        "manifest_id": "438ccde31bd6845d0510d1b4",
+        "manifest_n": 120,
+        "actual_questions": 240,
+        "added_practice_count": 120
+      }
+    },
+    "unbound_rule_summary": {
+      "reproduced": true,
+      "evidence": {
+        "accepted_rule_correct_count": 999,
+        "rule_replay_own_checksum_required": false
+      }
+    },
+    "partial_verifier": {
+      "reproduced": true,
+      "evidence": {
+        "changed_in_memory_only": {
+          "paper_graph_grounded_answer": 999,
+          "bridge_both_raw_correct": 999
+        },
+        "verification_still_passed": true,
+        "persisted_real_results_changed": false,
+        "note": "Validates that these two summaries are not recomputed; file and receipt hash checks are separate."
+      }
+    },
+    "duplicate_repair": {
+      "reproduced": true,
+      "evidence": {
+        "reupload": {
+          "id": "35d76e6adb5f1af3bc19eaa6",
+          "duplicate": true,
+          "status": "uploaded"
+        },
+        "download_status_after_reupload": 409,
+        "canonical_source_exists": false,
+        "uploaded_copies_remaining": 0
+      }
+    },
+    "unrelated_rule_dependency": {
+      "reproduced": true,
+      "evidence": {
+        "requested_exercise": "bpe_huffman",
+        "missing_rule": "bigram",
+        "load_error": "'bigram document archived'",
+        "all_required_bpe_huffman_sources_available": true
+      }
+    },
+    "wheel_contents": {
+      "reproduced": true,
+      "evidence": {
+        "wheel_name": "nlp_course_lightrag-0.1.0-py3-none-any.whl",
+        "backend_present": true,
+        "research_present": false,
+        "required_runtime_imports": [
+          "research.local_reproduction_client_v2",
+          "research.course_bridge_rules"
+        ],
+        "build_network_used": false
+      }
+    }
+  },
+  "protected_files_unchanged": true,
+  "protected_sha256": {
+    "backend/course_answer.py": "1fddb61685e7b329a6c6d8a95948a2c6390c931180b4a1791cd5556a75524c8c",
+    "backend/source_focus.py": "69220f784d554769d6c9fdd0188678baa7145997887f13b93b26a74f02cd9944",
+    "backend/facet_reader.py": "2650ea6f9df9537d3bdf1d1b91ee4091fe5bea85933833b81ecc4b9625351d8a",
+    "research/bc_reader_study.py": "c07b78e045e68949f90a436aab4df669f571adf755ba3577836589d095fed4fa",
+    "research/course_reader_fair/active.json": "d1bc0e15c5180469964a843d3507163cd21db04295f1de69653786d9f346756a",
+    "research/course_reader_fair/587554ce31af10a26999c17d/results.json": "2b28d644ec1714e218b5b15aee4320c24c600c937cf532ddb0a87ffeac61fb11",
+    "research/course_line_reader/active.json": "74ea3914bc9756e5c877f05aac532ba04868ff02949c3f88d24d141ebe0f6b39",
+    "research/course_line_reader/ac924cd920c4dada47e3a29b/results.json": "aa78a44227a2bb2ab5fc2f74283e0e9520097a8d97774575a3a0f592cb33a136",
+    "research/course_bridge_validation/active.json": "791c3a1c40573e3e30e730223b05d351fa86a3c883a5d73a50afb6e0a5779a13",
+    "research/course_bridge_validation/0c8ba69ac163d097fd3ad9de/results.json": "4ae552fef927014697c7d241d0c1fb3a661efa3f2209f0642abfd456b3869365",
+    "research/paper_equal_supplement/active.json": "96b518f50b1faaa8a8a99ac91f780f146e840118b50ef0a01409bb9330d8dedb",
+    "research/paper_equal_supplement/6d62f0cb0cf578c6734dbe2c/results.json": "37fc66c47081c1ed2655bc83383844d8b33ecdef6bdf9f4b5919e416e722022a"
+  },
+  "real_model_requests": 0,
+  "paid_api_requests": 0,
+  "script_sha256": "1ece4b854a7825710930d84991559598ad6ac79b4697f36a8ad44b7e701e450c"
+}

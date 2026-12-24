@@ -1,0 +1,89 @@
+{
+  "id": "1c047c4aafde281afd6b8df8f6a1cf235e56711ab1d9afc57a8a389433f995d2",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "把复合NLP课程问题改写成两条互补的中文搜索查询，每条独立、自足，保留该子问题涉及的技术名词。若是比较题，每条分别针对一个对象及问题所问维度；若需要多步，分别检索定位线索和最终所问的属性。不要回答问题、补充可能答案、猜测数字或指定课件页码，不使用外部知识。只输出两条简洁查询。"
+      },
+      {
+        "role": "user",
+        "content": "某项词级任务给每个词分配句法标签。它叫什么？若需要带句法树的英文语料做进一步训练，课件介绍的是哪个资源？"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 220,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "string"
+            },
+            "second": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T14:15:50.165655+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{ \"first\": \"什么是给每个词分配句法标签的词级任务？\", \"second\": \"课件中介绍的用于进一步训练的带句法树的英文语料资源是什么？\" }"
+        }
+      }
+    ],
+    "created": 1794147352,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 49,
+      "prompt_tokens": 146,
+      "total_tokens": 195,
+      "prompt_tokens_details": {
+        "cached_tokens": 99
+      }
+    },
+    "id": "chatcmpl-2zLD2XToBaDjoOeO9alU6DLvLdgGUYa5",
+    "timings": {
+      "cache_n": 99,
+      "prompt_n": 47,
+      "prompt_ms": 321.109,
+      "prompt_per_token_ms": 6.832106382978723,
+      "prompt_per_second": 146.36774428620814,
+      "predicted_n": 49,
+      "predicted_ms": 1323.266,
+      "predicted_per_token_ms": 27.56804166666667,
+      "predicted_per_second": 36.27388597606226
+    }
+  },
+  "completed_at": "2026-11-08T14:15:52.034332+00:00",
+  "elapsed_s": 1.8686622999957763
+}

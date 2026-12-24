@@ -1,0 +1,131 @@
+{
+  "id": "751d2712afd870f9539754abf5ed337fe8805cc97d867572f78c48fc32e0b8ee",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是NLP课程学习助手，只使用提供的课件原文。按顺序分开处理两个小问。每小问先找一个能明确证明答案的原文片段，逐字抄到quote，给出对应的唯一source编号，再写简短answer。尽量只复制足够支持答案的一到两句，保留原来的措辞和数字，不做总结或翻译。证据不能证明该小问时，source和quote都写空字符串，answer只写“证据不足”。不要从模型记忆补齐，不要因为一个小问缺证据而拒绝另一个有证据的小问。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"天气 HMM 例子中，海藻是隐藏状态还是观察状态；随机场的词性标注例子中，每个位置要选的是单词本身还是它的词性？\", \"evidence\": [{\"id\": \"C1\", \"text\": \"[SOURCE document=cef883af535b9e87897092bb pages=87-87 section=条件随机场模型CRF]\\n条件随机场模型CRF\\n随机场是由若干个位置组成的整体，当给每一个位置\\n中按照某种分布（或者是某种概率）随机赋予一个值\\n之后，其全体就叫做随机场。\\n>假如我们有10个词形成的句子需要做词性标注。这10个\\n词每个词的词性可以在我们已知的词性集合（名词，动\\n词...)中去选择。当我们为每个词选择完词性后，这就\\n形成了一个随机场。\\nPage 88\"}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 400,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "p1": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "C1"
+                  ]
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "source",
+                "quote",
+                "answer"
+              ],
+              "additionalProperties": false
+            },
+            "p2": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "C1"
+                  ]
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "source",
+                "quote",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "p1",
+            "p2"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-07T14:52:16.852137+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"p1\": {\"source\": \"C1\", \"quote\": \"当给每一个位置中按照某种分布（或者是某种概率）随机赋予一个值之后，其全体就叫做随机场。\", \"answer\": \"海藻是隐藏状态\"}, \"p2\": {\"source\": \"C1\", \"quote\": \"当我们为每个词选择完词性后，这就形成了一个随机场。\", \"answer\": \"每个位置要选的是单词的词性\"}}"
+        }
+      }
+    ],
+    "created": 1794063141,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 99,
+      "prompt_tokens": 348,
+      "total_tokens": 447,
+      "prompt_tokens_details": {
+        "cached_tokens": 187
+      }
+    },
+    "id": "chatcmpl-cfgiVRBg3FSyLLDklu7Pe8O0Jlf1J5Y9",
+    "timings": {
+      "cache_n": 187,
+      "prompt_n": 161,
+      "prompt_ms": 296.466,
+      "prompt_per_token_ms": 1.8414037267080745,
+      "prompt_per_second": 543.0639601168431,
+      "predicted_n": 99,
+      "predicted_ms": 2982.849,
+      "predicted_per_token_ms": 30.437234693877553,
+      "predicted_per_second": 32.8544958192654
+    }
+  },
+  "completed_at": "2026-11-07T14:52:21.087965+00:00",
+  "elapsed_s": 4.2359379999979865
+}

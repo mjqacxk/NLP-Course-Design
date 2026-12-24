@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 240,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按顺序分别简答两个问题；每项末尾用[P1]这样的编号注明直接支持该项的课件。证据不足请说明。"
+   },
+   {
+    "role": "user",
+    "content": "（1）课件中的 Code Interpreter 通过什么执行方式为语言模型加入工具？\n（2）解码问题中如何寻找最优的隐藏状态序列？\n[P1] HMM的三个问题\n问题3：解码(decoding)/预测问题\n=argmax p)Q|0, μ(\n给定模型μ=(A,B,π)和观察序列O=0102OT，求即\n使p(QI0,μ)最大(最优)的隐藏状态序列Q=q192..qT\n解决：Viterbi算法\n例如中文分词：武汉/是/英雄的/城市\n口每个字是观察序列\n口每个字的标记是隐藏序列，{S,B,M,E}\nPage 72\n[P2] HMM的三个问题\n问题3：解码(decoding)/预测问题\n=argmax p(QlO, μ)\n给定模型μ=(A,B,π)和观察序列O=0102OT，求即\n使p(QI0,μ)最大(最优)的隐藏状态序列Q=q192..qT\n解决：Viterbi算法\n例如中文分词：武汉/是/英雄的/城市\n口每个字是观察序列\n口每个字的标记是隐藏序列，{S,B,M,E}\nPage 61\n[P3] NNLM模型(DNN)\nCode/NNLM.HTML\ny = b + Wa + Utanh(d+ Hc)\n#Model\nclass NNLM(nn. Module) :\ndef _init__(self):\nsuper(NNLM, self).__init()\nself.C=nn.Embedding（n_class，m）###矩阵Q(Vxm)\nV表示word的\nself.H = nn.Linear(n_step * m, n_hidden,bias=False)\n###\nself.d = nn.Parameter(torch.ones(n hidden))\nself.U= nn.Linear(n_hidden, n_class, bias=False)\nself.w =nn.Linear(n_step * m,n_class,bias=False)\nself.b = nn.Parameter(torch.ones(n_class))\ndef forward(self, x):\nX=self.c(x)#X:[batch_size,n_step,m]\nX=X.view(-1,n_step*m)#[batch_size,n_step*m]\ntanh =torch.tanh(self.d + self.H(x))#[batch size, n_hidden\nreturn output\nPage 67\n[P4] NNLM模型(DNN)\nCode/NNLM.HTML\ny = b + Wa + Utanh(d+ Hc)\n#Model\nclass NNLM(nn. Module) :\ndef _init__(self):\nsuper(NNLM, self).__init()\nself.C=nn.Embedding（n_class，m）###矩阵Q(Vxm)\nV表示word的\nself.H = nn.Linear(n_step * m, n_hidden,bias=False)\n###\nself.d = nn.Parameter(torch.ones(n hidden))\nself.U= nn.Linear(n_hidden, n_class, bias=False)\nself.w =nn.Linear(n_step * m,n_class,bias=False)\nself.b = nn.Parameter(torch.ones(n_class))\ndef forward(self, x):\nX=self.c(x)#X:[batch_size,n_step,m]\nX=X.view(-1,n_step*m)#[batch_size,n_step*m]\ntanh =torch.tanh(self.d + self.H(x))#[batch size, n_hidden\nreturn output\nPage 20"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"课件中的 Code Interpreter 通过调用预定义的函数或类来为语言模型加入工具。具体来说，它利用了深度神经网络模型（如NNLM）的结构，通过定义模型类（如NNLM）并实现其前向传播函数，将工具功能集成到模型中。这种执行方式允许Code Interpreter在处理任务时调用模型内部的函数来完成特定的计算或决策。[P3]\",\n\t\t\"a2\": \"解码问题中如何寻找最优的隐藏状态序列？解码问题通过Viterbi算法来寻找最优的隐藏状态序列。Viterbi算法是一种动态规划算法，用于在给定观察序列的情况下，找到最有可能的隐藏状态序列。该算法通过维护一个概率矩阵，逐步计算每个状态在每个时间步的最优路径，并最终确定全局最优的隐藏状态序列。[P1]\" }"
+    }
+   }
+  ],
+  "created": 1796146174,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 197,
+   "prompt_tokens": 748,
+   "total_tokens": 945,
+   "prompt_tokens_details": {
+    "cached_tokens": 44
+   }
+  },
+  "id": "chatcmpl-mfgAzf7LOk6LT3aon5n3Q1afCYF4TOqr",
+  "timings": {
+   "cache_n": 44,
+   "prompt_n": 704,
+   "prompt_ms": 584.223,
+   "prompt_per_token_ms": 0.8298622159090908,
+   "prompt_per_second": 1205.0193162542387,
+   "predicted_n": 197,
+   "predicted_ms": 3447.261,
+   "predicted_per_token_ms": 17.588066326530612,
+   "predicted_per_second": 56.856733505237926
+  }
+ }
+}

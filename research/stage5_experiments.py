@@ -76,7 +76,12 @@ class RecordingTransport(httpx.AsyncBaseTransport):
                 completed_at=now(),
             )
             return httpx.Response(
-                response.status_code, headers=response.headers, content=body, request=request
+                response.status_code,
+                # aread() has already decoded transfer content. Retaining gzip and
+                # its compressed length would make the outer client decode twice.
+                headers={key: value for key, value in response.headers.items()
+                         if key.lower() not in {'content-encoding', 'content-length'}},
+                content=body, request=request
             )
         except Exception as exc:
             record.update(error=type(exc).__name__, completed_at=now())

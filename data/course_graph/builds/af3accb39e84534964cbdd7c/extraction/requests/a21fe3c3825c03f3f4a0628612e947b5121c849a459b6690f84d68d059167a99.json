@@ -1,0 +1,481 @@
+{
+  "id": "a21fe3c3825c03f3f4a0628612e947b5121c849a459b6690f84d68d059167a99",
+  "request_key": "b1660a9d4bf6b546725444cbdedee9e01f547e244a66fdd8def426c1d2aa1070",
+  "attempt": 1,
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "从NLP课件中抽取明确的知识关系。只使用提供的实体ID、关系类型和原文行号。每条关系必须由同一页的一段连续原文明示，subject和object都必须在该段出现。start/end是原文行号，包含首尾，最多20行。不要把同页出现视为语义关系。不要根据常识补充，不从问句、练习题或目录推断事实。关系方向必须准确。is_a=A属于B；part_of=A是B的组成部分；uses=A使用B；used_for=A用于任务B；predicts=A预测B；outputs=A输出B；takes_input=A接收B作为输入；mitigates=A缓解B；contrasts_with=原文对比A和B；represents=A表示B；evaluated_by=A用指标B评价；trained_by=A用方法B训练；extends=A扩展自B；stores=A存储B；requires=A依赖B。候选记忆和细胞状态不是LSTM的额外门；不要把缓解问题改成保证解决问题。JSON每个P编号对应该页的关系数组。逐页处理，只能用该页列出的实体ID。每页最多三条最重要的明示关系；无直接关系则该页返回空数组。"
+      },
+      {
+        "role": "user",
+        "content": "{\"entities\": [{\"id\": \"attribute\", \"label\": \"属性\"}, {\"id\": \"attribute-table\", \"label\": \"属性表\"}, {\"id\": \"entity\", \"label\": \"实体\"}, {\"id\": \"full-index\", \"label\": \"全索引\"}, {\"id\": \"kg\", \"label\": \"知识图谱\"}, {\"id\": \"pos\", \"label\": \"词性\"}, {\"id\": \"relation\", \"label\": \"关系\"}, {\"id\": \"relational-db\", \"label\": \"关系数据库\"}, {\"id\": \"sparsity\", \"label\": \"数据稀疏\"}, {\"id\": \"triple\", \"label\": \"知识三元组\"}, {\"id\": \"vertical-table\", \"label\": \"垂直表\"}], \"pages\": [{\"id\": \"P1\", \"concepts_present\": [\"attribute\", \"attribute-table\", \"entity\", \"kg\", \"triple\"], \"lines\": {\"1\": \"基于属性表的知识图谱存储\", \"2\": \"，为了解决基于三元组的知识图谱存储查询效率过低问题，还可以按\", \"3\": \"照属性表（PropertyTables）的方式存储知识图谱。属性表根据实体\", \"4\": \"类型对三元组进行分类，不同类别的三元组存储于不同的表中。\", \"5\": \"例如，针对上一节中的三元组存储表案例转换为属性表后，其结构\", \"6\": \"如下表所示。将运动员、类型、生日、出生地、荣誉等信息合并到\", \"7\": \"一张表中进行保存。对于上例中用户查询“获得金球奖的足球运动\", \"8\": \"员出生地”，只需要检索“荣誉”对应的属性表就可以完成。\", \"9\": \"出生地\", \"10\": \"效力\", \"11\": \"主体\", \"12\": \"生日\", \"13\": \"isA\", \"14\": \"荣誉\", \"15\": \"足球运动员\", \"16\": \"阿根廷\", \"17\": \"利昂内尔·梅西\", \"18\": \"巴黎圣日耳曼足球俱乐部\", \"19\": \"1987-06-24\", \"20\": \"金球奖\", \"21\": \"杰西·林加德\", \"22\": \"足球运动员\", \"23\": \"英格兰\", \"24\": \"曼彻斯特联足球俱乐部\", \"25\": \"篮球运动员\", \"26\": \"美国\", \"27\": \"科比·布莱恩特\", \"28\": \"洛杉矶湖人队\", \"29\": \"NBA总决赛MVP\", \"30\": \"主体\", \"31\": \"英文名\", \"32\": \"主体\", \"33\": \"subClassof\", \"34\": \"金球奖\", \"35\": \"足球运动员\", \"36\": \"Ballon d'Or\", \"37\": \"运动员\", \"38\": \"篮球运动员\", \"39\": \"NBA总决赛MVP\", \"40\": \"NBAFinalsMVP\", \"41\": \"运动员\", \"42\": \"Page 19\"}}, {\"id\": \"P2\", \"concepts_present\": [\"attribute\", \"attribute-table\", \"kg\", \"relation\", \"sparsity\", \"triple\"], \"lines\": {\"1\": \"基于属性表的知识图谱存储\", \"2\": \"虽然属性表的效率相较于三元组表在一定程度上有所提升，\", \"3\": \"但是知识图谱的数据往往具备稀疏性，因此基于属性表的存\", \"4\": \"储方案可能会包含大量空值，造成存储空间的极大浪费。\", \"5\": \"，此外，属性表的存储方案还依赖于人的设计，哪些属性需要\", \"6\": \"合并在一张表中，需要根据知识图谱需求和实际关系联合考\", \"7\": \"虑。\", \"8\": \"Page20\"}}, {\"id\": \"P3\", \"concepts_present\": [\"attribute\", \"attribute-table\", \"entity\", \"kg\", \"triple\", \"vertical-table\"], \"lines\": {\"1\": \"基于属性表的知识图谱存储\", \"2\": \"除了按照实体对三元组表格分类外，还可以选择按照谓词构造表格，\", \"3\": \"这种方式称为基于垂直表（VerticalTables）的存储方式。将不同的谓\", \"4\": \"词对应不同的表格，这种方法不仅可以避免查询过程中大量的自连\", \"5\": \"接操作，还不会在数据库中产生大量的空值。如下表所示。根据谓\", \"6\": \"词构建了isA、出生地、效力等多个表。\", \"7\": \"出生地\", \"8\": \"主体\", \"9\": \"客体\", \"10\": \"主体\", \"11\": \"客体\", \"12\": \"利昂内尔·梅西\", \"13\": \"足球运动员\", \"14\": \"利昂内尔·梅西\", \"15\": \"阿根廷\", \"16\": \"杰西·林加德\", \"17\": \"足球运动员\", \"18\": \"科比·布莱恩特\", \"19\": \"美国\", \"20\": \"科比·布莱恩特\", \"21\": \"篮球运动员\", \"22\": \"杰西·林加德\", \"23\": \"英格兰\", \"24\": \"荣誉\", \"25\": \"效力\", \"26\": \"主体\", \"27\": \"客体\", \"28\": \"主体\", \"29\": \"客体\", \"30\": \"利昂内尔·梅西\", \"31\": \"金球奖\", \"32\": \"利昂内尔·梅西\", \"33\": \"巴黎圣日耳曼足球俱乐部\", \"34\": \"科比·布莱恩特\", \"35\": \"NBA总决赛MVP\", \"36\": \"杰西·林加德\", \"37\": \"曼彻斯特联足球俱乐部\", \"38\": \"洛杉矶湖人队\", \"39\": \"科比·布莱恩特\", \"40\": \"生日\", \"41\": \"主体\", \"42\": \"客体\", \"43\": \"利昂内尔·梅西\", \"44\": \"1987-06-24\", \"45\": \"英文名\", \"46\": \"subClassor\", \"47\": \"主体\", \"48\": \"客体\", \"49\": \"主体\", \"50\": \"客体\", \"51\": \"金球奖\", \"52\": \"Ballon d'Or\", \"53\": \"足球运动员\", \"54\": \"运动员\", \"55\": \"运动员\", \"56\": \"NBA总决赛MVP\", \"57\": \"篮球运动员\", \"58\": \"NBA Finals MVP\", \"59\": \"Page 21\"}}, {\"id\": \"P4\", \"concepts_present\": [\"attribute\", \"attribute-table\", \"entity\", \"kg\", \"relation\", \"vertical-table\"], \"lines\": {\"1\": \"基于属性表的知识图谱存储\", \"2\": \"这种方法缺点是对于具备多个属性的实体，往往需要对多个表进行\", \"3\": \"插入操作，操作效率低。\", \"4\": \"对于属性不确定的查询，垂直表也不能很好的处理\", \"5\": \"例如，查询“科比·布莱恩特和洛杉矶湖人队的关系”，就需要检\", \"6\": \"索所有表才能得到结果，这类查询的检索性能较差。\", \"7\": \"Page22\"}}, {\"id\": \"P5\", \"concepts_present\": [\"full-index\", \"kg\", \"pos\", \"relation\", \"relational-db\", \"triple\"], \"lines\": {\"1\": \"基于全索引的知识图谱存储\", \"2\": \"，基于全索引的存储方式通过对关系型数据库建立多种索引的方式，达到查询效\", \"3\": \"率优化的目的。\", \"4\": \"全索引表的优化方法，首先会将SPO三元组里的每个元素集合映射为一个数字\", \"5\": \"ID集合，通过存储ID而不是字符串可以节省大量存储空间，如下表所示。然后，\", \"6\": \"对三元组中主体、谓词、客体的各种排列情况都分别建立索引，这种组合一共\", \"7\": \"有六种：SPO、POS、PSO、OSP、OPS、SOP，如下图所示。\", \"8\": \"Value\", \"9\": \"Value\", \"10\": \"ID\", \"11\": \"利昂内尔·梅西\", \"12\": \"1987-06-24\", \"13\": \"12\", \"14\": \"杰西·林加德\", \"15\": \"巴黎圣日耳曼足球俱乐部\", \"16\": \"13\", \"17\": \"科比·布莱恩特\", \"18\": \"金球奖\", \"19\": \"14\", \"20\": \"出生地\", \"21\": \"英格兰\", \"22\": \"15\", \"23\": \"isA\", \"24\": \"曼彻斯特联足球俱乐部\", \"25\": \"16\", \"26\": \"生日\", \"27\": \"美国\", \"28\": \"17\", \"29\": \"效力\", \"30\": \"篮球运动员\", \"31\": \"18\", \"32\": \"[0,5]\", \"33\": \"荣誉\", \"34\": \"洛杉矶湖人队\", \"35\": \"19\", \"36\": \"(5,p)\", \"37\": \"NBA总决赛MVP\", \"38\": \"subClassof\", \"39\": \"20\", \"40\": \"英文名\", \"41\": \"运动员\", \"42\": \"21\", \"43\": \"阿根廷\", \"44\": \"Ballon d'Or\", \"45\": \"10\", \"46\": \"22\", \"47\": \"足球运动员\", \"48\": \"23\", \"49\": \"o'd's\", \"50\": \"11\", \"51\": \"NBAFinalsMVP\", \"52\": \"Page 23\"}}, {\"id\": \"P6\", \"concepts_present\": [\"full-index\", \"kg\"], \"lines\": {\"1\": \"基于全索引的知识图谱存储\", \"2\": \"无论是基于谓词查询主体和客体，还是基于客体查询谓词和主体，六种索引\", \"3\": \"都可以满足需求。\", \"4\": \"全索引的方法应对简单的查询效率高，但是其索引的更新与维护同样代价高\", \"5\": \"昂。同时，面对复杂一些的查询，全索引仍然不可避免要做多次自连接操作，\", \"6\": \"效率低下。\", \"7\": \"Page24\"}}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 2304,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "P1": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "attribute",
+                      "attribute-table",
+                      "entity",
+                      "kg",
+                      "triple"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "attribute",
+                      "attribute-table",
+                      "entity",
+                      "kg",
+                      "triple"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P2": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "attribute",
+                      "attribute-table",
+                      "kg",
+                      "relation",
+                      "sparsity",
+                      "triple"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "attribute",
+                      "attribute-table",
+                      "kg",
+                      "relation",
+                      "sparsity",
+                      "triple"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P3": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "attribute",
+                      "attribute-table",
+                      "entity",
+                      "kg",
+                      "triple",
+                      "vertical-table"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "attribute",
+                      "attribute-table",
+                      "entity",
+                      "kg",
+                      "triple",
+                      "vertical-table"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P4": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "attribute",
+                      "attribute-table",
+                      "entity",
+                      "kg",
+                      "relation",
+                      "vertical-table"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "attribute",
+                      "attribute-table",
+                      "entity",
+                      "kg",
+                      "relation",
+                      "vertical-table"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P5": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "full-index",
+                      "kg",
+                      "pos",
+                      "relation",
+                      "relational-db",
+                      "triple"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "full-index",
+                      "kg",
+                      "pos",
+                      "relation",
+                      "relational-db",
+                      "triple"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P6": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "full-index",
+                      "kg"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "full-index",
+                      "kg"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-13T09:22:01.880015+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"P1\": [\n    {\n      \"subject\": \"attribute-table\",\n      \"predicate\": \"uses\",\n      \"object\": \"triple\",\n      \"start\": 1,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"attribute-table\",\n      \"predicate\": \"mitigates\",\n      \"object\": \"triple\",\n      \"start\": 2,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"kg\",\n      \"predicate\": \"stores\",\n      \"object\": \"attribute-table\",\n      \"start\": 1,\n      \"end\": 1\n    }\n  ],\n  \"P2\": [\n    {\n      \"subject\": \"attribute-table\",\n      \"predicate\": \"contrasts_with\",\n      \"object\": \"triple\",\n      \"start\": 1,\n      \"end\": 4\n    },\n    {\n      \"subject\": \"sparsity\",\n      \"predicate\": \"requires\",\n      \"object\": \"attribute-table\",\n      \"start\": 3,\n      \"end\": 4\n    },\n    {\n      \"subject\": \"attribute-table\",\n      \"predicate\": \"requires\",\n      \"object\": \"relation\",\n      \"start\": 5,\n      \"end\": 7\n    }\n  ],\n  \"P3\": [\n    {\n      \"subject\": \"attribute-table\",\n      \"predicate\": \"extends\",\n      \"object\": \"vertical-table\",\n      \"start\": 2,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"attribute-table\",\n      \"predicate\": \"part_of\",\n      \"object\": \"kg\",\n      \"start\": 1,\n      \"end\": 1\n    },\n    {\n      \"subject\": \"attribute-table\",\n      \"predicate\": \"stores\",\n      \"object\": \"triple\",\n      \"start\": 6,\n      \"end\": 7\n    }\n  ],\n  \"P4\": [\n    {\n      \"subject\": \"attribute-table\",\n      \"predicate\": \"contrasts_with\",\n      \"object\": \"vertical-table\",\n      \"start\": 2,\n      \"end\": 4\n    },\n    {\n      \"subject\": \"attribute-table\",\n      \"predicate\": \"contrasts_with\",\n      \"object\": \"relation\",\n      \"start\": 4,\n      \"end\": 6\n    },\n    {\n      \"subject\": \"attribute-table\",\n      \"predicate\": \"contrasts_with\",\n      \"object\": \"kg\",\n      \"start\": 1,\n      \"end\": 1\n    }\n  ],\n  \"P5\": [\n    {\n      \"subject\": \"full-index\",\n      \"predicate\": \"uses\",\n      \"object\": \"relational-db\",\n      \"start\": 2,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"full-index\",\n      \"predicate\": \"stores\",\n      \"object\": \"triple\",\n      \"start\": 4,\n      \"end\": 6\n    },\n    {\n      \"subject\": \"full-index\",\n      \"predicate\": \"uses\",\n      \"object\": \"pos\",\n      \"start\": 4,\n      \"end\": 5\n    }\n  ],\n  \"P6\": [\n    {\n      \"subject\": \"full-index\",\n      \"predicate\": \"contrasts_with\",\n      \"object\": \"kg\",\n      \"start\": 1,\n      \"end\": 1\n    },\n    {\n      \"subject\": \"full-index\",\n      \"predicate\": \"contrasts_with\",\n      \"object\": \"kg\",\n      \"start\": 4,\n      \"end\": 6\n    },\n    {\n      \"subject\": \"full-index\",\n      \"predicate\": \"contrasts_with\",\n      \"object\": \"kg\",\n      \"start\": 5,\n      \"end\": 7\n    }\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794561749,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 801,
+      "prompt_tokens": 2643,
+      "total_tokens": 3444,
+      "prompt_tokens_details": {
+        "cached_tokens": 275
+      }
+    },
+    "id": "chatcmpl-POhg2T3JNhzJIYagbqil3pIqP9SzV5Si",
+    "timings": {
+      "cache_n": 275,
+      "prompt_n": 2368,
+      "prompt_ms": 2690.155,
+      "prompt_per_token_ms": 1.136045185810811,
+      "prompt_per_second": 880.24667723607,
+      "predicted_n": 801,
+      "predicted_ms": 23698.553,
+      "predicted_per_token_ms": 29.62319125,
+      "predicted_per_second": 33.75733531072551
+    }
+  },
+  "completed_at": "2026-11-13T09:22:29.731791+00:00",
+  "elapsed_s": 27.85128110000369
+}

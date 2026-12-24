@@ -1,0 +1,123 @@
+{
+  "id": "cc0c54dfcfc8a1a6e25db85718de308262dc6e5c308affdede081bed37613896",
+  "request_key": "9d2784c494673116bff42affd2a52431e18512f569e0b90e684e1f74ea2b531c",
+  "attempt": 1,
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8780/v1/chat/completions",
+  "request_json": {
+    "model": "qwen25-3b-instruct-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是NLP课程图谱审校员。逐条核对指定关系是否由quote直接支持，包括主客体、关系类型和方向。只根据quote，不用外部常识补足缺失信息。仅同页出现、目录列举、问句或表达含糊不算支持。属于关系与组成关系不同；候选状态不是LSTM的门；比较不表示因果；用于与使用的方向不同。supported=原文支持整个关系；unsupported=原文矛盾或方向错误；uncertain=缺乏直接依据。对每个关系ID给且仅给一个判定，不遗漏，不新增ID。"
+      },
+      {
+        "role": "user",
+        "content": "{\"relations\": [{\"id\": \"e52265744b93f9c861aa\", \"subject\": \"遗忘门\", \"predicate\": \"属于\", \"object\": \"长短时记忆网络（LSTM）\", \"quote\": \"RNN VS.LSTM\\nWf\\n· Forget gate (f): a vector (the same shape as c and h)\\n• A value of zero means \\\"let nothing through\\\".\\n· A value of one means \\\"let everything through!\\\"\"}, {\"id\": \"5c261c24e645dccc439a\", \"subject\": \"输入门\", \"predicate\": \"使用\", \"object\": \"长短时记忆网络（LSTM）\", \"quote\": \"RNNVS.LSTM\\ntanh\\nTt\\nInputgate(it):decideswhichvaluesoftheconveyorbeltwe'll update.\"}, {\"id\": \"78684c4d32e649aad11a\", \"subject\": \"Tanh\", \"predicate\": \"用于\", \"object\": \"长短时记忆网络（LSTM）\", \"quote\": \"RNNVS.LSTM\\ntanh\"}, {\"id\": \"d7a2c56768a1f8d6b7f9\", \"subject\": \"候选记忆\", \"predicate\": \"组成部分\", \"object\": \"长短时记忆网络（LSTM）\", \"quote\": \"长短时记忆网络LSTM\\nRNNVS.LSTM\\ntanh\\ntanh\\nht-1\\nW.\\nNew value (Ct): to be added to the conveyor belt.\"}, {\"id\": \"f6968ec8d5302401769b\", \"subject\": \"细胞状态\", \"predicate\": \"组成部分\", \"object\": \"长短时记忆网络（LSTM）\", \"quote\": \"长短时记忆网络LSTM\\nRNNVS.LSTM\\ntanh\\ntanh\\nht-1\\nW.\\nNew value (Ct): to be added to the conveyor belt.\"}, {\"id\": \"51bbfaa4de65c979d09d\", \"subject\": \"Tanh\", \"predicate\": \"用于\", \"object\": \"长短时记忆网络（LSTM）\", \"quote\": \"RNNVS.LSTM\\ntanh\"}, {\"id\": \"1a41e6134c303cf4a2b0\", \"subject\": \"长短时记忆网络（LSTM）\", \"predicate\": \"扩展自\", \"object\": \"循环神经网络（RNN）\", \"quote\": \"长短时记忆网络LSTM\\nRNN VS.LSTM\"}, {\"id\": \"76516581da97c208ee16\", \"subject\": \"候选记忆\", \"predicate\": \"组成部分\", \"object\": \"长短时记忆网络（LSTM）\", \"quote\": \"长短时记忆网络LSTM\\nRNN VS.LSTM\\nadd new value\"}, {\"id\": \"cb07bb1793e8e34e551b\", \"subject\": \"细胞状态\", \"predicate\": \"组成部分\", \"object\": \"长短时记忆网络（LSTM）\", \"quote\": \"长短时记忆网络LSTM\\nRNNVS.LSTM\\n: Output gate (ot): decide what flows from the conveyor belt Ct-1 to\"}, {\"id\": \"c8b26ab66f461630e6a0\", \"subject\": \"输出门\", \"predicate\": \"用于\", \"object\": \"长短时记忆网络（LSTM）\", \"quote\": \"RNNVS.LSTM\\n: Output gate (ot): decide what flows from the conveyor belt Ct-1 to\"}, {\"id\": \"562e529d4333ebdec1c7\", \"subject\": \"Tanh\", \"predicate\": \"用于\", \"object\": \"长短时记忆网络（LSTM）\", \"quote\": \"RNNVS.LSTM\\n: Output gate (ot): decide what flows from the conveyor belt Ct-1 to\\nthe state ht:\\nht\\ntanh\"}, {\"id\": \"75ba53f6ee2d2ed4f012\", \"subject\": \"长短时记忆网络（LSTM）\", \"predicate\": \"组成部分\", \"object\": \"循环神经网络（RNN）\", \"quote\": \"长短时记忆网络LSTM\\nRNN VS.LSTM\"}, {\"id\": \"c649d8edacfa77746439\", \"subject\": \"Tanh\", \"predicate\": \"用于\", \"object\": \"长短时记忆网络（LSTM）\", \"quote\": \"· State (ht): the output of LSTM.\\nht\\ntanh\"}, {\"id\": \"e0b1bfdce588ce1b4e7c\", \"subject\": \"Tanh\", \"predicate\": \"用于\", \"object\": \"循环神经网络（RNN）\", \"quote\": \"RNN VS.LSTM\\n· State (ht): the output of LSTM.\\nht\\ntanh\"}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "repeat_penalty": 1.12,
+    "max_tokens": 1024,
+    "stream": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "verdicts": {
+              "type": "array",
+              "maxItems": 14,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "enum": [
+                      "e52265744b93f9c861aa",
+                      "5c261c24e645dccc439a",
+                      "78684c4d32e649aad11a",
+                      "d7a2c56768a1f8d6b7f9",
+                      "f6968ec8d5302401769b",
+                      "51bbfaa4de65c979d09d",
+                      "1a41e6134c303cf4a2b0",
+                      "76516581da97c208ee16",
+                      "cb07bb1793e8e34e551b",
+                      "c8b26ab66f461630e6a0",
+                      "562e529d4333ebdec1c7",
+                      "75ba53f6ee2d2ed4f012",
+                      "c649d8edacfa77746439",
+                      "e0b1bfdce588ce1b4e7c"
+                    ]
+                  },
+                  "verdict": {
+                    "type": "string",
+                    "enum": [
+                      "supported",
+                      "unsupported",
+                      "uncertain"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "verdict"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "verdicts"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-13T09:42:53.448084+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"verdicts\": [\n    {\"id\": \"e52265744b93f9c861aa\", \"verdict\": \"unsupported\"},\n    {\"id\": \"5c261c24e645dccc439a\", \"verdict\": \"unsupported\"},\n    {\"id\": \"78684c4d32e649aad11a\", \"verdict\": \"supported\"},\n    {\"id\": \"d7a2c56768a1f8d6b7f9\", \"verdict\": \"uncertain\"},\n    {\"id\": \"f6968ec8d5302401769b\", \"verdict\": \"supported\"},\n    {\"id\": \"1a41e6134c303cf4a2b0\", \"verdict\": \"supported\"},\n    {\"id\": \"76516581da97c208ee16\", \"verdict\": \"uncertain\"},\n    {\"id\": \"cb07bb1793e8e34e551b\", \"verdict\": \"unsupported\"},\n    {\"id\": \"c8b26ab66f461630e6a0\", \"verdict\": \"supported\"},\n    {\"id\": \"562e529d4333ebdec1c7\", \"verdict\": \"supported\"},\n    {\"id\": \"75ba53f6ee2d2ed4f012\", \"verdict\": \"unsupported\"},\n    {\"id\": \"c649d8edacfa77746439\", \"verdict\": \"supported\"},\n    {\"id\": \"e0b1bfdce588ce1b4e7c\", \"verdict\": \"supported\"}\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794562992,
+    "model": "qwen25-3b-instruct-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 423,
+      "prompt_tokens": 1250,
+      "total_tokens": 1673,
+      "prompt_tokens_details": {
+        "cached_tokens": 142
+      }
+    },
+    "id": "chatcmpl-iyx9JVQaXktVLyIl8xttKQaVgPmOidtU",
+    "timings": {
+      "cache_n": 142,
+      "prompt_n": 1108,
+      "prompt_ms": 2908.659,
+      "prompt_per_token_ms": 2.6251435018050544,
+      "prompt_per_second": 380.931556432019,
+      "predicted_n": 423,
+      "predicted_ms": 15359.071,
+      "predicted_per_token_ms": 36.395902843601895,
+      "predicted_per_second": 27.47562010749218
+    }
+  },
+  "completed_at": "2026-11-13T09:43:12.763794+00:00",
+  "elapsed_s": 19.315636600003927
+}

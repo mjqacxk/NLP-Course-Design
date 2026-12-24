@@ -1,0 +1,105 @@
+{
+  "id": "78b35ac3d17b1967d2d97db5942fd5cbeff00f08f843315ab2311e134e8f4f6a",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "只依据课程原文回答两个子问题。first_answer与second_answer填人类可读的简短事实，不能填片段编号。first_citation与second_citation才填支持相应事实的编号。若某一部分缺证据，对应两个字段都留空。例如原文E7写“狗是哺乳动物”，若问题问狗属哪类动物，answer填“哺乳动物”，citation填“E7”。不得引用外部知识。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"“实体作节点、关系作边”的数据库是什么？用其结构化知识回答自然语言问题的任务叫什么？\", \"excerpts\": {\"E44ffcb\": \"Knowledge graph\\n A type of databases, entities from nodes and relations\\nform edges\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 256,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first_answer": {
+              "type": "string"
+            },
+            "second_answer": {
+              "type": "string"
+            },
+            "first_citation": {
+              "type": "string",
+              "enum": [
+                "",
+                "E44ffcb"
+              ]
+            },
+            "second_citation": {
+              "type": "string",
+              "enum": [
+                "",
+                "E44ffcb"
+              ]
+            }
+          },
+          "required": [
+            "first_answer",
+            "second_answer",
+            "first_citation",
+            "second_citation"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T14:23:22.559145+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first_answer\": \"知识图谱\", \"second_answer\": \"知识图谱推理\", \"first_citation\": \"E44ffcb\", \"second_citation\": \"E44ffcb\"}"
+        }
+      }
+    ],
+    "created": 1794147804,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 44,
+      "prompt_tokens": 170,
+      "total_tokens": 214,
+      "prompt_tokens_details": {
+        "cached_tokens": 138
+      }
+    },
+    "id": "chatcmpl-7BKz9hw4WH2NgBmPOyPbRewswhgDVvDB",
+    "timings": {
+      "cache_n": 138,
+      "prompt_n": 32,
+      "prompt_ms": 225.985,
+      "prompt_per_token_ms": 7.06203125,
+      "prompt_per_second": 141.6023187379693,
+      "predicted_n": 44,
+      "predicted_ms": 1167.597,
+      "predicted_per_token_ms": 27.15341860465116,
+      "predicted_per_second": 36.827775336867084
+    }
+  },
+  "completed_at": "2026-11-08T14:23:24.951234+00:00",
+  "elapsed_s": 2.3920764999929816
+}

@@ -1,0 +1,93 @@
+{
+  "id": "b1d71d8ca7697dffa9f6163a0f863dbd59a1f3532e22f40bdb7f24d9d64d9e29",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "根据提供的课程原文回答题目。对计算题使用课件给定的量，可根据题设计算。answer填写简短结果，citations填写实际使用的证据ID。缺少必要信息时，answer填写空字符串，citations填写空数组。不得用模型记忆补全缺失的课件信息。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"课程设计要支持多跳图遍历，并保存公司之间每一笔投资发生的时间。按知识图谱课件，适合这个需求的存储与查询方案如何配置，投资时间挂在哪个对象上？\", \"evidence\": []}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "answer": {
+              "type": "string"
+            },
+            "citations": {
+              "type": "array",
+              "maxItems": 0,
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "answer",
+            "citations"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-07T16:13:45.167328+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"answer\": \"投资时间应挂在投资关系对象上，以支持多跳图遍历和存储公司之间的投资时间信息。\", \"citations\": []}"
+        }
+      }
+    ],
+    "created": 1794068026,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 36,
+      "prompt_tokens": 137,
+      "total_tokens": 173,
+      "prompt_tokens_details": {
+        "cached_tokens": 126
+      }
+    },
+    "id": "chatcmpl-2WEemKxb4GX5QUnewxgLguRTiq4Keqip",
+    "timings": {
+      "cache_n": 126,
+      "prompt_n": 11,
+      "prompt_ms": 231.356,
+      "prompt_per_token_ms": 21.032363636363637,
+      "prompt_per_second": 47.54577361296012,
+      "predicted_n": 36,
+      "predicted_ms": 963.667,
+      "predicted_per_token_ms": 27.53334285714286,
+      "predicted_per_second": 36.31960002781044
+    }
+  },
+  "completed_at": "2026-11-07T16:13:46.627990+00:00",
+  "elapsed_s": 1.460651700006565
+}

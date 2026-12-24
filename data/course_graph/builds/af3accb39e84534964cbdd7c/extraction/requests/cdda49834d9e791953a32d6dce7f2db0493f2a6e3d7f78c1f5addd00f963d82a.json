@@ -1,0 +1,461 @@
+{
+  "id": "cdda49834d9e791953a32d6dce7f2db0493f2a6e3d7f78c1f5addd00f963d82a",
+  "request_key": "729f97000664c5252e6a21bef42eea50b948cb684da6a22e973993382d8c0e41",
+  "attempt": 1,
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "从NLP课件中抽取明确的知识关系。只使用提供的实体ID、关系类型和原文行号。每条关系必须由同一页的一段连续原文明示，subject和object都必须在该段出现。start/end是原文行号，包含首尾，最多20行。不要把同页出现视为语义关系。不要根据常识补充，不从问句、练习题或目录推断事实。关系方向必须准确。is_a=A属于B；part_of=A是B的组成部分；uses=A使用B；used_for=A用于任务B；predicts=A预测B；outputs=A输出B；takes_input=A接收B作为输入；mitigates=A缓解B；contrasts_with=原文对比A和B；represents=A表示B；evaluated_by=A用指标B评价；trained_by=A用方法B训练；extends=A扩展自B；stores=A存储B；requires=A依赖B。候选记忆和细胞状态不是LSTM的额外门；不要把缓解问题改成保证解决问题。JSON每个P编号对应该页的关系数组。逐页处理，只能用该页列出的实体ID。每页最多三条最重要的明示关系；无直接关系则该页返回空数组。"
+      },
+      {
+        "role": "user",
+        "content": "{\"entities\": [{\"id\": \"bigram\", \"label\": \"Bigram\"}, {\"id\": \"conditional-probability\", \"label\": \"条件概率\"}, {\"id\": \"joint-probability\", \"label\": \"联合概率\"}, {\"id\": \"lm\", \"label\": \"语言模型\"}, {\"id\": \"markov-assumption\", \"label\": \"马尔可夫假设\"}, {\"id\": \"markov-chain\", \"label\": \"马尔可夫链\"}, {\"id\": \"ngram\", \"label\": \"N-gram语言模型\"}, {\"id\": \"probability\", \"label\": \"概率\"}, {\"id\": \"statistical-lm\", \"label\": \"统计语言模型\"}, {\"id\": \"unigram\", \"label\": \"Unigram\"}], \"pages\": [{\"id\": \"P1\", \"concepts_present\": [\"joint-probability\", \"lm\", \"probability\", \"statistical-lm\"], \"lines\": {\"1\": \"统计语言模型\", \"2\": \"联合概率P(S)计算\", \"3\": \"P(WiW2..Wn)=P(W1)\", \"4\": \"P(w;lWiW2...Wi-1)\", \"5\": \"i=2\", \"6\": \"语言片段的计算方法\", \"7\": \"P(“坚决，遏制，疫情，蔓延，势头\\\")=\", \"8\": \"P(坚决)XP(遏制坚决)×P(疫情坚决,遏制)\", \"9\": \"XP(蔓延坚决,遏制,疫情)×P(势头坚决,遏制,疫情，蔓\", \"10\": \"延,势头)\", \"11\": \"Page 23\"}}, {\"id\": \"P2\", \"concepts_present\": [\"conditional-probability\", \"lm\", \"probability\", \"statistical-lm\"], \"lines\": {\"1\": \"统计语言模型\", \"2\": \"模型复杂度\", \"3\": \"使用语言模型需要知道模型中所有的条件概率，我们\", \"4\": \"称之为模型的参数\", \"5\": \"但是，当数据量语言模型中的n越大，则模型越复杂，\", \"6\": \"估计的参数(即估计的概率)也越多。\", \"7\": \"足够大的情况下，模型阶数越高越对片段概率的计算\", \"8\": \"也越准确。\", \"9\": \"P(W1W2...Wn)=P(W1)\", \"10\": \"P(w;lWiW2..Wi-1)\", \"11\": \"i=2\", \"12\": \"Page24\"}}, {\"id\": \"P3\", \"concepts_present\": [\"lm\", \"probability\", \"statistical-lm\"], \"lines\": {\"1\": \"统计语言模型\", \"2\": \"模型参数估计\", \"3\": \"设词典大小为M，试估计N元模型要估计的参数(概\", \"4\": \"率)空间大小。\", \"5\": \"对于序列中第i个词，理论上词典中每一个词都可能\", \"6\": \"出现在1~i-1的位置上，第i个词则有M(i-1)种历史情\", \"7\": \" 估计的参数数目为：M＋M² ＋...＋ MN=(M(N+1)-\", \"8\": \"M)/(M－1)，假定M=1000，N=4，则需要估计约\", \"9\": \"1012=1万亿个参数，参数空间巨大！\", \"10\": \"P (W1W2 ...Wr\", \"11\": \"=P(w1)P(W2/W1)P(W3/WiW2) ...P(Wn/W1W2 ...Wn-1\", \"12\": \"Page 25\"}}, {\"id\": \"P4\", \"concepts_present\": [\"lm\", \"ngram\"], \"lines\": {\"1\": \"N-gram\", \"2\": \"语言模型\", \"3\": \"模型参数估计\", \"4\": \"如果L=5000,m=3,自由参数p(WmlW1...Wm-1.\", \"5\": \"的数目为1250亿！\", \"6\": \"Page 26\"}}, {\"id\": \"P5\", \"concepts_present\": [\"lm\", \"ngram\"], \"lines\": {\"1\": \"N-grami\", \"2\": \"语言模型\", \"3\": \"问题解决\", \"4\": \"马科夫假设\", \"5\": \">实际应用中，第t个词的出现跟它前面n-1个词的出现\", \"6\": \"有关(如，n<5)，即:\", \"7\": \"P(WtlW1, W2..., Wt-1)=P(WtlWt-n+1...., Wt-1)\", \"8\": \"这种情况下的语言模型称为n元文法(n-gram)模型\", \"9\": \"为了减少计算复杂度，一般设n=1或者2\", \"10\": \"Page 27\"}}, {\"id\": \"P6\", \"concepts_present\": [\"bigram\", \"lm\", \"markov-assumption\", \"markov-chain\", \"ngram\", \"unigram\"], \"lines\": {\"1\": \"N-gram\", \"2\": \"语言模型\", \"3\": \"n-gram模型\", \"4\": \"unigram 模型\", \"5\": \"（独立性假设\", \"6\": \"每个词的出现都是独立的，跟其他词无关\", \"7\": \"P(S) = P(W1)P(W2)P(W3)..P(Wn)\", \"8\": \"bigram 模型(一阶马尔科夫假设\", \"9\": \"每个词的出现只跟其前面一个词有关，符合该假设的\", \"10\": \"序列称一阶马尔可夫链\", \"11\": \"P(S) = P(w1)P(w2/W1)P(W3/W2)...P(Wn/Wn-1)\", \"12\": \"n-gram模型\", \"13\": \"假设任意一个词Wt的出现仅与它前面的n一\", \"14\": \"1个词有关\", \"15\": \"P(wtlWt-n+1..., Wt-1)\", \"16\": \"Page 28\"}}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 2304,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "P1": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "joint-probability",
+                      "lm",
+                      "probability",
+                      "statistical-lm"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "joint-probability",
+                      "lm",
+                      "probability",
+                      "statistical-lm"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P2": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "conditional-probability",
+                      "lm",
+                      "probability",
+                      "statistical-lm"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "conditional-probability",
+                      "lm",
+                      "probability",
+                      "statistical-lm"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P3": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "lm",
+                      "probability",
+                      "statistical-lm"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "lm",
+                      "probability",
+                      "statistical-lm"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P4": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "lm",
+                      "ngram"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "lm",
+                      "ngram"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P5": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "lm",
+                      "ngram"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "lm",
+                      "ngram"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P6": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "bigram",
+                      "lm",
+                      "markov-assumption",
+                      "markov-chain",
+                      "ngram",
+                      "unigram"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "bigram",
+                      "lm",
+                      "markov-assumption",
+                      "markov-chain",
+                      "ngram",
+                      "unigram"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-13T09:07:55.621734+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"P1\": [\n    {\n      \"subject\": \"statistical-lm\",\n      \"predicate\": \"uses\",\n      \"object\": \"joint-probability\",\n      \"start\": 1,\n      \"end\": 11\n    },\n    {\n      \"subject\": \"statistical-lm\",\n      \"predicate\": \"uses\",\n      \"object\": \"probability\",\n      \"start\": 1,\n      \"end\": 11\n    },\n    {\n      \"subject\": \"statistical-lm\",\n      \"predicate\": \"uses\",\n      \"object\": \"lm\",\n      \"start\": 1,\n      \"end\": 11\n    }\n  ],\n  \"P2\": [\n    {\n      \"subject\": \"statistical-lm\",\n      \"predicate\": \"uses\",\n      \"object\": \"conditional-probability\",\n      \"start\": 3,\n      \"end\": 12\n    },\n    {\n      \"subject\": \"statistical-lm\",\n      \"predicate\": \"uses\",\n      \"object\": \"probability\",\n      \"start\": 3,\n      \"end\": 12\n    },\n    {\n      \"subject\": \"statistical-lm\",\n      \"predicate\": \"uses\",\n      \"object\": \"lm\",\n      \"start\": 3,\n      \"end\": 12\n    }\n  ],\n  \"P3\": [\n    {\n      \"subject\": \"statistical-lm\",\n      \"predicate\": \"requires\",\n      \"object\": \"probability\",\n      \"start\": 3,\n      \"end\": 12\n    },\n    {\n      \"subject\": \"statistical-lm\",\n      \"predicate\": \"uses\",\n      \"object\": \"lm\",\n      \"start\": 3,\n      \"end\": 12\n    },\n    {\n      \"subject\": \"statistical-lm\",\n      \"predicate\": \"uses\",\n      \"object\": \"probability\",\n      \"start\": 10,\n      \"end\": 12\n    }\n  ],\n  \"P4\": [\n    {\n      \"subject\": \"ngram\",\n      \"predicate\": \"is_a\",\n      \"object\": \"lm\",\n      \"start\": 1,\n      \"end\": 4\n    },\n    {\n      \"subject\": \"ngram\",\n      \"predicate\": \"uses\",\n      \"object\": \"lm\",\n      \"start\": 1,\n      \"end\": 4\n    },\n    {\n      \"subject\": \"ngram\",\n      \"predicate\": \"uses\",\n      \"object\": \"lm\",\n      \"start\": 4,\n      \"end\": 6\n    }\n  ],\n  \"P5\": [\n    {\n      \"subject\": \"ngram\",\n      \"predicate\": \"uses\",\n      \"object\": \"lm\",\n      \"start\": 1,\n      \"end\": 4\n    },\n    {\n      \"subject\": \"ngram\",\n      \"predicate\": \"uses\",\n      \"object\": \"lm\",\n      \"start\": 4,\n      \"end\": 6\n    },\n    {\n      \"subject\": \"ngram\",\n      \"predicate\": \"contrasts_with\",\n      \"object\": \"lm\",\n      \"start\": 4,\n      \"end\": 6\n    }\n  ],\n  \"P6\": [\n    {\n      \"subject\": \"ngram\",\n      \"predicate\": \"is_a\",\n      \"object\": \"markov-assumption\",\n      \"start\": 3,\n      \"end\": 16\n    },\n    {\n      \"subject\": \"ngram\",\n      \"predicate\": \"is_a\",\n      \"object\": \"markov-chain\",\n      \"start\": 9,\n      \"end\": 10\n    },\n    {\n      \"subject\": \"ngram\",\n      \"predicate\": \"is_a\",\n      \"object\": \"unigram\",\n      \"start\": 4,\n      \"end\": 6\n    }\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794560890,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 819,
+      "prompt_tokens": 1629,
+      "total_tokens": 2448,
+      "prompt_tokens_details": {
+        "cached_tokens": 289
+      }
+    },
+    "id": "chatcmpl-rXALPYtTvFgSOS9dlM1yv5IJJz3swIds",
+    "timings": {
+      "cache_n": 289,
+      "prompt_n": 1340,
+      "prompt_ms": 773.841,
+      "prompt_per_token_ms": 0.5774932835820895,
+      "prompt_per_second": 1731.6218706426773,
+      "predicted_n": 819,
+      "predicted_ms": 13068.573,
+      "predicted_per_token_ms": 15.976250611246945,
+      "predicted_per_second": 62.59290895800176
+    }
+  },
+  "completed_at": "2026-11-13T09:08:10.658758+00:00",
+  "elapsed_s": 15.037016199996287
+}

@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 160,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按题目顺序用中文简短回答。每项最多30字，末尾附直接支持它的一处或多处页码如[P2]。资料不足写证据不足。"
+   },
+   {
+    "role": "user",
+    "content": "请分别回答：图谱完全依靠人工构建时容易出现哪种覆盖问题？用语言模型给一条词序列打分时，单词概率以哪些词作为历史？\n[P1] N-gram小结\n特点\n用概率统计法学习参数\n简单，易于理解，得到广泛应用\n缺点\n高阶n-gram语言模型问题有严重的数据稀疏问题\nN-gram语言模型忽略了词-词之间的相似性，导致泛\n化能力不足\n神经语言模型\n用神经网络学习参数\n分布式表示\nPage 59\n[P2] 知识回顾\n语言建模任务的数学表述\n一句话可表示为n个单词的序列:W=(W1,W2,..Wn），\n语言建模任务需要计算这句话出现的概率P(W)，等\n价地，给定上文预测下一个词P(WtlW1,.,Wt-1)。\n无损的计算方式：\nP(W1,..., Wn) = IIt=1 P(Wt I Wi,...,Wt-1)\n使用语言模型需要知道模型中所有的条件概率\n我们称之为模型的参数。假设词典大小为M，语\n言模型的参数空问大小是？\nPage 2\n[P3] 知识回顾\n语言建模任务的难点！\n精确的概率是不可算的。\n>词表IVI=5×10^4，一句话每个位置可以是任意\n词，可能的句子总数5×104＋..，当n=10时约\n1047，超过宇宙原子数。所以，任何语言模型都只\n能是近似。\nPage 3\n[P4] 语言模型回顾\nN-gram语言模型\n基于假设：x(t+1)\n的出现概率依赖于前面出现的n-1个\nn+2)\n假设\nP(α(t+1), a(t),..., a(t-n+2)\n条件概率\nP(α(t),...,aα(t-n+2))\nα(t)\n(t-n+2)\ncount(α(t+1),\n近似统计\ncount(α(t),...,a(t-n+2))\nPage 5"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"图谱完全依靠人工构建时容易出现覆盖不全的问题。\", \"a2\": \"用语言模型给一条词序列打分时，单词概率以前一个词作为历史。\" }"
+    }
+   }
+  ],
+  "created": 1796131315,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 52,
+   "prompt_tokens": 518,
+   "total_tokens": 570,
+   "prompt_tokens_details": {
+    "cached_tokens": 51
+   }
+  },
+  "id": "chatcmpl-NgGDFQESdPgMTvwcaKLp4j9q05JIFty6",
+  "timings": {
+   "cache_n": 51,
+   "prompt_n": 467,
+   "prompt_ms": 389.836,
+   "prompt_per_token_ms": 0.8347665952890793,
+   "prompt_per_second": 1197.9396464154158,
+   "predicted_n": 52,
+   "predicted_ms": 1088.82,
+   "predicted_per_token_ms": 21.34941176470588,
+   "predicted_per_second": 46.839698021711584
+  }
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 160,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按题目顺序用中文简短回答。每项最多30字，末尾附直接支持它的一处或多处页码如[P2]。资料不足写证据不足。"
+   },
+   {
+    "role": "user",
+    "content": "请分别回答：RNN 句子分类如何把短句补到固定长度？示例程序的嵌入维度是多少？\n[P1] RNN文本分类\n句子分类（sentenceclassification）\n例如，短文本情感分类\npositive\n如何计算\n句子编码？\n0000\n句子编码\n最基础的办法：\n使用最后一个\n隐层向量\n--------enjoyed--the----movie\noverall\ntot\nPage53\n[P2] RNN文本分类\n√句子分类（sentenceclassification）\n例如，短文本情感分类\npositive\n如何计算\n句子编码？\n句子编码\n更好的办法：\n按位取最大\n各隐层向量均值\n目目目目\noverall\nenjoyed--the---\n-movie\ntot\nPage 54\n[P3] RNN文本分类\nRNN进行文本分类任务\n统计语料中最长句子长度，设定RNN的输入长度\n√不够的需要PAD\n统计词典，确定输入one-hot的维度\n将所有句子及其标签存入矩阵\n搭建模型model=SequentialO，加网络层\n定义损失model.compile\n训练model.fit\n预测model.evaluate\nPage56\n[P4] RNN文本分类\n句子分类（sentenceclassification）\n，例如，短文本情感分类\npositive\n如何计算\n句子编码？\n0000\n句子编码\n最基础的办法\n使用最后一个\n隐层向量\n.-------enjoyed--the----movie\noverall.\ntot\nPage6"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"RNN通过填充（PAD）将短句补到固定长度。[P3]\", \"a2\": \"示例程序的嵌入维度未明确说明。[P3]\" }"
+    }
+   }
+  ],
+  "created": 1796128788,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 47,
+   "prompt_tokens": 372,
+   "total_tokens": 419,
+   "prompt_tokens_details": {
+    "cached_tokens": 51
+   }
+  },
+  "id": "chatcmpl-zxea6oM7g7NrApLrsRpH81YPT97lzqCy",
+  "timings": {
+   "cache_n": 51,
+   "prompt_n": 321,
+   "prompt_ms": 341.725,
+   "prompt_per_token_ms": 1.064563862928349,
+   "prompt_per_second": 939.3518179822956,
+   "predicted_n": 47,
+   "predicted_ms": 873.421,
+   "predicted_per_token_ms": 18.987413043478263,
+   "predicted_per_second": 52.66646897658746
+  }
+ }
+}

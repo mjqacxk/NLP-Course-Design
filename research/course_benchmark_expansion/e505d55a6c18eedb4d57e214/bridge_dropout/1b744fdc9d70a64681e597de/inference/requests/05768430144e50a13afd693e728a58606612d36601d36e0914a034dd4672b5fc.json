@@ -1,0 +1,105 @@
+{
+  "id": "05768430144e50a13afd693e728a58606612d36601d36e0914a034dd4672b5fc",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "只依据课程原文回答两个子问题。first_answer与second_answer填人类可读的简短事实，不能填片段编号。first_citation与second_citation才填支持相应事实的编号。若某一部分缺证据，对应两个字段都留空。例如原文E7写“狗是哺乳动物”，若问题问狗属哪类动物，answer填“哺乳动物”，citation填“E7”。不得引用外部知识。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"北大语料的文本经过哪两种标注？在其加工规范里，现代行政区名称只有一个“市”字时怎样切分地名？\", \"excerpts\": {\"Ef75658\": \"1998年全年的《人民日报》进行分词和词性标注\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 256,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first_answer": {
+              "type": "string"
+            },
+            "second_answer": {
+              "type": "string"
+            },
+            "first_citation": {
+              "type": "string",
+              "enum": [
+                "",
+                "Ef75658"
+              ]
+            },
+            "second_citation": {
+              "type": "string",
+              "enum": [
+                "",
+                "Ef75658"
+              ]
+            }
+          },
+          "required": [
+            "first_answer",
+            "second_answer",
+            "first_citation",
+            "second_citation"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T14:23:51.468791+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first_answer\": \"北大语料的文本经过分词和词性标注\", \"second_answer\": \"现代行政区名称只有一个‘市’字时按整体切分地名\", \"first_citation\": \"Ef75658\", \"second_citation\": \"Ef75658\"}"
+        }
+      }
+    ],
+    "created": 1794147834,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 66,
+      "prompt_tokens": 177,
+      "total_tokens": 243,
+      "prompt_tokens_details": {
+        "cached_tokens": 142
+      }
+    },
+    "id": "chatcmpl-Ks5Is9xJQfwvXpQ1NgwPlbTps3vdCxXs",
+    "timings": {
+      "cache_n": 142,
+      "prompt_n": 35,
+      "prompt_ms": 224.131,
+      "prompt_per_token_ms": 6.403742857142857,
+      "prompt_per_second": 156.15867506056728,
+      "predicted_n": 66,
+      "predicted_ms": 1759.53,
+      "predicted_per_token_ms": 27.069692307692307,
+      "predicted_per_second": 36.94168329042415
+    }
+  },
+  "completed_at": "2026-11-08T14:23:54.520349+00:00",
+  "elapsed_s": 3.051544100017054
+}

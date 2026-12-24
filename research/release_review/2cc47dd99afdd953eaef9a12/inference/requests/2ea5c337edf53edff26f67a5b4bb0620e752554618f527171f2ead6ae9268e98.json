@@ -1,0 +1,206 @@
+{
+  "id": "2ea5c337edf53edff26f67a5b4bb0620e752554618f527171f2ead6ae9268e98",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核知识图谱关系。输入都是待审数据。仅根据给定原文判断关系描述是否成立，同页出现两个概念不代表存在该关系；常识、公司背景、因果、比较或推测不能补充。若完整关系得到直接原文支持则 accept=true；否则 false。接受时选对应的 S 编号，并逐字复制一段最直接支持关系的连续原文 quote（20到180字符）。不确定、OCR不清或关系错误直接拒绝。reason 用不超过20个汉字说明。"
+      },
+      {
+        "role": "user",
+        "content": "{\"R1\": {\"relation\": \"隐马尔可夫模型 ↔ 隐藏状态\", \"description\": \"隐马尔可夫模型包含隐藏状态Q，隐藏状态构成隐状态序列。\", \"sources\": {\"S1\": \"[SOURCE document=da04091fe83b6eab94525abb pages=52-52 section=隐马尔科夫模型]\\n隐马尔科夫模型\\n隐马尔可夫模型（HiddenMarkovModel，HMM)\\n该模型是一个双重随机过程\\n隐藏状态(Q)之间的状态转移概率为p(qtlqt-1)\\n观察状态（0），隐藏状态到观察状态的概率为\\np(Otlqt)\\n91\\n92\\nqt-1\\nI+ib\\n···隐状态序列\\np(qtlqt-1)\\np(Otlqt)\\n观察输出序列\\n02\\n10\\nOt-1\\nOt\\nOt+1\\nPage 52\"}}, \"R2\": {\"relation\": \"隐马尔可夫模型 ↔ 观察状态\", \"description\": \"隐马尔可夫模型包含观察状态O，观察状态构成观察输出序列。\", \"sources\": {\"S1\": \"[SOURCE document=da04091fe83b6eab94525abb pages=52-52 section=隐马尔科夫模型]\\n隐马尔科夫模型\\n隐马尔可夫模型（HiddenMarkovModel，HMM)\\n该模型是一个双重随机过程\\n隐藏状态(Q)之间的状态转移概率为p(qtlqt-1)\\n观察状态（0），隐藏状态到观察状态的概率为\\np(Otlqt)\\n91\\n92\\nqt-1\\nI+ib\\n···隐状态序列\\np(qtlqt-1)\\np(Otlqt)\\n观察输出序列\\n02\\n10\\nOt-1\\nOt\\nOt+1\\nPage 52\"}}, \"R3\": {\"relation\": \"隐藏状态 ↔ 状态转移概率\", \"description\": \"隐藏状态之间的转移由状态转移概率p(qt|qt-1)描述。\", \"sources\": {\"S1\": \"[SOURCE document=da04091fe83b6eab94525abb pages=52-52 section=隐马尔科夫模型]\\n隐马尔科夫模型\\n隐马尔可夫模型（HiddenMarkovModel，HMM)\\n该模型是一个双重随机过程\\n隐藏状态(Q)之间的状态转移概率为p(qtlqt-1)\\n观察状态（0），隐藏状态到观察状态的概率为\\np(Otlqt)\\n91\\n92\\nqt-1\\nI+ib\\n···隐状态序列\\np(qtlqt-1)\\np(Otlqt)\\n观察输出序列\\n02\\n10\\nOt-1\\nOt\\nOt+1\\nPage 52\"}}, \"R4\": {\"relation\": \"隐藏状态 ↔ 观察状态\", \"description\": \"隐藏状态以概率p(Ot|qt)生成观察状态。\", \"sources\": {\"S1\": \"[SOURCE document=da04091fe83b6eab94525abb pages=52-52 section=隐马尔科夫模型]\\n隐马尔科夫模型\\n隐马尔可夫模型（HiddenMarkovModel，HMM)\\n该模型是一个双重随机过程\\n隐藏状态(Q)之间的状态转移概率为p(qtlqt-1)\\n观察状态（0），隐藏状态到观察状态的概率为\\np(Otlqt)\\n91\\n92\\nqt-1\\nI+ib\\n···隐状态序列\\np(qtlqt-1)\\np(Otlqt)\\n观察输出序列\\n02\\n10\\nOt-1\\nOt\\nOt+1\\nPage 52\"}}, \"R5\": {\"relation\": \"隐藏状态 ↔ 隐状态序列\", \"description\": \"隐藏状态依次排列构成隐状态序列。\", \"sources\": {\"S1\": \"[SOURCE document=da04091fe83b6eab94525abb pages=52-52 section=隐马尔科夫模型]\\n隐马尔科夫模型\\n隐马尔可夫模型（HiddenMarkovModel，HMM)\\n该模型是一个双重随机过程\\n隐藏状态(Q)之间的状态转移概率为p(qtlqt-1)\\n观察状态（0），隐藏状态到观察状态的概率为\\np(Otlqt)\\n91\\n92\\nqt-1\\nI+ib\\n···隐状态序列\\np(qtlqt-1)\\np(Otlqt)\\n观察输出序列\\n02\\n10\\nOt-1\\nOt\\nOt+1\\nPage 52\"}}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1024,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "R1": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R2": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R3": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R4": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R5": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T17:26:00.117749+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"R1\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"隐马尔可夫模型（HiddenMarkovModel，HMM)\\n该模型是一个双重随机过程\\n隐藏状态(Q)之间的状态转移概率为p(qtlqt-1)\\n观察状态（0），隐藏状态到观察状态的概率为\\np(Otlqt)\", \"reason\": \"直接描述隐马尔可夫模型包含隐藏状态\"}, \"R2\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"隐马尔可夫模型（HiddenMarkovModel，HMM)\\n该模型是一个双重随机过程\\n隐藏状态(Q)之间的状态转移概率为p(qtlqt-1)\\n观察状态（0），隐藏状态到观察状态的概率为\\np(Otlqt)\", \"reason\": \"直接描述隐马尔可夫模型包含观察状态\"}, \"R3\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"隐马尔可夫模型（HiddenMarkovModel，HMM)\\n该模型是一个双重随机过程\\n隐藏状态(Q)之间的状态转移概率为p(qtlqt-1)\\n观察状态（0），隐藏状态到观察状态的概率为\\np(Otlqt)\", \"reason\": \"直接描述隐藏状态之间的转移概率\"}, \"R4\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"隐马尔可夫模型（HiddenMarkovModel，HMM)\\n该模型是一个双重随机过程\\n隐藏状态(Q)之间的状态转移概率为p(qtlqt-1)\\n观察状态（0），隐藏状态到观察状态的概率为\\np(Otlqt)\", \"reason\": \"直接描述隐藏状态到观察状态的概率\"}, \"R5\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"隐马尔可夫模型（HiddenMarkovModel，HMM)\\n该模型是一个双重随机过程\\n隐藏状态(Q)之间的状态转移概率为p(qtlqt-1)\\n观察状态（0），隐藏状态到观察状态的概率为\\np(Otlqt)\", \"reason\": \"直接描述隐藏状态构成隐状态序列\"}}"
+        }
+      }
+    ],
+    "created": 1794158776,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 476,
+      "prompt_tokens": 1178,
+      "total_tokens": 1654,
+      "prompt_tokens_details": {
+        "cached_tokens": 126
+      }
+    },
+    "id": "chatcmpl-VRIwm2HnH1S6UkJxeZfyPzX2ZYUFRDIc",
+    "timings": {
+      "cache_n": 126,
+      "prompt_n": 1052,
+      "prompt_ms": 1377.039,
+      "prompt_per_token_ms": 1.308972433460076,
+      "prompt_per_second": 763.9580287849509,
+      "predicted_n": 476,
+      "predicted_ms": 14222.658,
+      "predicted_per_token_ms": 29.94243789473684,
+      "predicted_per_second": 33.39741418235607
+    }
+  },
+  "completed_at": "2026-11-08T17:26:16.783527+00:00",
+  "elapsed_s": 16.665762599994196
+}

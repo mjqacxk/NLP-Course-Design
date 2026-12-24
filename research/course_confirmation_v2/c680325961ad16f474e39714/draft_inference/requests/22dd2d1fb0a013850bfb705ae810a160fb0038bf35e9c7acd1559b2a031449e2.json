@@ -1,0 +1,88 @@
+{
+  "id": "22dd2d1fb0a013850bfb705ae810a160fb0038bf35e9c7acd1559b2a031449e2",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核NLP课程短答题。只批准技术相关、题干独立明确且参考片段直接答全的题。拒绝人物履历、时效性数据、离题例子、损坏OCR、孤立标题、语义不完整或问原理却只给例子的答案。语言不同可以批准，答案必须有确定含义。只返回批准的页码。"
+      },
+      {
+        "role": "user",
+        "content": "[{\"page\": 39, \"question\": \"演绎推理的定义是什么？\", \"answer\": \"演绎推理（Deductive Reasoning）是一种自上而下的推理方法，即根据已知的一般或普遍性前提推理得到必然成立的结论。\"}, {\"page\": 8, \"question\": \"知识图谱的基本元素是什么？\", \"answer\": \"知识图谱一般由<头实体，关系，尾实体>组成的三元组为基本元素构成。\"}]"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 120,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "approved_pages": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "approved_pages"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T11:40:40.219028+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"approved_pages\": [39, 8]}"
+        }
+      }
+    ],
+    "created": 1794224442,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 12,
+      "prompt_tokens": 197,
+      "total_tokens": 209,
+      "prompt_tokens_details": {
+        "cached_tokens": 89
+      }
+    },
+    "id": "chatcmpl-NZwBHbUPWMoV9woxtncasfFzmdijGbLK",
+    "timings": {
+      "cache_n": 89,
+      "prompt_n": 108,
+      "prompt_ms": 327.59,
+      "prompt_per_token_ms": 3.0332407407407405,
+      "prompt_per_second": 329.68039317439485,
+      "predicted_n": 12,
+      "predicted_ms": 384.412,
+      "predicted_per_token_ms": 34.94654545454545,
+      "predicted_per_second": 28.615131681633247
+    }
+  },
+  "completed_at": "2026-11-09T11:40:42.111942+00:00",
+  "elapsed_s": 1.8929017000482418
+}

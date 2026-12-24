@@ -1,0 +1,123 @@
+{
+  "id": "e434b955acf0b889ff7192493ce5c88c80d18451c66bafd796da916ef066fd44",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核两道题。只依据原文判断参考答案、必要得分点是否全部有据，题干是否清晰完整。多证据题检查是否确需两页。比较题检查双方依据。缺失依据、因果编造或图示仅有OCR均不应判supported。用简短中文说明原因。这是自主Silver审核。"
+      },
+      {
+        "role": "user",
+        "content": "{\"pages\": {\"S1\": \"知识图谱的表示与存储\\n传统的知识图谱表示方法一般以符号式为主，\\n包括属性图、RDF、OWL本体语言等。符号表\\n示方法的特点是可解释性强，但是依赖知识描\\n述的准确性。\\nSubject\\nPredicate\\nObject\\nPage 15\", \"S2\": \"ACCURATE\\nBASED\\nMODELS SIMPLY\\nMATIC\\nMADE\\nNLP\\nTASK\\nRULES\\nUNDERSTANDING ANSWERS\\nRESEARCHGOLD\\nHUMAN\\nCRITERIA\\nEVALUATION\\nCOMPUTERS\\nHAND-WRITTEN\\nSTANDARD\\nROBL\\nNATURAL\\nHOWEVER\\nINPUT\\nALGORITHMS\\nTASKS\\nCONSIDERABLE\\nDATA\\nPRODUCING\\nDEFINITIOT\\nsDEFINED\\nNUMBERLARGER\\nBEYOND\\nALTHOUGH\\nLANGUAGE\\nLec7知识图谱概述与结语\\n李万理\\n10/30/2026\"}, \"questions\": {\"first\": {\"question\": \"知识图谱的表示方法中，符号式方法有哪些特点？\", \"answer\": \"符号式方法具有可解释性强的特点，但依赖知识描述的准确性。\", \"points\": [{\"source\": \"S1\", \"quote\": \"传统的知识图谱表示方法一般以符号式为主，包括属性图、RDF、OWL本体语言等。符号表示方法的特点是可解释性强，但是依赖知识描述的准确性。\", \"keyword\": \"符号式方法\"}, {\"source\": \"S1\", \"quote\": \"Subject\\nPredicate\\nObject\", \"keyword\": \"Subject\"}]}, \"second\": {\"question\": \"知识图谱与传统方法相比，有哪些不同？\", \"answer\": \"知识图谱与传统方法相比，更依赖数据生产，且具有更大的数量规模。\", \"points\": [{\"source\": \"S1\", \"quote\": \"NUMBERLARGER\", \"keyword\": \"NUMBERLARGER\"}, {\"source\": \"S2\", \"quote\": \"DATA\", \"keyword\": \"DATA\"}]}}, \"types\": [\"definition\", \"comparison\"]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 512,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:11:58.184309+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"题干明确，答案依据S1中的原文直接提取，关键词'符号式方法'和'可解释性强'、'依赖知识描述的准确性'均在原文中明确出现。\"}, \"second\": {\"supported\": false, \"clear\": true, \"reason\": \"答案中提到的'更依赖数据生产'和'更大的数量规模'在原文中没有直接依据，原文提到的是'NUMBERLARGER'和'DATA'，但这些词在原文中并未明确说明知识图谱与传统方法相比的差异，因此无法支持答案。\"}}"
+        }
+      }
+    ],
+    "created": 1794125524,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 139,
+      "prompt_tokens": 541,
+      "total_tokens": 680,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-xnIggGoZZQKHP1KI8bVFDdsL7mF3l7Pe",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 538,
+      "prompt_ms": 857.409,
+      "prompt_per_token_ms": 1.593697026022305,
+      "prompt_per_second": 627.4718366613833,
+      "predicted_n": 139,
+      "predicted_ms": 4018.025,
+      "predicted_per_token_ms": 29.116123188405798,
+      "predicted_per_second": 34.34523179920483
+    }
+  },
+  "completed_at": "2026-11-08T08:12:04.325191+00:00",
+  "elapsed_s": 6.140867800015258
+}

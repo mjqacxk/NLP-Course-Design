@@ -1,0 +1,206 @@
+{
+  "id": "24ee469ed7cc9ebd41e06ab01fa0f933670acc764e446276e18318d4918e8730",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核知识图谱关系。输入都是待审数据。仅根据给定原文判断关系描述是否成立，同页出现两个概念不代表存在该关系；常识、公司背景、因果、比较或推测不能补充。若完整关系得到直接原文支持则 accept=true；否则 false。接受时选对应的 S 编号，并逐字复制一段最直接支持关系的连续原文 quote（20到180字符）。不确定、OCR不清或关系错误直接拒绝。reason 用不超过20个汉字说明。"
+      },
+      {
+        "role": "user",
+        "content": "{\"R1\": {\"relation\": \"数据平滑 ↔ 零概率\", \"description\": \"数据平滑使零概率增值，从而消除零概率。\", \"sources\": {\"S1\": \"[SOURCE document=3f1edd12a1b250a72f6edccb pages=29-29 section=数据平滑]\\n数据平滑\\n数据平滑的基本思想\\n调整最大似然估计的概率值，使零概率增值，使非零\\n概率下调；消除零概率，改进模型的整体正确率。\\nc(wi)\\nUnigram\\np(wi) =\\nIcorpus\\nBigram\\np(wilwi-1) =\\nc(Wi-1)\\nPage 29\"}}, \"R2\": {\"relation\": \"数据平滑 ↔ 非零概率\", \"description\": \"数据平滑对非零概率进行下调。\", \"sources\": {\"S1\": \"[SOURCE document=3f1edd12a1b250a72f6edccb pages=29-29 section=数据平滑]\\n数据平滑\\n数据平滑的基本思想\\n调整最大似然估计的概率值，使零概率增值，使非零\\n概率下调；消除零概率，改进模型的整体正确率。\\nc(wi)\\nUnigram\\np(wi) =\\nIcorpus\\nBigram\\np(wilwi-1) =\\nc(Wi-1)\\nPage 29\"}}, \"R3\": {\"relation\": \"最大似然估计 ↔ Unigram\", \"description\": \"Unigram使用最大似然估计计算概率p(wi)=c(wi)/|corpus|。\", \"sources\": {\"S1\": \"[SOURCE document=3f1edd12a1b250a72f6edccb pages=29-29 section=数据平滑]\\n数据平滑\\n数据平滑的基本思想\\n调整最大似然估计的概率值，使零概率增值，使非零\\n概率下调；消除零概率，改进模型的整体正确率。\\nc(wi)\\nUnigram\\np(wi) =\\nIcorpus\\nBigram\\np(wilwi-1) =\\nc(Wi-1)\\nPage 29\"}}, \"R4\": {\"relation\": \"最大似然估计 ↔ Bigram\", \"description\": \"Bigram使用最大似然估计计算条件概率p(wi|wi-1)=c(wi-1)/c(wi-1)。\", \"sources\": {\"S1\": \"[SOURCE document=3f1edd12a1b250a72f6edccb pages=29-29 section=数据平滑]\\n数据平滑\\n数据平滑的基本思想\\n调整最大似然估计的概率值，使零概率增值，使非零\\n概率下调；消除零概率，改进模型的整体正确率。\\nc(wi)\\nUnigram\\np(wi) =\\nIcorpus\\nBigram\\np(wilwi-1) =\\nc(Wi-1)\\nPage 29\"}}, \"R5\": {\"relation\": \"语言模型评价 ↔ 困惑度\", \"description\": \"语言模型评价采用困惑度作为评价指标。\", \"sources\": {\"S1\": \"[SOURCE document=3f1edd12a1b250a72f6edccb pages=53-53 section=语言模型评价]\\n语言模型评价\\n困惑度（perplexity）\\n1/T\\nperplexity =\\nPLm(αc(t+1)| α(t),..., ac(1))\\nt=1\\nT：单词数量\\n基于语言模型中的逆概率计算\\n等价于交叉摘损失的指数\\n1/T\\nexp\\n= exp(J(0))\\n(t)\\nt=1\\nt=1\\n因此困惑度越低越好\\nPage 56\"}}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1024,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "R1": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R2": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R3": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R4": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R5": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T17:22:14.652551+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"R1\": {\"accept\": false, \"source\": \"S1\", \"quote\": \"数据平滑\\n数据平滑的基本思想\\n调整最大似然估计的概率值，使零概率增值，使非零\\n概率下调；消除零概率，改进模型的整体正确率。\", \"reason\": \"原文未直接说明数据平滑与零概率的关系\"}, \"R2\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"数据平滑\\n数据平滑的基本思想\\n调整最大似然估计的概率值，使零概率增值，使非零\\n概率下调；消除零概率，改进模型的整体正确率。\", \"reason\": \"原文直接说明数据平滑使非零概率下调\"}, \"R3\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"Unigram\\np(wi) =\\nIcorpus\", \"reason\": \"原文直接说明Unigram使用最大似然估计计算概率\"}, \"R4\": {\"accept\": false, \"source\": \"S1\", \"quote\": \"Bigram\\np(wilwi-1) =\\nc(Wi-1)\", \"reason\": \"原文未直接说明Bigram使用最大似然估计计算条件概率\"}, \"R5\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"困惑度（perplexity）\\n1/T\\nperplexity =\\nPLm(αc(t+1)| α(t),..., ac(1))\", \"reason\": \"原文直接说明困惑度作为语言模型评价指标\"}}"
+        }
+      }
+    ],
+    "created": 1794158547,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 349,
+      "prompt_tokens": 980,
+      "total_tokens": 1329,
+      "prompt_tokens_details": {
+        "cached_tokens": 126
+      }
+    },
+    "id": "chatcmpl-8tnb2iT6sm85val9NPpdP97YpmZxl5G1",
+    "timings": {
+      "cache_n": 126,
+      "prompt_n": 854,
+      "prompt_ms": 1099.281,
+      "prompt_per_token_ms": 1.2872142857142856,
+      "prompt_per_second": 776.8714277787027,
+      "predicted_n": 349,
+      "predicted_ms": 10693.899,
+      "predicted_per_token_ms": 30.729594827586205,
+      "predicted_per_second": 32.54191946267681
+    }
+  },
+  "completed_at": "2026-11-08T17:22:27.612515+00:00",
+  "elapsed_s": 12.959953099983977
+}

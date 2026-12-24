@@ -1,0 +1,6221 @@
+{
+  "version": "agent-source-adjudication-v1",
+  "reviewer": "coding_assistant",
+  "human_gold": false,
+  "require_agent_review": true,
+  "vocabulary_updates": [
+    {
+      "id": "word",
+      "label": "词（Word）",
+      "aliases": [
+        "Word",
+        "Words",
+        "单词",
+        "词（word）"
+      ]
+    },
+    {
+      "id": "morpheme",
+      "aliases": [
+        "词素"
+      ]
+    },
+    {
+      "id": "summarization",
+      "aliases": [
+        "Summarization"
+      ]
+    },
+    {
+      "id": "hidden-state",
+      "aliases": [
+        "隐藏层状态"
+      ]
+    },
+    {
+      "id": "fnn",
+      "aliases": [
+        "全连接网络"
+      ]
+    },
+    {
+      "id": "cbow",
+      "aliases": [
+        "KCBOW模型"
+      ],
+      "normalization_note": "第8讲物理37页原图为CBOW模型，OCR混入标题行前缀K；保留原文并归一。"
+    },
+    {
+      "id": "cell-state",
+      "aliases": [
+        "传送带"
+      ],
+      "normalization_note": "第9讲物理65页原图用传送带比喻细胞状态C，已核对状态通路。"
+    },
+    {
+      "id": "classification",
+      "aliases": [
+        "token for classification"
+      ],
+      "normalization_note": "兼容第10讲52页英语单词间空格丢失的OCR，CLS用于分类。"
+    },
+    {
+      "id": "knowledge-representation",
+      "aliases": [
+        "知识图谱表示"
+      ]
+    },
+    {
+      "id": "knowledge-reasoning",
+      "aliases": [
+        "知识图谱推理"
+      ]
+    },
+    {
+      "id": "markov-assumption",
+      "aliases": [
+        "马科夫假设"
+      ]
+    },
+    {
+      "id": "cooccurrence",
+      "label": "共现统计",
+      "aliases": [
+        "Co-occurrence probabilities"
+      ]
+    },
+    {
+      "id": "mlm",
+      "aliases": [
+        "Mask LM",
+        "Masked LM",
+        "MaskLM"
+      ]
+    },
+    {
+      "id": "chinese-segmentation",
+      "aliases": [
+        "中文切分",
+        "Chinese Word Segmentation",
+        "CWS"
+      ]
+    },
+    {
+      "id": "query",
+      "aliases": [
+        "Queries",
+        "qi"
+      ],
+      "normalization_note": "qi仅在注意力页映射为查询向量；普通检索query不合并。第10讲物理26页已核对原图。"
+    },
+    {
+      "id": "key",
+      "aliases": [
+        "Key",
+        "Keys",
+        "ki"
+      ],
+      "normalization_note": "注意力语境中的ki为键向量，已核对第10讲物理26页原图。"
+    },
+    {
+      "id": "value",
+      "aliases": [
+        "Value",
+        "Values",
+        "vi"
+      ],
+      "normalization_note": "注意力语境中的vi为值向量，已核对第10讲物理26页原图。"
+    },
+    {
+      "id": "bert",
+      "aliases": [
+        "DDDT描型",
+        "DLDT描型",
+        "DLDT蜡刑"
+      ],
+      "normalization_note": "特殊字体导致模型标题OCR失真；按第10讲物理50、52、55、61页原图及训练任务归一。"
+    },
+    {
+      "id": "rnn-lm",
+      "aliases": [
+        "循环神经网络语言模型"
+      ]
+    },
+    {
+      "id": "ontology",
+      "replace_aliases": [
+        "本体",
+        "Ontology"
+      ]
+    },
+    {
+      "id": "kgqa",
+      "aliases": [
+        "图谱问答"
+      ]
+    },
+    {
+      "id": "reward-model",
+      "aliases": [
+        "RM model"
+      ]
+    },
+    {
+      "id": "sentence",
+      "label": "句子",
+      "type": "data",
+      "aliases": [
+        "句子",
+        "Sentence",
+        "Sentences"
+      ]
+    },
+    {
+      "id": "character-sequence",
+      "label": "字序列",
+      "type": "data",
+      "aliases": [
+        "字序列",
+        "字符序列"
+      ]
+    },
+    {
+      "id": "word-sequence",
+      "label": "词序列",
+      "type": "data",
+      "aliases": [
+        "词序列",
+        "单词序列"
+      ]
+    },
+    {
+      "id": "standard-form",
+      "label": "词的标准形式",
+      "type": "concept",
+      "aliases": [
+        "标准形式"
+      ]
+    },
+    {
+      "id": "stem",
+      "label": "词干",
+      "type": "concept",
+      "aliases": [
+        "词干",
+        "Stem"
+      ]
+    },
+    {
+      "id": "recursion",
+      "label": "递归性",
+      "type": "concept",
+      "aliases": [
+        "递归性",
+        "Recursion"
+      ]
+    },
+    {
+      "id": "classifier",
+      "label": "分类模型",
+      "type": "model",
+      "aliases": [
+        "分类模型",
+        "分类器",
+        "Classifier",
+        "解决分类任务的模型"
+      ]
+    },
+    {
+      "id": "optimal-substructure",
+      "label": "最优子结构",
+      "type": "concept",
+      "aliases": [
+        "最优子结构",
+        "Optimal Substructure"
+      ]
+    },
+    {
+      "id": "overlapping-subproblems",
+      "label": "重叠子问题",
+      "type": "concept",
+      "aliases": [
+        "重叠子问题",
+        "Overlapping Subproblems"
+      ]
+    },
+    {
+      "id": "distant-information",
+      "label": "远距离信息",
+      "type": "data",
+      "aliases": [
+        "远距离信息",
+        "长距离信息",
+        "过去的信息"
+      ]
+    },
+    {
+      "id": "data-size",
+      "label": "训练数据规模",
+      "type": "concept",
+      "aliases": [
+        "数据大小",
+        "数据规模",
+        "Dataset Size"
+      ]
+    },
+    {
+      "id": "gpt-assistant-training",
+      "label": "GPT助手训练流程",
+      "type": "method",
+      "aliases": [
+        "GPT Assistant training pipeline"
+      ]
+    },
+    {
+      "id": "reward-modeling",
+      "label": "奖励建模",
+      "type": "task",
+      "aliases": [
+        "Reward Modeling",
+        "奖励建模"
+      ]
+    },
+    {
+      "id": "chatgpt",
+      "label": "ChatGPT",
+      "type": "artifact",
+      "aliases": [
+        "ChatGPT"
+      ]
+    },
+    {
+      "id": "language-kg",
+      "label": "语言知识图谱",
+      "type": "concept",
+      "aliases": [
+        "语言知识图谱"
+      ]
+    },
+    {
+      "id": "commonsense-kg",
+      "label": "常识知识图谱",
+      "type": "concept",
+      "aliases": [
+        "常识知识图谱"
+      ]
+    },
+    {
+      "id": "owl",
+      "label": "OWL本体语言",
+      "type": "method",
+      "aliases": [
+        "OWL",
+        "OWL本体语言"
+      ]
+    },
+    {
+      "id": "graph-construction",
+      "label": "图谱构建",
+      "type": "task",
+      "aliases": [
+        "图谱构建",
+        "知识图谱构建"
+      ]
+    }
+  ],
+  "decisions": {},
+  "relations": [
+    {
+      "source": "nlp",
+      "target": "retrieval",
+      "predicate": "has_application",
+      "reason": "页标题为NLP行业应用，条目为Information Retrieval，方向从领域指向应用。",
+      "evidence": [
+        {
+          "page_key": "d88e2bac16d73c4bb430b594-p50",
+          "start": 0,
+          "end": 87
+        },
+        {
+          "page_key": "66331469f6e3064c2eda131b-p27",
+          "start": 0,
+          "end": 87
+        }
+      ]
+    },
+    {
+      "source": "nlp",
+      "target": "summarization",
+      "predicate": "has_application",
+      "reason": "行业应用页明确介绍Summarization，普通query不作注意力查询向量。",
+      "evidence": [
+        {
+          "page_key": "d88e2bac16d73c4bb430b594-p52",
+          "start": 0,
+          "end": 110
+        },
+        {
+          "page_key": "66331469f6e3064c2eda131b-p29",
+          "start": 0,
+          "end": 110
+        }
+      ]
+    },
+    {
+      "source": "nlp",
+      "target": "qa",
+      "predicate": "has_application",
+      "reason": "行业应用页以Question answering与Watson示例说明问答。",
+      "evidence": [
+        {
+          "page_key": "d88e2bac16d73c4bb430b594-p53",
+          "start": 0,
+          "end": 78
+        },
+        {
+          "page_key": "66331469f6e3064c2eda131b-p30",
+          "start": 0,
+          "end": 78
+        }
+      ]
+    },
+    {
+      "source": "nlp",
+      "target": "ie",
+      "predicate": "has_application",
+      "reason": "NLP行业应用页直接列出Information Extraction。",
+      "evidence": [
+        {
+          "page_key": "d88e2bac16d73c4bb430b594-p54",
+          "start": 0,
+          "end": 122
+        },
+        {
+          "page_key": "66331469f6e3064c2eda131b-p31",
+          "start": 0,
+          "end": 122
+        }
+      ]
+    },
+    {
+      "source": "nlp",
+      "target": "mt",
+      "predicate": "has_application",
+      "reason": "NLP行业应用页直接列出Machine Translation。",
+      "evidence": [
+        {
+          "page_key": "d88e2bac16d73c4bb430b594-p56",
+          "start": 0,
+          "end": 84
+        },
+        {
+          "page_key": "66331469f6e3064c2eda131b-p33",
+          "start": 0,
+          "end": 84
+        }
+      ]
+    },
+    {
+      "source": "nlp",
+      "target": "parsing",
+      "predicate": "has_task",
+      "reason": "页标题为NLP基础任务：句法分析。",
+      "evidence": [
+        {
+          "page_key": "d88e2bac16d73c4bb430b594-p70",
+          "start": 0,
+          "end": 68
+        },
+        {
+          "page_key": "66331469f6e3064c2eda131b-p48",
+          "start": 0,
+          "end": 68
+        }
+      ]
+    },
+    {
+      "source": "dependency",
+      "target": "parsing",
+      "predicate": "is_a",
+      "reason": "句法分析页明确以Dependency Parsing与依存树举例。",
+      "evidence": [
+        {
+          "page_key": "d88e2bac16d73c4bb430b594-p70",
+          "start": 0,
+          "end": 147
+        },
+        {
+          "page_key": "66331469f6e3064c2eda131b-p48",
+          "start": 0,
+          "end": 147
+        }
+      ]
+    },
+    {
+      "source": "relation-extraction",
+      "target": "ie",
+      "predicate": "is_a",
+      "reason": "信息抽取任务页的子标题是关系抽取，不反转为信息抽取属于关系抽取。",
+      "evidence": [
+        {
+          "page_key": "d88e2bac16d73c4bb430b594-p85",
+          "start": 0,
+          "end": 81
+        },
+        {
+          "page_key": "66331469f6e3064c2eda131b-p63",
+          "start": 0,
+          "end": 81
+        }
+      ]
+    },
+    {
+      "source": "sentiment",
+      "target": "classification",
+      "predicate": "is_a",
+      "reason": "情感分析表以positive/negative为分类输出，明确标作Sentiment classification。",
+      "evidence": [
+        {
+          "page_key": "d88e2bac16d73c4bb430b594-p93",
+          "start": 0,
+          "end": 181
+        },
+        {
+          "page_key": "66331469f6e3064c2eda131b-p71",
+          "start": 0,
+          "end": 181
+        }
+      ]
+    },
+    {
+      "source": "nlp",
+      "target": "phonetics",
+      "predicate": "uses",
+      "reason": "原文NLP结合了现代语音学等层次知识。",
+      "evidence": [
+        {
+          "page_key": "d88e2bac16d73c4bb430b594-p103",
+          "start": 10,
+          "end": 60
+        },
+        {
+          "page_key": "66331469f6e3064c2eda131b-p81",
+          "start": 10,
+          "end": 60
+        },
+        {
+          "page_key": "c5cbc8cbdf45998da53c4052-p12",
+          "start": 10,
+          "end": 60
+        }
+      ]
+    },
+    {
+      "source": "nlp",
+      "target": "phonology",
+      "predicate": "uses",
+      "reason": "原文列出音系学为NLP结合的语言学知识。",
+      "evidence": [
+        {
+          "page_key": "d88e2bac16d73c4bb430b594-p103",
+          "start": 10,
+          "end": 60
+        },
+        {
+          "page_key": "66331469f6e3064c2eda131b-p81",
+          "start": 10,
+          "end": 60
+        },
+        {
+          "page_key": "c5cbc8cbdf45998da53c4052-p12",
+          "start": 10,
+          "end": 60
+        }
+      ]
+    },
+    {
+      "source": "nlp",
+      "target": "morphology",
+      "predicate": "uses",
+      "reason": "原文列出词法学，词表按Morphology归一到形态学。",
+      "evidence": [
+        {
+          "page_key": "d88e2bac16d73c4bb430b594-p103",
+          "start": 10,
+          "end": 60
+        },
+        {
+          "page_key": "66331469f6e3064c2eda131b-p81",
+          "start": 10,
+          "end": 60
+        },
+        {
+          "page_key": "c5cbc8cbdf45998da53c4052-p12",
+          "start": 10,
+          "end": 60
+        }
+      ]
+    },
+    {
+      "source": "nlp",
+      "target": "syntax",
+      "predicate": "uses",
+      "reason": "原文列出句法学。",
+      "evidence": [
+        {
+          "page_key": "d88e2bac16d73c4bb430b594-p103",
+          "start": 10,
+          "end": 60
+        },
+        {
+          "page_key": "66331469f6e3064c2eda131b-p81",
+          "start": 10,
+          "end": 60
+        },
+        {
+          "page_key": "c5cbc8cbdf45998da53c4052-p12",
+          "start": 10,
+          "end": 60
+        }
+      ]
+    },
+    {
+      "source": "nlp",
+      "target": "semantics",
+      "predicate": "uses",
+      "reason": "原文列出语义学。",
+      "evidence": [
+        {
+          "page_key": "d88e2bac16d73c4bb430b594-p103",
+          "start": 10,
+          "end": 63
+        },
+        {
+          "page_key": "66331469f6e3064c2eda131b-p81",
+          "start": 10,
+          "end": 63
+        },
+        {
+          "page_key": "c5cbc8cbdf45998da53c4052-p12",
+          "start": 10,
+          "end": 63
+        }
+      ]
+    },
+    {
+      "source": "nlp",
+      "target": "pragmatics",
+      "predicate": "uses",
+      "reason": "原文列出语用学。",
+      "evidence": [
+        {
+          "page_key": "d88e2bac16d73c4bb430b594-p103",
+          "start": 10,
+          "end": 63
+        },
+        {
+          "page_key": "66331469f6e3064c2eda131b-p81",
+          "start": 10,
+          "end": 63
+        },
+        {
+          "page_key": "c5cbc8cbdf45998da53c4052-p12",
+          "start": 10,
+          "end": 63
+        }
+      ]
+    },
+    {
+      "source": "morphology",
+      "target": "word",
+      "predicate": "studies",
+      "reason": "原文词法学Morphology研究词word的构成问题。",
+      "evidence": [
+        {
+          "page_key": "d88e2bac16d73c4bb430b594-p105",
+          "start": 0,
+          "end": 85
+        },
+        {
+          "page_key": "66331469f6e3064c2eda131b-p83",
+          "start": 0,
+          "end": 85
+        },
+        {
+          "page_key": "c5cbc8cbdf45998da53c4052-p14",
+          "start": 0,
+          "end": 85
+        },
+        {
+          "page_key": "5375abb9c60eb0e834d8fdae-p7",
+          "start": 43,
+          "end": 103
+        }
+      ]
+    },
+    {
+      "source": "morpheme",
+      "target": "word",
+      "predicate": "part_of",
+      "reason": "原文词素是构成词的要素。",
+      "evidence": [
+        {
+          "page_key": "d88e2bac16d73c4bb430b594-p105",
+          "start": 111,
+          "end": 176
+        },
+        {
+          "page_key": "66331469f6e3064c2eda131b-p83",
+          "start": 111,
+          "end": 176
+        },
+        {
+          "page_key": "c5cbc8cbdf45998da53c4052-p14",
+          "start": 111,
+          "end": 176
+        }
+      ]
+    },
+    {
+      "source": "pragmatics",
+      "target": "context",
+      "predicate": "studies",
+      "reason": "语用学定义明确研究上下文语境对语义理解的影响。",
+      "evidence": [
+        {
+          "page_key": "d88e2bac16d73c4bb430b594-p108",
+          "start": 114,
+          "end": 206
+        },
+        {
+          "page_key": "66331469f6e3064c2eda131b-p86",
+          "start": 114,
+          "end": 206
+        },
+        {
+          "page_key": "c5cbc8cbdf45998da53c4052-p17",
+          "start": 114,
+          "end": 206
+        }
+      ]
+    },
+    {
+      "source": "pragmatics",
+      "target": "semantics",
+      "predicate": "studies",
+      "reason": "定义明确讨论语境对语义理解的影响。",
+      "evidence": [
+        {
+          "page_key": "d88e2bac16d73c4bb430b594-p108",
+          "start": 0,
+          "end": 113
+        },
+        {
+          "page_key": "66331469f6e3064c2eda131b-p86",
+          "start": 0,
+          "end": 113
+        },
+        {
+          "page_key": "c5cbc8cbdf45998da53c4052-p17",
+          "start": 0,
+          "end": 113
+        }
+      ]
+    },
+    {
+      "source": "natural-language",
+      "target": "ambiguity",
+      "predicate": "has_property",
+      "reason": "原句歧义是自然语言中的普遍现象；歧义不属于自然语言这个类型。",
+      "evidence": [
+        {
+          "page_key": "d88e2bac16d73c4bb430b594-p111",
+          "start": 5,
+          "end": 39
+        },
+        {
+          "page_key": "66331469f6e3064c2eda131b-p89",
+          "start": 5,
+          "end": 39
+        },
+        {
+          "page_key": "c5cbc8cbdf45998da53c4052-p20",
+          "start": 5,
+          "end": 39
+        }
+      ]
+    },
+    {
+      "source": "natural-language",
+      "target": "recursion",
+      "predicate": "has_property",
+      "reason": "自然语言页将递归性说明为人类语言能产性的底层机制。",
+      "evidence": [
+        {
+          "page_key": "d88e2bac16d73c4bb430b594-p25",
+          "start": 0,
+          "end": 62
+        }
+      ]
+    },
+    {
+      "source": "rules",
+      "target": "nlp",
+      "predicate": "used_for",
+      "reason": "原文基于规则的方法引入语言学知识以完成自然语言处理任务。",
+      "evidence": [
+        {
+          "page_key": "d88e2bac16d73c4bb430b594-p123",
+          "start": 0,
+          "end": 55
+        },
+        {
+          "page_key": "66331469f6e3064c2eda131b-p101",
+          "start": 0,
+          "end": 55
+        },
+        {
+          "page_key": "c5cbc8cbdf45998da53c4052-p32",
+          "start": 0,
+          "end": 55
+        }
+      ]
+    },
+    {
+      "source": "rules",
+      "target": "linguistics",
+      "predicate": "uses",
+      "reason": "规则方法通过规则引入语言学知识，语言学不是该方法的应用任务。",
+      "evidence": [
+        {
+          "page_key": "d88e2bac16d73c4bb430b594-p123",
+          "start": 0,
+          "end": 60
+        },
+        {
+          "page_key": "66331469f6e3064c2eda131b-p101",
+          "start": 0,
+          "end": 60
+        },
+        {
+          "page_key": "c5cbc8cbdf45998da53c4052-p32",
+          "start": 0,
+          "end": 60
+        }
+      ]
+    },
+    {
+      "source": "rules",
+      "target": "mt",
+      "predicate": "used_for",
+      "reason": "课件直接为机器翻译构造IF/THEN规则。",
+      "evidence": [
+        {
+          "page_key": "d88e2bac16d73c4bb430b594-p124",
+          "start": 0,
+          "end": 94
+        },
+        {
+          "page_key": "66331469f6e3064c2eda131b-p102",
+          "start": 0,
+          "end": 94
+        },
+        {
+          "page_key": "c5cbc8cbdf45998da53c4052-p33",
+          "start": 0,
+          "end": 94
+        }
+      ]
+    },
+    {
+      "source": "simple-word",
+      "target": "word",
+      "predicate": "is_a",
+      "reason": "原文只包含一个语素的词称为单纯词。",
+      "evidence": [
+        {
+          "page_key": "5375abb9c60eb0e834d8fdae-p6",
+          "start": 0,
+          "end": 88
+        }
+      ]
+    },
+    {
+      "source": "compound-word",
+      "target": "word",
+      "predicate": "is_a",
+      "reason": "原文包含多个语素的词称为合成词，OCR写作合成语。",
+      "evidence": [
+        {
+          "page_key": "5375abb9c60eb0e834d8fdae-p6",
+          "start": 0,
+          "end": 112
+        }
+      ]
+    },
+    {
+      "source": "morpheme",
+      "target": "compound-word",
+      "predicate": "part_of",
+      "reason": "合成词由多个语素构成；不把合成词判作语素。",
+      "evidence": [
+        {
+          "page_key": "5375abb9c60eb0e834d8fdae-p6",
+          "start": 33,
+          "end": 112
+        }
+      ]
+    },
+    {
+      "source": "morphology",
+      "target": "inflection",
+      "predicate": "studies",
+      "reason": "形态学页的英语词形变换表明确列出屈折。",
+      "evidence": [
+        {
+          "page_key": "5375abb9c60eb0e834d8fdae-p8",
+          "start": 28,
+          "end": 121
+        }
+      ]
+    },
+    {
+      "source": "morphology",
+      "target": "derivation",
+      "predicate": "studies",
+      "reason": "词形变换表明确列出派生，与未登录词不是同一概念。",
+      "evidence": [
+        {
+          "page_key": "5375abb9c60eb0e834d8fdae-p8",
+          "start": 28,
+          "end": 211
+        }
+      ]
+    },
+    {
+      "source": "normalization",
+      "target": "word",
+      "predicate": "takes_input",
+      "reason": "定义为将单词或词形转化为标准形式。",
+      "evidence": [
+        {
+          "page_key": "5375abb9c60eb0e834d8fdae-p11",
+          "start": 0,
+          "end": 47
+        }
+      ]
+    },
+    {
+      "source": "normalization",
+      "target": "standard-form",
+      "predicate": "outputs",
+      "reason": "定义直接说明输出标准形式。",
+      "evidence": [
+        {
+          "page_key": "5375abb9c60eb0e834d8fdae-p11",
+          "start": 0,
+          "end": 81
+        }
+      ]
+    },
+    {
+      "source": "tokenization",
+      "target": "sentence",
+      "predicate": "takes_input",
+      "reason": "将句子切分成单词序列。",
+      "evidence": [
+        {
+          "page_key": "5375abb9c60eb0e834d8fdae-p12",
+          "start": 113,
+          "end": 254
+        }
+      ]
+    },
+    {
+      "source": "tokenization",
+      "target": "word-sequence",
+      "predicate": "outputs",
+      "reason": "词语切分定义明确产生单词序列。",
+      "evidence": [
+        {
+          "page_key": "5375abb9c60eb0e834d8fdae-p12",
+          "start": 113,
+          "end": 254
+        }
+      ]
+    },
+    {
+      "source": "chinese-segmentation",
+      "target": "tokenization",
+      "predicate": "is_a",
+      "reason": "同页比较英语与中文切分，均为词语切分。",
+      "evidence": [
+        {
+          "page_key": "5375abb9c60eb0e834d8fdae-p12",
+          "start": 113,
+          "end": 292
+        }
+      ]
+    },
+    {
+      "source": "lemmatization",
+      "target": "normalization",
+      "predicate": "is_a",
+      "reason": "词语规范化页以词形还原作为子方法，避免沿用词根与词元的简化混称。",
+      "evidence": [
+        {
+          "page_key": "5375abb9c60eb0e834d8fdae-p13",
+          "start": 0,
+          "end": 40
+        }
+      ]
+    },
+    {
+      "source": "stemming",
+      "target": "normalization",
+      "predicate": "is_a",
+      "reason": "词语规范化页提出词干提取方法。",
+      "evidence": [
+        {
+          "page_key": "5375abb9c60eb0e834d8fdae-p14",
+          "start": 0,
+          "end": 480
+        }
+      ]
+    },
+    {
+      "source": "stemming",
+      "target": "stem",
+      "predicate": "outputs",
+      "reason": "原文目标是将具有词性变化的词语还原为词干。",
+      "evidence": [
+        {
+          "page_key": "5375abb9c60eb0e834d8fdae-p14",
+          "start": 394,
+          "end": 480
+        }
+      ]
+    },
+    {
+      "source": "chinese-segmentation",
+      "target": "character-sequence",
+      "predicate": "takes_input",
+      "reason": "中文分词定义的输入为连续字序列。",
+      "evidence": [
+        {
+          "page_key": "5375abb9c60eb0e834d8fdae-p16",
+          "start": 0,
+          "end": 82
+        }
+      ]
+    },
+    {
+      "source": "chinese-segmentation",
+      "target": "word-sequence",
+      "predicate": "outputs",
+      "reason": "中文分词定义的输出为对应词序列。",
+      "evidence": [
+        {
+          "page_key": "5375abb9c60eb0e834d8fdae-p16",
+          "start": 0,
+          "end": 82
+        }
+      ]
+    },
+    {
+      "source": "chinese-segmentation",
+      "target": "ambiguity",
+      "predicate": "faces_problem",
+      "reason": "课件明确列出歧义切分这一困难。",
+      "evidence": [
+        {
+          "page_key": "5375abb9c60eb0e834d8fdae-p17",
+          "start": 0,
+          "end": 76
+        }
+      ]
+    },
+    {
+      "source": "chinese-segmentation",
+      "target": "oov",
+      "predicate": "faces_problem",
+      "reason": "课件明确列出未登录词识别这一困难。",
+      "evidence": [
+        {
+          "page_key": "5375abb9c60eb0e834d8fdae-p17",
+          "start": 0,
+          "end": 76
+        }
+      ]
+    },
+    {
+      "source": "dictionary-segmentation",
+      "target": "chinese-segmentation",
+      "predicate": "used_for",
+      "reason": "常见中文分词方法列表直接列出基于词典的方法。",
+      "evidence": [
+        {
+          "page_key": "5375abb9c60eb0e834d8fdae-p21",
+          "start": 0,
+          "end": 50
+        }
+      ]
+    },
+    {
+      "source": "dictionary-segmentation",
+      "target": "oov",
+      "predicate": "faces_problem",
+      "reason": "课件说明未登录词会影响词典分词效果，不是词典分词缓解未登录词。",
+      "evidence": [
+        {
+          "page_key": "5375abb9c60eb0e834d8fdae-p21",
+          "start": 84,
+          "end": 165
+        }
+      ]
+    },
+    {
+      "source": "bpe",
+      "target": "tokenization",
+      "predicate": "used_for",
+      "reason": "英语Tokenizer章节以BPE字节对编码为分词算法。",
+      "evidence": [
+        {
+          "page_key": "5375abb9c60eb0e834d8fdae-p26",
+          "start": 0,
+          "end": 69
+        }
+      ]
+    },
+    {
+      "source": "wordpiece",
+      "target": "tokenization",
+      "predicate": "used_for",
+      "reason": "同一Tokenizer章节介绍WordPiece分词算法。",
+      "evidence": [
+        {
+          "page_key": "5375abb9c60eb0e834d8fdae-p28",
+          "start": 0,
+          "end": 150
+        }
+      ]
+    },
+    {
+      "source": "bpe",
+      "target": "wordpiece",
+      "predicate": "contrasts_with",
+      "reason": "原页以比较维度对照BPE与WordPiece合并依据。",
+      "evidence": [
+        {
+          "page_key": "5375abb9c60eb0e834d8fdae-p28",
+          "start": 140,
+          "end": 177
+        }
+      ]
+    },
+    {
+      "source": "soft-model",
+      "target": "probability",
+      "predicate": "outputs",
+      "reason": "原句软模型输出概率。",
+      "evidence": [
+        {
+          "page_key": "cef883af535b9e87897092bb-p12",
+          "start": 0,
+          "end": 51
+        },
+        {
+          "page_key": "cef883af535b9e87897092bb-p13",
+          "start": 0,
+          "end": 51
+        },
+        {
+          "page_key": "da04091fe83b6eab94525abb-p12",
+          "start": 0,
+          "end": 51
+        },
+        {
+          "page_key": "da04091fe83b6eab94525abb-p13",
+          "start": 0,
+          "end": 51
+        }
+      ]
+    },
+    {
+      "source": "generative",
+      "target": "soft-model",
+      "predicate": "is_a",
+      "reason": "软模型分类明确列出概率生成模型。",
+      "evidence": [
+        {
+          "page_key": "cef883af535b9e87897092bb-p12",
+          "start": 0,
+          "end": 56
+        },
+        {
+          "page_key": "da04091fe83b6eab94525abb-p12",
+          "start": 0,
+          "end": 56
+        }
+      ]
+    },
+    {
+      "source": "naive-bayes",
+      "target": "generative",
+      "predicate": "is_a",
+      "reason": "原文称NB是一个生成式机器学习分类模型。",
+      "evidence": [
+        {
+          "page_key": "cef883af535b9e87897092bb-p18",
+          "start": 16,
+          "end": 71
+        },
+        {
+          "page_key": "da04091fe83b6eab94525abb-p18",
+          "start": 15,
+          "end": 70
+        }
+      ]
+    },
+    {
+      "source": "naive-bayes",
+      "target": "classifier",
+      "predicate": "is_a",
+      "reason": "原文NB分类器是基于朴素贝叶斯理论的分类器。",
+      "evidence": [
+        {
+          "page_key": "cef883af535b9e87897092bb-p18",
+          "start": 0,
+          "end": 54
+        },
+        {
+          "page_key": "da04091fe83b6eab94525abb-p18",
+          "start": 0,
+          "end": 53
+        }
+      ]
+    },
+    {
+      "source": "naive-bayes",
+      "target": "bayes",
+      "predicate": "uses",
+      "reason": "同页给出贝叶斯公式与NB分类概率。",
+      "evidence": [
+        {
+          "page_key": "cef883af535b9e87897092bb-p18",
+          "start": 16,
+          "end": 80
+        },
+        {
+          "page_key": "da04091fe83b6eab94525abb-p18",
+          "start": 15,
+          "end": 79
+        }
+      ]
+    },
+    {
+      "source": "naive-bayes",
+      "target": "text-classification",
+      "predicate": "used_for",
+      "reason": "原句NB用于文本分类。",
+      "evidence": [
+        {
+          "page_key": "cef883af535b9e87897092bb-p18",
+          "start": 16,
+          "end": 125
+        },
+        {
+          "page_key": "da04091fe83b6eab94525abb-p18",
+          "start": 15,
+          "end": 124
+        }
+      ]
+    },
+    {
+      "source": "markov",
+      "target": "markov-assumption",
+      "predicate": "requires",
+      "reason": "马尔科夫模型定义明确满足齐次马尔科夫假设。",
+      "evidence": [
+        {
+          "page_key": "cef883af535b9e87897092bb-p40",
+          "start": 0,
+          "end": 72
+        },
+        {
+          "page_key": "da04091fe83b6eab94525abb-p40",
+          "start": 0,
+          "end": 72
+        }
+      ]
+    },
+    {
+      "source": "markov",
+      "target": "initial-state",
+      "predicate": "uses",
+      "reason": "形式化定义列出初始状态概率参数。",
+      "evidence": [
+        {
+          "page_key": "cef883af535b9e87897092bb-p40",
+          "start": 0,
+          "end": 93
+        },
+        {
+          "page_key": "da04091fe83b6eab94525abb-p40",
+          "start": 0,
+          "end": 93
+        }
+      ]
+    },
+    {
+      "source": "markov",
+      "target": "transition",
+      "predicate": "uses",
+      "reason": "形式化定义列出状态转移概率矩阵。",
+      "evidence": [
+        {
+          "page_key": "cef883af535b9e87897092bb-p40",
+          "start": 0,
+          "end": 124
+        },
+        {
+          "page_key": "da04091fe83b6eab94525abb-p40",
+          "start": 0,
+          "end": 124
+        }
+      ]
+    },
+    {
+      "source": "hmm",
+      "target": "hidden-state",
+      "predicate": "uses",
+      "reason": "HMM五要素明确Q为隐藏序列。",
+      "evidence": [
+        {
+          "page_key": "cef883af535b9e87897092bb-p56",
+          "start": 0,
+          "end": 146
+        },
+        {
+          "page_key": "da04091fe83b6eab94525abb-p56",
+          "start": 0,
+          "end": 146
+        }
+      ]
+    },
+    {
+      "source": "hmm",
+      "target": "observation",
+      "predicate": "uses",
+      "reason": "HMM五要素明确O为观测序列。",
+      "evidence": [
+        {
+          "page_key": "cef883af535b9e87897092bb-p56",
+          "start": 0,
+          "end": 118
+        },
+        {
+          "page_key": "da04091fe83b6eab94525abb-p56",
+          "start": 0,
+          "end": 118
+        }
+      ]
+    },
+    {
+      "source": "hmm",
+      "target": "transition",
+      "predicate": "uses",
+      "reason": "HMM五要素明确隐藏状态转移概率矩阵A。",
+      "evidence": [
+        {
+          "page_key": "cef883af535b9e87897092bb-p56",
+          "start": 0,
+          "end": 167
+        },
+        {
+          "page_key": "da04091fe83b6eab94525abb-p56",
+          "start": 0,
+          "end": 167
+        }
+      ]
+    },
+    {
+      "source": "hmm",
+      "target": "baum-welch",
+      "predicate": "trained_by",
+      "reason": "HMM参数估计学习问题的解决方法明确为Baum-Welch。",
+      "evidence": [
+        {
+          "page_key": "cef883af535b9e87897092bb-p60",
+          "start": 0,
+          "end": 101
+        }
+      ]
+    },
+    {
+      "source": "hmm",
+      "target": "viterbi",
+      "predicate": "uses",
+      "reason": "HMM解码预测问题的解决方法明确为Viterbi算法。",
+      "evidence": [
+        {
+          "page_key": "cef883af535b9e87897092bb-p61",
+          "start": 0,
+          "end": 153
+        }
+      ]
+    },
+    {
+      "source": "viterbi",
+      "target": "decoding",
+      "predicate": "used_for",
+      "reason": "Viterbi解决本页的解码预测问题。",
+      "evidence": [
+        {
+          "page_key": "cef883af535b9e87897092bb-p61",
+          "start": 0,
+          "end": 153
+        }
+      ]
+    },
+    {
+      "source": "hmm",
+      "target": "chinese-segmentation",
+      "predicate": "used_for",
+      "reason": "解码页直接给出中文分词作为例子。",
+      "evidence": [
+        {
+          "page_key": "cef883af535b9e87897092bb-p61",
+          "start": 0,
+          "end": 176
+        }
+      ]
+    },
+    {
+      "source": "dynamic-programming",
+      "target": "optimal-substructure",
+      "predicate": "has_property",
+      "reason": "原文列出动态规划的两个关键性质之一最优子结构。",
+      "evidence": [
+        {
+          "page_key": "cef883af535b9e87897092bb-p65",
+          "start": 9,
+          "end": 166
+        }
+      ]
+    },
+    {
+      "source": "dynamic-programming",
+      "target": "overlapping-subproblems",
+      "predicate": "has_property",
+      "reason": "原文列出动态规划的另一个关键性质重叠子问题。",
+      "evidence": [
+        {
+          "page_key": "cef883af535b9e87897092bb-p65",
+          "start": 184,
+          "end": 299
+        }
+      ]
+    },
+    {
+      "source": "crf",
+      "target": "random-field",
+      "predicate": "is_a",
+      "reason": "条件随机场模型页介绍随机场概念，以条件模型限定该类结构。",
+      "evidence": [
+        {
+          "page_key": "cef883af535b9e87897092bb-p87",
+          "start": 0,
+          "end": 58
+        },
+        {
+          "page_key": "da04091fe83b6eab94525abb-p66",
+          "start": 0,
+          "end": 58
+        }
+      ]
+    },
+    {
+      "source": "crf",
+      "target": "pos-tagging",
+      "predicate": "used_for",
+      "reason": "课件在条件随机场页使用句子词性标注说明随机场。",
+      "evidence": [
+        {
+          "page_key": "cef883af535b9e87897092bb-p87",
+          "start": 0,
+          "end": 152
+        },
+        {
+          "page_key": "da04091fe83b6eab94525abb-p66",
+          "start": 0,
+          "end": 152
+        }
+      ]
+    },
+    {
+      "source": "statistical-lm",
+      "target": "lm",
+      "predicate": "is_a",
+      "reason": "统计语言模型概述以语言模型统计方法为定义对象。",
+      "evidence": [
+        {
+          "page_key": "3f1edd12a1b250a72f6edccb-p20",
+          "start": 0,
+          "end": 43
+        }
+      ]
+    },
+    {
+      "source": "lm",
+      "target": "word-sequence",
+      "predicate": "takes_input",
+      "reason": "原文语言模型计算句子或词序列的概率。",
+      "evidence": [
+        {
+          "page_key": "3f1edd12a1b250a72f6edccb-p20",
+          "start": 98,
+          "end": 170
+        }
+      ]
+    },
+    {
+      "source": "lm",
+      "target": "probability",
+      "predicate": "outputs",
+      "reason": "原文明确模型计算给定词序列的概率。",
+      "evidence": [
+        {
+          "page_key": "3f1edd12a1b250a72f6edccb-p20",
+          "start": 78,
+          "end": 170
+        }
+      ]
+    },
+    {
+      "source": "lm",
+      "target": "word",
+      "predicate": "predicts",
+      "reason": "另一表述是在上文条件下预测下一个单词的概率。",
+      "evidence": [
+        {
+          "page_key": "3f1edd12a1b250a72f6edccb-p20",
+          "start": 98,
+          "end": 194
+        }
+      ]
+    },
+    {
+      "source": "ngram",
+      "target": "lm",
+      "predicate": "is_a",
+      "reason": "原文在有限历史假设下将该语言模型称为n-gram模型。",
+      "evidence": [
+        {
+          "page_key": "3f1edd12a1b250a72f6edccb-p27",
+          "start": 64,
+          "end": 163
+        }
+      ]
+    },
+    {
+      "source": "ngram",
+      "target": "markov-assumption",
+      "predicate": "requires",
+      "reason": "原文使用马科夫假设限制到前n-1个词。",
+      "evidence": [
+        {
+          "page_key": "3f1edd12a1b250a72f6edccb-p27",
+          "start": 0,
+          "end": 63
+        },
+        {
+          "page_key": "59e64bf3f0da26f9d1880a1b-p5",
+          "start": 0,
+          "end": 63
+        }
+      ]
+    },
+    {
+      "source": "laplace",
+      "target": "sparsity",
+      "predicate": "mitigates",
+      "reason": "解决稀疏性的方法列表含add-one smoothing，即加一平滑。",
+      "evidence": [
+        {
+          "page_key": "3f1edd12a1b250a72f6edccb-p36",
+          "start": 0,
+          "end": 170
+        }
+      ]
+    },
+    {
+      "source": "backoff",
+      "target": "sparsity",
+      "predicate": "mitigates",
+      "reason": "同一稀疏性解决列表列出back-off，且说明低阶近似高阶的方向。",
+      "evidence": [
+        {
+          "page_key": "3f1edd12a1b250a72f6edccb-p36",
+          "start": 0,
+          "end": 267
+        }
+      ]
+    },
+    {
+      "source": "good-turing",
+      "target": "sparsity",
+      "predicate": "mitigates",
+      "reason": "稀疏性解决列表明确Good-Turing平滑。",
+      "evidence": [
+        {
+          "page_key": "3f1edd12a1b250a72f6edccb-p36",
+          "start": 0,
+          "end": 342
+        }
+      ]
+    },
+    {
+      "source": "unigram",
+      "target": "lm",
+      "predicate": "is_a",
+      "reason": "页标题明确Unigram语言模型。",
+      "evidence": [
+        {
+          "page_key": "3f1edd12a1b250a72f6edccb-p37",
+          "start": 0,
+          "end": 45
+        }
+      ]
+    },
+    {
+      "source": "lm",
+      "target": "generative",
+      "predicate": "is_a",
+      "reason": "原文语言模型增量生成每一个词，因此是生成模型。",
+      "evidence": [
+        {
+          "page_key": "3f1edd12a1b250a72f6edccb-p44",
+          "start": 0,
+          "end": 57
+        }
+      ]
+    },
+    {
+      "source": "nnlm",
+      "target": "lm",
+      "predicate": "is_a",
+      "reason": "NNLM模型页将语言模型建模为训练测试过程中的拟合函数。",
+      "evidence": [
+        {
+          "page_key": "3f1edd12a1b250a72f6edccb-p60",
+          "start": 0,
+          "end": 97
+        },
+        {
+          "page_key": "59e64bf3f0da26f9d1880a1b-p13",
+          "start": 0,
+          "end": 97
+        }
+      ]
+    },
+    {
+      "source": "ngram",
+      "target": "nnlm",
+      "predicate": "contrasts_with",
+      "reason": "页中明确对比N-gram匹配计数存储查找与NNLM拟合函数。",
+      "evidence": [
+        {
+          "page_key": "3f1edd12a1b250a72f6edccb-p60",
+          "start": 0,
+          "end": 61
+        },
+        {
+          "page_key": "59e64bf3f0da26f9d1880a1b-p13",
+          "start": 0,
+          "end": 61
+        }
+      ]
+    },
+    {
+      "source": "nnlm",
+      "target": "softmax",
+      "predicate": "uses",
+      "reason": "NNLM架构图输出概率明示softmax。",
+      "evidence": [
+        {
+          "page_key": "3f1edd12a1b250a72f6edccb-p63",
+          "start": 0,
+          "end": 92
+        },
+        {
+          "page_key": "59e64bf3f0da26f9d1880a1b-p18",
+          "start": 0,
+          "end": 92
+        }
+      ]
+    },
+    {
+      "source": "nnlm",
+      "target": "tanh",
+      "predicate": "uses",
+      "reason": "NNLM架构图隐藏层明示tanh。",
+      "evidence": [
+        {
+          "page_key": "3f1edd12a1b250a72f6edccb-p63",
+          "start": 0,
+          "end": 157
+        },
+        {
+          "page_key": "59e64bf3f0da26f9d1880a1b-p18",
+          "start": 0,
+          "end": 157
+        }
+      ]
+    },
+    {
+      "source": "nnlm",
+      "target": "context",
+      "predicate": "takes_input",
+      "reason": "NNLM架构的条件概率与输入窗口明确依赖context。",
+      "evidence": [
+        {
+          "page_key": "3f1edd12a1b250a72f6edccb-p63",
+          "start": 0,
+          "end": 82
+        },
+        {
+          "page_key": "59e64bf3f0da26f9d1880a1b-p18",
+          "start": 0,
+          "end": 82
+        }
+      ]
+    },
+    {
+      "source": "word2vec",
+      "target": "word-vector",
+      "predicate": "outputs",
+      "reason": "分布式词向量页明确用word2vec模型学习这些向量。",
+      "evidence": [
+        {
+          "page_key": "59e64bf3f0da26f9d1880a1b-p25",
+          "start": 46,
+          "end": 153
+        }
+      ]
+    },
+    {
+      "source": "word-vector",
+      "target": "distributed",
+      "predicate": "is_a",
+      "reason": "原文将分布式词向量对应distributed representation。",
+      "evidence": [
+        {
+          "page_key": "59e64bf3f0da26f9d1880a1b-p25",
+          "start": 0,
+          "end": 89
+        }
+      ]
+    },
+    {
+      "source": "word-vector",
+      "target": "context",
+      "predicate": "uses",
+      "reason": "原文词嵌入根据上下文词学习以包含语义信息。",
+      "evidence": [
+        {
+          "page_key": "59e64bf3f0da26f9d1880a1b-p26",
+          "start": 0,
+          "end": 131
+        }
+      ]
+    },
+    {
+      "source": "glove",
+      "target": "word-vector",
+      "predicate": "outputs",
+      "reason": "获得word embedding的方法列表明确包括GloVe。",
+      "evidence": [
+        {
+          "page_key": "59e64bf3f0da26f9d1880a1b-p27",
+          "start": 9,
+          "end": 205
+        }
+      ]
+    },
+    {
+      "source": "cbow",
+      "target": "word2vec",
+      "predicate": "is_a",
+      "reason": "同页将CBOW和skip-gram列为Word2vec的两种结构。",
+      "evidence": [
+        {
+          "page_key": "59e64bf3f0da26f9d1880a1b-p27",
+          "start": 194,
+          "end": 246
+        }
+      ]
+    },
+    {
+      "source": "skipgram",
+      "target": "word2vec",
+      "predicate": "is_a",
+      "reason": "同页将skip-gram列为Word2vec结构。",
+      "evidence": [
+        {
+          "page_key": "59e64bf3f0da26f9d1880a1b-p27",
+          "start": 194,
+          "end": 246
+        }
+      ]
+    },
+    {
+      "source": "word2vec",
+      "target": "context",
+      "predicate": "uses",
+      "reason": "Word2vec基本思想明确通过单词的上下文构建向量表示。",
+      "evidence": [
+        {
+          "page_key": "59e64bf3f0da26f9d1880a1b-p29",
+          "start": 3,
+          "end": 80
+        }
+      ]
+    },
+    {
+      "source": "cbow",
+      "target": "hierarchical-softmax",
+      "predicate": "uses",
+      "reason": "课件这一CBOW实现明确基于Hierarchical Softmax，不声称所有CBOW都必须采用它。",
+      "evidence": [
+        {
+          "page_key": "59e64bf3f0da26f9d1880a1b-p37",
+          "start": 0,
+          "end": 89
+        }
+      ]
+    },
+    {
+      "source": "word2vec",
+      "target": "hierarchical-softmax",
+      "predicate": "uses",
+      "reason": "Word2vec模型页展示基于层次Softmax的实现。",
+      "evidence": [
+        {
+          "page_key": "59e64bf3f0da26f9d1880a1b-p37",
+          "start": 0,
+          "end": 73
+        }
+      ]
+    },
+    {
+      "source": "glove",
+      "target": "cooccurrence",
+      "predicate": "uses",
+      "reason": "GloVe页明确引入与第三个词共现的概率比值统计。",
+      "evidence": [
+        {
+          "page_key": "59e64bf3f0da26f9d1880a1b-p41",
+          "start": 0,
+          "end": 323
+        }
+      ]
+    },
+    {
+      "source": "rnn",
+      "target": "hidden-state",
+      "predicate": "takes_input",
+      "reason": "原文上一时刻隐藏层状态作为当前时刻模型的输入。",
+      "evidence": [
+        {
+          "page_key": "e3f2faa98075ed9e45cd0882-p18",
+          "start": 76,
+          "end": 190
+        }
+      ]
+    },
+    {
+      "source": "rnn-lm",
+      "target": "rnn",
+      "predicate": "uses",
+      "reason": "原文介绍循环神经网络语言模型的循环结构及隐藏状态。",
+      "evidence": [
+        {
+          "page_key": "e3f2faa98075ed9e45cd0882-p18",
+          "start": 100,
+          "end": 190
+        }
+      ]
+    },
+    {
+      "source": "rnn-lm",
+      "target": "lm",
+      "predicate": "is_a",
+      "reason": "循环神经网络语言模型是语言模型的具体实现。",
+      "evidence": [
+        {
+          "page_key": "e3f2faa98075ed9e45cd0882-p18",
+          "start": 100,
+          "end": 190
+        }
+      ]
+    },
+    {
+      "source": "pretraining",
+      "target": "finetuning",
+      "predicate": "followed_by",
+      "reason": "原文先预训练，再为下游任务微调，图中亦标出两阶段。",
+      "evidence": [
+        {
+          "page_key": "e3f2faa98075ed9e45cd0882-p33",
+          "start": 0,
+          "end": 63
+        }
+      ]
+    },
+    {
+      "source": "finetuning",
+      "target": "downstream",
+      "predicate": "used_for",
+      "reason": "原文应用预训练模型到下游任务时使用微调。",
+      "evidence": [
+        {
+          "page_key": "e3f2faa98075ed9e45cd0882-p33",
+          "start": 0,
+          "end": 87
+        }
+      ]
+    },
+    {
+      "source": "elmo",
+      "target": "encoder",
+      "predicate": "uses",
+      "reason": "原文ELMo使用两个独立编码器进行前向和后向语言建模。",
+      "evidence": [
+        {
+          "page_key": "e3f2faa98075ed9e45cd0882-p35",
+          "start": 123,
+          "end": 235
+        }
+      ]
+    },
+    {
+      "source": "elmo",
+      "target": "lstm",
+      "predicate": "uses",
+      "reason": "原文ELMo取正向与反向LSTM输出预测词。",
+      "evidence": [
+        {
+          "page_key": "e3f2faa98075ed9e45cd0882-p35",
+          "start": 84,
+          "end": 107
+        }
+      ]
+    },
+    {
+      "source": "elmo",
+      "target": "word-vector",
+      "predicate": "outputs",
+      "reason": "页中将ELMo说明为动态词向量算法。",
+      "evidence": [
+        {
+          "page_key": "e3f2faa98075ed9e45cd0882-p35",
+          "start": 0,
+          "end": 36
+        }
+      ]
+    },
+    {
+      "source": "rnn",
+      "target": "vanishing",
+      "predicate": "faces_problem",
+      "reason": "页中直接说明RNN梯度消失问题。",
+      "evidence": [
+        {
+          "page_key": "e3f2faa98075ed9e45cd0882-p63",
+          "start": 0,
+          "end": 54
+        }
+      ]
+    },
+    {
+      "source": "lstm",
+      "target": "vanishing",
+      "predicate": "mitigates",
+      "reason": "以LSTM结构接收历史信息缓解前述困难，不表述为彻底消除梯度问题。",
+      "evidence": [
+        {
+          "page_key": "e3f2faa98075ed9e45cd0882-p63",
+          "start": 0,
+          "end": 54
+        }
+      ]
+    },
+    {
+      "source": "lstm",
+      "target": "distant-information",
+      "predicate": "retains",
+      "reason": "原文LSTM也可以保留远距离信息。",
+      "evidence": [
+        {
+          "page_key": "e3f2faa98075ed9e45cd0882-p63",
+          "start": 55,
+          "end": 125
+        }
+      ]
+    },
+    {
+      "source": "cell-state",
+      "target": "lstm",
+      "predicate": "part_of",
+      "reason": "课件把LSTM上的细胞状态比喻为传递过去信息的传送带。",
+      "evidence": [
+        {
+          "page_key": "e3f2faa98075ed9e45cd0882-p65",
+          "start": 0,
+          "end": 39
+        }
+      ]
+    },
+    {
+      "source": "lstm",
+      "target": "rnn",
+      "predicate": "contrasts_with",
+      "reason": "页内明确标题RNN VS.LSTM。",
+      "evidence": [
+        {
+          "page_key": "e3f2faa98075ed9e45cd0882-p69",
+          "start": 0,
+          "end": 82
+        }
+      ]
+    },
+    {
+      "source": "forget-gate",
+      "target": "lstm",
+      "predicate": "part_of",
+      "reason": "LSTM结构页标出Forget gate及0/1通过含义。",
+      "evidence": [
+        {
+          "page_key": "e3f2faa98075ed9e45cd0882-p69",
+          "start": 0,
+          "end": 178
+        }
+      ]
+    },
+    {
+      "source": "input-gate",
+      "target": "lstm",
+      "predicate": "part_of",
+      "reason": "LSTM结构页标出Input gate，候选记忆不另算门。",
+      "evidence": [
+        {
+          "page_key": "e3f2faa98075ed9e45cd0882-p70",
+          "start": 0,
+          "end": 101
+        }
+      ]
+    },
+    {
+      "source": "output-gate",
+      "target": "lstm",
+      "predicate": "part_of",
+      "reason": "LSTM结构页标出Output gate。",
+      "evidence": [
+        {
+          "page_key": "e3f2faa98075ed9e45cd0882-p74",
+          "start": 0,
+          "end": 108
+        }
+      ]
+    },
+    {
+      "source": "input-gate",
+      "target": "cell-state",
+      "predicate": "controls_write",
+      "reason": "原文输入门决定传送带中哪些值需要更新。",
+      "evidence": [
+        {
+          "page_key": "e3f2faa98075ed9e45cd0882-p70",
+          "start": 28,
+          "end": 101
+        }
+      ]
+    },
+    {
+      "source": "output-gate",
+      "target": "cell-state",
+      "predicate": "controls_output",
+      "reason": "原文输出门决定哪些细胞状态信息流向隐藏输出。",
+      "evidence": [
+        {
+          "page_key": "e3f2faa98075ed9e45cd0882-p74",
+          "start": 12,
+          "end": 108
+        }
+      ]
+    },
+    {
+      "source": "ner",
+      "target": "entity",
+      "predicate": "outputs",
+      "reason": "NER定义明确识别文本中的人名、地名、机构名等实体。",
+      "evidence": [
+        {
+          "page_key": "e3f2faa98075ed9e45cd0882-p85",
+          "start": 0,
+          "end": 61
+        }
+      ]
+    },
+    {
+      "source": "bilstm-crf",
+      "target": "ner",
+      "predicate": "used_for",
+      "reason": "页标题明确BLSTM-CRF命名实体识别。",
+      "evidence": [
+        {
+          "page_key": "e3f2faa98075ed9e45cd0882-p89",
+          "start": 0,
+          "end": 47
+        }
+      ]
+    },
+    {
+      "source": "bilstm",
+      "target": "bilstm-crf",
+      "predicate": "part_of",
+      "reason": "复合模型名称及框架将双向LSTM与CRF组合。",
+      "evidence": [
+        {
+          "page_key": "e3f2faa98075ed9e45cd0882-p89",
+          "start": 0,
+          "end": 47
+        }
+      ]
+    },
+    {
+      "source": "crf",
+      "target": "bilstm-crf",
+      "predicate": "part_of",
+      "reason": "同页标出CRF作为标签解码器选项，复合名称明确使用CRF。",
+      "evidence": [
+        {
+          "page_key": "e3f2faa98075ed9e45cd0882-p89",
+          "start": 0,
+          "end": 47
+        }
+      ]
+    },
+    {
+      "source": "crf",
+      "target": "ner",
+      "predicate": "used_for",
+      "reason": "NER通用框架明确将CRF列为标签解码方法。",
+      "evidence": [
+        {
+          "page_key": "e3f2faa98075ed9e45cd0882-p89",
+          "start": 0,
+          "end": 47
+        }
+      ]
+    },
+    {
+      "source": "ner",
+      "target": "word-vector",
+      "predicate": "uses",
+      "reason": "通用NER框架的输入表示层包含预训练word embedding。",
+      "evidence": [
+        {
+          "page_key": "e3f2faa98075ed9e45cd0882-p89",
+          "start": 0,
+          "end": 364
+        }
+      ]
+    },
+    {
+      "source": "transformer",
+      "target": "self-attention",
+      "predicate": "uses",
+      "reason": "原文介绍不用RNN、以自注意力完成序列内部建模。",
+      "evidence": [
+        {
+          "page_key": "c2a94755bf8706ff1bc4568b-p13",
+          "start": 0,
+          "end": 332
+        }
+      ]
+    },
+    {
+      "source": "self-attention",
+      "target": "attention",
+      "predicate": "is_a",
+      "reason": "页中将自注意力作为注意力机制的变体介绍。",
+      "evidence": [
+        {
+          "page_key": "c2a94755bf8706ff1bc4568b-p14",
+          "start": 0,
+          "end": 64
+        }
+      ]
+    },
+    {
+      "source": "transformer",
+      "target": "fnn",
+      "predicate": "uses",
+      "reason": "原页明确Self-attention加全连接网络构成Transformer。",
+      "evidence": [
+        {
+          "page_key": "c2a94755bf8706ff1bc4568b-p18",
+          "start": 14,
+          "end": 74
+        }
+      ]
+    },
+    {
+      "source": "self-attention",
+      "target": "query",
+      "predicate": "uses",
+      "reason": "图中明示query向量与q1相关计算。",
+      "evidence": [
+        {
+          "page_key": "c2a94755bf8706ff1bc4568b-p22",
+          "start": 0,
+          "end": 120
+        }
+      ]
+    },
+    {
+      "source": "self-attention",
+      "target": "key",
+      "predicate": "uses",
+      "reason": "图中明示key与k2/k3/k4。",
+      "evidence": [
+        {
+          "page_key": "c2a94755bf8706ff1bc4568b-p22",
+          "start": 0,
+          "end": 117
+        }
+      ]
+    },
+    {
+      "source": "self-attention",
+      "target": "value",
+      "predicate": "uses",
+      "reason": "已核对原图中的v^i及V矩阵；按注意力语境限定vi符号别名。",
+      "evidence": [
+        {
+          "page_key": "c2a94755bf8706ff1bc4568b-p26",
+          "start": 0,
+          "end": 76
+        }
+      ]
+    },
+    {
+      "source": "self-attention",
+      "target": "softmax",
+      "predicate": "uses",
+      "reason": "自注意力矩阵计算图明示softmax归一化。",
+      "evidence": [
+        {
+          "page_key": "c2a94755bf8706ff1bc4568b-p28",
+          "start": 0,
+          "end": 235
+        }
+      ]
+    },
+    {
+      "source": "transformer",
+      "target": "multihead",
+      "predicate": "uses",
+      "reason": "Transformer架构图明确多头注意力模块。",
+      "evidence": [
+        {
+          "page_key": "c2a94755bf8706ff1bc4568b-p35",
+          "start": 0,
+          "end": 115
+        }
+      ]
+    },
+    {
+      "source": "transformer",
+      "target": "positional",
+      "predicate": "uses",
+      "reason": "Transformer架构图在输入侧明确位置编码。",
+      "evidence": [
+        {
+          "page_key": "c2a94755bf8706ff1bc4568b-p35",
+          "start": 0,
+          "end": 242
+        }
+      ]
+    },
+    {
+      "source": "transformer",
+      "target": "scaled-dot-product",
+      "predicate": "uses",
+      "reason": "Transformer页展示Scaled Dot-Product Attention的计算图。",
+      "evidence": [
+        {
+          "page_key": "c2a94755bf8706ff1bc4568b-p36",
+          "start": 0,
+          "end": 48
+        }
+      ]
+    },
+    {
+      "source": "scaled-dot-product",
+      "target": "softmax",
+      "predicate": "uses",
+      "reason": "缩放点积注意力计算图明示SoftMax。",
+      "evidence": [
+        {
+          "page_key": "c2a94755bf8706ff1bc4568b-p36",
+          "start": 56,
+          "end": 111
+        }
+      ]
+    },
+    {
+      "source": "decoder",
+      "target": "mask",
+      "predicate": "uses",
+      "reason": "原文decoder使用masked遮挡未来位置的单词。",
+      "evidence": [
+        {
+          "page_key": "c2a94755bf8706ff1bc4568b-p39",
+          "start": 14,
+          "end": 96
+        }
+      ]
+    },
+    {
+      "source": "decoder",
+      "target": "multihead",
+      "predicate": "uses",
+      "reason": "同页说明decoder中的masked multi-head和multi-head attention。",
+      "evidence": [
+        {
+          "page_key": "c2a94755bf8706ff1bc4568b-p39",
+          "start": 14,
+          "end": 96
+        }
+      ]
+    },
+    {
+      "source": "bert",
+      "target": "cls-token",
+      "predicate": "uses",
+      "reason": "原图核对的BERT输入表示页使用CLS标记。",
+      "evidence": [
+        {
+          "page_key": "c2a94755bf8706ff1bc4568b-p52",
+          "start": 0,
+          "end": 82
+        }
+      ]
+    },
+    {
+      "source": "bert",
+      "target": "sep-token",
+      "predicate": "uses",
+      "reason": "BERT输入表示页使用SEP分隔两个句子。",
+      "evidence": [
+        {
+          "page_key": "c2a94755bf8706ff1bc4568b-p52",
+          "start": 0,
+          "end": 120
+        }
+      ]
+    },
+    {
+      "source": "cls-token",
+      "target": "classification",
+      "predicate": "used_for",
+      "reason": "原句CLS is a token for classification。",
+      "evidence": [
+        {
+          "page_key": "c2a94755bf8706ff1bc4568b-p52",
+          "start": 88,
+          "end": 188
+        }
+      ]
+    },
+    {
+      "source": "bert",
+      "target": "encoder",
+      "predicate": "uses",
+      "reason": "BERT模型页的结构标明Transformer的Encoder。",
+      "evidence": [
+        {
+          "page_key": "c2a94755bf8706ff1bc4568b-p55",
+          "start": 0,
+          "end": 107
+        },
+        {
+          "page_key": "94e0449a6093183121a3aea0-p20",
+          "start": 31,
+          "end": 167
+        }
+      ]
+    },
+    {
+      "source": "bert",
+      "target": "mlm",
+      "predicate": "has_task",
+      "reason": "BERT训练页明确多分类损失用于预测被掩码词。",
+      "evidence": [
+        {
+          "page_key": "c2a94755bf8706ff1bc4568b-p61",
+          "start": 0,
+          "end": 304
+        },
+        {
+          "page_key": "94e0449a6093183121a3aea0-p20",
+          "start": 31,
+          "end": 220
+        }
+      ]
+    },
+    {
+      "source": "bert",
+      "target": "nsp",
+      "predicate": "has_task",
+      "reason": "同页明确二分类损失用于预测下一句。",
+      "evidence": [
+        {
+          "page_key": "c2a94755bf8706ff1bc4568b-p61",
+          "start": 0,
+          "end": 181
+        }
+      ]
+    },
+    {
+      "source": "gpt",
+      "target": "lm",
+      "predicate": "is_a",
+      "reason": "页标题为生成式预训练语言模型GPT。",
+      "evidence": [
+        {
+          "page_key": "c2a94755bf8706ff1bc4568b-p67",
+          "start": 0,
+          "end": 97
+        },
+        {
+          "page_key": "94e0449a6093183121a3aea0-p12",
+          "start": 0,
+          "end": 97
+        }
+      ]
+    },
+    {
+      "source": "gpt",
+      "target": "generative",
+      "predicate": "is_a",
+      "reason": "页标题及正文明确GPT采用生成式预训练。",
+      "evidence": [
+        {
+          "page_key": "c2a94755bf8706ff1bc4568b-p67",
+          "start": 14,
+          "end": 107
+        },
+        {
+          "page_key": "94e0449a6093183121a3aea0-p12",
+          "start": 14,
+          "end": 107
+        }
+      ]
+    },
+    {
+      "source": "gpt",
+      "target": "pretraining",
+      "predicate": "trained_by",
+      "reason": "原文GPT采用生成式预训练方法。",
+      "evidence": [
+        {
+          "page_key": "c2a94755bf8706ff1bc4568b-p67",
+          "start": 0,
+          "end": 97
+        },
+        {
+          "page_key": "94e0449a6093183121a3aea0-p12",
+          "start": 0,
+          "end": 97
+        }
+      ]
+    },
+    {
+      "source": "gpt",
+      "target": "transformer",
+      "predicate": "uses",
+      "reason": "原文以Transformer结构说明GPT的单向依赖。",
+      "evidence": [
+        {
+          "page_key": "c2a94755bf8706ff1bc4568b-p67",
+          "start": 0,
+          "end": 97
+        },
+        {
+          "page_key": "94e0449a6093183121a3aea0-p12",
+          "start": 0,
+          "end": 97
+        }
+      ]
+    },
+    {
+      "source": "gpt",
+      "target": "decoder",
+      "predicate": "uses",
+      "reason": "原文GPT-1为Decoder-only架构，作为GPT家族的课程实例。",
+      "evidence": [
+        {
+          "page_key": "94e0449a6093183121a3aea0-p20",
+          "start": 146,
+          "end": 270
+        }
+      ]
+    },
+    {
+      "source": "bert",
+      "target": "pretraining",
+      "predicate": "trained_by",
+      "reason": "原文BERT用MLM做自监督预训练。",
+      "evidence": [
+        {
+          "page_key": "94e0449a6093183121a3aea0-p20",
+          "start": 31,
+          "end": 220
+        }
+      ]
+    },
+    {
+      "source": "scaling",
+      "target": "compute",
+      "predicate": "models_factor",
+      "reason": "规模定律原文明确列计算量C为刻画因素。",
+      "evidence": [
+        {
+          "page_key": "94e0449a6093183121a3aea0-p26",
+          "start": 0,
+          "end": 82
+        }
+      ]
+    },
+    {
+      "source": "scaling",
+      "target": "parameters",
+      "predicate": "models_factor",
+      "reason": "规模定律原文明确列模型参数量N。",
+      "evidence": [
+        {
+          "page_key": "94e0449a6093183121a3aea0-p26",
+          "start": 0,
+          "end": 82
+        }
+      ]
+    },
+    {
+      "source": "scaling",
+      "target": "data-size",
+      "predicate": "models_factor",
+      "reason": "规模定律原文明确列数据大小D。",
+      "evidence": [
+        {
+          "page_key": "94e0449a6093183121a3aea0-p26",
+          "start": 0,
+          "end": 82
+        }
+      ]
+    },
+    {
+      "source": "chatgpt",
+      "target": "rlhf",
+      "predicate": "trained_by",
+      "reason": "课件ChatGPT诞生页的训练技术栏明确RLHF。",
+      "evidence": [
+        {
+          "page_key": "94e0449a6093183121a3aea0-p32",
+          "start": 11,
+          "end": 290
+        }
+      ]
+    },
+    {
+      "source": "chatgpt",
+      "target": "gpt",
+      "predicate": "uses",
+      "reason": "同页底座栏明确GPT-3.5系列。",
+      "evidence": [
+        {
+          "page_key": "94e0449a6093183121a3aea0-p32",
+          "start": 11,
+          "end": 146
+        },
+        {
+          "page_key": "c2a94755bf8706ff1bc4568b-p76",
+          "start": 14,
+          "end": 149
+        }
+      ]
+    },
+    {
+      "source": "gpt-assistant-training",
+      "target": "pretraining",
+      "predicate": "has_stage",
+      "reason": "GPT助手训练流程表明确Pretraining阶段。",
+      "evidence": [
+        {
+          "page_key": "94e0449a6093183121a3aea0-p33",
+          "start": 0,
+          "end": 98
+        }
+      ]
+    },
+    {
+      "source": "gpt-assistant-training",
+      "target": "sft",
+      "predicate": "has_stage",
+      "reason": "流程表明确Supervised Finetuning与SFT model。",
+      "evidence": [
+        {
+          "page_key": "94e0449a6093183121a3aea0-p33",
+          "start": 0,
+          "end": 759
+        }
+      ]
+    },
+    {
+      "source": "gpt-assistant-training",
+      "target": "reward-modeling",
+      "predicate": "has_stage",
+      "reason": "流程表明确Reward Modeling阶段。",
+      "evidence": [
+        {
+          "page_key": "94e0449a6093183121a3aea0-p33",
+          "start": 0,
+          "end": 121
+        }
+      ]
+    },
+    {
+      "source": "gpt-assistant-training",
+      "target": "reinforcement",
+      "predicate": "has_stage",
+      "reason": "流程表明确Reinforcement Learning阶段，不把它与奖励建模模型混为一项。",
+      "evidence": [
+        {
+          "page_key": "94e0449a6093183121a3aea0-p33",
+          "start": 0,
+          "end": 146
+        }
+      ]
+    },
+    {
+      "source": "reward-modeling",
+      "target": "reward-model",
+      "predicate": "outputs",
+      "reason": "流程表在奖励建模列对应RM model。",
+      "evidence": [
+        {
+          "page_key": "94e0449a6093183121a3aea0-p33",
+          "start": 49,
+          "end": 121
+        },
+        {
+          "page_key": "c2a94755bf8706ff1bc4568b-p79",
+          "start": 52,
+          "end": 124
+        }
+      ]
+    },
+    {
+      "source": "kg",
+      "target": "knowledge-representation",
+      "predicate": "studies",
+      "reason": "原文知识图谱工程研究内容涵盖知识表示。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p4",
+          "start": 0,
+          "end": 84
+        }
+      ]
+    },
+    {
+      "source": "kg",
+      "target": "knowledge-storage",
+      "predicate": "studies",
+      "reason": "原文研究内容涵盖知识存储。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p4",
+          "start": 0,
+          "end": 84
+        }
+      ]
+    },
+    {
+      "source": "kg",
+      "target": "knowledge-reasoning",
+      "predicate": "studies",
+      "reason": "原文研究内容涵盖知识推理。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p4",
+          "start": 0,
+          "end": 84
+        }
+      ]
+    },
+    {
+      "source": "kg",
+      "target": "graph-construction",
+      "predicate": "studies",
+      "reason": "原文研究内容涵盖图谱构建。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p4",
+          "start": 0,
+          "end": 84
+        }
+      ]
+    },
+    {
+      "source": "kg",
+      "target": "kgqa",
+      "predicate": "studies",
+      "reason": "原文研究内容涵盖图谱问答。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p4",
+          "start": 0,
+          "end": 84
+        }
+      ]
+    },
+    {
+      "source": "kg",
+      "target": "nlp",
+      "predicate": "intersects_with",
+      "reason": "原文明示自然语言处理为知识图谱涉及的交叉领域。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p4",
+          "start": 0,
+          "end": 90
+        }
+      ]
+    },
+    {
+      "source": "kg",
+      "target": "ml",
+      "predicate": "intersects_with",
+      "reason": "原文明示机器学习为交叉领域，不声称所有图谱都必须用机器学习。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p4",
+          "start": 0,
+          "end": 104
+        }
+      ]
+    },
+    {
+      "source": "kg",
+      "target": "graph-db",
+      "predicate": "intersects_with",
+      "reason": "原文明示图数据库为交叉领域。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p4",
+          "start": 0,
+          "end": 96
+        }
+      ]
+    },
+    {
+      "source": "kg",
+      "target": "knowledge-base",
+      "predicate": "is_a",
+      "reason": "定义明确知识图谱是采用图结构表示实体关系的知识库。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p5",
+          "start": 43,
+          "end": 117
+        }
+      ]
+    },
+    {
+      "source": "kg",
+      "target": "entity",
+      "predicate": "represents",
+      "reason": "定义明确图结构表示实体。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p5",
+          "start": 43,
+          "end": 117
+        }
+      ]
+    },
+    {
+      "source": "kg",
+      "target": "relation",
+      "predicate": "represents",
+      "reason": "定义明确图结构表示实体之间的关系。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p5",
+          "start": 12,
+          "end": 117
+        }
+      ]
+    },
+    {
+      "source": "fact-kg",
+      "target": "kg",
+      "predicate": "is_a",
+      "reason": "课件知识图谱分类明确事实知识图谱。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p7",
+          "start": 0,
+          "end": 57
+        }
+      ]
+    },
+    {
+      "source": "concept-kg",
+      "target": "kg",
+      "predicate": "is_a",
+      "reason": "分类明确概念知识图谱。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p7",
+          "start": 7,
+          "end": 84
+        }
+      ]
+    },
+    {
+      "source": "language-kg",
+      "target": "kg",
+      "predicate": "is_a",
+      "reason": "分类明确语言知识图谱。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p7",
+          "start": 7,
+          "end": 84
+        }
+      ]
+    },
+    {
+      "source": "commonsense-kg",
+      "target": "kg",
+      "predicate": "is_a",
+      "reason": "分类明确常识知识图谱。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p7",
+          "start": 7,
+          "end": 84
+        }
+      ]
+    },
+    {
+      "source": "lexical-kg",
+      "target": "language-kg",
+      "predicate": "is_a",
+      "reason": "语言知识图谱段以词法知识图谱作为例子。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p7",
+          "start": 129,
+          "end": 239
+        }
+      ]
+    },
+    {
+      "source": "wordnet",
+      "target": "lexical-kg",
+      "predicate": "is_a",
+      "reason": "原文WordNet可认为是一种词法知识图谱。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p7",
+          "start": 143,
+          "end": 239
+        }
+      ]
+    },
+    {
+      "source": "hownet",
+      "target": "lexical-kg",
+      "predicate": "is_a",
+      "reason": "原文HowNet可认为是一种词法知识图谱。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p7",
+          "start": 143,
+          "end": 239
+        }
+      ]
+    },
+    {
+      "source": "triple",
+      "target": "kg",
+      "predicate": "part_of",
+      "reason": "原文知识图谱以三元组为基本元素构成。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p8",
+          "start": 73,
+          "end": 165
+        }
+      ]
+    },
+    {
+      "source": "head-entity",
+      "target": "triple",
+      "predicate": "part_of",
+      "reason": "三元组的三个组成项明确含头实体。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p8",
+          "start": 0,
+          "end": 72
+        }
+      ]
+    },
+    {
+      "source": "relation",
+      "target": "triple",
+      "predicate": "part_of",
+      "reason": "三个组成项明确含关系。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p8",
+          "start": 0,
+          "end": 72
+        }
+      ]
+    },
+    {
+      "source": "tail-entity",
+      "target": "triple",
+      "predicate": "part_of",
+      "reason": "三个组成项明确含尾实体。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p8",
+          "start": 0,
+          "end": 72
+        }
+      ]
+    },
+    {
+      "source": "rdf",
+      "target": "knowledge-representation",
+      "predicate": "is_a",
+      "reason": "知识图谱表示页把RDF列为符号表示方法，不把它当存储模型。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p15",
+          "start": 0,
+          "end": 82
+        }
+      ]
+    },
+    {
+      "source": "property-graph",
+      "target": "knowledge-representation",
+      "predicate": "is_a",
+      "reason": "同页把属性图列为表示方法。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p15",
+          "start": 0,
+          "end": 82
+        }
+      ]
+    },
+    {
+      "source": "owl",
+      "target": "knowledge-representation",
+      "predicate": "is_a",
+      "reason": "同页把OWL本体语言列为符号表示方法，与本体概念分开。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p15",
+          "start": 0,
+          "end": 82
+        }
+      ]
+    },
+    {
+      "source": "attribute-table",
+      "target": "kg",
+      "predicate": "stores",
+      "reason": "属性表页明确它是知识图谱数据的存储方案。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p20",
+          "start": 0,
+          "end": 66
+        }
+      ]
+    },
+    {
+      "source": "attribute-table",
+      "target": "sparsity",
+      "predicate": "faces_problem",
+      "reason": "课件说明图谱数据稀疏使属性表产生大量空值。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p20",
+          "start": 13,
+          "end": 120
+        }
+      ]
+    },
+    {
+      "source": "vertical-table",
+      "target": "kg",
+      "predicate": "stores",
+      "reason": "知识图谱存储页介绍按谓词分表的垂直表方案。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p21",
+          "start": 0,
+          "end": 142
+        }
+      ]
+    },
+    {
+      "source": "neo4j",
+      "target": "graph-db",
+      "predicate": "is_a",
+      "reason": "原文直接称图数据库Neo4J。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p26",
+          "start": 0,
+          "end": 110
+        }
+      ]
+    },
+    {
+      "source": "neo4j",
+      "target": "property-graph",
+      "predicate": "uses",
+      "reason": "原文将Neo4J与其引导的属性图数据模型对应。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p26",
+          "start": 0,
+          "end": 110
+        }
+      ]
+    },
+    {
+      "source": "neo4j",
+      "target": "cypher",
+      "predicate": "uses",
+      "reason": "原文Neo4J采用查询语言Cypher。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p27",
+          "start": 0,
+          "end": 112
+        }
+      ]
+    },
+    {
+      "source": "rdf",
+      "target": "sparql",
+      "predicate": "uses",
+      "reason": "原文RDF使用SPARQL查询语言。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p26",
+          "start": 75,
+          "end": 176
+        }
+      ]
+    },
+    {
+      "source": "deduction",
+      "target": "knowledge-reasoning",
+      "predicate": "is_a",
+      "reason": "知识图谱推理页明确三类方法含演绎推理。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p38",
+          "start": 0,
+          "end": 166
+        }
+      ]
+    },
+    {
+      "source": "induction",
+      "target": "knowledge-reasoning",
+      "predicate": "is_a",
+      "reason": "三类方法含归纳推理，且说明样本归纳不一定正确。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p38",
+          "start": 0,
+          "end": 192
+        }
+      ]
+    },
+    {
+      "source": "abduction",
+      "target": "knowledge-reasoning",
+      "predicate": "is_a",
+      "reason": "三类方法含溯因推理。",
+      "evidence": [
+        {
+          "page_key": "a33df56e28974ed9baf201c0-p38",
+          "start": 0,
+          "end": 192
+        }
+      ]
+    },
+    {
+      "source": "mle",
+      "target": "likelihood",
+      "predicate": "uses",
+      "reason": "核对第7讲物理页12的解释、方法步骤或模型示例。",
+      "evidence": [
+        {
+          "page_key": "3f1edd12a1b250a72f6edccb-p12",
+          "start": 0,
+          "end": 249
+        }
+      ]
+    },
+    {
+      "source": "bigram",
+      "target": "ngram",
+      "predicate": "is_a",
+      "reason": "核对第7讲物理页17的解释、方法步骤或模型示例。",
+      "evidence": [
+        {
+          "page_key": "3f1edd12a1b250a72f6edccb-p17",
+          "start": 0,
+          "end": 135
+        }
+      ]
+    },
+    {
+      "source": "unigram",
+      "target": "ngram",
+      "predicate": "is_a",
+      "reason": "核对第7讲物理页17的解释、方法步骤或模型示例。",
+      "evidence": [
+        {
+          "page_key": "3f1edd12a1b250a72f6edccb-p17",
+          "start": 0,
+          "end": 135
+        }
+      ]
+    },
+    {
+      "source": "trigram",
+      "target": "ngram",
+      "predicate": "is_a",
+      "reason": "核对第7讲物理页17的解释、方法步骤或模型示例。",
+      "evidence": [
+        {
+          "page_key": "3f1edd12a1b250a72f6edccb-p17",
+          "start": 0,
+          "end": 135
+        }
+      ]
+    },
+    {
+      "source": "nnlm",
+      "target": "embedding",
+      "predicate": "uses",
+      "reason": "核对第7讲物理页64的解释、方法步骤或模型示例。",
+      "evidence": [
+        {
+          "page_key": "3f1edd12a1b250a72f6edccb-p64",
+          "start": 0,
+          "end": 605
+        }
+      ]
+    },
+    {
+      "source": "nnlm",
+      "target": "dnn",
+      "predicate": "uses",
+      "reason": "核对第7讲物理页60的解释、方法步骤或模型示例。",
+      "evidence": [
+        {
+          "page_key": "3f1edd12a1b250a72f6edccb-p60",
+          "start": 0,
+          "end": 221
+        }
+      ]
+    },
+    {
+      "source": "statistical-lm",
+      "target": "conditional-probability",
+      "predicate": "uses",
+      "reason": "核对第7讲物理页24的解释、方法步骤或模型示例。",
+      "evidence": [
+        {
+          "page_key": "3f1edd12a1b250a72f6edccb-p24",
+          "start": 0,
+          "end": 165
+        }
+      ]
+    },
+    {
+      "source": "word2vec",
+      "target": "negative-sampling",
+      "predicate": "uses",
+      "reason": "核对第8讲物理页38的解释、方法步骤或模型示例。",
+      "evidence": [
+        {
+          "page_key": "59e64bf3f0da26f9d1880a1b-p38",
+          "start": 0,
+          "end": 217
+        }
+      ]
+    },
+    {
+      "source": "negative-sampling",
+      "target": "sigmoid",
+      "predicate": "uses",
+      "reason": "核对第8讲物理页38的解释、方法步骤或模型示例。",
+      "evidence": [
+        {
+          "page_key": "59e64bf3f0da26f9d1880a1b-p38",
+          "start": 0,
+          "end": 217
+        }
+      ]
+    },
+    {
+      "source": "hmm",
+      "target": "forward",
+      "predicate": "uses",
+      "reason": "核对第6讲物理页78的解释、方法步骤或模型示例。",
+      "evidence": [
+        {
+          "page_key": "cef883af535b9e87897092bb-p78",
+          "start": 0,
+          "end": 125
+        }
+      ]
+    },
+    {
+      "source": "hmm",
+      "target": "backward",
+      "predicate": "uses",
+      "reason": "核对第6讲物理页78的解释、方法步骤或模型示例。",
+      "evidence": [
+        {
+          "page_key": "cef883af535b9e87897092bb-p78",
+          "start": 0,
+          "end": 125
+        }
+      ]
+    },
+    {
+      "source": "corpus",
+      "target": "annotation",
+      "predicate": "uses",
+      "reason": "核对第4讲物理页18的解释、方法步骤或模型示例。",
+      "evidence": [
+        {
+          "page_key": "5375abb9c60eb0e834d8fdae-p18",
+          "start": 0,
+          "end": 628
+        }
+      ]
+    },
+    {
+      "source": "bart",
+      "target": "encoder",
+      "predicate": "uses",
+      "reason": "核对第11讲物理页13的解释、方法步骤或模型示例。",
+      "evidence": [
+        {
+          "page_key": "94e0449a6093183121a3aea0-p13",
+          "start": 0,
+          "end": 186
+        }
+      ]
+    },
+    {
+      "source": "bart",
+      "target": "decoder",
+      "predicate": "uses",
+      "reason": "核对第11讲物理页13的解释、方法步骤或模型示例。",
+      "evidence": [
+        {
+          "page_key": "94e0449a6093183121a3aea0-p13",
+          "start": 0,
+          "end": 186
+        }
+      ]
+    },
+    {
+      "source": "bart",
+      "target": "pretraining",
+      "predicate": "uses",
+      "reason": "核对第11讲物理页13的解释、方法步骤或模型示例。",
+      "evidence": [
+        {
+          "page_key": "94e0449a6093183121a3aea0-p13",
+          "start": 0,
+          "end": 186
+        }
+      ]
+    },
+    {
+      "source": "word2vec",
+      "target": "embedding",
+      "predicate": "outputs",
+      "reason": "核对第8讲物理页25的解释、方法步骤或模型示例。",
+      "evidence": [
+        {
+          "page_key": "59e64bf3f0da26f9d1880a1b-p25",
+          "start": 0,
+          "end": 348
+        }
+      ]
+    },
+    {
+      "source": "smoothing",
+      "target": "mle",
+      "predicate": "uses",
+      "reason": "核对第7讲物理页29的解释、方法步骤或模型示例。",
+      "evidence": [
+        {
+          "page_key": "3f1edd12a1b250a72f6edccb-p29",
+          "start": 0,
+          "end": 127
+        }
+      ]
+    },
+    {
+      "source": "binary-classification",
+      "target": "classification",
+      "predicate": "is_a",
+      "reason": "核对第6讲物理页14的解释、方法步骤或模型示例。",
+      "evidence": [
+        {
+          "page_key": "cef883af535b9e87897092bb-p14",
+          "start": 0,
+          "end": 216
+        }
+      ]
+    },
+    {
+      "source": "discriminative",
+      "target": "generative",
+      "predicate": "contrasts_with",
+      "reason": "核对第6讲物理页14的解释、方法步骤或模型示例。",
+      "evidence": [
+        {
+          "page_key": "cef883af535b9e87897092bb-p14",
+          "start": 0,
+          "end": 216
+        }
+      ]
+    }
+  ],
+  "recorded_at": "2026-11-13T10:08:49.345430+00:00",
+  "note": "记录已完成的原文审读；重新运行记录器不等于新增独立审校。",
+  "build_vocabulary": [
+    {
+      "id": "nlp",
+      "label": "自然语言处理",
+      "type": "concept",
+      "aliases": [
+        "自然语言处理",
+        "Natural Language Processing",
+        "NLP"
+      ]
+    },
+    {
+      "id": "natural-language",
+      "label": "自然语言",
+      "type": "concept",
+      "aliases": [
+        "自然语言",
+        "Natural Language"
+      ]
+    },
+    {
+      "id": "linguistics",
+      "label": "语言学",
+      "type": "concept",
+      "aliases": [
+        "语言学",
+        "Linguistics"
+      ]
+    },
+    {
+      "id": "phonetics",
+      "label": "语音学",
+      "type": "concept",
+      "aliases": [
+        "语音学",
+        "Phonetics"
+      ]
+    },
+    {
+      "id": "phonology",
+      "label": "音系学",
+      "type": "concept",
+      "aliases": [
+        "音系学",
+        "Phonology",
+        "音韵学"
+      ]
+    },
+    {
+      "id": "morphology",
+      "label": "形态学",
+      "type": "concept",
+      "aliases": [
+        "形态学",
+        "Morphology",
+        "词法学",
+        "词的形态学"
+      ]
+    },
+    {
+      "id": "syntax",
+      "label": "句法",
+      "type": "concept",
+      "aliases": [
+        "句法",
+        "Syntax"
+      ]
+    },
+    {
+      "id": "semantics",
+      "label": "语义",
+      "type": "concept",
+      "aliases": [
+        "语义",
+        "Semantics"
+      ]
+    },
+    {
+      "id": "pragmatics",
+      "label": "语用学",
+      "type": "concept",
+      "aliases": [
+        "语用学",
+        "Pragmatics"
+      ]
+    },
+    {
+      "id": "discourse",
+      "label": "篇章分析",
+      "type": "task",
+      "aliases": [
+        "篇章分析",
+        "Discourse Analysis",
+        "篇章任务"
+      ]
+    },
+    {
+      "id": "ambiguity",
+      "label": "歧义",
+      "type": "concept",
+      "aliases": [
+        "歧义",
+        "Ambiguity",
+        "歧义现象"
+      ]
+    },
+    {
+      "id": "lexical-ambiguity",
+      "label": "词义歧义",
+      "type": "concept",
+      "aliases": [
+        "词义歧义",
+        "词汇歧义",
+        "词法歧义"
+      ]
+    },
+    {
+      "id": "syntactic-ambiguity",
+      "label": "句法歧义",
+      "type": "concept",
+      "aliases": [
+        "句法歧义",
+        "结构歧义"
+      ]
+    },
+    {
+      "id": "semantic-ambiguity",
+      "label": "语义歧义",
+      "type": "concept",
+      "aliases": [
+        "语义歧义"
+      ]
+    },
+    {
+      "id": "context",
+      "label": "上下文",
+      "type": "concept",
+      "aliases": [
+        "上下文",
+        "Context",
+        "语境"
+      ]
+    },
+    {
+      "id": "corpus",
+      "label": "语料库",
+      "type": "data",
+      "aliases": [
+        "语料库",
+        "Corpus",
+        "Corpora"
+      ]
+    },
+    {
+      "id": "knowledge-base",
+      "label": "知识库",
+      "type": "data",
+      "aliases": [
+        "知识库",
+        "Knowledge Base",
+        "KnowledgeBase"
+      ]
+    },
+    {
+      "id": "annotation",
+      "label": "标注",
+      "type": "method",
+      "aliases": [
+        "标注",
+        "Annotation"
+      ]
+    },
+    {
+      "id": "tokenization",
+      "label": "词语切分",
+      "type": "task",
+      "aliases": [
+        "词语切分",
+        "Word Tokenization",
+        "Tokenization",
+        "词语切分（WordTokenization）",
+        "Tokenizer"
+      ]
+    },
+    {
+      "id": "chinese-segmentation",
+      "label": "中文分词",
+      "type": "task",
+      "aliases": [
+        "中文分词",
+        "汉语分词"
+      ]
+    },
+    {
+      "id": "normalization",
+      "label": "词语规范化",
+      "type": "task",
+      "aliases": [
+        "词语规范化",
+        "Word Normalization",
+        "词汇规范化"
+      ]
+    },
+    {
+      "id": "lemmatization",
+      "label": "词形还原",
+      "type": "method",
+      "aliases": [
+        "词形还原",
+        "Lemmatization"
+      ]
+    },
+    {
+      "id": "stemming",
+      "label": "词干提取",
+      "type": "method",
+      "aliases": [
+        "词干提取",
+        "Stemming",
+        "词干抽取"
+      ]
+    },
+    {
+      "id": "morpheme",
+      "label": "语素",
+      "type": "concept",
+      "aliases": [
+        "语素",
+        "Morpheme"
+      ]
+    },
+    {
+      "id": "word",
+      "label": "词汇",
+      "type": "concept",
+      "aliases": [
+        "词汇",
+        "词语"
+      ]
+    },
+    {
+      "id": "simple-word",
+      "label": "单纯词",
+      "type": "concept",
+      "aliases": [
+        "单纯词"
+      ]
+    },
+    {
+      "id": "compound-word",
+      "label": "合成词",
+      "type": "concept",
+      "aliases": [
+        "合成词",
+        "合成语"
+      ]
+    },
+    {
+      "id": "inflection",
+      "label": "屈折变化",
+      "type": "concept",
+      "aliases": [
+        "屈折变化",
+        "Inflection",
+        "屈折"
+      ]
+    },
+    {
+      "id": "derivation",
+      "label": "派生",
+      "type": "concept",
+      "aliases": [
+        "派生",
+        "Derivation"
+      ]
+    },
+    {
+      "id": "pos",
+      "label": "词性",
+      "type": "concept",
+      "aliases": [
+        "词性",
+        "Part of Speech",
+        "PartofSpeech",
+        "POS"
+      ]
+    },
+    {
+      "id": "pos-tagging",
+      "label": "词性标注",
+      "type": "task",
+      "aliases": [
+        "词性标注",
+        "POS Tagging",
+        "Part-of-Speech Tagging"
+      ]
+    },
+    {
+      "id": "oov",
+      "label": "未登录词",
+      "type": "concept",
+      "aliases": [
+        "未登录词",
+        "Unknown Words",
+        "UnknownWords",
+        "OOV",
+        "生词"
+      ]
+    },
+    {
+      "id": "dictionary-segmentation",
+      "label": "基于词典的分词",
+      "type": "method",
+      "aliases": [
+        "基于词典的分词",
+        "基于词典的分词方法"
+      ]
+    },
+    {
+      "id": "maximum-matching",
+      "label": "最大匹配",
+      "type": "algorithm",
+      "aliases": [
+        "最大匹配",
+        "正向最大匹配",
+        "逆向最大匹配"
+      ]
+    },
+    {
+      "id": "bpe",
+      "label": "字节对编码（BPE）",
+      "type": "algorithm",
+      "aliases": [
+        "字节对编码（BPE）",
+        "BPE",
+        "Byte Pair Encoding",
+        "BytePairEncoding",
+        "字节对编码"
+      ]
+    },
+    {
+      "id": "wordpiece",
+      "label": "WordPiece",
+      "type": "algorithm",
+      "aliases": [
+        "WordPiece",
+        "Word Piece"
+      ]
+    },
+    {
+      "id": "sentencepiece",
+      "label": "SentencePiece",
+      "type": "artifact",
+      "aliases": [
+        "SentencePiece",
+        "Sentence Piece"
+      ]
+    },
+    {
+      "id": "mt",
+      "label": "机器翻译",
+      "type": "task",
+      "aliases": [
+        "机器翻译",
+        "Machine Translation",
+        "MachineTranslation"
+      ]
+    },
+    {
+      "id": "asr",
+      "label": "语音识别",
+      "type": "task",
+      "aliases": [
+        "语音识别",
+        "Speech Recognition",
+        "SpeechRecognition",
+        "ASR"
+      ]
+    },
+    {
+      "id": "tts",
+      "label": "语音合成",
+      "type": "task",
+      "aliases": [
+        "语音合成",
+        "Text-to-Speech",
+        "TTS"
+      ]
+    },
+    {
+      "id": "text-classification",
+      "label": "文本分类",
+      "type": "task",
+      "aliases": [
+        "文本分类",
+        "Text Classification",
+        "TextClassification"
+      ]
+    },
+    {
+      "id": "sentiment",
+      "label": "情感分析",
+      "type": "task",
+      "aliases": [
+        "情感分析",
+        "Sentiment Analysis",
+        "SentimentAnalysis",
+        "情感分类"
+      ]
+    },
+    {
+      "id": "parsing",
+      "label": "句法分析",
+      "type": "task",
+      "aliases": [
+        "句法分析",
+        "Syntactic Parsing",
+        "SyntacticParsing"
+      ]
+    },
+    {
+      "id": "dependency",
+      "label": "依存句法分析",
+      "type": "task",
+      "aliases": [
+        "依存句法分析",
+        "Dependency Parsing",
+        "DependencyParsing",
+        "依存分析"
+      ]
+    },
+    {
+      "id": "constituency",
+      "label": "成分句法分析",
+      "type": "task",
+      "aliases": [
+        "成分句法分析",
+        "Constituency Parsing",
+        "短语结构分析"
+      ]
+    },
+    {
+      "id": "semantic-parsing",
+      "label": "语义分析",
+      "type": "task",
+      "aliases": [
+        "语义分析",
+        "Semantic Parsing",
+        "SemanticParsing"
+      ]
+    },
+    {
+      "id": "srl",
+      "label": "语义角色标注",
+      "type": "task",
+      "aliases": [
+        "语义角色标注",
+        "Semantic Role Labeling",
+        "SRL"
+      ]
+    },
+    {
+      "id": "amr",
+      "label": "抽象语义表示（AMR）",
+      "type": "concept",
+      "aliases": [
+        "抽象语义表示（AMR）",
+        "AMR",
+        "抽象语义表示"
+      ]
+    },
+    {
+      "id": "logic",
+      "label": "逻辑表达式",
+      "type": "concept",
+      "aliases": [
+        "逻辑表达式",
+        "逻辑表示",
+        "谓词逻辑"
+      ]
+    },
+    {
+      "id": "ner",
+      "label": "命名实体识别",
+      "type": "task",
+      "aliases": [
+        "命名实体识别",
+        "Named Entity Recognition",
+        "NamedEntityRecognition",
+        "NER"
+      ]
+    },
+    {
+      "id": "ie",
+      "label": "信息抽取",
+      "type": "task",
+      "aliases": [
+        "信息抽取",
+        "Information Extraction",
+        "InformationExtraction"
+      ]
+    },
+    {
+      "id": "relation-extraction",
+      "label": "关系抽取",
+      "type": "task",
+      "aliases": [
+        "关系抽取",
+        "Relation Extraction",
+        "RelationExtraction"
+      ]
+    },
+    {
+      "id": "event-extraction",
+      "label": "事件抽取",
+      "type": "task",
+      "aliases": [
+        "事件抽取",
+        "Event Extraction",
+        "EventExtraction"
+      ]
+    },
+    {
+      "id": "entity-linking",
+      "label": "实体链接",
+      "type": "task",
+      "aliases": [
+        "实体链接",
+        "Entity Linking",
+        "EntityLinking"
+      ]
+    },
+    {
+      "id": "coreference",
+      "label": "指代消解",
+      "type": "task",
+      "aliases": [
+        "指代消解",
+        "共指消解",
+        "Coreference Resolution"
+      ]
+    },
+    {
+      "id": "qa",
+      "label": "问答系统",
+      "type": "task",
+      "aliases": [
+        "问答系统",
+        "Question Answering",
+        "QuestionAnswering",
+        "自动问答",
+        "智能问答"
+      ]
+    },
+    {
+      "id": "summarization",
+      "label": "文本摘要",
+      "type": "task",
+      "aliases": [
+        "文本摘要",
+        "Text Summarization",
+        "自动摘要"
+      ]
+    },
+    {
+      "id": "generation",
+      "label": "文本生成",
+      "type": "task",
+      "aliases": [
+        "文本生成",
+        "Text Generation",
+        "TextGeneration"
+      ]
+    },
+    {
+      "id": "retrieval",
+      "label": "信息检索",
+      "type": "task",
+      "aliases": [
+        "信息检索",
+        "Information Retrieval",
+        "InformationRetrieval"
+      ]
+    },
+    {
+      "id": "dialogue",
+      "label": "对话系统",
+      "type": "task",
+      "aliases": [
+        "对话系统",
+        "Dialogue System",
+        "人机对话"
+      ]
+    },
+    {
+      "id": "supervised",
+      "label": "监督学习",
+      "type": "method",
+      "aliases": [
+        "监督学习",
+        "Supervised Learning",
+        "有监督学习"
+      ]
+    },
+    {
+      "id": "unsupervised",
+      "label": "无监督学习",
+      "type": "method",
+      "aliases": [
+        "无监督学习",
+        "Unsupervised Learning"
+      ]
+    },
+    {
+      "id": "semi-supervised",
+      "label": "半监督学习",
+      "type": "method",
+      "aliases": [
+        "半监督学习",
+        "Semi-supervised Learning"
+      ]
+    },
+    {
+      "id": "reinforcement",
+      "label": "强化学习",
+      "type": "method",
+      "aliases": [
+        "强化学习",
+        "Reinforcement Learning",
+        "ReinforcementLearning"
+      ]
+    },
+    {
+      "id": "rules",
+      "label": "规则方法",
+      "type": "method",
+      "aliases": [
+        "规则方法",
+        "基于规则",
+        "规则驱动"
+      ]
+    },
+    {
+      "id": "statistics",
+      "label": "统计方法",
+      "type": "method",
+      "aliases": [
+        "统计方法",
+        "统计学习"
+      ]
+    },
+    {
+      "id": "deep-learning",
+      "label": "深度学习",
+      "type": "method",
+      "aliases": [
+        "深度学习",
+        "Deep Learning",
+        "DeepLearning"
+      ]
+    },
+    {
+      "id": "ml",
+      "label": "机器学习",
+      "type": "method",
+      "aliases": [
+        "机器学习",
+        "Machine Learning",
+        "MachineLearning"
+      ]
+    },
+    {
+      "id": "classification",
+      "label": "分类",
+      "type": "task",
+      "aliases": [
+        "分类",
+        "Classification",
+        "分类任务"
+      ]
+    },
+    {
+      "id": "generative",
+      "label": "生成式模型",
+      "type": "model",
+      "aliases": [
+        "生成式模型",
+        "Generative Model",
+        "生成模型",
+        "生成式"
+      ]
+    },
+    {
+      "id": "discriminative",
+      "label": "判别式模型",
+      "type": "model",
+      "aliases": [
+        "判别式模型",
+        "Discriminative Model",
+        "判别模型",
+        "判别式"
+      ]
+    },
+    {
+      "id": "hard-model",
+      "label": "硬模型",
+      "type": "model",
+      "aliases": [
+        "硬模型"
+      ]
+    },
+    {
+      "id": "soft-model",
+      "label": "软模型",
+      "type": "model",
+      "aliases": [
+        "软模型"
+      ]
+    },
+    {
+      "id": "svm",
+      "label": "支持向量机（SVM）",
+      "type": "model",
+      "aliases": [
+        "支持向量机（SVM）",
+        "SVM",
+        "支持向量机"
+      ]
+    },
+    {
+      "id": "logistic",
+      "label": "逻辑回归",
+      "type": "model",
+      "aliases": [
+        "逻辑回归",
+        "Logistic Regression",
+        "LogisticRegression"
+      ]
+    },
+    {
+      "id": "bayes",
+      "label": "贝叶斯定理",
+      "type": "concept",
+      "aliases": [
+        "贝叶斯定理",
+        "Bayes Theorem",
+        "贝叶斯公式"
+      ]
+    },
+    {
+      "id": "naive-bayes",
+      "label": "朴素贝叶斯",
+      "type": "model",
+      "aliases": [
+        "朴素贝叶斯",
+        "Naive Bayes",
+        "NaiveBayes",
+        "NB分类",
+        "朴素贝叶斯分类器"
+      ]
+    },
+    {
+      "id": "conditional-independence",
+      "label": "条件独立假设",
+      "type": "concept",
+      "aliases": [
+        "条件独立假设",
+        "条件独立",
+        "Conditional Independence"
+      ]
+    },
+    {
+      "id": "prior",
+      "label": "先验概率",
+      "type": "concept",
+      "aliases": [
+        "先验概率",
+        "Prior Probability"
+      ]
+    },
+    {
+      "id": "posterior",
+      "label": "后验概率",
+      "type": "concept",
+      "aliases": [
+        "后验概率",
+        "Posterior Probability"
+      ]
+    },
+    {
+      "id": "likelihood",
+      "label": "似然",
+      "type": "concept",
+      "aliases": [
+        "似然",
+        "Likelihood",
+        "似然函数"
+      ]
+    },
+    {
+      "id": "probability",
+      "label": "概率",
+      "type": "concept",
+      "aliases": [
+        "概率",
+        "Probability"
+      ]
+    },
+    {
+      "id": "conditional-probability",
+      "label": "条件概率",
+      "type": "concept",
+      "aliases": [
+        "条件概率",
+        "Conditional Probability"
+      ]
+    },
+    {
+      "id": "joint-probability",
+      "label": "联合概率",
+      "type": "concept",
+      "aliases": [
+        "联合概率",
+        "Joint Probability"
+      ]
+    },
+    {
+      "id": "chain-rule",
+      "label": "链式法则",
+      "type": "concept",
+      "aliases": [
+        "链式法则",
+        "概率链式",
+        "Chain Rule"
+      ]
+    },
+    {
+      "id": "mle",
+      "label": "极大似然估计",
+      "type": "method",
+      "aliases": [
+        "极大似然估计",
+        "Maximum Likelihood",
+        "MaximumLikelihood",
+        "MLE",
+        "最大似然估计"
+      ]
+    },
+    {
+      "id": "map",
+      "label": "最大后验估计",
+      "type": "method",
+      "aliases": [
+        "最大后验估计",
+        "Maximum a Posteriori",
+        "MAP估计"
+      ]
+    },
+    {
+      "id": "markov",
+      "label": "马尔可夫模型",
+      "type": "model",
+      "aliases": [
+        "马尔可夫模型",
+        "Markov模型",
+        "Markov Model",
+        "马尔科夫模型"
+      ]
+    },
+    {
+      "id": "markov-assumption",
+      "label": "马尔可夫假设",
+      "type": "concept",
+      "aliases": [
+        "马尔可夫假设",
+        "Markov Assumption",
+        "马尔科夫假设",
+        "马尔可夫性",
+        "马尔科夫性"
+      ]
+    },
+    {
+      "id": "markov-chain",
+      "label": "马尔可夫链",
+      "type": "model",
+      "aliases": [
+        "马尔可夫链",
+        "Markov Chain",
+        "马尔科夫链"
+      ]
+    },
+    {
+      "id": "hmm",
+      "label": "隐马尔可夫模型（HMM）",
+      "type": "model",
+      "aliases": [
+        "隐马尔可夫模型（HMM）",
+        "HMM",
+        "隐马尔可夫模型",
+        "隐马尔科夫模型",
+        "HMIM"
+      ]
+    },
+    {
+      "id": "memm",
+      "label": "最大熵马尔可夫模型（MEMM）",
+      "type": "model",
+      "aliases": [
+        "最大熵马尔可夫模型（MEMM）",
+        "MEMM",
+        "最大熵马尔科夫模型",
+        "最大熵马尔可夫模型",
+        "最大橘马尔科夫模型"
+      ]
+    },
+    {
+      "id": "crf",
+      "label": "条件随机场（CRF）",
+      "type": "model",
+      "aliases": [
+        "条件随机场（CRF）",
+        "CRF",
+        "条件随机场",
+        "Conditional Random Field"
+      ]
+    },
+    {
+      "id": "max-entropy",
+      "label": "最大熵模型",
+      "type": "model",
+      "aliases": [
+        "最大熵模型",
+        "Maximum Entropy",
+        "最大熵"
+      ]
+    },
+    {
+      "id": "random-field",
+      "label": "随机场",
+      "type": "model",
+      "aliases": [
+        "随机场",
+        "Random Field"
+      ]
+    },
+    {
+      "id": "label-bias",
+      "label": "标注偏置",
+      "type": "concept",
+      "aliases": [
+        "标注偏置",
+        "Label Bias",
+        "标记偏置",
+        "标签偏置",
+        "标注偏倚"
+      ]
+    },
+    {
+      "id": "global-normalization",
+      "label": "全局归一化",
+      "type": "method",
+      "aliases": [
+        "全局归一化",
+        "Global Normalization",
+        "全局规范化"
+      ]
+    },
+    {
+      "id": "hidden-state",
+      "label": "隐状态",
+      "type": "concept",
+      "aliases": [
+        "隐状态",
+        "隐藏状态",
+        "隐藏序列",
+        "隐藏变量"
+      ]
+    },
+    {
+      "id": "observation",
+      "label": "观测序列",
+      "type": "data",
+      "aliases": [
+        "观测序列",
+        "观察序列",
+        "Observation Sequence"
+      ]
+    },
+    {
+      "id": "transition",
+      "label": "状态转移概率",
+      "type": "concept",
+      "aliases": [
+        "状态转移概率",
+        "转移概率",
+        "Transition Probability",
+        "转移矩阵"
+      ]
+    },
+    {
+      "id": "emission",
+      "label": "发射概率",
+      "type": "concept",
+      "aliases": [
+        "发射概率",
+        "Emission Probability",
+        "输出概率",
+        "观测概率"
+      ]
+    },
+    {
+      "id": "initial-state",
+      "label": "初始状态概率",
+      "type": "concept",
+      "aliases": [
+        "初始状态概率",
+        "初始概率",
+        "初始状态分布"
+      ]
+    },
+    {
+      "id": "viterbi",
+      "label": "维特比算法（Viterbi）",
+      "type": "algorithm",
+      "aliases": [
+        "维特比算法（Viterbi）",
+        "Viterbi",
+        "维特比",
+        "Viterbi算法",
+        "维特比算法"
+      ]
+    },
+    {
+      "id": "forward",
+      "label": "前向算法",
+      "type": "algorithm",
+      "aliases": [
+        "前向算法",
+        "Forward Algorithm",
+        "前向过程"
+      ]
+    },
+    {
+      "id": "backward",
+      "label": "后向算法",
+      "type": "algorithm",
+      "aliases": [
+        "后向算法",
+        "Backward Algorithm",
+        "后向过程"
+      ]
+    },
+    {
+      "id": "forward-backward",
+      "label": "前向后向算法",
+      "type": "algorithm",
+      "aliases": [
+        "前向后向算法",
+        "Forward-Backward",
+        "前向-后向算法"
+      ]
+    },
+    {
+      "id": "baum-welch",
+      "label": "Baum-Welch算法",
+      "type": "algorithm",
+      "aliases": [
+        "Baum-Welch算法",
+        "Baum-Welch",
+        "Baum Welch"
+      ]
+    },
+    {
+      "id": "em",
+      "label": "期望最大化（EM）",
+      "type": "algorithm",
+      "aliases": [
+        "期望最大化（EM）",
+        "EM算法",
+        "期望最大化",
+        "Expectation Maximization"
+      ]
+    },
+    {
+      "id": "decoding",
+      "label": "解码",
+      "type": "task",
+      "aliases": [
+        "解码",
+        "Decoding",
+        "译码"
+      ]
+    },
+    {
+      "id": "dynamic-programming",
+      "label": "动态规划",
+      "type": "algorithm",
+      "aliases": [
+        "动态规划",
+        "Dynamic Programming",
+        "DynamicProgramming"
+      ]
+    },
+    {
+      "id": "sequence-labeling",
+      "label": "序列标注",
+      "type": "task",
+      "aliases": [
+        "序列标注",
+        "Sequence Labeling",
+        "序列标记"
+      ]
+    },
+    {
+      "id": "smoothing",
+      "label": "数据平滑",
+      "type": "method",
+      "aliases": [
+        "数据平滑",
+        "模型平滑",
+        "平滑方法",
+        "平滑技术",
+        "Data Smoothing"
+      ]
+    },
+    {
+      "id": "laplace",
+      "label": "拉普拉斯平滑",
+      "type": "method",
+      "aliases": [
+        "拉普拉斯平滑",
+        "Laplace",
+        "Laplace平滑",
+        "加一平滑",
+        "Add-one"
+      ]
+    },
+    {
+      "id": "lm",
+      "label": "语言模型",
+      "type": "model",
+      "aliases": [
+        "语言模型",
+        "Language Model",
+        "LanguageModel"
+      ]
+    },
+    {
+      "id": "statistical-lm",
+      "label": "统计语言模型",
+      "type": "model",
+      "aliases": [
+        "统计语言模型",
+        "Statistical Language Model"
+      ]
+    },
+    {
+      "id": "probabilistic-lm",
+      "label": "概率语言模型",
+      "type": "model",
+      "aliases": [
+        "概率语言模型"
+      ]
+    },
+    {
+      "id": "ngram",
+      "label": "N-gram语言模型",
+      "type": "model",
+      "aliases": [
+        "N-gram语言模型",
+        "N-gram",
+        "Ngram",
+        "N-grami",
+        "n元文法",
+        "n元语法"
+      ]
+    },
+    {
+      "id": "unigram",
+      "label": "Unigram",
+      "type": "model",
+      "aliases": [
+        "Unigram",
+        "一元语言模型",
+        "一元文法"
+      ]
+    },
+    {
+      "id": "bigram",
+      "label": "Bigram",
+      "type": "model",
+      "aliases": [
+        "Bigram",
+        "二元语言模型",
+        "二元文法"
+      ]
+    },
+    {
+      "id": "trigram",
+      "label": "Trigram",
+      "type": "model",
+      "aliases": [
+        "Trigram",
+        "三元语言模型",
+        "三元文法"
+      ]
+    },
+    {
+      "id": "sparsity",
+      "label": "数据稀疏",
+      "type": "concept",
+      "aliases": [
+        "数据稀疏",
+        "稀疏性",
+        "数据稀疏性",
+        "Data Sparsity"
+      ]
+    },
+    {
+      "id": "backoff",
+      "label": "回退平滑（Back-off）",
+      "type": "method",
+      "aliases": [
+        "回退平滑（Back-off）",
+        "Back-off",
+        "Backoff",
+        "回退",
+        "回退平滑"
+      ]
+    },
+    {
+      "id": "interpolation",
+      "label": "插值平滑",
+      "type": "method",
+      "aliases": [
+        "插值平滑",
+        "Interpolation",
+        "线性插值"
+      ]
+    },
+    {
+      "id": "good-turing",
+      "label": "Good-Turing平滑",
+      "type": "method",
+      "aliases": [
+        "Good-Turing平滑",
+        "Good-Turing"
+      ]
+    },
+    {
+      "id": "kneser-ney",
+      "label": "Kneser-Ney平滑",
+      "type": "method",
+      "aliases": [
+        "Kneser-Ney平滑",
+        "Kneser-Ney",
+        "KneserNey"
+      ]
+    },
+    {
+      "id": "discounting",
+      "label": "折扣法",
+      "type": "method",
+      "aliases": [
+        "折扣法",
+        "Discounting",
+        "绝对折扣"
+      ]
+    },
+    {
+      "id": "perplexity",
+      "label": "困惑度",
+      "type": "metric",
+      "aliases": [
+        "困惑度",
+        "Perplexity",
+        "PPL"
+      ]
+    },
+    {
+      "id": "cross-entropy",
+      "label": "交叉熵",
+      "type": "metric",
+      "aliases": [
+        "交叉熵",
+        "Cross Entropy",
+        "CrossEntropy"
+      ]
+    },
+    {
+      "id": "entropy",
+      "label": "信息熵",
+      "type": "metric",
+      "aliases": [
+        "信息熵",
+        "Entropy"
+      ]
+    },
+    {
+      "id": "nnlm",
+      "label": "神经网络语言模型（NNLM）",
+      "type": "model",
+      "aliases": [
+        "神经网络语言模型（NNLM）",
+        "NNLM",
+        "Neural Network Language Model",
+        "神经网络语言模型"
+      ]
+    },
+    {
+      "id": "nn",
+      "label": "人工神经网络",
+      "type": "model",
+      "aliases": [
+        "人工神经网络",
+        "Artificial Neural Network",
+        "人工神经网络概述"
+      ]
+    },
+    {
+      "id": "fnn",
+      "label": "前馈神经网络（FNN）",
+      "type": "model",
+      "aliases": [
+        "前馈神经网络（FNN）",
+        "FNN",
+        "Feedforward",
+        "前馈神经网络"
+      ]
+    },
+    {
+      "id": "dnn",
+      "label": "深度神经网络（DNN）",
+      "type": "model",
+      "aliases": [
+        "深度神经网络（DNN）",
+        "DNN",
+        "Deep Neural Network",
+        "深度神经网络"
+      ]
+    },
+    {
+      "id": "word-vector",
+      "label": "词向量",
+      "type": "concept",
+      "aliases": [
+        "词向量",
+        "Word Vector",
+        "WordVector",
+        "Word Embedding",
+        "WordEmbedding",
+        "词嵌入",
+        "分布式词向量"
+      ]
+    },
+    {
+      "id": "embedding",
+      "label": "嵌入表示",
+      "type": "concept",
+      "aliases": [
+        "嵌入表示",
+        "Embedding",
+        "Embeddings"
+      ]
+    },
+    {
+      "id": "distributed",
+      "label": "分布式表示",
+      "type": "concept",
+      "aliases": [
+        "分布式表示",
+        "Distributed Representation",
+        "分布式表达"
+      ]
+    },
+    {
+      "id": "distributional",
+      "label": "分布假说",
+      "type": "concept",
+      "aliases": [
+        "分布假说",
+        "Distributional Hypothesis",
+        "分布式假说"
+      ]
+    },
+    {
+      "id": "onehot",
+      "label": "独热编码",
+      "type": "method",
+      "aliases": [
+        "独热编码",
+        "One-hot",
+        "Onehot",
+        "One hot",
+        "独热表示"
+      ]
+    },
+    {
+      "id": "word2vec",
+      "label": "Word2vec",
+      "type": "model",
+      "aliases": [
+        "Word2vec",
+        "Word2Vec",
+        "Word2vec模型",
+        "word2vec"
+      ]
+    },
+    {
+      "id": "cbow",
+      "label": "连续词袋模型（CBOW）",
+      "type": "model",
+      "aliases": [
+        "连续词袋模型（CBOW）",
+        "CBOW",
+        "Continuous Bag of Words",
+        "连续词袋",
+        "连续词袋模型"
+      ]
+    },
+    {
+      "id": "skipgram",
+      "label": "Skip-gram",
+      "type": "model",
+      "aliases": [
+        "Skip-gram",
+        "Skipgram",
+        "Skip gram",
+        "Skip-Gram"
+      ]
+    },
+    {
+      "id": "negative-sampling",
+      "label": "负采样",
+      "type": "method",
+      "aliases": [
+        "负采样",
+        "Negative Sampling",
+        "NegativeSampling"
+      ]
+    },
+    {
+      "id": "hierarchical-softmax",
+      "label": "层次Softmax",
+      "type": "method",
+      "aliases": [
+        "层次Softmax",
+        "Hierarchical Softmax",
+        "HierarchicalSoftmax",
+        "分层Softmax"
+      ]
+    },
+    {
+      "id": "softmax",
+      "label": "Softmax",
+      "type": "method",
+      "aliases": [
+        "Softmax",
+        "Soft max"
+      ]
+    },
+    {
+      "id": "glove",
+      "label": "GloVe",
+      "type": "model",
+      "aliases": [
+        "GloVe",
+        "Global Vectors"
+      ]
+    },
+    {
+      "id": "cooccurrence",
+      "label": "共现矩阵",
+      "type": "data",
+      "aliases": [
+        "共现矩阵",
+        "Co-occurrence",
+        "Cooccurrence",
+        "共现频次",
+        "共现统计"
+      ]
+    },
+    {
+      "id": "cosine",
+      "label": "余弦相似度",
+      "type": "metric",
+      "aliases": [
+        "余弦相似度",
+        "Cosine Similarity",
+        "CosineSimilarity"
+      ]
+    },
+    {
+      "id": "analogy",
+      "label": "词类比",
+      "type": "task",
+      "aliases": [
+        "词类比",
+        "Analogy",
+        "类比任务"
+      ]
+    },
+    {
+      "id": "gradient-descent",
+      "label": "梯度下降",
+      "type": "algorithm",
+      "aliases": [
+        "梯度下降",
+        "Gradient Descent",
+        "GradientDescent"
+      ]
+    },
+    {
+      "id": "backpropagation",
+      "label": "反向传播",
+      "type": "algorithm",
+      "aliases": [
+        "反向传播",
+        "Backpropagation",
+        "Back Propagation"
+      ]
+    },
+    {
+      "id": "activation",
+      "label": "激活函数",
+      "type": "method",
+      "aliases": [
+        "激活函数",
+        "Activation Function",
+        "ActivationFunction"
+      ]
+    },
+    {
+      "id": "sigmoid",
+      "label": "Sigmoid",
+      "type": "method",
+      "aliases": [
+        "Sigmoid",
+        "Logistic函数"
+      ]
+    },
+    {
+      "id": "tanh",
+      "label": "Tanh",
+      "type": "method",
+      "aliases": [
+        "Tanh",
+        "双曲正切"
+      ]
+    },
+    {
+      "id": "relu",
+      "label": "ReLU",
+      "type": "method",
+      "aliases": [
+        "ReLU",
+        "Rectified Linear Unit"
+      ]
+    },
+    {
+      "id": "rnn",
+      "label": "循环神经网络（RNN）",
+      "type": "model",
+      "aliases": [
+        "循环神经网络（RNN）",
+        "RNN",
+        "循环神经网络",
+        "Recurrent Neural Network"
+      ]
+    },
+    {
+      "id": "rnn-lm",
+      "label": "RNN语言模型",
+      "type": "model",
+      "aliases": [
+        "RNN语言模型",
+        "RNN-LM",
+        "RNNLM"
+      ]
+    },
+    {
+      "id": "bptt",
+      "label": "时间反向传播（BPTT）",
+      "type": "algorithm",
+      "aliases": [
+        "时间反向传播（BPTT）",
+        "BPTT",
+        "Backpropagation Through Time",
+        "时间反向传播"
+      ]
+    },
+    {
+      "id": "vanishing",
+      "label": "梯度消失",
+      "type": "concept",
+      "aliases": [
+        "梯度消失",
+        "Vanishing Gradient",
+        "Gradient Vanishing"
+      ]
+    },
+    {
+      "id": "exploding",
+      "label": "梯度爆炸",
+      "type": "concept",
+      "aliases": [
+        "梯度爆炸",
+        "Exploding Gradient",
+        "Gradient Explosion"
+      ]
+    },
+    {
+      "id": "gradient-clipping",
+      "label": "梯度裁剪",
+      "type": "method",
+      "aliases": [
+        "梯度裁剪",
+        "Gradient Clipping",
+        "GradientClipping"
+      ]
+    },
+    {
+      "id": "long-dependency",
+      "label": "长期依赖",
+      "type": "concept",
+      "aliases": [
+        "长期依赖",
+        "长距离依赖",
+        "Long-term Dependency",
+        "Longterm Dependency"
+      ]
+    },
+    {
+      "id": "birnn",
+      "label": "双向RNN",
+      "type": "model",
+      "aliases": [
+        "双向RNN",
+        "BiRNN",
+        "Bidirectional RNN",
+        "双向循环神经网络"
+      ]
+    },
+    {
+      "id": "lstm",
+      "label": "长短时记忆网络（LSTM）",
+      "type": "model",
+      "aliases": [
+        "长短时记忆网络（LSTM）",
+        "LSTM",
+        "长短时记忆网络",
+        "Long Short-Term Memory"
+      ]
+    },
+    {
+      "id": "gru",
+      "label": "门控循环单元（GRU）",
+      "type": "model",
+      "aliases": [
+        "门控循环单元（GRU）",
+        "GRU",
+        "Gated Recurrent Unit",
+        "门控循环单元"
+      ]
+    },
+    {
+      "id": "forget-gate",
+      "label": "遗忘门",
+      "type": "concept",
+      "aliases": [
+        "遗忘门",
+        "Forget gate",
+        "Forgetgate"
+      ]
+    },
+    {
+      "id": "input-gate",
+      "label": "输入门",
+      "type": "concept",
+      "aliases": [
+        "输入门",
+        "Input gate",
+        "Inputgate"
+      ]
+    },
+    {
+      "id": "output-gate",
+      "label": "输出门",
+      "type": "concept",
+      "aliases": [
+        "输出门",
+        "Output gate",
+        "Outputgate"
+      ]
+    },
+    {
+      "id": "cell-state",
+      "label": "细胞状态",
+      "type": "concept",
+      "aliases": [
+        "细胞状态",
+        "Cell State",
+        "CellState",
+        "记忆单元",
+        "conveyor belt",
+        "conveyorbelt"
+      ]
+    },
+    {
+      "id": "candidate-memory",
+      "label": "候选记忆",
+      "type": "concept",
+      "aliases": [
+        "候选记忆",
+        "New values",
+        "Newvalues",
+        "New value",
+        "候选状态",
+        "候选记忆值"
+      ]
+    },
+    {
+      "id": "bilstm",
+      "label": "双向LSTM",
+      "type": "model",
+      "aliases": [
+        "双向LSTM",
+        "BiLSTM",
+        "BLSTM",
+        "Bidirectional LSTM"
+      ]
+    },
+    {
+      "id": "bilstm-crf",
+      "label": "BiLSTM-CRF",
+      "type": "model",
+      "aliases": [
+        "BiLSTM-CRF",
+        "BLSTM-CRF",
+        "BiLSTM CRF"
+      ]
+    },
+    {
+      "id": "elmo",
+      "label": "ELMo",
+      "type": "model",
+      "aliases": [
+        "ELMo",
+        "ELMO"
+      ]
+    },
+    {
+      "id": "seq2seq",
+      "label": "Seq2Seq",
+      "type": "model",
+      "aliases": [
+        "Seq2Seq",
+        "Sequence-to-Sequence",
+        "Sequence to Sequence",
+        "序列到序列"
+      ]
+    },
+    {
+      "id": "encoder",
+      "label": "编码器",
+      "type": "artifact",
+      "aliases": [
+        "编码器",
+        "Encoder",
+        "Encoders"
+      ]
+    },
+    {
+      "id": "decoder",
+      "label": "解码器",
+      "type": "artifact",
+      "aliases": [
+        "解码器",
+        "Decoder",
+        "Decoders"
+      ]
+    },
+    {
+      "id": "encoder-decoder",
+      "label": "编码器-解码器",
+      "type": "model",
+      "aliases": [
+        "编码器-解码器",
+        "Encoder-Decoder",
+        "Encoder Decoder"
+      ]
+    },
+    {
+      "id": "attention",
+      "label": "注意力机制",
+      "type": "method",
+      "aliases": [
+        "注意力机制",
+        "Attention",
+        "注意力"
+      ]
+    },
+    {
+      "id": "self-attention",
+      "label": "自注意力",
+      "type": "method",
+      "aliases": [
+        "自注意力",
+        "Self-attention",
+        "Self Attention",
+        "Selfattention"
+      ]
+    },
+    {
+      "id": "multihead",
+      "label": "多头注意力",
+      "type": "method",
+      "aliases": [
+        "多头注意力",
+        "Multi-head",
+        "Multihead",
+        "Multi head"
+      ]
+    },
+    {
+      "id": "cross-attention",
+      "label": "交叉注意力",
+      "type": "method",
+      "aliases": [
+        "交叉注意力",
+        "Cross-attention",
+        "Cross Attention"
+      ]
+    },
+    {
+      "id": "query",
+      "label": "查询向量（Query）",
+      "type": "concept",
+      "aliases": [
+        "查询向量（Query）",
+        "Query",
+        "查询向量"
+      ]
+    },
+    {
+      "id": "key",
+      "label": "键向量（Key）",
+      "type": "concept",
+      "aliases": [
+        "键向量（Key）",
+        "键向量"
+      ]
+    },
+    {
+      "id": "value",
+      "label": "值向量（Value）",
+      "type": "concept",
+      "aliases": [
+        "值向量（Value）",
+        "值向量"
+      ]
+    },
+    {
+      "id": "scaled-dot-product",
+      "label": "缩放点积注意力",
+      "type": "method",
+      "aliases": [
+        "缩放点积注意力",
+        "Scaled Dot-Product",
+        "ScaledDot-Product"
+      ]
+    },
+    {
+      "id": "positional",
+      "label": "位置编码",
+      "type": "method",
+      "aliases": [
+        "位置编码",
+        "Positional Encoding",
+        "Position Encoding",
+        "PositionalEncoding"
+      ]
+    },
+    {
+      "id": "residual",
+      "label": "残差连接",
+      "type": "method",
+      "aliases": [
+        "残差连接",
+        "Residual",
+        "残差"
+      ]
+    },
+    {
+      "id": "layernorm",
+      "label": "层归一化",
+      "type": "method",
+      "aliases": [
+        "层归一化",
+        "LayerNorm",
+        "Layer Norm",
+        "Layer Normalization"
+      ]
+    },
+    {
+      "id": "transformer",
+      "label": "Transformer",
+      "type": "model",
+      "aliases": [
+        "Transformer",
+        "Transformer模型"
+      ]
+    },
+    {
+      "id": "ffn",
+      "label": "前馈网络（FFN）",
+      "type": "artifact",
+      "aliases": [
+        "前馈网络（FFN）",
+        "FFN",
+        "Feed-Forward Network",
+        "Feed Forward Network",
+        "前馈网络"
+      ]
+    },
+    {
+      "id": "mask",
+      "label": "掩码",
+      "type": "method",
+      "aliases": [
+        "掩码",
+        "Masking",
+        "Masked",
+        "Mask"
+      ]
+    },
+    {
+      "id": "bert",
+      "label": "BERT",
+      "type": "model",
+      "aliases": [
+        "BERT",
+        "Bidirectional Encoder Representations",
+        "BERTBase",
+        "BERTLarge"
+      ]
+    },
+    {
+      "id": "cls-token",
+      "label": "CLS标记",
+      "type": "artifact",
+      "aliases": [
+        "CLS标记",
+        "[CLS]"
+      ]
+    },
+    {
+      "id": "sep-token",
+      "label": "SEP标记",
+      "type": "artifact",
+      "aliases": [
+        "SEP标记",
+        "[SEP]"
+      ]
+    },
+    {
+      "id": "binary-classification",
+      "label": "二分类",
+      "type": "task",
+      "aliases": [
+        "二分类",
+        "Binary Classification",
+        "Binaryclassifier",
+        "Binary Classifier"
+      ]
+    },
+    {
+      "id": "mlm",
+      "label": "掩码语言建模（MLM）",
+      "type": "task",
+      "aliases": [
+        "掩码语言建模（MLM）",
+        "MLM",
+        "Masked Language Model",
+        "Masked Language Modeling",
+        "掩码语言模型",
+        "Predict the masked word",
+        "predicting the masked words",
+        "掩码语言建模"
+      ]
+    },
+    {
+      "id": "nsp",
+      "label": "下一句预测（NSP）",
+      "type": "task",
+      "aliases": [
+        "下一句预测（NSP）",
+        "NSP",
+        "Next Sentence",
+        "NextSentence",
+        "下一句预测"
+      ]
+    },
+    {
+      "id": "gpt",
+      "label": "GPT",
+      "type": "model",
+      "aliases": [
+        "GPT",
+        "Generative Pre-trained Transformer"
+      ]
+    },
+    {
+      "id": "autoregressive",
+      "label": "自回归",
+      "type": "method",
+      "aliases": [
+        "自回归",
+        "Autoregressive",
+        "Auto-regressive"
+      ]
+    },
+    {
+      "id": "autoencoding",
+      "label": "自编码",
+      "type": "method",
+      "aliases": [
+        "自编码",
+        "Autoencoding",
+        "Auto-encoding"
+      ]
+    },
+    {
+      "id": "bart",
+      "label": "BART",
+      "type": "model",
+      "aliases": [
+        "BART",
+        "Denoising Autoencoder",
+        "BART模型"
+      ]
+    },
+    {
+      "id": "denoising",
+      "label": "去噪",
+      "type": "method",
+      "aliases": [
+        "去噪",
+        "Denoising",
+        "降噪"
+      ]
+    },
+    {
+      "id": "permutation",
+      "label": "排列语言模型",
+      "type": "model",
+      "aliases": [
+        "排列语言模型",
+        "Permutation Language Model",
+        "排列组合"
+      ]
+    },
+    {
+      "id": "xlnet",
+      "label": "XLNet",
+      "type": "model",
+      "aliases": [
+        "XLNet",
+        "XLNET"
+      ]
+    },
+    {
+      "id": "t5",
+      "label": "T5",
+      "type": "model",
+      "aliases": [
+        "T5",
+        "Text-to-Text Transfer Transformer"
+      ]
+    },
+    {
+      "id": "pretraining",
+      "label": "预训练",
+      "type": "method",
+      "aliases": [
+        "预训练",
+        "Pretraining",
+        "Pre-training",
+        "Pre training"
+      ]
+    },
+    {
+      "id": "finetuning",
+      "label": "微调",
+      "type": "method",
+      "aliases": [
+        "微调",
+        "Fine-tuning",
+        "Finetuning",
+        "Fine tuning"
+      ]
+    },
+    {
+      "id": "transfer",
+      "label": "迁移学习",
+      "type": "method",
+      "aliases": [
+        "迁移学习",
+        "Transfer Learning",
+        "TransferLearning"
+      ]
+    },
+    {
+      "id": "downstream",
+      "label": "下游任务",
+      "type": "task",
+      "aliases": [
+        "下游任务",
+        "Downstream Task"
+      ]
+    },
+    {
+      "id": "llm",
+      "label": "大语言模型",
+      "type": "model",
+      "aliases": [
+        "大语言模型",
+        "LLM",
+        "Large Language Model",
+        "大模型"
+      ]
+    },
+    {
+      "id": "scaling",
+      "label": "Scaling Law",
+      "type": "concept",
+      "aliases": [
+        "Scaling Law",
+        "ScalingLaw",
+        "Scaling Laws",
+        "规模定律",
+        "缩放定律"
+      ]
+    },
+    {
+      "id": "compute",
+      "label": "计算预算",
+      "type": "concept",
+      "aliases": [
+        "计算预算",
+        "计算量",
+        "算力"
+      ]
+    },
+    {
+      "id": "parameters",
+      "label": "参数量",
+      "type": "concept",
+      "aliases": [
+        "参数量",
+        "Number of parameters",
+        "参数数量"
+      ]
+    },
+    {
+      "id": "training-data",
+      "label": "训练数据",
+      "type": "data",
+      "aliases": [
+        "训练数据",
+        "训练语料",
+        "Training Data"
+      ]
+    },
+    {
+      "id": "sft",
+      "label": "监督微调（SFT）",
+      "type": "method",
+      "aliases": [
+        "监督微调（SFT）",
+        "SFT",
+        "Supervised Fine-Tuning",
+        "监督微调"
+      ]
+    },
+    {
+      "id": "rlhf",
+      "label": "人类反馈强化学习（RLHF）",
+      "type": "method",
+      "aliases": [
+        "人类反馈强化学习（RLHF）",
+        "RLHF",
+        "Reinforcement Learning from Human Feedback",
+        "人类反馈",
+        "人类反馈强化学习"
+      ]
+    },
+    {
+      "id": "reward-model",
+      "label": "奖励模型",
+      "type": "model",
+      "aliases": [
+        "奖励模型",
+        "Reward Model",
+        "RewardModel"
+      ]
+    },
+    {
+      "id": "ppo",
+      "label": "近端策略优化（PPO）",
+      "type": "algorithm",
+      "aliases": [
+        "近端策略优化（PPO）",
+        "PPO",
+        "Proximal Policy Optimization",
+        "近端策略优化"
+      ]
+    },
+    {
+      "id": "dpo",
+      "label": "直接偏好优化（DPO）",
+      "type": "algorithm",
+      "aliases": [
+        "直接偏好优化（DPO）",
+        "DPO",
+        "Direct Preference Optimization",
+        "直接偏好优化"
+      ]
+    },
+    {
+      "id": "alignment",
+      "label": "对齐",
+      "type": "method",
+      "aliases": [
+        "对齐",
+        "Alignment"
+      ]
+    },
+    {
+      "id": "instruction",
+      "label": "指令微调",
+      "type": "method",
+      "aliases": [
+        "指令微调",
+        "Instruction Tuning",
+        "指令调优"
+      ]
+    },
+    {
+      "id": "prompt",
+      "label": "提示学习",
+      "type": "method",
+      "aliases": [
+        "提示学习",
+        "Prompt",
+        "提示词"
+      ]
+    },
+    {
+      "id": "icl",
+      "label": "上下文学习（ICL）",
+      "type": "method",
+      "aliases": [
+        "上下文学习（ICL）",
+        "In-context Learning",
+        "ICL",
+        "上下文学习"
+      ]
+    },
+    {
+      "id": "cot",
+      "label": "思维链（CoT）",
+      "type": "method",
+      "aliases": [
+        "思维链（CoT）",
+        "Chain of Thought",
+        "CoT",
+        "思维链"
+      ]
+    },
+    {
+      "id": "rag",
+      "label": "检索增强生成（RAG）",
+      "type": "method",
+      "aliases": [
+        "检索增强生成（RAG）",
+        "RAG",
+        "Retrieval Augmented Generation",
+        "检索增强生成"
+      ]
+    },
+    {
+      "id": "moe",
+      "label": "混合专家（MoE）",
+      "type": "model",
+      "aliases": [
+        "混合专家（MoE）",
+        "MoE",
+        "Mixture of Experts",
+        "混合专家"
+      ]
+    },
+    {
+      "id": "distillation",
+      "label": "知识蒸馏",
+      "type": "method",
+      "aliases": [
+        "知识蒸馏",
+        "Distillation",
+        "蒸馏"
+      ]
+    },
+    {
+      "id": "quantization",
+      "label": "量化",
+      "type": "method",
+      "aliases": [
+        "量化",
+        "Quantization"
+      ]
+    },
+    {
+      "id": "lora",
+      "label": "低秩适配（LoRA）",
+      "type": "method",
+      "aliases": [
+        "低秩适配（LoRA）",
+        "LoRA",
+        "Low Rank Adaptation",
+        "低秩适配"
+      ]
+    },
+    {
+      "id": "hallucination",
+      "label": "幻觉",
+      "type": "concept",
+      "aliases": [
+        "幻觉",
+        "Hallucination"
+      ]
+    },
+    {
+      "id": "kg",
+      "label": "知识图谱",
+      "type": "concept",
+      "aliases": [
+        "知识图谱",
+        "Knowledge Graph",
+        "KnowledgeGraph"
+      ]
+    },
+    {
+      "id": "entity",
+      "label": "实体",
+      "type": "concept",
+      "aliases": [
+        "实体",
+        "Entity"
+      ]
+    },
+    {
+      "id": "relation",
+      "label": "关系",
+      "type": "concept",
+      "aliases": [
+        "关系",
+        "Relation"
+      ]
+    },
+    {
+      "id": "triple",
+      "label": "知识三元组",
+      "type": "concept",
+      "aliases": [
+        "知识三元组",
+        "三元组",
+        "Triple",
+        "Triplet"
+      ]
+    },
+    {
+      "id": "head-entity",
+      "label": "头实体",
+      "type": "concept",
+      "aliases": [
+        "头实体",
+        "Head Entity"
+      ]
+    },
+    {
+      "id": "tail-entity",
+      "label": "尾实体",
+      "type": "concept",
+      "aliases": [
+        "尾实体",
+        "Tail Entity"
+      ]
+    },
+    {
+      "id": "attribute",
+      "label": "属性",
+      "type": "concept",
+      "aliases": [
+        "属性",
+        "Attribute",
+        "Property"
+      ]
+    },
+    {
+      "id": "ontology",
+      "label": "本体",
+      "type": "concept",
+      "aliases": [
+        "本体",
+        "Ontology",
+        "OWL"
+      ]
+    },
+    {
+      "id": "rdf",
+      "label": "资源描述框架（RDF）",
+      "type": "method",
+      "aliases": [
+        "资源描述框架（RDF）",
+        "RDF",
+        "Resource Description Framework",
+        "资源描述框架"
+      ]
+    },
+    {
+      "id": "property-graph",
+      "label": "属性图",
+      "type": "model",
+      "aliases": [
+        "属性图",
+        "Property Graph",
+        "PropertyGraph"
+      ]
+    },
+    {
+      "id": "fact-kg",
+      "label": "事实知识图谱",
+      "type": "concept",
+      "aliases": [
+        "事实知识图谱"
+      ]
+    },
+    {
+      "id": "lexical-kg",
+      "label": "词法知识图谱",
+      "type": "concept",
+      "aliases": [
+        "词法知识图谱"
+      ]
+    },
+    {
+      "id": "concept-kg",
+      "label": "概念知识图谱",
+      "type": "concept",
+      "aliases": [
+        "概念知识图谱"
+      ]
+    },
+    {
+      "id": "wordnet",
+      "label": "WordNet",
+      "type": "data",
+      "aliases": [
+        "WordNet",
+        "Wordnet"
+      ]
+    },
+    {
+      "id": "hownet",
+      "label": "HowNet",
+      "type": "data",
+      "aliases": [
+        "HowNet",
+        "Hownet",
+        "知网"
+      ]
+    },
+    {
+      "id": "conceptnet",
+      "label": "ConceptNet",
+      "type": "data",
+      "aliases": [
+        "ConceptNet"
+      ]
+    },
+    {
+      "id": "freebase",
+      "label": "Freebase",
+      "type": "data",
+      "aliases": [
+        "Freebase",
+        "FreeBase"
+      ]
+    },
+    {
+      "id": "dbpedia",
+      "label": "DBpedia",
+      "type": "data",
+      "aliases": [
+        "DBpedia"
+      ]
+    },
+    {
+      "id": "wikidata",
+      "label": "Wikidata",
+      "type": "data",
+      "aliases": [
+        "Wikidata",
+        "WikiData"
+      ]
+    },
+    {
+      "id": "neo4j",
+      "label": "Neo4j",
+      "type": "artifact",
+      "aliases": [
+        "Neo4j",
+        "Neo4J"
+      ]
+    },
+    {
+      "id": "cypher",
+      "label": "Cypher",
+      "type": "method",
+      "aliases": [
+        "Cypher"
+      ]
+    },
+    {
+      "id": "sparql",
+      "label": "SPARQL",
+      "type": "method",
+      "aliases": [
+        "SPARQL"
+      ]
+    },
+    {
+      "id": "graph-db",
+      "label": "图数据库",
+      "type": "artifact",
+      "aliases": [
+        "图数据库",
+        "Graph Database"
+      ]
+    },
+    {
+      "id": "relational-db",
+      "label": "关系数据库",
+      "type": "artifact",
+      "aliases": [
+        "关系数据库",
+        "关系型数据库",
+        "Relational Database"
+      ]
+    },
+    {
+      "id": "attribute-table",
+      "label": "属性表",
+      "type": "method",
+      "aliases": [
+        "属性表",
+        "Property Table",
+        "PropertyTable"
+      ]
+    },
+    {
+      "id": "vertical-table",
+      "label": "垂直表",
+      "type": "method",
+      "aliases": [
+        "垂直表",
+        "Vertical Tables",
+        "VerticalTables"
+      ]
+    },
+    {
+      "id": "full-index",
+      "label": "全索引",
+      "type": "method",
+      "aliases": [
+        "全索引",
+        "Full Index"
+      ]
+    },
+    {
+      "id": "knowledge-acquisition",
+      "label": "知识获取",
+      "type": "task",
+      "aliases": [
+        "知识获取",
+        "Knowledge Acquisition"
+      ]
+    },
+    {
+      "id": "knowledge-fusion",
+      "label": "知识融合",
+      "type": "task",
+      "aliases": [
+        "知识融合",
+        "Knowledge Fusion"
+      ]
+    },
+    {
+      "id": "knowledge-representation",
+      "label": "知识表示",
+      "type": "method",
+      "aliases": [
+        "知识表示",
+        "Knowledge Representation"
+      ]
+    },
+    {
+      "id": "knowledge-storage",
+      "label": "知识存储",
+      "type": "method",
+      "aliases": [
+        "知识存储",
+        "Knowledge Storage"
+      ]
+    },
+    {
+      "id": "knowledge-reasoning",
+      "label": "知识推理",
+      "type": "task",
+      "aliases": [
+        "知识推理",
+        "Knowledge Reasoning"
+      ]
+    },
+    {
+      "id": "deduction",
+      "label": "演绎推理",
+      "type": "method",
+      "aliases": [
+        "演绎推理",
+        "Deductive Reasoning"
+      ]
+    },
+    {
+      "id": "induction",
+      "label": "归纳推理",
+      "type": "method",
+      "aliases": [
+        "归纳推理",
+        "Inductive Reasoning"
+      ]
+    },
+    {
+      "id": "abduction",
+      "label": "溯因推理",
+      "type": "method",
+      "aliases": [
+        "溯因推理",
+        "Abductive Reasoning",
+        "假设推理"
+      ]
+    },
+    {
+      "id": "kgqa",
+      "label": "知识图谱问答",
+      "type": "task",
+      "aliases": [
+        "知识图谱问答",
+        "KGQA",
+        "KBQA"
+      ]
+    },
+    {
+      "id": "kb-completion",
+      "label": "知识补全",
+      "type": "task",
+      "aliases": [
+        "知识补全",
+        "Knowledge Completion",
+        "知识图谱补全"
+      ]
+    },
+    {
+      "id": "link-prediction",
+      "label": "链接预测",
+      "type": "task",
+      "aliases": [
+        "链接预测",
+        "Link Prediction"
+      ]
+    },
+    {
+      "id": "graph-embedding",
+      "label": "知识表示学习",
+      "type": "method",
+      "aliases": [
+        "知识表示学习",
+        "Knowledge Embedding",
+        "知识图谱嵌入"
+      ]
+    },
+    {
+      "id": "transe",
+      "label": "TransE",
+      "type": "model",
+      "aliases": [
+        "TransE"
+      ]
+    },
+    {
+      "id": "precision",
+      "label": "精确率",
+      "type": "metric",
+      "aliases": [
+        "精确率",
+        "Precision",
+        "查准率"
+      ]
+    },
+    {
+      "id": "recall",
+      "label": "召回率",
+      "type": "metric",
+      "aliases": [
+        "召回率",
+        "Recall",
+        "查全率"
+      ]
+    },
+    {
+      "id": "f1",
+      "label": "F1分数",
+      "type": "metric",
+      "aliases": [
+        "F1分数",
+        "F1",
+        "F-score",
+        "F1值"
+      ]
+    },
+    {
+      "id": "accuracy",
+      "label": "准确率",
+      "type": "metric",
+      "aliases": [
+        "准确率",
+        "Accuracy"
+      ]
+    },
+    {
+      "id": "bleu",
+      "label": "BLEU",
+      "type": "metric",
+      "aliases": [
+        "BLEU"
+      ]
+    },
+    {
+      "id": "rouge",
+      "label": "ROUGE",
+      "type": "metric",
+      "aliases": [
+        "ROUGE"
+      ]
+    },
+    {
+      "id": "cross-validation",
+      "label": "交叉验证",
+      "type": "method",
+      "aliases": [
+        "交叉验证",
+        "Cross Validation"
+      ]
+    },
+    {
+      "id": "overfitting",
+      "label": "过拟合",
+      "type": "concept",
+      "aliases": [
+        "过拟合",
+        "Overfitting"
+      ]
+    },
+    {
+      "id": "regularization",
+      "label": "正则化",
+      "type": "method",
+      "aliases": [
+        "正则化",
+        "Regularization"
+      ]
+    },
+    {
+      "id": "dropout",
+      "label": "Dropout",
+      "type": "method",
+      "aliases": [
+        "Dropout"
+      ]
+    },
+    {
+      "id": "batch",
+      "label": "批训练",
+      "type": "method",
+      "aliases": [
+        "批训练",
+        "Batch",
+        "批次"
+      ]
+    },
+    {
+      "id": "loss",
+      "label": "损失函数",
+      "type": "concept",
+      "aliases": [
+        "损失函数",
+        "Loss Function",
+        "LossFunction"
+      ]
+    },
+    {
+      "id": "optimization",
+      "label": "优化器",
+      "type": "algorithm",
+      "aliases": [
+        "优化器",
+        "Optimizer",
+        "Adam",
+        "AdamW"
+      ]
+    },
+    {
+      "id": "cnn",
+      "label": "卷积神经网络（CNN）",
+      "type": "model",
+      "aliases": [
+        "卷积神经网络（CNN）",
+        "CNN",
+        "卷积神经网络"
+      ]
+    },
+    {
+      "id": "graph-neural",
+      "label": "图神经网络（GNN）",
+      "type": "model",
+      "aliases": [
+        "图神经网络（GNN）",
+        "GNN",
+        "图神经网络"
+      ]
+    },
+    {
+      "id": "acl",
+      "label": "ACL",
+      "type": "event",
+      "aliases": [
+        "ACL",
+        "Association for Computational Linguistics"
+      ]
+    },
+    {
+      "id": "emnlp",
+      "label": "EMNLP",
+      "type": "event",
+      "aliases": [
+        "EMNLP"
+      ]
+    },
+    {
+      "id": "coling",
+      "label": "COLING",
+      "type": "event",
+      "aliases": [
+        "COLING"
+      ]
+    },
+    {
+      "id": "naacl",
+      "label": "NAACL",
+      "type": "event",
+      "aliases": [
+        "NAACL"
+      ]
+    }
+  ]
+}

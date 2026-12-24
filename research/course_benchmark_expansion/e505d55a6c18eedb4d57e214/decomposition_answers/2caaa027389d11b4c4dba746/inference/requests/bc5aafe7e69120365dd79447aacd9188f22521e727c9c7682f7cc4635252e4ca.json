@@ -1,0 +1,165 @@
+{
+  "id": "bc5aafe7e69120365dd79447aacd9188f22521e727c9c7682f7cc4635252e4ca",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "根据课件片段、题目与必要得分点，逐份评审答案。只把答案明确、正确表达的事实标为命中。不能仅因关键词出现就判命中。两个事实都要求表达时，不接受只答一边。判 unsupported=true 当且仅当有重要事实缺乏所给参考原文支持。不要给模型名或排序。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"普通预训练模型迁移到一个有标签的新任务时用什么样本更新？对齐阶段训练奖励函数使用哪种标注？\", \"reference_points\": {\"P1\": {\"claim\": \"下游微调使用具体任务的标注数据。\", \"quote\": \"只需要“微调”预训练模型，即使用具体\\n任务的标注数据在预训练语言模型上进行监督训练\"}, \"P2\": {\"claim\": \"奖励函数从输出比较排序获得监督。\", \"quote\": \"评价人员根据模型的\\n输出结果进行对比评价，确定模型输出的结果排序，并利用\\n该评分训练奖励函数\"}}, \"answers\": {\"A1\": \"普通预训练模型迁移到一个有标签的新任务时使用有标签的样本进行监督训练，对齐阶段训练奖励函数使用人工标注的评分。\\n\\n[SOURCE document=c2a94755bf8706ff1bc4568b pages=84-84] [SOURCE document=e3f2faa98075ed9e45cd0882 pages=33-33]\", \"A2\": \"普通预训练模型迁移到一个有标签的新任务时使用有标签的样本进行监督训练，对齐阶段训练奖励函数使用有监督训练的标注。\\n\\n[SOURCE document=c2a94755bf8706ff1bc4568b pages=85-85] [SOURCE document=e3f2faa98075ed9e45cd0882 pages=33-33]\", \"A3\": \"普通预训练模型迁移到有标签的新任务时使用标注数据进行监督训练，对齐阶段训练奖励函数使用人工标注的评分。\\n\\n[SOURCE document=e3f2faa98075ed9e45cd0882 pages=33-33] [SOURCE document=c2a94755bf8706ff1bc4568b pages=84-84] [SOURCE document=c2a94755bf8706ff1bc4568b pages=82-82]\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 510,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "A1": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A2": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A3": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "A1",
+            "A2",
+            "A3"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T14:18:58.627962+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"A1\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"答案正确引用了参考文档中的信息，明确指出了使用有标签的样本进行监督训练和使用人工标注的评分来训练奖励函数。\"}, \"A2\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"答案正确引用了参考文档中的信息，但使用了‘有监督训练的标注’这一表述，而原文中明确提到的是‘人工标注的评分’，因此不完全准确。\"}, \"A3\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"答案正确引用了参考文档中的信息，明确指出了使用标注数据进行监督训练和使用人工标注的评分来训练奖励函数。\"}}"
+        }
+      }
+    ],
+    "created": 1794147544,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 179,
+      "prompt_tokens": 572,
+      "total_tokens": 751,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-L9pOQxG0kCk8MR0CWD71rkysuYrfeLJH",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 569,
+      "prompt_ms": 727.796,
+      "prompt_per_token_ms": 1.279079086115993,
+      "prompt_per_second": 781.812485916383,
+      "predicted_n": 179,
+      "predicted_ms": 4545.081,
+      "predicted_per_token_ms": 25.534162921348315,
+      "predicted_per_second": 39.163218433290844
+    }
+  },
+  "completed_at": "2026-11-08T14:19:04.153038+00:00",
+  "elapsed_s": 5.525074899982428
+}

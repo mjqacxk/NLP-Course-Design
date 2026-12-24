@@ -1,0 +1,123 @@
+{
+  "id": "30f404ec790d4e25d65647cf9786f9fd792b35097934ad08ba4e322a951c65b3",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核两道题。只依据原文判断参考答案、必要得分点是否全部有据，题干是否清晰完整。多证据题检查是否确需两页。比较题检查双方依据。缺失依据、因果编造或图示仅有OCR均不应判supported。用简短中文说明原因。这是自主Silver审核。"
+      },
+      {
+        "role": "user",
+        "content": "{\"pages\": {\"S1\": \"GloVe模型\\n由于中心词和上下文词在文本中可以随时交换角色，因此\\n我们的建模公式应该满足对称性\\nF(wI wk)\\n令分子分母相等，\\nXik\\nF(w,Wk) = Pik =\\nXi\\n上式中，F=exp，两边取对数可得：\\nw, wk = log(Pik) = log(Xik) - log(X;) .\\nProceedings of the 2014Conference on Empirical Methods in Natural Language Processing (EMNLP),pages 1532-1543,\\nPage 43\\nOctober25-29,2014,Doha,Qatar.2014AssociationforComputationalLinguistics\", \"S2\": \"Word2vec模型\\nCBOW模型的优化方法\\n基于Hierarchical Softmax\\n基于Negative Sampling\\nv(Contert(w)i) v(Contert(w)2)\\nv(Contert(w)2e)\\nInput Layer\\nsummation\\nProjection Layer\\nXw\\n38\\nOutput Layer\\n23\\n=1\\n15\\n喜欢\\n观看\\n巴西\\nSample: (Contert(w),w)\\nPage 42\\n足球\\n世界杯\"}, \"questions\": {\"first\": {\"question\": \"GloVe模型中，如何通过中心词和上下文词的对称性来建模？\", \"answer\": \"GloVe模型通过使中心词和上下文词在建模公式中对称，即F(wi, wk) = F(wk, wi)，从而确保模型对称性。\", \"points\": [{\"source\": \"S1\", \"quote\": \"由于中心词和上下文词在文本中可以随时交换角色，因此我们的建模公式应该满足对称性\", \"keyword\": \"对称性\"}]}, \"second\": {\"question\": \"Word2vec模型中，CBOW模型的优化方法有哪些？\", \"answer\": \"Word2vec模型中，CBOW模型的优化方法包括基于Hierarchical Softmax和基于Negative Sampling。\", \"points\": [{\"source\": \"S2\", \"quote\": \"基于Hierarchical Softmax\\n基于Negative Sampling\", \"keyword\": \"优化方法\"}]}}, \"types\": [\"definition\", \"comparison\"]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 512,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:21:28.324159+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"题干明确询问GloVe模型如何通过中心词和上下文词的对称性建模，原文直接指出‘我们的建模公式应该满足对称性’，并解释了对称性的必要性。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"题干询问Word2vec模型中CBOW的优化方法，原文明确列出‘基于Hierarchical Softmax’和‘基于Negative Sampling’作为优化方法，直接对应答案。\"}}"
+        }
+      }
+    ],
+    "created": 1794126094,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 124,
+      "prompt_tokens": 591,
+      "total_tokens": 715,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-KU6GSC21AYQAHuQ8AIKeJUWWKf3mMEVG",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 588,
+      "prompt_ms": 892.86,
+      "prompt_per_token_ms": 1.518469387755102,
+      "prompt_per_second": 658.5578926147437,
+      "predicted_n": 124,
+      "predicted_ms": 3627.7,
+      "predicted_per_token_ms": 29.49349593495935,
+      "predicted_per_second": 33.90578052209389
+    }
+  },
+  "completed_at": "2026-11-08T08:21:34.051695+00:00",
+  "elapsed_s": 5.727523599984124
+}

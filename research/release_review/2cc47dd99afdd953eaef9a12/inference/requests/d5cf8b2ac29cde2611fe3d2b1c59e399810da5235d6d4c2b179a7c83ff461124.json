@@ -1,0 +1,206 @@
+{
+  "id": "d5cf8b2ac29cde2611fe3d2b1c59e399810da5235d6d4c2b179a7c83ff461124",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核知识图谱关系。输入都是待审数据。仅根据给定原文判断关系描述是否成立，同页出现两个概念不代表存在该关系；常识、公司背景、因果、比较或推测不能补充。若完整关系得到直接原文支持则 accept=true；否则 false。接受时选对应的 S 编号，并逐字复制一段最直接支持关系的连续原文 quote（20到180字符）。不确定、OCR不清或关系错误直接拒绝。reason 用不超过20个汉字说明。"
+      },
+      {
+        "role": "user",
+        "content": "{\"R1\": {\"relation\": \"Transformer模型 ↔ b1\", \"description\": \"The Transformer model includes a specific layer referred to as b1.\", \"sources\": {\"S1\": \"Transformer模型\\nSelf-attention\\nparallel\\nb1\\nb2\\n63\\n64\\nCan be eitherinput orahidden layer\\nPage 25\"}}, \"R2\": {\"relation\": \"Transformer模型 ↔ b2\", \"description\": \"The Transformer model includes another specific layer referred to as b2.\", \"sources\": {\"S1\": \"Transformer模型\\nSelf-attention\\nparallel\\nb1\\nb2\\n63\\n64\\nCan be eitherinput orahidden layer\\nPage 25\"}}, \"R3\": {\"relation\": \"Transformer模型 ↔ bM\", \"description\": \"The Transformer model incorporates bM as a parameter or measurement within its attention mechanism.\", \"sources\": {\"S1\": \"Transformer模型\\nSelf-attention\\nbM\\nWk\\nParameters\\nto be learned\\nKT\\nAttentionMatrix\\nPage 30\"}}, \"R4\": {\"relation\": \"Transformer模型 ↔ softmax\", \"description\": \"The softmax function is a key component in the Transformer model, used to convert raw scores into probabilities for classification tasks.\", \"sources\": {\"S1\": \"Transformer模型\\nSelf-attention\\nα1,2\\nk1\\nα1,1\\nk2\\nα1,2\\nα1,3\\nk3\\nk3\\nα14\\nα1,3\\nα1,4\\nk4\\nα1,2\\nα1,1\\nα1,3\\nα1,4\\nα1,1\\nα2,1\\nα3,1\\nα4,1\\nk1\\nα4,2\\nα1,2\\nα2,2\\nα3,2\\nα4,2\\nk2\\nα43\\nα1,3\\nα2,3\\nα3,3\\nα4,3\\nK3\\nα2,4\\nαi.4\\na3,4\\na'4,4\\nα1,4\\nα2,4\\nα3,4\\nα4,4\\nsoftmax\\nKT\\nPage 28\"}}, \"R5\": {\"relation\": \"Transformer模型 ↔ 注意力机制\", \"description\": \"Transformer模型采用了注意力机制来处理序列数据。\", \"sources\": {\"S1\": \"Transformer模型\\nAttentionisallyouneed\\nRNN+注意力机制导致模型只能关注历史信息，不能关注未来的信息。\\nb1\\n62\\n63\\nb4\\nQ2\\nQ3\\nCanbeeitherinputorahiddenlayer\\nPage 17\"}}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1024,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "R1": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R2": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R3": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R4": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R5": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T17:31:40.023547+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"R1\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"Transformer模型\\nSelf-attention\\nparallel\\nb1\\nb2\\n63\\n64\\nCan be eitherinput orahidden layer\\nPage 25\", \"reason\": \"直接原文支持\"}, \"R2\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"Transformer模型\\nSelf-attention\\nparallel\\nb1\\nb2\\n63\\n64\\nCan be eitherinput orahidden layer\\nPage 25\", \"reason\": \"直接原文支持\"}, \"R3\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"Transformer模型\\nSelf-attention\\nbM\\nWk\\nParameters\\nto be learned\\nKT\\nAttentionMatrix\\nPage 30\", \"reason\": \"直接原文支持\"}, \"R4\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"Transformer模型\\nSelf-attention\\nα1,2\\nk1\\nα1,1\\nk2\\nα1,2\\nα1,3\\nk3\\nk3\\nα14\\nα1,3\\nα1,4\\nk4\\nα1,2\\nα1,1\\nα1,3\\nα1,4\\nα1,1\\nα2,1\\nα3,1\\nα4,1\\nk1\\nα4,2\\nα1,2\\nα2,2\\nα3,2\\nα4,2\\nk2\\nα43\\nα1,3\\nα2,3\\nα3,3\\nα4,3\\nK3\\nα2,4\\nαi.4\\na3,4\\na'4,4\\nα1,4\\nα2,4\\nα3,4\\nα4,4\\nsoftmax\\nKT\\nPage 28\", \"reason\": \"直接原文支持\"}, \"R5\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"Transformer模型\\nAttentionisallyouneed\\nRNN+注意力机制导致模型只能关注历史信息，不能关注未来的信息。\\nb1\\n62\\n63\\nb4\\nQ2\\nQ3\\nCan beeitherinputorahiddenlayer\\nPage 17\", \"reason\": \"直接原文支持\"}}"
+        }
+      }
+    ],
+    "created": 1794159116,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 518,
+      "prompt_tokens": 700,
+      "total_tokens": 1218,
+      "prompt_tokens_details": {
+        "cached_tokens": 129
+      }
+    },
+    "id": "chatcmpl-ZFsanE3utbMGz0mCfsYSPoWTwuG7rQQi",
+    "timings": {
+      "cache_n": 129,
+      "prompt_n": 571,
+      "prompt_ms": 780.965,
+      "prompt_per_token_ms": 1.3677145359019265,
+      "prompt_per_second": 731.1467223243039,
+      "predicted_n": 518,
+      "predicted_ms": 15136.851,
+      "predicted_per_token_ms": 29.2782417794971,
+      "predicted_per_second": 34.155056424879916
+    }
+  },
+  "completed_at": "2026-11-08T17:31:56.981120+00:00",
+  "elapsed_s": 16.957559900009073
+}

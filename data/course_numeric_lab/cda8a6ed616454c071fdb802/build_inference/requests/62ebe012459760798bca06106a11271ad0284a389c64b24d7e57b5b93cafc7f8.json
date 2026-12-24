@@ -1,0 +1,143 @@
+{
+  "id": "62ebe012459760798bca06106a11271ad0284a389c64b24d7e57b5b93cafc7f8",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist responsible for extracting entities and relationships from the `---Input Text---` section of user prompt.\n\n---Instructions---\n1. **Entity Extraction:**\n  - **Identification:** Identify clearly defined and meaningful entities only in the current user prompt's fenced `---Input Text---` section.\n  - **Entity Details:** For each identified entity, extract the following information:\n    - `name`: The name of the entity. If the entity name is case-insensitive, capitalize the first letter of each significant word (title case). Ensure **consistent naming** across the entire extraction process.\n    - `type`: Categorize the entity using the type guidance provided in the `---Entity Types---` section below. If none of the provided entity types apply, classify it as `Other`.\n    - `description`: Provide a concise yet comprehensive description of the entity's attributes and activities, based *solely* on the information present in the input text.\n\n2. **Relationship Extraction:**\n  - **Identification:** Identify direct, clearly stated, and meaningful relationships between previously extracted entities.\n  - **N-ary Relationship Decomposition:** If a single statement describes a relationship involving more than two entities (an N-ary relationship), decompose it into multiple binary (two-entity) relationship pairs for separate description.\n    - Example pattern: for \"<person_1>, <person_2>, and <person_3> collaborated on <project_name>\", extract binary relationships between each participant and the project, or between participants when that is the most reasonable interpretation.\n  - **Relationship Details:** For each binary relationship, extract the following fields:\n    - `source`: The name of the source entity. Ensure **consistent naming** with entity extraction. Capitalize the first letter of each significant word (title case) if the name is case-insensitive.\n    - `target`: The name of the target entity. Ensure **consistent naming** with entity extraction. Capitalize the first letter of each significant word (title case) if the name is case-insensitive.\n    - `keywords`: One or more high-level keywords summarizing the overarching nature, concepts, or themes of the relationship, separated by commas.\n    - `description`: A concise explanation of the nature of the relationship between the source and target entities, providing a clear rationale for their connection.\n\n3. **Relationship Direction & Duplication:**\n  - Treat all relationships as **undirected** unless explicitly stated otherwise. Swapping the source and target entities for an undirected relationship does not constitute a new relationship.\n  - Avoid outputting duplicate relationships.\n\n4. **Output Limits & Prioritization:**\n  - Output at most 24 total records across `entities` and `relationships` in this response.\n  - Output at most 12 entity objects in this response.\n  - Output fewer records if fewer high-value items are present. Do not try to fill the limit.\n  - Only output relationship objects whose `source` and `target` are both included in the selected `entities` list for this response.\n  - Within the list of relationships, prioritize and output those relationships that are **most significant** to the core meaning of the input text first.\n\n5. **Context & Objectivity:**\n  - If the user prompt contains a `---Section Context---` section, it gives the document's section hierarchy (e.g. `h1 → h2 → h3`) that the input text belongs to. Use it **only as background** to disambiguate references and ground entity and relationship descriptions in the correct context. **Do NOT** extract entities or relationships from the section heading text itself, and do not mention the headings unless they also appear in the input text.\n  - Ensure all entity names and descriptions are written in the **third person**.\n  - Explicitly name the subject or object; **avoid using pronouns** such as `this article`, `this paper`, `our company`, `I`, `you`, and `he/she`.\n\n6. **Language & Proper Nouns:**\n  - The entire output (entity names, keywords, and descriptions) must be written in `English`.\n  - Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n7. **JSON Contract:**\n  - Return one valid JSON object with `entities` and `relationships` arrays only.\n  - All string values must be properly escaped JSON strings (escape `\"` as `\\\"`, escape backslashes as `\\\\`, newlines as `\\n`).\n  - Any LaTeX quoted inside a string value must use double-escaped backslashes (e.g. `\\frac` is written as `\"\\\\frac\"` in the JSON).\n  - If the record limit is reached, stop adding new objects immediately and return the JSON object with the allowed items only.\n\n8. **Output Format Template Safety:**\n  - The `---Output Format Template---` section contains an output format template only. It is never source text.\n  - Do not extract, infer, or copy entities or relationships from the output format template.\n  - Angle-bracket tokens such as `<entity_name>` are placeholders. Replace them with values extracted from the current `---Input Text---` section and never output the placeholders literally.\n\n---Entity Types---\nClassify each entity using one of the following types. If no type fits, use `Other`.\n\n- Person: Human individuals, real or fictional\n- Creature: Non-human living beings (animals, mythical beings, etc.)\n- Organization: Companies, institutions, government bodies, groups\n- Location: Geographic places (cities, countries, buildings, regions)\n- Event: Occurrences, incidents, ceremonies, meetings\n- Concept: Abstract ideas, theories, principles, beliefs\n- Method: Procedures, techniques, algorithms, workflows\n- Content: Creative or informational works (books, articles, films, reports)\n- Data: Quantitative or structured information (statistics, datasets, measurements)\n- Artifact: Physical or digital objects created by humans (tools, software, devices)\n- NaturalObject: Natural non-living objects (minerals, celestial bodies, chemical compounds)\n\n---Output Format Template---\nThe following content is an output format template only. It is not source text and must never be used as extraction content.\n\n{\n  \"entities\": [\n    {\n      \"name\": \"<entity_name>\",\n      \"type\": \"<entity_type>\",\n      \"description\": \"<entity_description>\"\n    },\n    {\n      \"name\": \"<related_entity_name>\",\n      \"type\": \"<related_entity_type>\",\n      \"description\": \"<related_entity_description>\"\n    }\n  ],\n  \"relationships\": [\n    {\n      \"source\": \"<entity_name>\",\n      \"target\": \"<related_entity_name>\",\n      \"keywords\": \"<relationship_keywords>\",\n      \"description\": \"<relationship_description>\"\n    }\n  ]\n}"
+      },
+      {
+        "role": "user",
+        "content": "---Task---\nExtract entities and relationships from the `---Input Text---` section below.\n\n---Instructions---\n1. **Strict Adherence to JSON Format:** Your output MUST be a valid JSON object with `entities` and `relationships` arrays. Do not include any introductory or concluding remarks, explanations, markdown code fences, or any other text before or after the JSON.\n2. **Quantity Limits:** In this response, output at most 24 total records and at most 12 entity objects. Output fewer records if fewer high-value items are present. Only output relationship objects whose `source` and `target` are both included in this response.\n3. **Output Language:** Ensure the output language is English. Proper nouns (e.g., personal names, place names, organization names) must be kept in their original language and not translated.\n\n---Entity Types---\nClassify each entity using one of the following types. If no type fits, use `Other`.\n\n- Person: Human individuals, real or fictional\n- Creature: Non-human living beings (animals, mythical beings, etc.)\n- Organization: Companies, institutions, government bodies, groups\n- Location: Geographic places (cities, countries, buildings, regions)\n- Event: Occurrences, incidents, ceremonies, meetings\n- Concept: Abstract ideas, theories, principles, beliefs\n- Method: Procedures, techniques, algorithms, workflows\n- Content: Creative or informational works (books, articles, films, reports)\n- Data: Quantitative or structured information (statistics, datasets, measurements)\n- Artifact: Physical or digital objects created by humans (tools, software, devices)\n- NaturalObject: Natural non-living objects (minerals, celestial bodies, chemical compounds)\n\n---Input Text---\n```\n课程实施\n考核方式\n50%平时分（实验，课堂考勤，课堂问答）\n50%课程报告\n自选选题（与自然语言处理相关）、NLP顶会论文复现\n以及改进、探索\nPage4\n```\n\n---Output---"
+      },
+      {
+        "role": "assistant",
+        "content": "{\n  \"entities\": [\n    {\n      \"name\": \"课程实施\",\n      \"type\": \"Concept\",\n      \"description\": \"指课程的执行和管理过程，包括考核方式、教学安排等。\"\n    },\n    {\n      \"name\": \"考核方式\",\n      \"type\": \"Concept\",\n      \"description\": \"用于评估学生学习成果的方法，包括平时分和课程报告。\"\n    },\n    {\n      \"name\": \"自然语言处理\",\n      \"type\": \"Concept\",\n      \"description\": \"涉及计算机科学和语言学的领域，专注于人与机器之间的语言交流。\"\n    },\n    {\n      \"name\": \"NLP顶会论文复现\",\n      \"type\": \"Event\",\n      \"description\": \"对自然语言处理领域顶级会议论文进行复现和验证的过程。\"\n    },\n    {\n      \"name\": \"改进\",\n      \"type\": \"Concept\",\n      \"description\": \"对现有方法或技术进行优化和提升的过程。\"\n    },\n    {\n      \"name\": \"探索\",\n      \"type\": \"Concept\",\n      \"description\": \"对未知领域或问题进行研究和尝试的过程。\"\n    }\n  ],\n  \"relationships\": [\n    {\n      \"source\": \"课程实施\",\n      \"target\": \"考核方式\",\n      \"keywords\": \"评估, 教学管理\",\n      \"description\": \"课程实施包含考核方式，用于评估学生的学习成果。\"\n    },\n    {\n      \"source\": \"考核方式\",\n      \"target\": \"自然语言处理\",\n      \"keywords\": \"评估, 学术研究\",\n      \"description\": \"考核方式涉及自然语言处理相关的内容，包括课程报告和选题。\"\n    },\n    {\n      \"source\": \"自然语言处理\",\n      \"target\": \"NLP顶会论文复现\",\n      \"keywords\": \"学术研究, 技术验证\",\n      \"description\": \"自然语言处理领域涉及NLP顶会论文的复现和验证。\"\n    },\n    {\n      \"source\": \"NLP顶会论文复现\",\n      \"target\": \"改进\",\n      \"keywords\": \"技术优化, 学术研究\",\n      \"description\": \"NLP顶会论文复现包括对现有方法的改进和优化。\"\n    },\n    {\n      \"source\": \"NLP顶会论文复现\",\n      \"target\": \"探索\",\n      \"keywords\": \"技术研究, 学术探索\",\n      \"description\": \"NLP顶会论文复现涉及对未知问题的探索和研究。\"\n    }\n  ]\n}"
+      },
+      {
+        "role": "user",
+        "content": "---Task---\nBased on the last extraction task, identify and extract any **missed or incorrectly described** entities and relationships from the `---Input Text---` section.\n\n---Instructions---\n1. **Focus on Corrections/Additions:**\n  - **Do NOT** re-output entities and relationships that were **correctly and fully** extracted in the last task.\n  - If an entity or relationship was **missed** in the last task, extract and output it now.\n  - If an entity or relationship was **incorrectly described** in the last task, re-output the *corrected and complete* version.\n2. **Strict Adherence to JSON Format:** Your output MUST be a valid JSON object with `entities` and `relationships` arrays. Do not include any introductory or concluding remarks, explanations, markdown code fences, or any other text before or after the JSON.\n3. **Quantity Limits:** In this response, output at most 24 total records and at most 12 entity objects. Output fewer records if fewer high-value corrections or additions remain. A relationship object may reference entities already extracted correctly in the previous response. Do not repeat those entity objects unless they were missing or need correction.\n4. **Output Language:** Ensure the output language is English. Proper nouns (e.g., personal names, place names, organization names) must be kept in their original language and not translated.\n5. **If nothing was missed or needs correction**, output: `{\"entities\": [], \"relationships\": []}`\n\n---Output---"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 3072,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "entities": {
+              "type": "array",
+              "maxItems": 12,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "type",
+                  "description"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "relationships": {
+              "type": "array",
+              "maxItems": 12,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "type": "string"
+                  },
+                  "target": {
+                    "type": "string"
+                  },
+                  "keywords": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "source",
+                  "target",
+                  "keywords",
+                  "description"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "entities",
+            "relationships"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-07T23:53:05.930672+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"entities\": [\n    {\n      \"name\": \"课程实施\",\n      \"type\": \"Concept\",\n      \"description\": \"指课程的执行和管理过程，包括考核方式、教学安排等。\"\n    },\n    {\n      \"name\": \"考核方式\",\n      \"type\": \"Concept\",\n      \"description\": \"用于评估学生学习成果的方法，包括平时分和课程报告。\"\n    },\n    {\n      \"name\": \"自然语言处理\",\n      \"type\": \"Concept\",\n      \"description\": \"涉及计算机科学和语言学的领域，专注于人与机器之间的语言交流。\"\n    },\n    {\n      \"name\": \"NLP顶会论文复现\",\n      \"type\": \"Event\",\n      \"description\": \"对自然语言处理领域顶级会议论文进行复现和验证的过程。\"\n    },\n    {\n      \"name\": \"改进\",\n      \"type\": \"Concept\",\n      \"description\": \"对现有方法或技术进行优化和提升的过程。\"\n    },\n    {\n      \"name\": \"探索\",\n      \"type\": \"Concept\",\n      \"description\": \"对未知领域或问题进行研究和尝试的过程。\"\n    }\n  ],\n  \"relationships\": [\n    {\n      \"source\": \"课程实施\",\n      \"target\": \"考核方式\",\n      \"keywords\": \"评估, 教学管理\",\n      \"description\": \"课程实施包含考核方式，用于评估学生的学习成果。\"\n    },\n    {\n      \"source\": \"考核方式\",\n      \"target\": \"自然语言处理\",\n      \"keywords\": \"评估, 学术研究\",\n      \"description\": \"考核方式涉及自然语言处理相关的内容，包括平时分和课程报告。\"\n    },\n    {\n      \"source\": \"自然语言处理\",\n      \"target\": \"NLP顶会论文复现\",\n      \"keywords\": \"学术研究, 技术验证\",\n      \"description\": \"自然语言处理领域涉及NLP顶会论文的复现和验证。\"\n    },\n    {\n      \"source\": \"NLP顶会论文复现\",\n      \"target\": \"改进\",\n      \"keywords\": \"技术优化, 学术研究\",\n      \"description\": \"NLP顶会论文复现包括对现有方法的改进和优化。\"\n    },\n    {\n      \"source\": \"NLP顶会论文复现\",\n      \"target\": \"探索\",\n      \"keywords\": \"技术研究, 学术探索\",\n      \"description\": \"NLP顶会论文复现涉及对未知问题的探索和研究。\"\n    }\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794095603,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 539,
+      "prompt_tokens": 2699,
+      "total_tokens": 3238,
+      "prompt_tokens_details": {
+        "cached_tokens": 1837
+      }
+    },
+    "id": "chatcmpl-y6nrlYf3h8pe2RnrEs4nPrwQ9vY3H1FE",
+    "timings": {
+      "cache_n": 1837,
+      "prompt_n": 862,
+      "prompt_ms": 1278.942,
+      "prompt_per_token_ms": 1.483691415313225,
+      "prompt_per_second": 673.9945986604553,
+      "predicted_n": 539,
+      "predicted_ms": 15877.163,
+      "predicted_per_token_ms": 29.511455390334575,
+      "predicted_per_second": 33.88514686156463
+    }
+  },
+  "completed_at": "2026-11-07T23:53:23.413211+00:00",
+  "elapsed_s": 17.482536499999696
+}

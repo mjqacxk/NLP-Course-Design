@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 160,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按题目顺序用中文简短回答。每项最多30字，末尾附直接支持它的一处或多处页码如[P2]。资料不足写证据不足。"
+   },
+   {
+    "role": "user",
+    "content": "请分别回答：LSTM 写入记忆由哪个门控制？记忆向隐藏状态输出时由哪个门控制？\n[P1] 长短时记忆网络LSTM\nLSTM上的传送带，过去的信息在这里传递\nPage65\n[P2] 长短时记忆网络LSTM\nRNNVS.LSTM\ntanh\nTt\nInputgate(it):decideswhichvaluesoftheconveyorbeltwe'll update.\nPage 70\n[P3] 长短时记忆网络LSTM\nRNNVS.LSTM\n: Output gate (ot): decide what flows from the conveyor belt Ct-1 to\nthe state ht:\nht\ntanh\nht-1\nWo\nPage74\n[P4] 长短时记忆网络LSTM\n√LSTM总结\n· LSTM uses a “conveyor belt\" to get longer memory than SimpleRNN.\n: Each of the following blocks has a parameter matrix:\n• Forget gate.\n. Input gate.\n:Newvalues.\n. Output gate.\n·Numberofparameters:\n4 x shape(h) X [shape(h)+shape(x)]:\nPage77"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"a1\": \"输入门控制LSTM写入记忆。[P2]\",\n  \"a2\": \"输出门控制记忆向隐藏状态输出。[P3]\"\n}"
+    }
+   }
+  ],
+  "created": 1796131334,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 45,
+   "prompt_tokens": 299,
+   "total_tokens": 344,
+   "prompt_tokens_details": {
+    "cached_tokens": 51
+   }
+  },
+  "id": "chatcmpl-COCmwXrNS1WQgpkmHy5Xpk1LGQPLQ1n4",
+  "timings": {
+   "cache_n": 51,
+   "prompt_n": 248,
+   "prompt_ms": 196.553,
+   "prompt_per_token_ms": 0.7925524193548387,
+   "prompt_per_second": 1261.7461956825896,
+   "predicted_n": 45,
+   "predicted_ms": 740.287,
+   "predicted_per_token_ms": 16.824704545454548,
+   "predicted_per_second": 59.43640777158048
+  }
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 160,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按题目顺序用中文简短回答。每项最多30字，末尾附直接支持它的一处或多处页码如[P2]。资料不足写证据不足。"
+   },
+   {
+    "role": "user",
+    "content": "请分别回答：N 元模型的历史窗口为多长？语言模型分词如何在候选切分中选择结果？\n[P1] 统计语言模型概述\n语言模型（统计方法）\n任何语言片断都有存在的可能，只是可能性大小不同\n例如：坚决遏制疫情蔓延势头\ns1=(坚决,遏制,疫情,蔓延,势头)\ns2=(遏制，坚决，势头，疫情,蔓延)\nP(s1),P(s2),哪个概率更大?\n语言模型：计算一个句子或者一个词序列的概率。或\n者在已出现的单词序列条件下，预测下一个出现的单\n词的概率\nP(S) = P(W1, W2,.., Wn)\nPage 20\n[P2] N-grami\n语言模型\n问题解决\n马科夫假设\n>实际应用中，第t个词的出现跟它前面n-1个词的出现\n有关(如，n<5)，即:\nP(WtlW1, W2..., Wt-1)=P(WtlWt-n+1...., Wt-1)\n这种情况下的语言模型称为n元文法(n-gram)模型\n为了减少计算复杂度，一般设n=1或者2\nPage 27\n[P3] 语言模型回顾\n神经语言模型NNLM（前馈）\n基于窗口(window-based)\n模型的输入是什么？输出又是什么？\n0000\n[the\nstudents\nopen\nTheirl\nPage 6\n[P4] 语言模型回顾\n神经语言模型NNLM\n固定窗口大小的神经语言模型\nbooks\nlaptops\n输出概率分布\n9 = softmax(Uh + b2) e RlVl\n隐藏层(hiddenlayer)\nh= f(We+bi)\nwordembeddings串连接\ne = [e(1); e(2); e(3); e(4)]\nwords/one-hotvectors\nthe\nstudents\nopened\ntheir\nα(2)\na(1)\nα(3)\nx)1(, x)2(, x)3(, x)t(\nα(4)\nPage 7"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"N元模型的历史窗口一般为2或3个词。[P2]\",\n  \"a2\": \"语言模型分词通过概率计算选择最可能的切分方式。[P1]\" }"
+    }
+   }
+  ],
+  "created": 1796131337,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 52,
+   "prompt_tokens": 511,
+   "total_tokens": 563,
+   "prompt_tokens_details": {
+    "cached_tokens": 51
+   }
+  },
+  "id": "chatcmpl-MPYa8uk5GUQ2OQtXljQCBWWBtQJyjWq9",
+  "timings": {
+   "cache_n": 51,
+   "prompt_n": 460,
+   "prompt_ms": 433.373,
+   "prompt_per_token_ms": 0.9421152173913043,
+   "prompt_per_second": 1061.4412988349527,
+   "predicted_n": 52,
+   "predicted_ms": 1087.802,
+   "predicted_per_token_ms": 21.329450980392156,
+   "predicted_per_second": 46.88353211338093
+  }
+ }
+}

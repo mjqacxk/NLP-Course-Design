@@ -1,0 +1,469 @@
+{
+  "id": "3eac669af8ec8209caf94ffa28737701ce2c687d76a08c7878d615805df6e7b8",
+  "request_key": "4d09e5e442793aa3e5bc1aab7877b7c6ccfc97ca48e78750f13dd1e2397a2a16",
+  "attempt": 1,
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "从NLP课件中抽取明确的知识关系。只使用提供的实体ID、关系类型和原文行号。每条关系必须由同一页的一段连续原文明示，subject和object都必须在该段出现。start/end是原文行号，包含首尾，最多20行。不要把同页出现视为语义关系。不要根据常识补充，不从问句、练习题或目录推断事实。关系方向必须准确。is_a=A属于B；part_of=A是B的组成部分；uses=A使用B；used_for=A用于任务B；predicts=A预测B；outputs=A输出B；takes_input=A接收B作为输入；mitigates=A缓解B；contrasts_with=原文对比A和B；represents=A表示B；evaluated_by=A用指标B评价；trained_by=A用方法B训练；extends=A扩展自B；stores=A存储B；requires=A依赖B。候选记忆和细胞状态不是LSTM的额外门；不要把缓解问题改成保证解决问题。JSON每个P编号对应该页的关系数组。逐页处理，只能用该页列出的实体ID。每页最多三条最重要的明示关系；无直接关系则该页返回空数组。"
+      },
+      {
+        "role": "user",
+        "content": "{\"entities\": [{\"id\": \"activation\", \"label\": \"激活函数\"}, {\"id\": \"backpropagation\", \"label\": \"反向传播\"}, {\"id\": \"compute\", \"label\": \"计算预算\"}, {\"id\": \"conditional-probability\", \"label\": \"条件概率\"}, {\"id\": \"dnn\", \"label\": \"深度神经网络（DNN）\"}, {\"id\": \"fnn\", \"label\": \"前馈神经网络（FNN）\"}, {\"id\": \"glove\", \"label\": \"GloVe\"}, {\"id\": \"hierarchical-softmax\", \"label\": \"层次Softmax\"}, {\"id\": \"lm\", \"label\": \"语言模型\"}, {\"id\": \"negative-sampling\", \"label\": \"负采样\"}, {\"id\": \"nn\", \"label\": \"人工神经网络\"}, {\"id\": \"nnlm\", \"label\": \"神经网络语言模型（NNLM）\"}, {\"id\": \"probability\", \"label\": \"概率\"}, {\"id\": \"softmax\", \"label\": \"Softmax\"}, {\"id\": \"tanh\", \"label\": \"Tanh\"}, {\"id\": \"word-vector\", \"label\": \"词向量\"}, {\"id\": \"word2vec\", \"label\": \"Word2vec\"}], \"pages\": [{\"id\": \"P1\", \"concepts_present\": [\"dnn\", \"lm\", \"nnlm\", \"probability\", \"softmax\", \"tanh\"], \"lines\": {\"1\": \"NNLM模型(DNN)\", \"2\": \"Bi-gram句子概率\", \"3\": \"NNLM模型结构\", \"4\": \"语言模型参数\", \"5\": \"2-gram:\", \"6\": \"p(w1..., wm) = Il/-1 p(wilwi-1)\", \"7\": \"输出层：p(w:/wi-1)\", \"8\": \"(w,)\", \"9\": \"=softmax\", \"10\": \"(b?+U (tanh (XH+b1)))\", \"11\": \"隐藏层：h=tanh(XH+b1)\", \"12\": \"输入层：X:词Wi-1\", \"13\": \"参数：0=H,U,b1,b2]\", \"14\": \"神经网络参数\", \"15\": \"Page 69\"}}, {\"id\": \"P2\", \"concepts_present\": [\"conditional-probability\", \"lm\", \"probability\"], \"lines\": {\"1\": \"知识回顾\", \"2\": \"语言建模任务的数学表述\", \"3\": \"一句话可表示为n个单词的序列:W=(W1,W2,..Wn），\", \"4\": \"语言建模任务需要计算这句话出现的概率P(W)，等\", \"5\": \"价地，给定上文预测下一个词P(WtlW1,.,Wt-1)。\", \"6\": \"无损的计算方式：\", \"7\": \"P(W1,..., Wn) = IIt=1 P(Wt I Wi,...,Wt-1)\", \"8\": \"使用语言模型需要知道模型中所有的条件概率\", \"9\": \"我们称之为模型的参数。假设词典大小为M，语\", \"10\": \"言模型的参数空问大小是？\", \"11\": \"Page 2\"}}, {\"id\": \"P3\", \"concepts_present\": [\"lm\", \"probability\"], \"lines\": {\"1\": \"知识回顾\", \"2\": \"语言建模任务的难点！\", \"3\": \"精确的概率是不可算的。\", \"4\": \">词表IVI=5×10^4，一句话每个位置可以是任意\", \"5\": \"词，可能的句子总数5×104＋..，当n=10时约\", \"6\": \"1047，超过宇宙原子数。所以，任何语言模型都只\", \"7\": \"能是近似。\", \"8\": \"Page 3\"}}, {\"id\": \"P4\", \"concepts_present\": [\"compute\", \"lm\", \"probability\"], \"lines\": {\"1\": \"知识回顾\", \"2\": \"语言建模任务的难点：\", \"3\": \"精确的概率是不可算的。\", \"4\": \">词表IVI=5×10^4，一句话每个位置可以是任意\", \"5\": \"词，可能的句子总数5×10^4一一当n=10时约\", \"6\": \"1047，超过宇宙原子数。所以，任何语言模型都只\", \"7\": \"能是近似。\", \"8\": \"由此衍生出一系列的问题：\", \"9\": \">这个概率怎么算、参数怎么学、算的时候能负担得\", \"10\": \"起多少计算量？\", \"11\": \"Page 4\"}}, {\"id\": \"P5\", \"concepts_present\": [\"backpropagation\", \"fnn\", \"glove\", \"hierarchical-softmax\", \"negative-sampling\", \"nn\", \"softmax\", \"word-vector\", \"word2vec\"], \"lines\": {\"1\": \"目录\", \"2\": \"前馈神经网络FNN\", \"3\": \"人工神经网络概述\", \"4\": \"前馈神经网络FNN\", \"5\": \"BP反向传播\", \"6\": \"Word2vec模型\", \"7\": \"分布式词向量概述\", \"8\": \" Hierarchical Softmax\", \"9\": \"负采样\", \"10\": \"GloVe模型\", \"11\": \"Page7\"}}, {\"id\": \"P6\", \"concepts_present\": [\"activation\", \"nn\"], \"lines\": {\"1\": \"人工神经网络概述\", \"2\": \"人工神经元模型\", \"3\": \"构成神经网络的基本单元\", \"4\": \"模拟生物神经元的结构和性质，接收信号并产生输出\", \"5\": \"、n维向量输入\", \"6\": \"x=[X1, X2, ..-, Xn]\", \"7\": \"n维向量权重\", \"8\": \"W=[W1, W2, ..', Wn]\", \"9\": \"W2\", \"10\": \"净输入乙\", \"11\": \"激活函数\", \"12\": \"z =wTx+b\", \"13\": \"权重\", \"14\": \"活性值a，激活函数\", \"15\": \"(z)f= \", \"16\": \"Page 9\"}}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 2304,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "P1": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "dnn",
+                      "lm",
+                      "nnlm",
+                      "probability",
+                      "softmax",
+                      "tanh"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "dnn",
+                      "lm",
+                      "nnlm",
+                      "probability",
+                      "softmax",
+                      "tanh"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P2": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "conditional-probability",
+                      "lm",
+                      "probability"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "conditional-probability",
+                      "lm",
+                      "probability"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P3": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "lm",
+                      "probability"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "lm",
+                      "probability"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P4": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "compute",
+                      "lm",
+                      "probability"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "compute",
+                      "lm",
+                      "probability"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P5": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "backpropagation",
+                      "fnn",
+                      "glove",
+                      "hierarchical-softmax",
+                      "negative-sampling",
+                      "nn",
+                      "softmax",
+                      "word-vector",
+                      "word2vec"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "backpropagation",
+                      "fnn",
+                      "glove",
+                      "hierarchical-softmax",
+                      "negative-sampling",
+                      "nn",
+                      "softmax",
+                      "word-vector",
+                      "word2vec"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P6": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "activation",
+                      "nn"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "activation",
+                      "nn"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-13T09:09:24.431772+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"P1\": [\n    {\n      \"subject\": \"dnn\",\n      \"predicate\": \"is_a\",\n      \"object\": \"nnlm\",\n      \"start\": 1,\n      \"end\": 1\n    },\n    {\n      \"subject\": \"softmax\",\n      \"predicate\": \"used_for\",\n      \"object\": \"probability\",\n      \"start\": 9,\n      \"end\": 9\n    },\n    {\n      \"subject\": \"tanh\",\n      \"predicate\": \"is_a\",\n      \"object\": \"nnlm\",\n      \"start\": 10,\n      \"end\": 10\n    }\n  ],\n  \"P2\": [],\n  \"P3\": [],\n  \"P4\": [],\n  \"P5\": [\n    {\n      \"subject\": \"nn\",\n      \"predicate\": \"is_a\",\n      \"object\": \"fnn\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"backpropagation\",\n      \"predicate\": \"is_a\",\n      \"object\": \"fnn\",\n      \"start\": 5,\n      \"end\": 5\n    },\n    {\n      \"subject\": \"hierarchical-softmax\",\n      \"predicate\": \"is_a\",\n      \"object\": \"word-vector\",\n      \"start\": 8,\n      \"end\": 8\n    }\n  ],\n  \"P6\": [\n    {\n      \"subject\": \"activation\",\n      \"predicate\": \"is_a\",\n      \"object\": \"nn\",\n      \"start\": 11,\n      \"end\": 11\n    },\n    {\n      \"subject\": \"activation\",\n      \"predicate\": \"is_a\",\n      \"object\": \"nn\",\n      \"start\": 15,\n      \"end\": 15\n    },\n    {\n      \"subject\": \"activation\",\n      \"predicate\": \"is_a\",\n      \"object\": \"nn\",\n      \"start\": 16,\n      \"end\": 16\n    }\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794560973,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 425,
+      "prompt_tokens": 1656,
+      "total_tokens": 2081,
+      "prompt_tokens_details": {
+        "cached_tokens": 288
+      }
+    },
+    "id": "chatcmpl-oZWPQtb8Etk97POFvMQjCNMuyAu4pAEj",
+    "timings": {
+      "cache_n": 288,
+      "prompt_n": 1368,
+      "prompt_ms": 806.116,
+      "prompt_per_token_ms": 0.589266081871345,
+      "prompt_per_second": 1697.0262344377236,
+      "predicted_n": 425,
+      "predicted_ms": 6975.391,
+      "predicted_per_token_ms": 16.451393867924526,
+      "predicted_per_second": 60.7851230131759
+    }
+  },
+  "completed_at": "2026-11-13T09:09:33.620193+00:00",
+  "elapsed_s": 9.188407200002985
+}

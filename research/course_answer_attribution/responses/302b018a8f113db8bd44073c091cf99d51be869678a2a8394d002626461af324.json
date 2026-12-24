@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 240,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按顺序分别简答两个问题；每项末尾用[P1]这样的编号注明直接支持该项的课件。证据不足请说明。"
+   },
+   {
+    "role": "user",
+    "content": "（1）在分析汉语文本之前，词语切分要把原句变成什么？\n（2）Viterbi 递推算到最后一个时间步以后，怎样恢复整条最优状态路径？\n[P1] 词语规范化\n词语切分\n英语是印欧语系（Indo-Europeanlanguages）的典型代表，英语\n句子中绝大部分单词之间都由空格或标点分割。\n汉语为代表的汉藏语系（Sino-Tibetanlanguages）的语言中，单\n词之间通常没有分隔符。因此在对文本进行分析前，通常需要将\n句子切分为单词序列，称之为词语切分（Word Tokenization）。\n英语切分会更容易，只需要注意一些特定的情形，比如：Hong\nKong，Head, Shoulders, Knees and Toes划分为一个词形。\n中文切分更复杂。\n武汉市/长江大桥/欢迎你！\n武汉/市长/江大桥/欢迎你！\nPage 12\n[P2] 中文分词\n北京大学计算语言学研究所《北京大学语料库加\n工规范》\n(1）人名（nr）：汉族方式的“姓”和“名”单独切分，，“姓标注为nrf“名标注为nrg。例如：\n李/nrf明/nrg，欧阳/nrf洪涛/nrg;\n(2）地名（ns)：国名不论长短，作为一个切分单位，地名后有“省”、“市”等单字的现代行政区\n划名称时，不切分开，如果地名后的行政区划有两个以上的汉字，则将地名同行政区划名称\n切开。例如：中华人民共和国/ns，上海市/ns，[深圳/ns特区/n]ns;\n(3）机构名（nt)：一般是短语型的，较长，且含有地名或人名等专名，按照参考文献[47]给出的\n规范需要先切分，再组合，加方括号标注为nt。例如：[中国/ns中文/n信息/n学会/n]nt，【复\n旦/ns 大学/n]nt;\n(4）数词与数量词组：基数、序数、小数、分数、百分数一律不予切分，约数，前加副词、形容词\n或后加“来、多、左右”等助数词的应予切分。例如：一百二十三/m，约/d一百/m多/m万/m;\n(5）时间词：年月日时分秒，按年、月、日、时、分、秒切分，“牛年、虎年等一律不予切分，标\n注为t。例如：2021年/t9月/t16日/t，牛年/t;\n(6）成语习语：四个字的成语或习用语为一个切分单位，除标注其词类标记i或1外，还要求根\n据其在句子中的功能进一步标注子类，超过四个字的成语或习用语，一般不予切分，不分子\n类。例如：胸有成竹/iv，近水楼台先得月/i;\nPage 18\n[P3] Viterbi算法\nViterbi算法\n Viterbi变量St(i）是一个概率。取值为在时间t时，模\n型沿着某一条路径到达状态qt=S,，并输出观察序列\n0=0102...0t的最大概率:\n8,() =\nmax\n(91,92...., qt=S, OO2 ... O.] μ)\n1,q2,..., qt-\nS1\nS2\nSN-1\nSN\nPage 75\n[P4] Viterbi算法\nViterbi算法\n Viterbi变量St(i）是一个概率。取值为在时间t时，模\n型沿着某一条路径到达状态qt=S,，并输出观察序列\n0=0102...0t的最大概率:\n8,() =\nmax\n(91,92...., qt=S, OO2 ... O.] μ)\n1,q2,..., qt-\nS1\nS2\nSN-1\nSN\nPage 64"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"词语切分\", \"a2\": \"回溯\" }"
+    }
+   }
+  ],
+  "created": 1796145716,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 23,
+   "prompt_tokens": 942,
+   "total_tokens": 965,
+   "prompt_tokens_details": {
+    "cached_tokens": 42
+   }
+  },
+  "id": "chatcmpl-V0K0v2mFpG27BNEWgzu1WMt7hyNWNxHY",
+  "timings": {
+   "cache_n": 42,
+   "prompt_n": 900,
+   "prompt_ms": 614.244,
+   "prompt_per_token_ms": 0.6824933333333334,
+   "prompt_per_second": 1465.2157774434913,
+   "predicted_n": 23,
+   "predicted_ms": 938.004,
+   "predicted_per_token_ms": 42.636545454545455,
+   "predicted_per_second": 23.454057765212088
+  }
+ }
+}

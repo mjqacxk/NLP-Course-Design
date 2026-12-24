@@ -1,0 +1,467 @@
+{
+  "id": "de354020d58f3004636c5b8361662b18c21204b602cffec8179e51d9687a7c97",
+  "request_key": "fad21ba5a2c29d2bcd2b4e9fad7800e7387b33dac2354d2b965da5add6c9ce94",
+  "attempt": 1,
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "从NLP课件中抽取明确的知识关系。只使用提供的实体ID、关系类型和原文行号。每条关系必须由同一页的一段连续原文明示，subject和object都必须在该段出现。start/end是原文行号，包含首尾，最多20行。不要把同页出现视为语义关系。不要根据常识补充，不从问句、练习题或目录推断事实。关系方向必须准确。is_a=A属于B；part_of=A是B的组成部分；uses=A使用B；used_for=A用于任务B；predicts=A预测B；outputs=A输出B；takes_input=A接收B作为输入；mitigates=A缓解B；contrasts_with=原文对比A和B；represents=A表示B；evaluated_by=A用指标B评价；trained_by=A用方法B训练；extends=A扩展自B；stores=A存储B；requires=A依赖B。候选记忆和细胞状态不是LSTM的额外门；不要把缓解问题改成保证解决问题。JSON每个P编号对应该页的关系数组。逐页处理，只能用该页列出的实体ID。每页最多三条最重要的明示关系；无直接关系则该页返回空数组。"
+      },
+      {
+        "role": "user",
+        "content": "{\"entities\": [{\"id\": \"binary-classification\", \"label\": \"二分类\"}, {\"id\": \"cls-token\", \"label\": \"CLS标记\"}, {\"id\": \"embedding\", \"label\": \"嵌入表示\"}, {\"id\": \"encoder\", \"label\": \"编码器\"}, {\"id\": \"nsp\", \"label\": \"下一句预测（NSP）\"}, {\"id\": \"sep-token\", \"label\": \"SEP标记\"}, {\"id\": \"transformer\", \"label\": \"Transformer\"}], \"pages\": [{\"id\": \"P1\", \"concepts_present\": [\"cls-token\", \"sep-token\"], \"lines\": {\"1\": \"DDDT描型\", \"2\": \"Input Representation\", \"3\": \" Input:\", \"4\": \"[cLs] \\\"calculus is a branch of math\\\"\", \"5\": \"\\\"it\", \"6\": \"[SEP]\", \"7\": \"was\", \"8\": \" developed by newton and leibniz\\\"\", \"9\": \"[CLS]\", \"10\": \"isatokenforclassification.\", \"11\": \"[SEP]\", \"12\": \"is for separating sentences.\"}}, {\"id\": \"P2\", \"concepts_present\": [\"cls-token\", \"sep-token\"], \"lines\": {\"1\": \"DLDT蜡型\", \"2\": \"Input Representation\", \"3\": \"Input:\", \"4\": \"[cLs] \\\"calculus is a branch of math\\\"\", \"5\": \"\\\"it\", \"6\": \"[SEP]\", \"7\": \"was developed by newton and leibniz\\\"\", \"8\": \"•Target: true\"}}, {\"id\": \"P3\", \"concepts_present\": [\"cls-token\", \"sep-token\"], \"lines\": {\"1\": \"DLDT\", \"2\": \"Input Representation\", \"3\": \"Input:\", \"4\": \"[cLs] \\\"calculus is a branch of math\\\"\", \"5\": \"\\\"panda is native to south central\", \"6\": \"[SEP]\", \"7\": \" china\\\"\", \"8\": \"•Target: false\"}}, {\"id\": \"P4\", \"concepts_present\": [\"cls-token\", \"embedding\", \"encoder\", \"nsp\", \"sep-token\", \"transformer\"], \"lines\": {\"1\": \"DLDT蜡刑\", \"2\": \"Predict the next sentence\", \"3\": \"ui,u2,.\\\",um\", \"4\": \"h, h2,, ht\", \"5\": \"Transformer's Encoder\", \"6\": \"Embedding Layer\", \"7\": \"firstsentence\", \"8\": \"[CLS]\", \"9\": \"[SEP]\", \"10\": \"second sentence\"}}, {\"id\": \"P5\", \"concepts_present\": [\"binary-classification\", \"cls-token\", \"embedding\", \"encoder\", \"sep-token\", \"transformer\"], \"lines\": {\"1\": \"DLDT蜡型\", \"2\": \"(between0and1)\", \"3\": \"Binaryclassifier\", \"4\": \"ui,u2,.\\\"\\\",um\", \"5\": \"hr,h2,\\\",ht\", \"6\": \"Transformer's Encoder\", \"7\": \"Embedding Layer\", \"8\": \"firstsentence\", \"9\": \"[CLS]\", \"10\": \"[SEP]\", \"11\": \"second sentence\"}}, {\"id\": \"P6\", \"concepts_present\": [\"binary-classification\", \"cls-token\", \"embedding\", \"encoder\", \"sep-token\", \"transformer\"], \"lines\": {\"1\": \"DLDT桔型\", \"2\": \"(between0and1)\", \"3\": \"BinaryClassifier\", \"4\": \"ui,u2,\\\",um\", \"5\": \"hr,h2,\\\", ht\", \"6\": \"Transformer's Encoder\", \"7\": \"gradient\", \"8\": \"Embedding Layer\", \"9\": \"firstsentence\", \"10\": \"[CLS]\", \"11\": \"[SEP]\", \"12\": \"second sentence\"}}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 2304,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "P1": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "cls-token",
+                      "sep-token"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "cls-token",
+                      "sep-token"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P2": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "cls-token",
+                      "sep-token"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "cls-token",
+                      "sep-token"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P3": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "cls-token",
+                      "sep-token"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "cls-token",
+                      "sep-token"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P4": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "cls-token",
+                      "embedding",
+                      "encoder",
+                      "nsp",
+                      "sep-token",
+                      "transformer"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "cls-token",
+                      "embedding",
+                      "encoder",
+                      "nsp",
+                      "sep-token",
+                      "transformer"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P5": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "binary-classification",
+                      "cls-token",
+                      "embedding",
+                      "encoder",
+                      "sep-token",
+                      "transformer"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "binary-classification",
+                      "cls-token",
+                      "embedding",
+                      "encoder",
+                      "sep-token",
+                      "transformer"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P6": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "binary-classification",
+                      "cls-token",
+                      "embedding",
+                      "encoder",
+                      "sep-token",
+                      "transformer"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "binary-classification",
+                      "cls-token",
+                      "embedding",
+                      "encoder",
+                      "sep-token",
+                      "transformer"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-13T09:17:02.264053+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"P1\": [\n    {\n      \"subject\": \"cls-token\",\n      \"predicate\": \"is_a\",\n      \"object\": \"cls-token\",\n      \"start\": 4,\n      \"end\": 10\n    },\n    {\n      \"subject\": \"sep-token\",\n      \"predicate\": \"is_a\",\n      \"object\": \"sep-token\",\n      \"start\": 11,\n      \"end\": 12\n    },\n    {\n      \"subject\": \"cls-token\",\n      \"predicate\": \"used_for\",\n      \"object\": \"cls-token\",\n      \"start\": 10,\n      \"end\": 10\n    }\n  ],\n  \"P2\": [],\n  \"P3\": [],\n  \"P4\": [\n    {\n      \"subject\": \"nsp\",\n      \"predicate\": \"predicts\",\n      \"object\": \"nsp\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"transformer\",\n      \"predicate\": \"uses\",\n      \"object\": \"encoder\",\n      \"start\": 5,\n      \"end\": 6\n    },\n    {\n      \"subject\": \"transformer\",\n      \"predicate\": \"uses\",\n      \"object\": \"embedding\",\n      \"start\": 6,\n      \"end\": 7\n    }\n  ],\n  \"P5\": [\n    {\n      \"subject\": \"binary-classification\",\n      \"predicate\": \"is_a\",\n      \"object\": \"binary-classification\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"transformer\",\n      \"predicate\": \"uses\",\n      \"object\": \"encoder\",\n      \"start\": 6,\n      \"end\": 6\n    },\n    {\n      \"subject\": \"transformer\",\n      \"predicate\": \"uses\",\n      \"object\": \"embedding\",\n      \"start\": 7,\n      \"end\": 7\n    }\n  ],\n  \"P6\": [\n    {\n      \"subject\": \"binary-classification\",\n      \"predicate\": \"is_a\",\n      \"object\": \"binary-classification\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"transformer\",\n      \"predicate\": \"uses\",\n      \"object\": \"encoder\",\n      \"start\": 6,\n      \"end\": 6\n    },\n    {\n      \"subject\": \"transformer\",\n      \"predicate\": \"uses\",\n      \"object\": \"embedding\",\n      \"start\": 8,\n      \"end\": 8\n    }\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794561440,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 548,
+      "prompt_tokens": 1098,
+      "total_tokens": 1646,
+      "prompt_tokens_details": {
+        "cached_tokens": 275
+      }
+    },
+    "id": "chatcmpl-iRbTXubY0oIVV193Xw0zQKnhRyNW1jLR",
+    "timings": {
+      "cache_n": 275,
+      "prompt_n": 823,
+      "prompt_ms": 1063.888,
+      "prompt_per_token_ms": 1.2926950182260024,
+      "prompt_per_second": 773.577669829907,
+      "predicted_n": 548,
+      "predicted_ms": 15830.2,
+      "predicted_per_token_ms": 28.9400365630713,
+      "predicted_per_second": 34.55420651665803
+    }
+  },
+  "completed_at": "2026-11-13T09:17:20.174777+00:00",
+  "elapsed_s": 17.910381500005315
+}

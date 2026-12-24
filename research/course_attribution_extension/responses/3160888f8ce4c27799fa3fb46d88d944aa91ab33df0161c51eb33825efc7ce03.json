@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 240,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按顺序分别简答两个问题；每项末尾用[P1]这样的编号注明直接支持该项的课件。证据不足请说明。"
+   },
+   {
+    "role": "user",
+    "content": "（1）课件示例中，BPE 用已经学到的规则把 lowest 合并为哪两个片段？\n（2）语言模型的比较标准是什么？\n[P1] 英语Tokenizer介绍\nBPE\nE（Byte-Pair Encoding）‘\n字节对编码算法\n迭代合并\n(Merge)\n统计最高频连续字符对：e Ｓ 出现了 6 ＋ 3 = 9 次，合并\n为 es。\n再统计：es t 出现了 6 ＋ 3 = 9次 ，合并为 est。\n再统计：est </w>出现了9次，合并为 est</w>。\n再统计：l o 出现了 $5 ＋ 2 = 7$ 次 $\\rightarrow$ 合\n并为 lo，再到 low..:\n口直到达到预设词表大小\nPage 27\n[P2] 英语Tokenizer介绍\n（Byte-Pair Encoding）‘\nBPE\n字节对编码算法\n推理阶段\n口如果推理时遇到新词\n\"lowest\":\n先拆为:l o w e s t </w>\n匹配已学到的规则：[low］+[est</w>］完美切分!\nWordPiece分词算法：\n比较维度\nBPE算法\nWordPiece算法\n合并依据\nCount(AB)\nCount(AB)\n（谁绝对次数多\n（互信息最\nCount(A)×Count(B)\n选谁)\n高)\n对常用词偏好\n极度偏向高频单个字符（如字母\n倾向于合并强关联组合，惩罚高\ne、t 与其他字母的组合)\n频但无特异性的字符\nPage 28\n[P3] 语言模型评价\n语言模型的比较\nModel\nPerplexity\nInterpolatedKneser-Ney5-gram(Chelbaetal.,2013)\n67.6\nn-gram model\nRNN-1024 + MaxEnt 9-gram (Chelba et al., 2013)\n51.3\nRNN-2048 + BlackOut sampling (Ji et al., 2015)\n68.3\nSparse Non-negative Matrixfactorization (Shazeer et\nIncreasingly\n52.9\nal., 2015)\ncomplexRNNs\nLSTM-2048(Jozefowicz et al.,2016)\n43.7\n2-layer LSTM-8192 (Jozefowicz et al., 2016)\n30\nOurssma71(LSTM-2048)\n43.9\nOurs large (2-1ayer LSTM-2048)\n39.8\n越低越好\nSource:https://research.fb.com/building-an-efficient-neural-language-model-over-a-billion-words/\nPage 57\n[P4] NNLM模型(DNN)\n神经网络语言模型\n用神经网络训练语言模型的思想最早由徐伟在《Can\nArtificial Neural Networks Learn Language Models?》\n中提出。论文中提出一种用神经网络构建二元语言模\n型 P(wi|Wi-1) \nglh Intemational Conference on Spoken\nISCAArchive\nLanguage Processing (ICSLP 2000)\nhitp://www.isca-spooch.org/archive\nBeijng,China\nOctober 16-20,2000\nCan Artificial Neural Networks Learn Language Models?\nWei Xu, Alex Rudnicky\nSchool of Compueter Science, Camegie Mellon University\nPittsburgh, Pennsylvania, 15213, USA\nxw@cs.cmu.edu,air@cs.cmu.edu\nAbstract\nA commonly used equivalence classification is to consider the\nhistories that end with sume n-1 words as one equivalcnt class.\nCurently, N-gram models are the most common and widely\nFor -2, we get higram language model:\nusedmodsforstatistical language modling.In thispuper,w\n(w)-P [.)\n(2.3)\ninvestigated an alsemative wuy to build language model, ie.\nusing artificial ncural nechworks to lear the language modcl.\nOurexperimentresult shows thut thencuralnctwock cinleam\nlanguage model that has perfomance even beller than standard\nIn this paper, we will focus on bigram model., The estimation of\nstatistical methods.\nthe probability P(w, /w,) is straighforward:\n(2.4)\n1.Introduction\nCoum(w,)\nwhre(denotetheelatifruyderivedfrm\nLangunge models are widely used in spech recognition, test\nclassification,icalcaacecognitoncticlu\ndataForthereasonofdatasparsity,itis ncessarytosmooh\nnetworks (NN) are also a powerful technique that is widely used\nthe bigram frequencies. One simple way to do this is to\nin various fielkls of computer scicnce. Thoagh there are son\ninterpolate bigam, unigram, and unifom"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"a1\": \"lowest 被合并为 low 和 est。[P1]\",\n  \"a2\": \"语言模型的比较标准是Perplexity（困惑度），越低越好。[P3]\"\n}"
+    }
+   }
+  ],
+  "created": 1796146198,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 54,
+   "prompt_tokens": 1156,
+   "total_tokens": 1210,
+   "prompt_tokens_details": {
+    "cached_tokens": 42
+   }
+  },
+  "id": "chatcmpl-ExlOqJlysFBMFCx0QmnoCFTnWs0CoO5c",
+  "timings": {
+   "cache_n": 42,
+   "prompt_n": 1114,
+   "prompt_ms": 764.889,
+   "prompt_per_token_ms": 0.6866149012567325,
+   "prompt_per_second": 1456.4204740818602,
+   "predicted_n": 54,
+   "predicted_ms": 982.916,
+   "predicted_per_token_ms": 18.545584905660377,
+   "predicted_per_second": 53.921189603180736
+  }
+ }
+}

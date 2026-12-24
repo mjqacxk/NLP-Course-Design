@@ -1,0 +1,499 @@
+{
+  "id": "8dad1d16013f7ff5e142bafcfacc830b1cafb03018217926d73d866988914c1a",
+  "request_key": "b441469b196bfe74aaa4c149df70dbc1a2b4c1cd0a65f0cf7435e58d9b7b6efb",
+  "attempt": 1,
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "从NLP课件中抽取明确的知识关系。只使用提供的实体ID、关系类型和原文行号。每条关系必须由同一页的一段连续原文明示，subject和object都必须在该段出现。start/end是原文行号，包含首尾，最多20行。不要把同页出现视为语义关系。不要根据常识补充，不从问句、练习题或目录推断事实。关系方向必须准确。is_a=A属于B；part_of=A是B的组成部分；uses=A使用B；used_for=A用于任务B；predicts=A预测B；outputs=A输出B；takes_input=A接收B作为输入；mitigates=A缓解B；contrasts_with=原文对比A和B；represents=A表示B；evaluated_by=A用指标B评价；trained_by=A用方法B训练；extends=A扩展自B；stores=A存储B；requires=A依赖B。候选记忆和细胞状态不是LSTM的额外门；不要把缓解问题改成保证解决问题。JSON每个P编号对应该页的关系数组。逐页处理，只能用该页列出的实体ID。每页最多三条最重要的明示关系；无直接关系则该页返回空数组。"
+      },
+      {
+        "role": "user",
+        "content": "{\"entities\": [{\"id\": \"annotation\", \"label\": \"标注\"}, {\"id\": \"bert\", \"label\": \"BERT\"}, {\"id\": \"compute\", \"label\": \"计算预算\"}, {\"id\": \"context\", \"label\": \"上下文\"}, {\"id\": \"decoder\", \"label\": \"解码器\"}, {\"id\": \"downstream\", \"label\": \"下游任务\"}, {\"id\": \"embedding\", \"label\": \"嵌入表示\"}, {\"id\": \"finetuning\", \"label\": \"微调\"}, {\"id\": \"gpt\", \"label\": \"GPT\"}, {\"id\": \"llm\", \"label\": \"大语言模型\"}, {\"id\": \"lm\", \"label\": \"语言模型\"}, {\"id\": \"nlp\", \"label\": \"自然语言处理\"}, {\"id\": \"parameters\", \"label\": \"参数量\"}, {\"id\": \"perplexity\", \"label\": \"困惑度\"}, {\"id\": \"pretraining\", \"label\": \"预训练\"}, {\"id\": \"prompt\", \"label\": \"提示学习\"}, {\"id\": \"scaling\", \"label\": \"Scaling Law\"}, {\"id\": \"sft\", \"label\": \"监督微调（SFT）\"}, {\"id\": \"t5\", \"label\": \"T5\"}, {\"id\": \"training-data\", \"label\": \"训练数据\"}, {\"id\": \"transformer\", \"label\": \"Transformer\"}], \"pages\": [{\"id\": \"P1\", \"concepts_present\": [\"annotation\", \"bert\", \"downstream\", \"finetuning\", \"llm\", \"nlp\", \"prompt\", \"transformer\"], \"lines\": {\"1\": \"大模型发展历程\", \"2\": \"Transformer之后，NLP卡在哪里？\", \"3\": \"BERT架构的核心痛点在于：\", \"4\": \"不具备通用能力。一个任务一份标注数据：微调范式要求每个下游任务\", \"5\": \"都有标注，成本高、迁移慢，而且模型学完新任务会忘掉旧任务。\", \"6\": \">不会“回答问题。prompt输入、文本输出这条通路在BERT上不自然。\", \"7\": \"当时普遍认为”堆参数，性能最终会饱和“，只能不停的修改模型架构，\", \"8\": \"引入更多的模式。\", \"9\": \"Page 21\"}}, {\"id\": \"P2\", \"concepts_present\": [\"decoder\", \"finetuning\", \"gpt\", \"llm\", \"lm\", \"nlp\", \"parameters\", \"pretraining\", \"sft\", \"training-data\"], \"lines\": {\"1\": \"大模型的第一性原理\", \"2\": \"GPT-1到GPT-3，OpenAI的三次赌注\", \"3\": \"GPT-1（2018-06）：把\\\"预训练+微调\\\"变成NLP的标准流程\", \"4\": \"项目\", \"5\": \"内容\", \"6\": \"Improving Language Understanding by Generative Pre-\", \"7\": \"论文\", \"8\": \"Training（Radford等）\", \"9\": \"架构\", \"10\": \"Decoder-onlyTransformer，12层，512维，16头\", \"11\": \"参数量\", \"12\": \"1.17亿\", \"13\": \"BooksCorpus（英文书籍，约7ooo本），训练目标：\", \"14\": \"预训练语料\", \"15\": \"标准语言模型\", \"16\": \"在4个任务上各加一个线性输出层做有监督微调，再\", \"17\": \"下游活配\", \"18\": \"GPT-I现在看起来微不足道，但\\\"GenerativePre-Training\", \"19\": \"这七个字定义了之后所有工作的骨架。\", \"20\": \"Page 22\"}}, {\"id\": \"P3\", \"concepts_present\": [\"gpt\", \"llm\", \"lm\", \"perplexity\", \"t5\"], \"lines\": {\"1\": \"大模型的第一性原理\", \"2\": \"GPT-2（2019-02)\", \"3\": \"第一次“零样本”冲击，也是第一次“不发模型”。\", \"4\": \"项目\", \"5\": \"内容\", \"6\": \"论文\", \"7\": \"Language Models are Unsupervised Multitask Learners\", \"8\": \"OpenAl以\\\"太危险\\\"为由只放出了1.24亿参数的小模型，\", \"9\": \"15亿版本一年后（2019-11）才完整开放，并与\", \"10\": \"Automattic合作。当时被大量批评为炒作，但宅开启了\", \"11\": \"此后所有大模型发布都附带安全评估的惯例。2019-02\", \"12\": \"那次“不发，也是第一次让公众意识到大模型能力可以\", \"13\": \"是武器。\", \"14\": \"语言模型本身\", \"15\": \"当时最住LM，困惑度全面优于T5、BERI-large\", \"16\": \"Page 23\"}}, {\"id\": \"P4\", \"concepts_present\": [\"context\", \"finetuning\", \"gpt\", \"llm\", \"parameters\", \"prompt\", \"scaling\"], \"lines\": {\"1\": \"大模型的第一性原理\", \"2\": \"GPT-3(2020-05/06)\", \"3\": \"规模定律的公开验证，和API时代的开始\", \"4\": \"项目\", \"5\": \"内容\", \"6\": \"LanguageModels areFew-Shot Learners(arXiv\", \"7\": \"论文\", \"8\": \"2020-05-28,NeurlPS2020)\", \"9\": \"参数量\", \"10\": \"1750亿，96层，12288维，96头，序列长2048\", \"11\": \"few-shot是\\\"推理时的适配\\\"，模型权重不变，示例只作为\", \"12\": \"上下文。能力存在于模型里，任务只是”把宅唤醒。\", \"13\": \"实验现象：SuperGLUE：zero-shot明显弱于微调的\", \"14\": \"RoBERTa-large，但few-shot反超。\", \"15\": \"核心论点\", \"16\": \"不再改权重，只在prompt里放几个例子\", \"17\": \"Page 24\"}}, {\"id\": \"P5\", \"concepts_present\": [\"compute\", \"embedding\", \"llm\", \"parameters\", \"scaling\"], \"lines\": {\"1\": \"大模型的第一性原理\", \"2\": \"ScalingLaw被定量确认：\", \"3\": \"Kaplan 等 (OpenAI, 2020-01, Scaling Laws for Neural\", \"4\": \"LanguageModels）：模型的最终性能主要与计算量，模型\", \"5\": \"参数量和数据大小三者相关，而与模型的具体结构（层数\", \"6\": \"深度／宽度基本无关。\", \"7\": \"10%\", \"8\": \"nnead=8\", \"9\": \"50M Params\", \"10\": \"dmoder = 256\", \"11\": \"dmodei/nhend = 64\", \"12\": \"274MParams\", \"13\": \"%8\", \"14\": \"LossIncrease\", \"15\": \"dmodel = 512\", \"16\": \"1.5BParams\", \"17\": \"dmodel =1024\", \"18\": \"6%\", \"19\": \"Awiderangeof architectures\", \"20\": \"achievesimilarperformance\", \"21\": \"4%\", \"22\": \"22%additionalcompute\", \"23\": \"compensatesfor1%lossincrease\", \"24\": \"2%\", \"25\": \"0%\", \"26\": \"101\", \"27\": \"102\", \"28\": \"103\", \"29\": \"100\", \"30\": \"101\", \"31\": \"102\", \"32\": \"Feed-ForwardRatio (dt / dmodel)\", \"33\": \"AttentionHeadDimension (dmodel/nnead)\", \"34\": \"50MParameters\", \"35\": \"AspectRatio (dmodel /nlayer)\", \"36\": \"25MParameters\", \"37\": \"Figure 5Performance depends very mildly on model shape when the total number of non-embedding\", \"38\": \"parameters N is held fixed. The loss varies only a few percent over a wide range of shapes. Small differences\", \"39\": \"in parameter counts are compensated for by using the fit to L(N) as a baseline. Aspect ratio in particular can\", \"40\": \"vary by a factor of 40 while only slightly impacting performance; an (niayer, dmodel) = (6, 4288) reaches a\", \"41\": \"losswithin3%ofthe (48,1600)model usedin[RWC+19].\", \"42\": \"Page 25\"}}, {\"id\": \"P6\", \"concepts_present\": [\"compute\", \"embedding\", \"llm\", \"parameters\", \"scaling\"], \"lines\": {\"1\": \"大模型的第一性原理\", \"2\": \"ScalingLaw被定量确认：\", \"3\": \"对于计算量C，模型参数量N，和数据大小D，当不受其他两\", \"4\": \"个因素制约时，模型性能与每个因素都呈现幂律关系\", \"5\": \"4.2\", \"6\": \"5.6\", \"7\": \"L = (D/5.4 ·1013)0.095\", \"8\": \"L=(N/8.8·1013)-0.076\", \"9\": \"3.9\", \"10\": \"4.8\", \"11\": \"Test Loss\", \"12\": \"3.6\", \"13\": \"4.0\", \"14\": \"3.3\", \"15\": \"3.2\", \"16\": \"3.0\", \"17\": \"2.4\", \"18\": \"L= (Cmin/2.3·108)-0.050\", \"19\": \"2.7\", \"20\": \"105\", \"21\": \"10-5\", \"22\": \"10-3\", \"23\": \"10-1\", \"24\": \"108\", \"25\": \"107\", \"26\": \"10-7\", \"27\": \"101\", \"28\": \"109\", \"29\": \"109\", \"30\": \"Compute\", \"31\": \"DatasetSize\", \"32\": \"Parameters\", \"33\": \"PF-days,non-embedding\", \"34\": \"tokens\", \"35\": \"non-embedding\", \"36\": \"Figure 1 Language modeling performance improves smoothly as we increase the model size, datasetset\", \"37\": \"size,and amount of computeusedfortraining.For optimal performance all threefactors must be scaled\", \"38\": \"up in tandem. Empirical performance has a power-law relationship with each individual factor when not\", \"39\": \"bottleneckedbytheothertwo.\", \"40\": \"Page 26\"}}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 2304,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "P1": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "annotation",
+                      "bert",
+                      "downstream",
+                      "finetuning",
+                      "llm",
+                      "nlp",
+                      "prompt",
+                      "transformer"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "annotation",
+                      "bert",
+                      "downstream",
+                      "finetuning",
+                      "llm",
+                      "nlp",
+                      "prompt",
+                      "transformer"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P2": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "decoder",
+                      "finetuning",
+                      "gpt",
+                      "llm",
+                      "lm",
+                      "nlp",
+                      "parameters",
+                      "pretraining",
+                      "sft",
+                      "training-data"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "decoder",
+                      "finetuning",
+                      "gpt",
+                      "llm",
+                      "lm",
+                      "nlp",
+                      "parameters",
+                      "pretraining",
+                      "sft",
+                      "training-data"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P3": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "gpt",
+                      "llm",
+                      "lm",
+                      "perplexity",
+                      "t5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "gpt",
+                      "llm",
+                      "lm",
+                      "perplexity",
+                      "t5"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P4": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "context",
+                      "finetuning",
+                      "gpt",
+                      "llm",
+                      "parameters",
+                      "prompt",
+                      "scaling"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "context",
+                      "finetuning",
+                      "gpt",
+                      "llm",
+                      "parameters",
+                      "prompt",
+                      "scaling"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P5": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "compute",
+                      "embedding",
+                      "llm",
+                      "parameters",
+                      "scaling"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "compute",
+                      "embedding",
+                      "llm",
+                      "parameters",
+                      "scaling"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P6": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "compute",
+                      "embedding",
+                      "llm",
+                      "parameters",
+                      "scaling"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "compute",
+                      "embedding",
+                      "llm",
+                      "parameters",
+                      "scaling"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-13T09:19:22.325236+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"P1\": [\n    {\n      \"subject\": \"llm\",\n      \"predicate\": \"uses\",\n      \"object\": \"finetuning\",\n      \"start\": 4,\n      \"end\": 5\n    },\n    {\n      \"subject\": \"llm\",\n      \"predicate\": \"used_for\",\n      \"object\": \"downstream\",\n      \"start\": 4,\n      \"end\": 5\n    },\n    {\n      \"subject\": \"llm\",\n      \"predicate\": \"contrasts_with\",\n      \"object\": \"bert\",\n      \"start\": 6,\n      \"end\": 9\n    }\n  ],\n  \"P2\": [\n    {\n      \"subject\": \"gpt\",\n      \"predicate\": \"trained_by\",\n      \"object\": \"pretraining\",\n      \"start\": 3,\n      \"end\": 4\n    },\n    {\n      \"subject\": \"gpt\",\n      \"predicate\": \"trained_by\",\n      \"object\": \"sft\",\n      \"start\": 6,\n      \"end\": 7\n    },\n    {\n      \"subject\": \"gpt\",\n      \"predicate\": \"requires\",\n      \"object\": \"training-data\",\n      \"start\": 13,\n      \"end\": 14\n    }\n  ],\n  \"P3\": [\n    {\n      \"subject\": \"gpt\",\n      \"predicate\": \"represents\",\n      \"object\": \"lm\",\n      \"start\": 2,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"gpt\",\n      \"predicate\": \"represents\",\n      \"object\": \"llm\",\n      \"start\": 2,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"gpt\",\n      \"predicate\": \"outputs\",\n      \"object\": \"t5\",\n      \"start\": 14,\n      \"end\": 15\n    }\n  ],\n  \"P4\": [\n    {\n      \"subject\": \"llm\",\n      \"predicate\": \"uses\",\n      \"object\": \"prompt\",\n      \"start\": 11,\n      \"end\": 12\n    },\n    {\n      \"subject\": \"llm\",\n      \"predicate\": \"uses\",\n      \"object\": \"scaling\",\n      \"start\": 12,\n      \"end\": 13\n    },\n    {\n      \"subject\": \"llm\",\n      \"predicate\": \"predicts\",\n      \"object\": \"parameters\",\n      \"start\": 9,\n      \"end\": 10\n    }\n  ],\n  \"P5\": [\n    {\n      \"subject\": \"llm\",\n      \"predicate\": \"stores\",\n      \"object\": \"embedding\",\n      \"start\": 4,\n      \"end\": 5\n    },\n    {\n      \"subject\": \"llm\",\n      \"predicate\": \"uses\",\n      \"object\": \"scaling\",\n      \"start\": 2,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"llm\",\n      \"predicate\": \"requires\",\n      \"object\": \"parameters\",\n      \"start\": 4,\n      \"end\": 5\n    }\n  ],\n  \"P6\": [\n    {\n      \"subject\": \"llm\",\n      \"predicate\": \"uses\",\n      \"object\": \"compute\",\n      \"start\": 3,\n      \"end\": 4\n    },\n    {\n      \"subject\": \"llm\",\n      \"predicate\": \"uses\",\n      \"object\": \"embedding\",\n      \"start\": 3,\n      \"end\": 4\n    },\n    {\n      \"subject\": \"llm\",\n      \"predicate\": \"uses\",\n      \"object\": \"parameters\",\n      \"start\": 4,\n      \"end\": 5\n    }\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794561590,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 796,
+      "prompt_tokens": 2801,
+      "total_tokens": 3597,
+      "prompt_tokens_details": {
+        "cached_tokens": 275
+      }
+    },
+    "id": "chatcmpl-ZJLhdyucs0bVNprSgbtIpNnb3qPYkdvx",
+    "timings": {
+      "cache_n": 275,
+      "prompt_n": 2526,
+      "prompt_ms": 2893.357,
+      "prompt_per_token_ms": 1.1454303246239113,
+      "prompt_per_second": 873.034333474922,
+      "predicted_n": 796,
+      "predicted_ms": 23982.655,
+      "predicted_per_token_ms": 30.166861635220123,
+      "predicted_per_second": 33.148957027485075
+    }
+  },
+  "completed_at": "2026-11-13T09:19:50.565362+00:00",
+  "elapsed_s": 28.23970189999818
+}

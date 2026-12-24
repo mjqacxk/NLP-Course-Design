@@ -39,6 +39,8 @@ class RAGService:
         from lightrag import LightRAG
         from lightrag.utils import EmbeddingFunc
         target = self.s.data_dir / "indexes" / self.s.index_id
+        if getattr(self.s, "research_working_dir", None) is not None:
+            target = self.s.research_working_dir
         target.mkdir(parents=True, exist_ok=True)
         manifest = target / "manifest.json"
         if manifest.exists() and json.loads(manifest.read_text("utf-8")) != self.s.index_spec:
@@ -90,8 +92,12 @@ class RAGService:
         rows = self.store.rows("SELECT * FROM index_documents WHERE index_id=?", (self.s.index_id,))
         expected = {p["document_id"] for p in (self.s.kg_scope or {}).get("pages", [])}
         ready = {r["document_id"] for r in rows if r["status"] == "ready"}
-        complete = bool(ready) and (self.testing or bool(expected) and expected <= ready)
+        folder = self.s.data_dir / "indexes" / self.s.index_id / self.s.index_id
+        missing = [name for name in ("graph_chunk_entity_relation.graphml", "vdb_chunks.json") if not (folder / name).is_file()]
+        blocked = [r["document_id"] for r in rows if r["status"] in {"failed", "interrupted", "stale", "indexing"}]
+        complete = bool(ready) and not blocked and not missing and (self.testing or bool(expected) and expected <= ready)
         return {"state": "ready" if complete else "incomplete" if rows else "not_built",
+                "missing_files": missing, "blocked_documents": blocked,
                 "pages": len((self.s.kg_scope or {}).get("pages", [])),
                 "chunks": sum(r["completed"] for r in rows if r["status"] == "ready"),
                 "scope_pages": (self.s.kg_scope or {}).get("pages", []), "index_id": self.s.index_id}
@@ -100,8 +106,8 @@ class RAGService:
         if self.index_status()["state"] != "ready":
             return False, "真实图谱试点尚未构建完成"
         try:
-            self.authorize("query")
             self.provider.require()
+            self.authorize("query")
         except ModelUnavailable as exc:
             return False, str(exc)
         return True, ""
@@ -161,10 +167,6 @@ class RAGService:
         self.provider.require()
         if self.index_status()["state"] != "ready":
             raise ModelUnavailable("图谱试点范围尚未全部完成，不能对部分结果宣称已完成索引")
-        if self.index_status()["state"] != "ready":
-            raise ModelUnavailable("当前索引版本尚无完成入库的课件")
-        if self.store.rows("SELECT 1 FROM index_documents WHERE index_id=? AND status IN ('failed','interrupted','stale','indexing')", (self.s.index_id,)):
-            raise ModelUnavailable("索引存在未完成的变更，请先重试或完成移除操作")
         from lightrag import QueryParam
         rag = await self.get()
         operation_id.set("query-" + uuid.uuid4().hex)

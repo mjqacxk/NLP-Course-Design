@@ -1,0 +1,101 @@
+{
+  "id": "e8c437a900fe1264a695f1e64bac2500977cd78ff08f3e52a0ebe1a49aaca5b5",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "逐字段核对课件。选择能够直接证明该字段值的原文片段编号。必须核对主体、字段名称、方向和单位。选项出现于原文仅代表字符串存在，与当前字段无关、来源对象不同、只在页码中出现、或无法确定时输出 NONE。例如问尺寸时，含数量但无尺寸关系的片段应选 NONE。每个 field_id 恰好返回一个选项编号，不要抄写文本，也不要凭常识补全。"
+      },
+      {
+        "role": "user",
+        "content": "{\"pages\": [{\"text\": \"NaiveBayes分类模型\\n分类算法\\nP(cld) α P(c) II\\nP(tklc), cEC\\n1<k≤n\\n模型目标\\n是寻找具有最大后验概率的类别：\\nCmap = argmax P(cld)\\nCEC\\n= argmaxP(c)\\nP(tklc)\\n1≤k≤n\\nPage 20\", \"fields\": [{\"field_id\": \"bayes-base\", \"question\": \"朴素贝叶斯分类模型的目标是寻找具有最大哪种概率的类别？\", \"options\": [{\"id\": \"S1\", \"text\": \"后验概率\", \"context\": \"ayes分类模型\\n分类算法\\nP(cld) α P(c) II\\nP(tklc), cEC\\n1<k≤n\\n模型目标\\n是寻找具有最大后验概率的类别：\\nCmap = argmax P(cld)\\nCEC\\n= argmaxP(c)\\nP(tklc)\\n1≤k≤n\\nPage \"}]}]}, {\"text\": \"概率语言模型\\n解决稀疏性问题的方法：\\nadd-one smoothing: add one to the count of all words\\nadd-α smoothing: add α to the count of all words\\nback-off: use lower order n-gram probabilities to\\napproximate high order n-gram probabilities\\n Good-Turing smoothing: make a rational guess of the\\ncount of OOV words\\nKnesser-Ney smoothing: work with back-off, consider the\\nhistory context of lower order n-gram\\nPage 41\", \"fields\": [{\"field_id\": \"backoff-base\", \"question\": \"Back-off 用哪个阶次的 n-gram 概率近似另一个阶次？\", \"options\": [{\"id\": \"S1\", \"text\": \"lower order\", \"context\": \"dd-α smoothing: add α to the count of all words\\nback-off: use lower order n-gram probabilities to\\napproximate high order n-gram probabi\"}, {\"id\": \"S2\", \"text\": \"high order\", \"context\": \"back-off: use lower order n-gram probabilities to\\napproximate high order n-gram probabilities\\n Good-Turing smoothing: make a rational \"}, {\"id\": \"S3\", \"text\": \"lower order\", \"context\": \"moothing: work with back-off, consider the\\nhistory context of lower order n-gram\\nPage 41\"}]}]}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 320,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "field_id": {
+                    "type": "string"
+                  },
+                  "choice": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "field_id",
+                  "choice"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "fields"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T03:33:25.079384+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"fields\": [{\"field_id\": \"bayes-base\", \"choice\": \"S1\"}, {\"field_id\": \"backoff-base\", \"choice\": \"S2\"}]}"
+        }
+      }
+    ],
+    "created": 1794108808,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 37,
+      "prompt_tokens": 648,
+      "total_tokens": 685,
+      "prompt_tokens_details": {
+        "cached_tokens": 117
+      }
+    },
+    "id": "chatcmpl-FGyuVLTXnXW8RylLtX4A9h08m57NDzLM",
+    "timings": {
+      "cache_n": 117,
+      "prompt_n": 531,
+      "prompt_ms": 758.227,
+      "prompt_per_token_ms": 1.4279227871939737,
+      "prompt_per_second": 700.3179786528309,
+      "predicted_n": 37,
+      "predicted_ms": 1017.719,
+      "predicted_per_token_ms": 28.269972222222222,
+      "predicted_per_second": 35.37322188148202
+    }
+  },
+  "completed_at": "2026-11-08T03:33:28.124476+00:00",
+  "elapsed_s": 3.0450799000100233
+}

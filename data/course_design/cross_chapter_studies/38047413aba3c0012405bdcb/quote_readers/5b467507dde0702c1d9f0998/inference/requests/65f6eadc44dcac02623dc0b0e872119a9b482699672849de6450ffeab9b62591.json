@@ -1,0 +1,131 @@
+{
+  "id": "65f6eadc44dcac02623dc0b0e872119a9b482699672849de6450ffeab9b62591",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是NLP课程学习助手，只使用提供的课件原文。按顺序分开处理两个小问。每小问先找一个能明确证明答案的原文片段，逐字抄到quote，给出对应的唯一source编号，再写简短answer。尽量只复制足够支持答案的一到两句，保留原来的措辞和数字，不做总结或翻译。证据不能证明该小问时，source和quote都写空字符串，answer只写“证据不足”。不要从模型记忆补齐，不要因为一个小问缺证据而拒绝另一个有证据的小问。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"RNN 课件说当前时刻会接收上一时刻的什么信息；Transformer 课件指出，单靠 Self-attention 缺少哪类信息？\", \"evidence\": [{\"id\": \"C1\", \"text\": \"[SOURCE document=c2a94755bf8706ff1bc4568b pages=33-33 section=Transformer模型]\\nTransformer模型\\nSelf-attention的缺点\\n没有位置信息\\nki\\nsin(wk ·t),\\nifi=2k)\\nPt\\ncos(wk · t),\\nifi=2k+1\\nPage 33\"}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 400,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "p1": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "C1"
+                  ]
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "source",
+                "quote",
+                "answer"
+              ],
+              "additionalProperties": false
+            },
+            "p2": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "C1"
+                  ]
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "source",
+                "quote",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "p1",
+            "p2"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-07T14:53:41.218870+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"p1\": {\"source\": \"C1\", \"quote\": \"没有位置信息\", \"answer\": \"RNN 课件说当前时刻会接收上一时刻的隐藏状态信息；Transformer 课件指出，单靠 Self-attention 缺少位置信息。\"}, \"p2\": {\"source\": \"\", \"quote\": \"\", \"answer\": \"证据不足\"}}"
+        }
+      }
+    ],
+    "created": 1794063224,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 79,
+      "prompt_tokens": 280,
+      "total_tokens": 359,
+      "prompt_tokens_details": {
+        "cached_tokens": 184
+      }
+    },
+    "id": "chatcmpl-1dV0OUYbYzFFQdQ7ODeiptyrl2tcCYxb",
+    "timings": {
+      "cache_n": 184,
+      "prompt_n": 96,
+      "prompt_ms": 188.751,
+      "prompt_per_token_ms": 1.96615625,
+      "prompt_per_second": 508.60657691879777,
+      "predicted_n": 79,
+      "predicted_ms": 2363.494,
+      "predicted_per_token_ms": 30.30120512820513,
+      "predicted_per_second": 33.00198773510743
+    }
+  },
+  "completed_at": "2026-11-07T14:53:44.839303+00:00",
+  "elapsed_s": 3.62032720001298
+}

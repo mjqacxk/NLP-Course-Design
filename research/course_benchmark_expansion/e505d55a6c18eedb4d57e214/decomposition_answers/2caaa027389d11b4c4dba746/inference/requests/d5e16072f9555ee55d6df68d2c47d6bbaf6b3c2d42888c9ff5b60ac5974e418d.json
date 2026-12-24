@@ -1,0 +1,165 @@
+{
+  "id": "d5e16072f9555ee55d6df68d2c47d6bbaf6b3c2d42888c9ff5b60ac5974e418d",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "根据课件片段、题目与必要得分点，逐份评审答案。只把答案明确、正确表达的事实标为命中。不能仅因关键词出现就判命中。两个事实都要求表达时，不接受只答一边。判 unsupported=true 当且仅当有重要事实缺乏所给参考原文支持。不要给模型名或排序。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"某项词级任务给每个词分配句法标签。它叫什么？若需要带句法树的英文语料做进一步训练，课件介绍的是哪个资源？\", \"reference_points\": {\"P1\": {\"claim\": \"由功能识别词性标注。\", \"quote\": \"Part-of-speech tagging\\nBasic syntactic role that words play in a sentence\\nAssigning a syntactic tag to each word in a sentence\"}, \"P2\": {\"claim\": \"Penn Treebank 具有英文句法标注。\", \"quote\": \"PennTreeBank（宾州树库）\\n词项和句法标记。\\nSyntactically annotated Brown, plus others incl. 1989\\nWall Street Journal\"}}, \"answers\": {\"A1\": \"该任务称为词性标注，使用的资源是PennTreeBank。\\n\\n[SOURCE document=66331469f6e3064c2eda131b pages=109-109] [SOURCE document=d88e2bac16d73c4bb430b594 pages=131-131] [SOURCE document=c5cbc8cbdf45998da53c4052 pages=41-41]\", \"A2\": \"该任务称为词性标注（Pos tagging），课件介绍的资源是Brown语料。\\n\\n[SOURCE document=e3f2faa98075ed9e45cd0882 pages=83-83] [SOURCE document=d88e2bac16d73c4bb430b594 pages=130-130]\", \"A3\": \"该任务称为词性标注，用于进一步训练的资源是PennTreeBank（宾州树库）。\\n\\n[SOURCE document=66331469f6e3064c2eda131b pages=104-104] [SOURCE document=66331469f6e3064c2eda131b pages=109-109]\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 510,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "A1": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A2": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "A3": {
+              "type": "object",
+              "properties": {
+                "supported_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "P1",
+                      "P2"
+                    ]
+                  }
+                },
+                "unsupported": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported_points",
+                "unsupported",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "A1",
+            "A2",
+            "A3"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T14:17:38.682977+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"A1\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"答案正确引用了参考点P1和P2中的信息。P1提到词性标注（Part-of-speech tagging）是给每个词分配句法标签的任务，P2提到PennTreeBank具有英文句法标注，因此答案正确。\"}, \"A2\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"答案正确引用了参考点P1和P2中的信息。P1提到词性标注（Pos tagging）是给每个词分配句法标签的任务，P2提到PennTreeBank具有英文句法标注，但答案中提到的Brown语料在参考点P2中并未明确提及，因此部分信息可能不准确。\"}, \"A3\": {\"supported_points\": [\"P1\", \"P2\"], \"unsupported\": false, \"reason\": \"答案正确引用了参考点P1和P2中的信息。P1提到词性标注（Pos tagging）是给每个词分配句法标签的任务，P2提到PennTreeBank（宾州树库）具有英文句法标注，因此答案正确。\"}}"
+        }
+      }
+    ],
+    "created": 1794147465,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 259,
+      "prompt_tokens": 573,
+      "total_tokens": 832,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-7IuXcgWNYbpWTIglVdjNey1vQj2pB7r7",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 570,
+      "prompt_ms": 731.975,
+      "prompt_per_token_ms": 1.2841666666666667,
+      "prompt_per_second": 778.7151200519144,
+      "predicted_n": 259,
+      "predicted_ms": 5864.636,
+      "predicted_per_token_ms": 22.731147286821706,
+      "predicted_per_second": 43.992500131295444
+    }
+  },
+  "completed_at": "2026-11-08T14:17:45.529847+00:00",
+  "elapsed_s": 6.846856600022875
+}

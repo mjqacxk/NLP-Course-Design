@@ -1,0 +1,135 @@
+{
+  "id": "7f2e0cd03afcc81fb1d5e940f87db337e34f1dd94d4a764cefffc6b85f5b74bc",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist responsible for extracting entities and relationships from the `---Input Text---` section of user prompt.\n\n---Instructions---\n1. **Entity Extraction:**\n  - **Identification:** Identify clearly defined and meaningful entities only in the current user prompt's fenced `---Input Text---` section.\n  - **Entity Details:** For each identified entity, extract the following information:\n    - `name`: The name of the entity. If the entity name is case-insensitive, capitalize the first letter of each significant word (title case). Ensure **consistent naming** across the entire extraction process.\n    - `type`: Categorize the entity using the type guidance provided in the `---Entity Types---` section below. If none of the provided entity types apply, classify it as `Other`.\n    - `description`: Provide a concise yet comprehensive description of the entity's attributes and activities, based *solely* on the information present in the input text.\n\n2. **Relationship Extraction:**\n  - **Identification:** Identify direct, clearly stated, and meaningful relationships between previously extracted entities.\n  - **N-ary Relationship Decomposition:** If a single statement describes a relationship involving more than two entities (an N-ary relationship), decompose it into multiple binary (two-entity) relationship pairs for separate description.\n    - Example pattern: for \"<person_1>, <person_2>, and <person_3> collaborated on <project_name>\", extract binary relationships between each participant and the project, or between participants when that is the most reasonable interpretation.\n  - **Relationship Details:** For each binary relationship, extract the following fields:\n    - `source`: The name of the source entity. Ensure **consistent naming** with entity extraction. Capitalize the first letter of each significant word (title case) if the name is case-insensitive.\n    - `target`: The name of the target entity. Ensure **consistent naming** with entity extraction. Capitalize the first letter of each significant word (title case) if the name is case-insensitive.\n    - `keywords`: One or more high-level keywords summarizing the overarching nature, concepts, or themes of the relationship, separated by commas.\n    - `description`: A concise explanation of the nature of the relationship between the source and target entities, providing a clear rationale for their connection.\n\n3. **Relationship Direction & Duplication:**\n  - Treat all relationships as **undirected** unless explicitly stated otherwise. Swapping the source and target entities for an undirected relationship does not constitute a new relationship.\n  - Avoid outputting duplicate relationships.\n\n4. **Output Limits & Prioritization:**\n  - Output at most 24 total records across `entities` and `relationships` in this response.\n  - Output at most 12 entity objects in this response.\n  - Output fewer records if fewer high-value items are present. Do not try to fill the limit.\n  - Only output relationship objects whose `source` and `target` are both included in the selected `entities` list for this response.\n  - Within the list of relationships, prioritize and output those relationships that are **most significant** to the core meaning of the input text first.\n\n5. **Context & Objectivity:**\n  - If the user prompt contains a `---Section Context---` section, it gives the document's section hierarchy (e.g. `h1 → h2 → h3`) that the input text belongs to. Use it **only as background** to disambiguate references and ground entity and relationship descriptions in the correct context. **Do NOT** extract entities or relationships from the section heading text itself, and do not mention the headings unless they also appear in the input text.\n  - Ensure all entity names and descriptions are written in the **third person**.\n  - Explicitly name the subject or object; **avoid using pronouns** such as `this article`, `this paper`, `our company`, `I`, `you`, and `he/she`.\n\n6. **Language & Proper Nouns:**\n  - The entire output (entity names, keywords, and descriptions) must be written in `English`.\n  - Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n7. **JSON Contract:**\n  - Return one valid JSON object with `entities` and `relationships` arrays only.\n  - All string values must be properly escaped JSON strings (escape `\"` as `\\\"`, escape backslashes as `\\\\`, newlines as `\\n`).\n  - Any LaTeX quoted inside a string value must use double-escaped backslashes (e.g. `\\frac` is written as `\"\\\\frac\"` in the JSON).\n  - If the record limit is reached, stop adding new objects immediately and return the JSON object with the allowed items only.\n\n8. **Output Format Template Safety:**\n  - The `---Output Format Template---` section contains an output format template only. It is never source text.\n  - Do not extract, infer, or copy entities or relationships from the output format template.\n  - Angle-bracket tokens such as `<entity_name>` are placeholders. Replace them with values extracted from the current `---Input Text---` section and never output the placeholders literally.\n\n---Entity Types---\nClassify each entity using one of the following types. If no type fits, use `Other`.\n\n- Person: Human individuals, real or fictional\n- Creature: Non-human living beings (animals, mythical beings, etc.)\n- Organization: Companies, institutions, government bodies, groups\n- Location: Geographic places (cities, countries, buildings, regions)\n- Event: Occurrences, incidents, ceremonies, meetings\n- Concept: Abstract ideas, theories, principles, beliefs\n- Method: Procedures, techniques, algorithms, workflows\n- Content: Creative or informational works (books, articles, films, reports)\n- Data: Quantitative or structured information (statistics, datasets, measurements)\n- Artifact: Physical or digital objects created by humans (tools, software, devices)\n- NaturalObject: Natural non-living objects (minerals, celestial bodies, chemical compounds)\n\n---Output Format Template---\nThe following content is an output format template only. It is not source text and must never be used as extraction content.\n\n{\n  \"entities\": [\n    {\n      \"name\": \"<entity_name>\",\n      \"type\": \"<entity_type>\",\n      \"description\": \"<entity_description>\"\n    },\n    {\n      \"name\": \"<related_entity_name>\",\n      \"type\": \"<related_entity_type>\",\n      \"description\": \"<related_entity_description>\"\n    }\n  ],\n  \"relationships\": [\n    {\n      \"source\": \"<entity_name>\",\n      \"target\": \"<related_entity_name>\",\n      \"keywords\": \"<relationship_keywords>\",\n      \"description\": \"<relationship_description>\"\n    }\n  ]\n}"
+      },
+      {
+        "role": "user",
+        "content": "---Task---\nExtract entities and relationships from the `---Input Text---` section below.\n\n---Instructions---\n1. **Strict Adherence to JSON Format:** Your output MUST be a valid JSON object with `entities` and `relationships` arrays. Do not include any introductory or concluding remarks, explanations, markdown code fences, or any other text before or after the JSON.\n2. **Quantity Limits:** In this response, output at most 24 total records and at most 12 entity objects. Output fewer records if fewer high-value items are present. Only output relationship objects whose `source` and `target` are both included in this response.\n3. **Output Language:** Ensure the output language is English. Proper nouns (e.g., personal names, place names, organization names) must be kept in their original language and not translated.\n\n---Entity Types---\nClassify each entity using one of the following types. If no type fits, use `Other`.\n\n- Person: Human individuals, real or fictional\n- Creature: Non-human living beings (animals, mythical beings, etc.)\n- Organization: Companies, institutions, government bodies, groups\n- Location: Geographic places (cities, countries, buildings, regions)\n- Event: Occurrences, incidents, ceremonies, meetings\n- Concept: Abstract ideas, theories, principles, beliefs\n- Method: Procedures, techniques, algorithms, workflows\n- Content: Creative or informational works (books, articles, films, reports)\n- Data: Quantitative or structured information (statistics, datasets, measurements)\n- Artifact: Physical or digital objects created by humans (tools, software, devices)\n- NaturalObject: Natural non-living objects (minerals, celestial bodies, chemical compounds)\n\n---Input Text---\n```\n知识图谱简介\n知识图谱按照描述的主要内容分为：事实知识图谱，\n概念知识图谱，语言知识图谱和常识知识图谱。\n“梅西”\n事实知识图谱包含了现实世界中各实体之间的关系，比如：\n出生\n于“阿根廷”\n概念知识图谱描述概念之间的子类关系，比如：\n“老虎”是“哺乳动物”\n“足球运动员属于“运动员。\n语言知识图谱是人类语言中蕴含的词法、句法、语义和语用等知识，比如：\nWordNet、Hownet都可以认为是一种词法知识图谱。\n常识知识图谱描述人类与世界交互积累的经验与知识，比如：\n“猫爱吃\n鱼”、--\"冬天可能会下雪”。\nPage 7\n```\n\n---Output---"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 3072,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "entities": {
+              "type": "array",
+              "maxItems": 12,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "type",
+                  "description"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "relationships": {
+              "type": "array",
+              "maxItems": 12,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "type": "string"
+                  },
+                  "target": {
+                    "type": "string"
+                  },
+                  "keywords": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "source",
+                  "target",
+                  "keywords",
+                  "description"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "entities",
+            "relationships"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T03:30:17.849482+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"entities\": [\n    {\n      \"name\": \"知识图谱\",\n      \"type\": \"Concept\",\n      \"description\": \"描述实体和关系的抽象概念，用于组织和表示知识。\"\n    },\n    {\n      \"name\": \"事实知识图谱\",\n      \"type\": \"Concept\",\n      \"description\": \"描述现实世界中实体之间关系的知识图谱类型。\"\n    },\n    {\n      \"name\": \"概念知识图谱\",\n      \"type\": \"Concept\",\n      \"description\": \"描述概念之间子类关系的知识图谱类型。\"\n    },\n    {\n      \"name\": \"语言知识图谱\",\n      \"type\": \"Concept\",\n      \"description\": \"描述人类语言中词法、句法、语义和语用知识的知识图谱类型。\"\n    },\n    {\n      \"name\": \"常识知识图谱\",\n      \"type\": \"Concept\",\n      \"description\": \"描述人类与世界交互积累的经验与知识的知识图谱类型。\"\n    },\n    {\n      \"name\": \"梅西\",\n      \"type\": \"Person\",\n      \"description\": \"一位著名的足球运动员，常被提及在知识图谱的示例中。\"\n    },\n    {\n      \"name\": \"阿根廷\",\n      \"type\": \"Location\",\n      \"description\": \"一个位于南美洲的国家，与梅西的出生地相关。\"\n    },\n    {\n      \"name\": \"老虎\",\n      \"type\": \"Creature\",\n      \"description\": \"一种哺乳动物，用于示例概念知识图谱中的子类关系。\"\n    },\n    {\n      \"name\": \"哺乳动物\",\n      \"type\": \"Concept\",\n      \"description\": \"生物分类中的一个类别，用于示例概念知识图谱中的子类关系。\"\n    },\n    {\n      \"name\": \"足球运动员\",\n      \"type\": \"Person\",\n      \"description\": \"一种职业类型，用于示例概念知识图谱中的子类关系。\"\n    },\n    {\n      \"name\": \"运动员\",\n      \"type\": \"Concept\",\n      \"description\": \"生物分类中的一个类别，用于示例概念知识图谱中的子类关系。\"\n    },\n    {\n      \"name\": \"WordNet\",\n      \"type\": \"Artifact\",\n      \"description\": \"一种词法知识图谱，用于描述语言中的词汇关系。\"\n    }\n  ],\n  \"relationships\": [\n    {\n      \"source\": \"梅西\",\n      \"target\": \"阿根廷\",\n      \"keywords\": \"出生地\",\n      \"description\": \"梅西出生于阿根廷。\"\n    },\n    {\n      \"source\": \"老虎\",\n      \"target\": \"哺乳动物\",\n      \"keywords\": \"子类关系\",\n      \"description\": \"老虎是哺乳动物的一种。\"\n    },\n    {\n      \"source\": \"足球运动员\",\n      \"target\": \"运动员\",\n      \"keywords\": \"子类关系\",\n      \"description\": \"足球运动员属于运动员的一种。\"\n    },\n    {\n      \"source\": \"语言知识图谱\",\n      \"target\": \"WordNet\",\n      \"keywords\": \"词法知识\",\n      \"description\": \"WordNet是一种词法知识图谱。\"\n    }\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794108638,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 669,
+      "prompt_tokens": 1949,
+      "total_tokens": 2618,
+      "prompt_tokens_details": {
+        "cached_tokens": 1781
+      }
+    },
+    "id": "chatcmpl-qjOfQZ2GBfZotYuFqzMtpCdllJjB25aU",
+    "timings": {
+      "cache_n": 1781,
+      "prompt_n": 168,
+      "prompt_ms": 348.579,
+      "prompt_per_token_ms": 2.074875,
+      "prompt_per_second": 481.95674438219163,
+      "predicted_n": 669,
+      "predicted_ms": 19352.359,
+      "predicted_per_token_ms": 28.970597305389223,
+      "predicted_per_second": 34.51775569066283
+    }
+  },
+  "completed_at": "2026-11-08T03:30:38.547622+00:00",
+  "elapsed_s": 20.698122999980114
+}

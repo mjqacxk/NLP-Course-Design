@@ -1,0 +1,88 @@
+{
+  "id": "9fad54d9a4cd6604a6472ba12672b9fec322327f26a48f943fcbb8c5bb6f73aa",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核NLP课程短答题。只批准技术相关、题干独立明确且参考片段直接答全的题。拒绝人物履历、时效性数据、离题例子、损坏OCR、孤立标题、语义不完整或问原理却只给例子的答案。语言不同可以批准，答案必须有确定含义。只返回批准的页码。"
+      },
+      {
+        "role": "user",
+        "content": "[{\"page\": 45, \"question\": \"AI技术如何帮助披头士的《Now and Then》重新发行？\", \"answer\": \"PeterJackson团队用AI人声分离技术把列侬的声音从磁带里\\\"剥\\\"了出来，完成并发表。\"}, {\"page\": 44, \"question\": \"课程大作业的小组人数要求是什么？\", \"answer\": \"2-4人为一个小组\"}]"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 120,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "approved_pages": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "approved_pages"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T11:40:15.747961+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"approved_pages\": [45, 44]}"
+        }
+      }
+    ],
+    "created": 1794224417,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 13,
+      "prompt_tokens": 185,
+      "total_tokens": 198,
+      "prompt_tokens_details": {
+        "cached_tokens": 88
+      }
+    },
+    "id": "chatcmpl-cHi7c9TLpH4GuznM5cIrKzsBAzQ4WqfD",
+    "timings": {
+      "cache_n": 88,
+      "prompt_n": 97,
+      "prompt_ms": 331.288,
+      "prompt_per_token_ms": 3.4153402061855673,
+      "prompt_per_second": 292.79659993721475,
+      "predicted_n": 13,
+      "predicted_ms": 399.333,
+      "predicted_per_token_ms": 33.277750000000005,
+      "predicted_per_second": 30.050108556017157
+    }
+  },
+  "completed_at": "2026-11-09T11:40:17.604252+00:00",
+  "elapsed_s": 1.856278299994301
+}

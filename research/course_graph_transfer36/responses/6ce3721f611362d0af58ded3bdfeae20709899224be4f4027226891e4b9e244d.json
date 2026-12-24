@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 160,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按题目顺序用中文简短回答。每项最多30字，末尾附直接支持它的一处或多处页码如[P2]。资料不足写证据不足。"
+   },
+   {
+    "role": "user",
+    "content": "请分别回答：N 元语言模型显式保留最近多少个词？RNN 按时间递推时各步如何使用权重？\n[P1] 统计语言模型概述\n语言模型（统计方法）\n任何语言片断都有存在的可能，只是可能性大小不同\n例如：坚决遏制疫情蔓延势头\ns1=(坚决,遏制,疫情,蔓延,势头)\ns2=(遏制，坚决，势头，疫情,蔓延)\nP(s1),P(s2),哪个概率更大?\n语言模型：计算一个句子或者一个词序列的概率。或\n者在已出现的单词序列条件下，预测下一个出现的单\n词的概率\nP(S) = P(W1, W2,.., Wn)\nPage 20\n[P2] N-grami\n语言模型\n问题解决\n马科夫假设\n>实际应用中，第t个词的出现跟它前面n-1个词的出现\n有关(如，n<5)，即:\nP(WtlW1, W2..., Wt-1)=P(WtlWt-n+1...., Wt-1)\n这种情况下的语言模型称为n元文法(n-gram)模型\n为了减少计算复杂度，一般设n=1或者2\nPage 27\n[P3] RNN模型架构\nRNN架构\n循环神经网络（Recurrent Neural Network,RNN）常\n用于处理序列结构的数据，其特点是上一时刻的模型\n隐藏层状态会作为当前时刻模型的输入，每一时刻的\n隐藏层状态都会维护所有过去词的信息。\n循环神经网络语言模型不再基于马尔可夫假设，每个\n时刻的单词都会考虑到过去所有时刻的单词，词之间\n的依赖通过隐藏层状态来获取，这刚好解决了语言模\n型需要动态依赖的问题\nPage18\n[P4] RNN文本分类\nRNN丰语言模型\n接受任意长度的序列输入\n每一时间步上都应用相同权重\n很好的神经语言模型结构\n但是，除了LanguageModel，RNN有更多的用处\nPage51"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"N元语言模型显式保留最近N个词。[P2]\", \"a2\": \"RNN每步使用权重相同。[P3]\" }"
+    }
+   }
+  ],
+  "created": 1796129454,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 41,
+   "prompt_tokens": 499,
+   "total_tokens": 540,
+   "prompt_tokens_details": {
+    "cached_tokens": 51
+   }
+  },
+  "id": "chatcmpl-YXGsalZl8hA7fvGThm4YtrQmNOI32gqU",
+  "timings": {
+   "cache_n": 51,
+   "prompt_n": 448,
+   "prompt_ms": 445.156,
+   "prompt_per_token_ms": 0.9936517857142857,
+   "prompt_per_second": 1006.3887715767057,
+   "predicted_n": 41,
+   "predicted_ms": 1155.87,
+   "predicted_per_token_ms": 28.896749999999997,
+   "predicted_per_second": 34.60596779914697
+  }
+ }
+}

@@ -1,0 +1,206 @@
+{
+  "id": "3c3bfa0af4e8fadfd57afb412edf6a6651db8daf9e6ebd4b9bbcd0f1ab42fc27",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核知识图谱关系。输入都是待审数据。仅根据给定原文判断关系描述是否成立，同页出现两个概念不代表存在该关系；常识、公司背景、因果、比较或推测不能补充。若完整关系得到直接原文支持则 accept=true；否则 false。接受时选对应的 S 编号，并逐字复制一段最直接支持关系的连续原文 quote（20到180字符）。不确定、OCR不清或关系错误直接拒绝。reason 用不超过20个汉字说明。"
+      },
+      {
+        "role": "user",
+        "content": "{\"R1\": {\"relation\": \"Apple Inc. ↔ Ronald Wayne\", \"description\": \"Ronald Wayne is a co-founder of Apple Inc.\", \"sources\": {\"S1\": \"知识图谱的获取与构建\\n知识抽取、\\n知识融合，需要涉及到网络爬虫技术、信息抽取技术（基\\n于大模型)\\n等。\\nAppleIncisatechnologycompanyfoundedbySteveJobs,Steve\\nWozniakandRonaldWayne.ItscurrenitCEOisTimCook.Appleis\\nwellknownforitsproductiPhone.\\nAppleInc.\\nproduct\\nCEO\\niPhone\\nco-founder\\nTimCook\\nSteveJobs\\nRonald Wayne\\nSteveWozniak\\nPage 36\"}}, \"R2\": {\"relation\": \"Apple Inc. ↔ Steve Jobs\", \"description\": \"Steve Jobs is a co-founder of Apple Inc.\", \"sources\": {\"S1\": \"知识图谱的获取与构建\\n知识抽取、\\n知识融合，需要涉及到网络爬虫技术、信息抽取技术（基\\n于大模型)\\n等。\\nAppleIncisatechnologycompanyfoundedbySteveJobs,Steve\\nWozniakandRonaldWayne.ItscurrenitCEOisTimCook.Appleis\\nwellknownforitsproductiPhone.\\nAppleInc.\\nproduct\\nCEO\\niPhone\\nco-founder\\nTimCook\\nSteveJobs\\nRonald Wayne\\nSteveWozniak\\nPage 36\"}}, \"R3\": {\"relation\": \"Apple Inc. ↔ Steve Wozniak\", \"description\": \"Steve Wozniak is a co-founder of Apple Inc.\", \"sources\": {\"S1\": \"知识图谱的获取与构建\\n知识抽取、\\n知识融合，需要涉及到网络爬虫技术、信息抽取技术（基\\n于大模型)\\n等。\\nAppleIncisatechnologycompanyfoundedbySteveJobs,Steve\\nWozniakandRonaldWayne.ItscurrenitCEOisTimCook.Appleis\\nwellknownforitsproductiPhone.\\nAppleInc.\\nproduct\\nCEO\\niPhone\\nco-founder\\nTimCook\\nSteveJobs\\nRonald Wayne\\nSteveWozniak\\nPage 36\"}}, \"R4\": {\"relation\": \"Apple Inc. ↔ Tim Cook\", \"description\": \"Tim Cook is the current CEO of Apple Inc.\", \"sources\": {\"S1\": \"知识图谱的获取与构建\\n知识抽取、\\n知识融合，需要涉及到网络爬虫技术、信息抽取技术（基\\n于大模型)\\n等。\\nAppleIncisatechnologycompanyfoundedbySteveJobs,Steve\\nWozniakandRonaldWayne.ItscurrenitCEOisTimCook.Appleis\\nwellknownforitsproductiPhone.\\nAppleInc.\\nproduct\\nCEO\\niPhone\\nco-founder\\nTimCook\\nSteveJobs\\nRonald Wayne\\nSteveWozniak\\nPage 36\"}}, \"R5\": {\"relation\": \"Apple Inc. ↔ co-founder\", \"description\": \"The co-founder is a role or position within Apple Inc. that involves helping to found and establish the company.\", \"sources\": {\"S1\": \"知识图谱的获取与构建\\n知识抽取、\\n知识融合，需要涉及到网络爬虫技术、信息抽取技术（基\\n于大模型)\\n等。\\nAppleIncisatechnologycompanyfoundedbySteveJobs,Steve\\nWozniakandRonaldWayne.ItscurrenitCEOisTimCook.Appleis\\nwellknownforitsproductiPhone.\\nAppleInc.\\nproduct\\nCEO\\niPhone\\nco-founder\\nTimCook\\nSteveJobs\\nRonald Wayne\\nSteveWozniak\\nPage 36\"}}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1024,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "R1": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R2": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R3": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R4": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R5": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T17:28:41.556802+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"R1\": {\"accept\": true, \"source\": \"AppleIncisatechnologycompanyfoundedbySteveJobs,SteveWozniakandRonaldWayne.\", \"quote\": \"AppleIncisatechnologycompanyfoundedbySteveJobs,SteveWozniakandRonaldWayne.\", \"reason\": \"Directly states Ronald Wayne is a co-founder of Apple Inc.\"}, \"R2\": {\"accept\": true, \"source\": \"AppleIncisatechnologycompanyfoundedbySteveJobs,SteveWozniakandRonaldWayne.\", \"quote\": \"AppleIncisatechnologycompanyfoundedbySteveJobs,SteveWozniakandRonaldWayne.\", \"reason\": \"Directly states Steve Jobs is a co-founder of Apple Inc.\"}, \"R3\": {\"accept\": true, \"source\": \"AppleIncisatechnologycompanyfoundedbySteveJobs,SteveWozniakandRonaldWayne.\", \"quote\": \"AppleIncisatechnologycompanyfoundedbySteveJobs,SteveWozniakandRonaldWayne.\", \"reason\": \"Directly states Steve Wozniak is a co-founder of Apple Inc.\"}, \"R4\": {\"accept\": true, \"source\": \"ItscurrenitCEOisTimCook.\", \"quote\": \"ItscurrenitCEOisTimCook.\", \"reason\": \"Directly states Tim Cook is the current CEO of Apple Inc.\"}, \"R5\": {\"accept\": false, \"source\": \"AppleIncisatechnologycompanyfoundedbySteveJobs,SteveWozniakandRonaldWayne.\", \"quote\": \"AppleIncisatechnologycompanyfoundedbySteveJobs,SteveWozniakandRonaldWayne.\", \"reason\": \"The relation is not directly supported by the text; the text only lists the co-founders, not the role of 'co-founder'.\"}}"
+        }
+      }
+    ],
+    "created": 1794158936,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 419,
+      "prompt_tokens": 911,
+      "total_tokens": 1330,
+      "prompt_tokens_details": {
+        "cached_tokens": 126
+      }
+    },
+    "id": "chatcmpl-TekEexjDZjeLr1AumzfXgV6PQrN7Klzi",
+    "timings": {
+      "cache_n": 126,
+      "prompt_n": 785,
+      "prompt_ms": 1049.338,
+      "prompt_per_token_ms": 1.3367363057324841,
+      "prompt_per_second": 748.0907009943412,
+      "predicted_n": 419,
+      "predicted_ms": 12690.803,
+      "predicted_per_token_ms": 30.360772727272728,
+      "predicted_per_second": 32.93723809281414
+    }
+  },
+  "completed_at": "2026-11-08T17:28:56.522962+00:00",
+  "elapsed_s": 14.966132100002142
+}

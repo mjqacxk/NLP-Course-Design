@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 240,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按顺序分别简答两个问题；每项末尾用[P1]这样的编号注明直接支持该项的课件。证据不足请说明。"
+   },
+   {
+    "role": "user",
+    "content": "（1）课件的 NNLM 代码中，存放词嵌入的 PyTorch 层是什么？\n（2）课件的 PyTorch NNLM 实现用哪个模块构建词嵌入？\n[P1] NNLM模型(DNN)\nNNLM\n输入是上下文单词，输出是下一个单词出现的概率。\nProjection\nInput Layer\nHidden Layer\nOutput Layer\nLayer\nv(Conteart(w)i)\nv(Conteat(w)2)\nconcatenate\nv(Conteart(w)n-1)\nSample: (Contert(w),w)\nXw\n词向量\n隐向量\n词表大小\n概率分布\nPage 65\n[P2] NNLM模型(DNN)\nCode/NNLM.HTML\ny = b + Wa + Utanh(d+ Hc)\n#Model\nclass NNLM(nn. Module) :\ndef _init__(self):\nsuper(NNLM, self).__init()\nself.C=nn.Embedding（n_class，m）###矩阵Q(Vxm)\nV表示word的\nself.H = nn.Linear(n_step * m, n_hidden,bias=False)\n###\nself.d = nn.Parameter(torch.ones(n hidden))\nself.U= nn.Linear(n_hidden, n_class, bias=False)\nself.w =nn.Linear(n_step * m,n_class,bias=False)\nself.b = nn.Parameter(torch.ones(n_class))\ndef forward(self, x):\nX=self.c(x)#X:[batch_size,n_step,m]\nX=X.view(-1,n_step*m)#[batch_size,n_step*m]\ntanh =torch.tanh(self.d + self.H(x))#[batch size, n_hidden\nreturn output\nPage 67\n[P3] NNLM模型(DNN)\nCode/NNLM.HTML\ny = b + Wa + Utanh(d+ Hc)\n#Model\nclass NNLM(nn. Module) :\ndef _init__(self):\nsuper(NNLM, self).__init()\nself.C=nn.Embedding（n_class，m）###矩阵Q(Vxm)\nV表示word的\nself.H = nn.Linear(n_step * m, n_hidden,bias=False)\n###\nself.d = nn.Parameter(torch.ones(n hidden))\nself.U= nn.Linear(n_hidden, n_class, bias=False)\nself.w =nn.Linear(n_step * m,n_class,bias=False)\nself.b = nn.Parameter(torch.ones(n_class))\ndef forward(self, x):\nX=self.c(x)#X:[batch_size,n_step,m]\nX=X.view(-1,n_step*m)#[batch_size,n_step*m]\ntanh =torch.tanh(self.d + self.H(x))#[batch size, n_hidden\nreturn output\nPage 20\n[P4] 语言模型回顾\n神经语言模型NNLM\n固定窗口大小的神经语言模型\nbooks\nlaptops\n输出概率分布\n9 = softmax(Uh + b2) e RlVl\n隐藏层(hiddenlayer)\nh= f(We+bi)\nwordembeddings串连接\ne = [e(1); e(2); e(3); e(4)]\nwords/one-hotvectors\nthe\nstudents\nopened\ntheir\nα(2)\na(1)\nα(3)\nx)1(, x)2(, x)3(, x)t(\nα(4)\nPage 7"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"课件的 NNLM 代码中，存放词嵌入的 PyTorch 层是什么？\",\n\t\t  \"a2\": \"课件的 PyTorch NNLM 实现用哪个模块构建词嵌入？\" }"
+    }
+   }
+  ],
+  "created": 1796146211,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 58,
+   "prompt_tokens": 741,
+   "total_tokens": 799,
+   "prompt_tokens_details": {
+    "cached_tokens": 42
+   }
+  },
+  "id": "chatcmpl-3q40plDrOIZywLHzdRCTwGar9RG3MpJ7",
+  "timings": {
+   "cache_n": 42,
+   "prompt_n": 699,
+   "prompt_ms": 701.67,
+   "prompt_per_token_ms": 1.0038197424892703,
+   "prompt_per_second": 996.194792423789,
+   "predicted_n": 58,
+   "predicted_ms": 1576.381,
+   "predicted_per_token_ms": 27.65580701754386,
+   "predicted_per_second": 36.158771261516094
+  }
+ }
+}

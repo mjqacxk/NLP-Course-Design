@@ -1,0 +1,144 @@
+{
+  "id": "880c7505357de5c6355997c4c5598fb85c138aee37d670777c40aa48f40e6a22",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核问题自足性、参考答案每个事实和选中单元的支持关系。不能仅因为词相同就判支持。无因果依据时不得支持原因解释。图表数字或角色关系不明时判不支持。每项简短说明。自主Silver标签。"
+      },
+      {
+        "role": "user",
+        "content": "{\"questions\": {\"first\": {\"question\": \"在S1单元中，哪个术语描述了在给定文档d的情况下，类别c的条件概率？\", \"answer\": \"P(c|d)\", \"type\": \"definition\", \"unit_id\": \"S1-0\", \"keyword\": \"P(c|d)\"}, \"second\": {\"question\": \"在S1单元中，哪个术语表示在给定类别c的情况下，文档d的出现概率？\", \"answer\": \"P(d|c)\", \"type\": \"definition\", \"unit_id\": \"S1-9\", \"keyword\": \"P(d|c)\"}, \"roles\": {\"supported\": true, \"unit_id\": \"S1-0\", \"first_question\": \"P(c|d)\", \"first_value\": \"P(c|d)\", \"second_question\": \"P(d|c)\", \"second_value\": \"P(d|c)\"}}, \"evidence\": {\"first\": \"NaiveBayes分类模型\\n分析如下概率公式\\nP(dlc)P(c)\", \"second\": \"α P(dlc)P(c)\\n= P(c)P(t1,t2, ..,tnlc) =P(c) II\\nP(tklc)\", \"roles\": \"NaiveBayes分类模型\\n分析如下概率公式\\nP(dlc)P(c)\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 640,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "roles": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second",
+            "roles"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:35:21.372165+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"S1-0单元中明确提到'P(c|d)'是给定文档d的情况下类别c的条件概率，与问题描述一致。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"S1-9单元中明确提到'P(d|c)'是给定类别c的情况下文档d的出现概率，与问题描述一致。\"}, \"roles\": {\"supported\": true, \"clear\": true, \"reason\": \"角色关系在S1-0单元中明确表示'P(c|d)'与'P(d|c)'分别对应问题中的两个定义，支持关系成立。\"}}"
+        }
+      }
+    ],
+    "created": 1794126928,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 154,
+      "prompt_tokens": 358,
+      "total_tokens": 512,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-vOM3o8QY5cqTLE2EzXXnaso38bdjYuR2",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 355,
+      "prompt_ms": 806.609,
+      "prompt_per_token_ms": 2.2721380281690142,
+      "prompt_per_second": 440.1141073308133,
+      "predicted_n": 154,
+      "predicted_ms": 4810.706,
+      "predicted_per_token_ms": 31.442522875816994,
+      "predicted_per_second": 31.804063686286376
+    }
+  },
+  "completed_at": "2026-11-08T08:35:28.555943+00:00",
+  "elapsed_s": 7.183760100015206
+}

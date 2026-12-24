@@ -1,11 +1,27 @@
+import hashlib
 import json
 import os
+import re
 import sqlite3
+import unicodedata
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
 from .parsing import digest, parse, tokenize
+
+SOURCE_SEARCH_METHOD = "sqlite_fts5_bm25_topic_coverage_v2"
+QUESTION_PREFIX = re.compile(r"^(?:请问|请解释|请说明|什么是|如何理解|what is\s+|what are\s+)+")
+QUESTION_SUFFIX = re.compile(r"(?:有什么区别|有何区别|有什么联系|有什么关系|是什么|是什么意思|的区别是什么)$")
+QUERY_CONNECTORS = {"和", "与", "及", "and", "vs"}
+
+
+def search_terms(query):
+    query = unicodedata.normalize("NFKC", query).lower().strip().strip("?？。!！ ")
+    topic = QUESTION_SUFFIX.sub("", QUESTION_PREFIX.sub("", query)).strip()
+    terms = list(dict.fromkeys(tokenize(topic)))
+    focused = [term for term in terms if term not in QUERY_CONNECTORS]
+    return (focused or terms or list(dict.fromkeys(tokenize(query))))[:40]
 
 
 def now():
@@ -92,9 +108,18 @@ class Store:
             aliases = json.loads(doc["aliases"])
             if str(path.resolve()) != doc["path"] and str(path.resolve()) not in aliases:
                 aliases.append(str(path.resolve()))
-            self.execute("UPDATE documents SET aliases=?,removed=0 WHERE id=?",
-                         (json.dumps(aliases, ensure_ascii=False), doc["id"]))
-            return {**doc, "duplicate": True}
+            canonical = Path(doc['path'])
+            try:
+                recovered = not canonical.is_file() or digest(canonical) != sha
+            except OSError:
+                recovered = True
+            status = doc['status']
+            if recovered:
+                status = 'parsed' if doc['page_count'] and self.pages(doc['id']) else 'uploaded'
+            self.execute("UPDATE documents SET aliases=?,removed=0,path=?,status=?,updated_at=? WHERE id=?",
+                         (json.dumps(aliases, ensure_ascii=False), str(path.resolve()) if recovered else doc['path'],
+                          status, now(), doc['id']))
+            return {**self.document(doc['id']), "duplicate": True, 'source_recovered': recovered}
         doc_id = sha[:24]
         self.execute("""INSERT INTO documents
           (id,name,path,sha256,size,format,status,created_at,updated_at)
@@ -141,8 +166,22 @@ class Store:
     def pages(self, doc_id):
         return self.rows("SELECT * FROM pages WHERE document_id=? ORDER BY page", (doc_id,))
 
+    def search_scope(self, doc_id=None):
+        rows = self.rows("""SELECT p.document_id,p.page,p.text,f.tokens,d.sha256
+            FROM pages p JOIN pages_fts f ON f.document_id=p.document_id AND f.page=p.page
+            JOIN documents d ON d.id=p.document_id
+            WHERE d.removed=0 AND d.status!='source_changed' AND f.tokens!=''
+            AND (? IS NULL OR d.id=?)
+            ORDER BY p.document_id,p.page""", (doc_id, doc_id))
+        return {
+            "kind": "course_fts",
+            "page_count": len(rows),
+            "document_count": len({row["document_id"] for row in rows}),
+            "version": hashlib.sha256(json.dumps(rows, ensure_ascii=False, sort_keys=True).encode()).hexdigest(),
+        }
+
     def search(self, query, limit=8, doc_id=None):
-        tokens = list(dict.fromkeys(tokenize(query)))[:40]
+        tokens = search_terms(query)
         if not tokens:
             return []
         expression = " OR ".join('"' + t.replace('"', '""') + '"' for t in tokens)
@@ -150,8 +189,22 @@ class Store:
           FROM pages_fts JOIN pages p ON p.document_id=pages_fts.document_id
             AND p.page=pages_fts.page JOIN documents d ON d.id=p.document_id
           WHERE pages_fts MATCH ? AND d.removed=0 AND d.status!='source_changed' AND (? IS NULL OR d.id=?)
-          ORDER BY score LIMIT ?""", (expression, doc_id, doc_id, limit))
-        for r in results:
+          """, (expression, doc_id, doc_id))
+        for row in results:
+            body_terms = set(tokenize(row["text"]))
+            title_terms = set(tokenize(row["title"] or ""))
+            row["matched_terms"] = [term for term in tokens if term in body_terms or term in title_terms]
+            row["title_matched_terms"] = [term for term in tokens if term in title_terms]
+            row["topic_coverage"] = len(row["matched_terms"]) / len(tokens)
+            row["score_type"] = "sqlite_bm25_lower_is_better"
+        results.sort(key=lambda row: (
+            -row["topic_coverage"],
+            row["score"] - 0.5 * min(2, len(row["title_matched_terms"])),
+            row["document_id"], row["page"],
+        ))
+        results = results[:limit]
+        for rank, r in enumerate(results, 1):
+            r["rank"] = rank
             r["url"] = f"/api/documents/{r['document_id']}/file#page={r['page']}"
             r["preview_url"] = f"/api/documents/{r['document_id']}/pages/{r['page']}/image"
         return results

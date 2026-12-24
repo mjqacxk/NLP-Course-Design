@@ -1,0 +1,149 @@
+{
+  "id": "f540ea15191ae14384ff985f1c1e01107ac5a99dd67b5ab1fa0b686143515bec",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你在为NLP课程设计评测题。只依据给出的真实课件片段。输出自足、自然、能脱离这份输入直接提问的中文题干。不要提到单元、编号、上文、原文或页码。避免复述概念的标题作为完整得分点。每题给简明答案和必要得分点，每项写实际支持结论的片段编号、独立的事实表述和一段证据与答案中逐字共有的有辨识度的术语。原理题必须解释过程、机制或原因，比较题明确比较对象和维度，避免隐含的优劣结论。跨章题必须同时使用不同课件的两个片段。优先让第一步识别出的概念决定第二步要查的事实，保留明确的桥接概念。纯比较可归跨章，但不算多跳。每项关键事实分别引用对应片段；一段能独立回答就不要写成跨章题。数值公式题必须基于清晰的原文数字、带单位的量或可辨识的公式解释，不能从 OCR 猜测图形内容。缺少可靠依据时可少出题或返回空列表。每个指定类别和页的配额见任务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"最多两题，须综合两个不同PDF。第一题优先做桥接。bridge写可在证据中找到的桥接术语，无桥接时写空串。\", \"categories\": [\"cross_chapter\"], \"sources\": {\"P1\": \"lec11 大语言模型训练.pdf\", \"P2\": \"lec10 Transformer.pdf\"}, \"fragments\": {\"P1-1\": \"大模型发展历程\\nTransformer之后，NLP卡在哪里？\\n2018-2020年，NLP进入了\\\"BERT范式\\\"：\\n-BERT（Google,2018-10 论文／2018-11发布）：Encoder-only，110M\\n/340M，用掩码语言模型（MLM）做自监督预训练，然后在下游任务上\", \"P1-4\": \"-BERT（Google,2018-10 论文／2018-11发布）：Encoder-only，110M\\n/340M，用掩码语言模型（MLM）做自监督预训练，然后在下游任务上\\n微调一个分类头。11个NLU任务刷新纪录。\\n>-GPT-1（OpenAI,2018-06挂arXiv）：Decoder-only，117M，路线是\\\"\\n下一词预测十任务微调\\\"。\", \"P1-7\": \">-GPT-1（OpenAI,2018-06挂arXiv）：Decoder-only，117M，路线是\\\"\\n下一词预测十任务微调\\\"。\\n口－两条路线当时是竞争关系，很多人以为\\\"BERT赢了”。事实上在通用生成\\n能力这条赛道上，BERT范式后来被证明不适合直接堆规模。\\nPage20\", \"P1-10\": \"能力这条赛道上，BERT范式后来被证明不适合直接堆规模。\\nPage20\", \"P2-1\": \"Transformer模型\\nAttentionisallyouneed\\n>Google2016年上线的神经机器翻译系统GNMT：LSTM编码器-解码器，\\n注意力是后加上的“外挂”。痛点很具体一一循环结构必须按时间步一\\n个接一个算，训练没法并行，堆再多GPU也吃不满；长距离依赖还要绕\", \"P2-4\": \"注意力是后加上的“外挂”。痛点很具体一一循环结构必须按时间步一\\n个接一个算，训练没法并行，堆再多GPU也吃不满；长距离依赖还要绕\\n很长的路。\\n储备有两块：一是Bahdanau等人2014年已经证明注意力作为辅助机\\n制有效；二是Jakob Uszkoreit（Google Research）从2016年起一直在\", \"P2-7\": \"储备有两块：一是Bahdanau等人2014年已经证明注意力作为辅助机\\n制有效；二是Jakob Uszkoreit（Google Research）从2016年起一直在\\n想一个更激进的方案一一干脆扔掉RNN，让序列内部自注意力（self-\\nattention）自己完成建模。\\n2017年5月Facebook发了卷积版seq2seg（Gehring等人的fairseq论\", \"P2-10\": \"attention）自己完成建模。\\n2017年5月Facebook发了卷积版seq2seg（Gehring等人的fairseq论\\n文），证明不用循环结构也能打赢LSTM。这相当于告诉Google的团队：\\n循环不是必须的，那注意力为什么不行？\\nPage 13\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1600,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "questions": {
+              "type": "array",
+              "maxItems": 2,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "answer": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "cross_chapter"
+                    ]
+                  },
+                  "bridge": {
+                    "type": "string"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "unit_id": {
+                          "type": "string",
+                          "enum": [
+                            "P1-1",
+                            "P1-4",
+                            "P1-7",
+                            "P1-10",
+                            "P2-1",
+                            "P2-4",
+                            "P2-7",
+                            "P2-10"
+                          ]
+                        },
+                        "claim": {
+                          "type": "string"
+                        },
+                        "keyword": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "unit_id",
+                        "claim",
+                        "keyword"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "question",
+                  "answer",
+                  "type",
+                  "bridge",
+                  "points"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "questions"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T13:56:50.209744+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"questions\": [\n    {\n        \"question\": \"在Transformer模型的发展中，注意力机制是如何被引入的？请结合Transformer模型的背景说明其引入的动机。\",\n        \"answer\": \"注意力机制是在Transformer模型中被引入的，它最初是作为辅助机制被添加到神经机器翻译系统中的。在2016年，Google的神经机器翻译系统GNMT使用了LSTM编码器-解码器结构，但存在训练效率低和长距离依赖处理困难的问题。注意力机制的引入是为了解决这些问题，通过让序列内部的自注意力机制完成建模，从而避免了循环结构的限制。\",\n        \"type\": \"cross_chapter\",\n        \"bridge\": \"注意力机制\",\n        \"points\": [\n            {\n                \"unit_id\": \"P2-1\",\n                \"claim\": \"注意力机制是后加上的“外挂”\",\n                \"keyword\": \"注意力是后加上的“外挂”\"\n            },\n            {\n                \"unit_id\": \"P2-4\",\n                \"claim\": \"注意力作为辅助机制有效\",\n                \"keyword\": \"注意力作为辅助机制有效\"\n            },\n            {\n                \"unit_id\": \"P2-7\",\n                \"claim\": \"注意力作为辅助机制有效\",\n                \"keyword\": \"注意力作为辅助机制有效\"\n            }\n        ]\n    },\n    {\n        \"question\": \"BERT和GPT-1在NLP发展中的角色有何不同？请说明它们的结构和训练方式。\",\n        \"answer\": \"BERT和GPT-1在NLP发展中分别代表了不同的范式。BERT是Encoder-only结构，使用掩码语言模型（MLM）进行自监督预训练，然后在下游任务上微调一个分类头。GPT-1是Decoder-only结构，采用‘下一词预测’的训练方式，通过微调多个任务来提升模型能力。两者在结构和训练方式上存在显著差异，BERT专注于编码器的预训练，而GPT-1则专注于解码器的生成能力。\",\n        \"type\": \"cross_chapter\",\n        \"bridge\": \"BERT范式\",\n        \"points\": [\n            {\n                \"unit_id\": \"P1-4\",\n                \"claim\": \"BERT（Google,2018-10 论文／2018-11发布）：Encoder-only，110M\\n/340M，用掩码语言模型（MLM）做自监督预训练，然后在下游任务上\\n微调一个分类头。\",\n                \"keyword\": \"Encoder-only，110M\\n/340M，用掩码语言模型（MLM）做自监督预训练\"\n            },\n            {\n                \"unit_id\": \"P1-7\",\n                \"claim\": \"GPT-1（OpenAI,2018-06挂arXiv）：Decoder-only，117M，路线是\\\"\\n下一词预测十任务微调\\\"。\",\n                \"keyword\": \"Decoder-only，117M，路线是\\\"\\n下一词预测十任务微调\\\"\"\n            }\n        ]\n    }\n]}"
+        }
+      }
+    ],
+    "created": 1794146224,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 666,
+      "prompt_tokens": 1074,
+      "total_tokens": 1740,
+      "prompt_tokens_details": {
+        "cached_tokens": 347
+      }
+    },
+    "id": "chatcmpl-gjKRyjnCBkfhI6o9meKcbyYEZGllW6dU",
+    "timings": {
+      "cache_n": 347,
+      "prompt_n": 727,
+      "prompt_ms": 957.663,
+      "prompt_per_token_ms": 1.31728060522696,
+      "prompt_per_second": 759.1396973674455,
+      "predicted_n": 666,
+      "predicted_ms": 13483.158,
+      "predicted_per_token_ms": 20.275425563909774,
+      "predicted_per_second": 49.320789684434466
+    }
+  },
+  "completed_at": "2026-11-08T13:57:04.899505+00:00",
+  "elapsed_s": 14.689756700012367
+}

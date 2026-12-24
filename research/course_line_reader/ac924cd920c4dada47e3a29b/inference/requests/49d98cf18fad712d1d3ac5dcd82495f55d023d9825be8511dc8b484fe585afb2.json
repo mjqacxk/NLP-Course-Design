@@ -1,0 +1,149 @@
+{
+  "id": "49d98cf18fad712d1d3ac5dcd82495f55d023d9825be8511dc8b484fe585afb2",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "只使用所给课件。将问题的两个要求分别填在 first、second。每项写具体、简短的结论 statement，在 source 选一个来源，在 start 和 end 写包含支持结论的原文行号（首尾都包含，最多连续6行）。注意对象、条件、监督标签和推理方向。不要用相似主题代替证据。找不到直接支持时，写空字符串和0。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"掩码词预测和逐字符 RNN 文本生成都输出概率。前者如何使用这个分布训练，后者如何使用分布扩展文本？\", \"search_hints\": [\"掩码词预测中如何利用概率分布进行模型训练\", \"逐字符 RNN 文本生成中如何通过概率分布扩展文本序列\"], \"evidence\": {\"E1\": \"1 NNLM模型(DNN)\\n2 NNLM\\n3 输入是上下文单词，输出是下一个单词出现的概率。\\n4 Projection\\n5 Input Layer\\n6 Hidden Layer\\n7 Output Layer\\n8 Layer\\n9 v(Conteart(w)i)\\n10 v(Conteat(w)2)\\n11 concatenate\\n12 v(Conteart(w)n-1)\\n13 Sample: (Contert(w),w)\\n14 Xw\\n15 词向量\\n16 隐向量\\n17 词表大小\\n18 概率分布\\n19 Page 65\", \"E2\": \"1 分布式词向量概述\\n2 获得wordembedding的方法\\n3 1.预训练的word embedding\\n4 Word2vec (Mikolov et al)\\n5 https://code.google.com/archive/p/word2vec/\\n6 Glove (Pennington, Socher, Manning)\\n7 http://nlp.stanford.edu/projects/glove/\\n8 2.用神经网络模型训练\\n9 Word2vec (skip-gram, CBOW)\\n10 Glove\\n11 Page 37\", \"E3\": \"1 RNN-LM文本生成\\n2 文本生成小结\\n3 1.Propose a seed segment.\\n4 2. Repeat the followings:\\n5 a)\\n6 Feed the segment (with one-hot) to the neural network\\n7 b)\\n8 The neural network outputs probabilities\\n9 c)\\n10 next_char < Sample from theprobabilities.\\n11 d)\\n12 Append next_chartothe segment.\\n13 Page 49\", \"E4\": \"1 目录\\n2 概率模型\\n3 极大似然估计\\n4 单词概率建模\\n5 概率分布\\n6 N-gram语言模型\\n7 神经网络语言模型\\n8 Page 4\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 512,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "statement": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "E1",
+                    "E2",
+                    "E3",
+                    "E4"
+                  ]
+                },
+                "start": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "end": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "statement",
+                "source",
+                "start",
+                "end"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "statement": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "E1",
+                    "E2",
+                    "E3",
+                    "E4"
+                  ]
+                },
+                "start": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "end": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "statement",
+                "source",
+                "start",
+                "end"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T12:59:06.616884+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"first\": {\n    \"statement\": \"掩码词预测使用概率分布进行训练，通过最大化对数似然估计来优化模型。\",\n    \"source\": \"E1\",\n    \"start\": 19,\n    \"end\": 19\n  },\n  \"second\": {\n    \"statement\": \"逐字符 RNN 文本生成通过概率分布选择下一个字符，逐步扩展文本序列。\",\n    \"source\": \"E3\",\n    \"start\": 8,\n    \"end\": 11\n  }\n}"
+        }
+      }
+    ],
+    "created": 1794229151,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 114,
+      "prompt_tokens": 609,
+      "total_tokens": 723,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-pSyBBRR5U8Odg3WPJSoh7QehKgClY1uv",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 606,
+      "prompt_ms": 910.071,
+      "prompt_per_token_ms": 1.5017673267326732,
+      "prompt_per_second": 665.8821124945196,
+      "predicted_n": 114,
+      "predicted_ms": 3176.804,
+      "predicted_per_token_ms": 28.113309734513276,
+      "predicted_per_second": 35.57034050574099
+    }
+  },
+  "completed_at": "2026-11-09T12:59:11.767703+00:00",
+  "elapsed_s": 5.150780700030737
+}

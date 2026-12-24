@@ -1,0 +1,88 @@
+{
+  "id": "99a7e0c5bf8b919def7985602493aff34991a89855c1696f9afd111d1b40dd87",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核NLP课程短答题。只批准技术相关、题干独立明确且参考片段直接答全的题。拒绝人物履历、时效性数据、离题例子、损坏OCR、孤立标题、语义不完整或问原理却只给例子的答案。语言不同可以批准，答案必须有确定含义。只返回批准的页码。"
+      },
+      {
+        "role": "user",
+        "content": "[{\"page\": 9, \"question\": \"近年来知识图谱的发展情况如何？\", \"answer\": \"近十年来，知识图谱快速发展，大量超大规模的知识图谱陆续发布。百度在2020年发布的多源异构中文知识图谱，覆盖超过50亿实体和5500亿事实。\"}, {\"page\": 38, \"question\": \"归纳推理的定义是什么？\", \"answer\": \"归纳推理（Inductive Reasoning）是一种自下而上的推理方法，即根据观察所得到客观知识进行总结归纳，从而得到更一般的结论。\"}]"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 120,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "approved_pages": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "approved_pages"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T11:41:16.704826+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"approved_pages\": [9, 38]}"
+        }
+      }
+    ],
+    "created": 1794224478,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 12,
+      "prompt_tokens": 223,
+      "total_tokens": 235,
+      "prompt_tokens_details": {
+        "cached_tokens": 88
+      }
+    },
+    "id": "chatcmpl-L9O8GsoVl4ebUNZLWGRoToYbz4tRYjSa",
+    "timings": {
+      "cache_n": 88,
+      "prompt_n": 135,
+      "prompt_ms": 415.054,
+      "prompt_per_token_ms": 3.074474074074074,
+      "prompt_per_second": 325.258881976803,
+      "predicted_n": 12,
+      "predicted_ms": 443.759,
+      "predicted_per_token_ms": 40.341727272727276,
+      "predicted_per_second": 24.788229647173353
+    }
+  },
+  "completed_at": "2026-11-09T11:41:18.721080+00:00",
+  "elapsed_s": 2.016244900005404
+}

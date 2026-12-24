@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 240,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按顺序分别简答两个问题；每项末尾用[P1]这样的编号注明直接支持该项的课件。证据不足请说明。"
+   },
+   {
+    "role": "user",
+    "content": "（1）Transformer这个名字的由来是什么？\n（2）课件的 BPE 示例初始化时，使用什么特殊符号表示词尾？\n[P1] 英语Tokenizer介绍\nBPE\n（Byte-PairEncoding）字节对编码算法\n原本是数据压缩算法\n（把经常连续出现的字节组合合\n并为一个新符号）。\n贪心策略：从字符开始，统计文本中邻近字符对\n(Bigram）出现的频次，把频次最高的字符对合并\n(Merge）成一个新的Token，循环往复，直到达到预\n设的词表大小。\nPage 25\n[P2] 英语Tokenizer介绍\nBPE\nE（Byte-PairEncoding）字节对编码算法\n假设我们的训练语料库只有以下单词（后跟词频）：\n\"1ow\"：5次\n‧\"lower\"：2次\n\"newest\"：6次\n口\"widest\"：3次\nStepl:基础词表与初始化（词尾加结束符</w>)\nl o w</w>(5),low er</w>\n(2),newest\n</w> (6), w i d e s t </w>(3)\n初始词表：{l，o，w，e，r，n，s，t，i，d，</w>)\nPage 26\n[P3] Transformer模型\nAttentionisallyouneed\n八位作者当时的目标是“一个更快更好的翻译模型”，没人预见它会成\n为后来一切大语言模型的底座。名字Transformer取得很朴素，就是\n“把表示一层层变换”的意思。六位作者后来各立门户一一Character.AI、\nCohere、Adept、SakanaAI、Inceptive的创始团队里都有这张作者列表\n上的人\nPage16\n[P4] 主观题\n10分\n请详细介绍Transformer模型的结构。"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"Transformer这个名字的由来是‘把表示一层层变换’的意思。\", \"a2\": \"课件的 BPE 示例初始化时，使用特殊符号</w>表示词尾。\" }"
+    }
+   }
+  ],
+  "created": 1796133813,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 56,
+   "prompt_tokens": 462,
+   "total_tokens": 518,
+   "prompt_tokens_details": {
+    "cached_tokens": 42
+   }
+  },
+  "id": "chatcmpl-YHBHl9snqNkQZ0hdg9GUOldmy4EwVM8P",
+  "timings": {
+   "cache_n": 42,
+   "prompt_n": 420,
+   "prompt_ms": 304.179,
+   "prompt_per_token_ms": 0.7242357142857142,
+   "prompt_per_second": 1380.7659305869242,
+   "predicted_n": 56,
+   "predicted_ms": 1035.534,
+   "predicted_per_token_ms": 18.82789090909091,
+   "predicted_per_second": 53.11269354748371
+  }
+ }
+}

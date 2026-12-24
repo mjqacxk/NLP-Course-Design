@@ -1,0 +1,123 @@
+{
+  "id": "b453578382842ea5b901ca9f5534f57350b30883c2c4c22f65d35c2a536121bb",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核两道题。只依据原文判断参考答案、必要得分点是否全部有据，题干是否清晰完整。多证据题检查是否确需两页。比较题检查双方依据。缺失依据、因果编造或图示仅有OCR均不应判supported。用简短中文说明原因。这是自主Silver审核。"
+      },
+      {
+        "role": "user",
+        "content": "{\"pages\": {\"S1\": \"词的含义\\n词（word）通常是由语素\\n（Morpheme）构成。\\n语素是语言中意义的最小单元。\\n语素和词的区别是，它们是不同等级的语言单位，语\\n素比词要低一等级。换言之，语素构成词，词由语素\\n组成。\\n词和语素的区别\\nPage 5\", \"S2\": \"未知语言现象\\n新词、人名、地名、术语等\\n新词\\n新冠肺炎，裸退\\n人名、地名、术语\\n钟南山，终南山，特朗普，2019nCoV\\n旧词新意\\n苹果、奔腾、同志、小姐、老虎、苍蝇等\\n新用法新句型\\n酱紫，柠檬精； (网络新词)\\nI am SOO PROUND of U\\n（非标准用法）\\nLet It Be was recorded.\\nPage 30\"}, \"questions\": {\"first\": {\"question\": \"词和语素的区别是什么？\", \"answer\": \"词是由语素构成的语言单位，语素是意义的最小单元，二者属于不同等级的语言单位。\", \"points\": [{\"source\": \"S1\", \"quote\": \"词（word）通常是由语素（Morpheme）构成。语素是语言中意义的最小单元。语素和词的区别是，它们是不同等级的语言单位，语素比词要低一等级。\", \"keyword\": \"语素\"}]}, \"second\": {\"question\": \"新词和旧词新意的区别是什么？\", \"answer\": \"新词指新出现的词语，如‘新冠肺炎’，而旧词新意指传统词语在新语境中的新用法，如‘同志’在现代的使用变化。\", \"points\": [{\"source\": \"S2\", \"quote\": \"新词、人名、地名、术语等。新词，新冠肺炎，裸退。旧词新意，苹果、奔腾、同志、小姐、老虎、苍蝇等。\", \"keyword\": \"新词\"}, {\"source\": \"S2\", \"quote\": \"新用法新句型，酱紫，柠檬精； (网络新词) I am SOO PROUND of U（非标准用法）Let It Be was recorded。\", \"keyword\": \"旧词新意\"}]}}, \"types\": [\"principle\", \"multi_evidence\"]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 512,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:15:24.205148+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"题干明确询问词和语素的区别，答案直接引用了S1中的内容，准确指出了两者是不同等级的语言单位，语素构成词。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"题干询问新词和旧词新意的区别，答案引用了S2中的内容，明确区分了新词和旧词新意，并举例说明，符合原文信息。\"}}"
+        }
+      }
+    ],
+    "created": 1794125729,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 111,
+      "prompt_tokens": 615,
+      "total_tokens": 726,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-jkMnlRgyyJgHz7gYrcVuNBhhkHoQ9Abc",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 612,
+      "prompt_ms": 895.276,
+      "prompt_per_token_ms": 1.4628692810457515,
+      "prompt_per_second": 683.5880778664903,
+      "predicted_n": 111,
+      "predicted_ms": 3584.213,
+      "predicted_per_token_ms": 32.583754545454546,
+      "predicted_per_second": 30.690140346011802
+    }
+  },
+  "completed_at": "2026-11-08T08:15:29.824797+00:00",
+  "elapsed_s": 5.619638100004522
+}

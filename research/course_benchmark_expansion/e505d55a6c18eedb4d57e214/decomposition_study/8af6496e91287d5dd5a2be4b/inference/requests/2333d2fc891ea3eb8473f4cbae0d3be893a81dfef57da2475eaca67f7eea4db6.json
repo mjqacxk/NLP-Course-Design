@@ -1,0 +1,89 @@
+{
+  "id": "2333d2fc891ea3eb8473f4cbae0d3be893a81dfef57da2475eaca67f7eea4db6",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "把复合NLP课程问题改写成两条互补的中文搜索查询，每条独立、自足，保留该子问题涉及的技术名词。若是比较题，每条分别针对一个对象及问题所问维度；若需要多步，分别检索定位线索和最终所问的属性。不要回答问题、补充可能答案、猜测数字或指定课件页码，不使用外部知识。只输出两条简洁查询。"
+      },
+      {
+        "role": "user",
+        "content": "一个模型要给短评输出正面或负面的总体判断。先判断是哪种情感分析，再说明怎样把它改写成生成式指令训练。"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 220,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "string"
+            },
+            "second": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T14:15:57.356928+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": \"情感分析模型如何判断短评的正负面倾向？\", \"second\": \"如何将情感分析改写为生成式指令训练任务？\"}"
+        }
+      }
+    ],
+    "created": 1794147358,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 36,
+      "prompt_tokens": 141,
+      "total_tokens": 177,
+      "prompt_tokens_details": {
+        "cached_tokens": 99
+      }
+    },
+    "id": "chatcmpl-E77Jnvqd7IXFnjtOvQHJEJEv0eUEJpc7",
+    "timings": {
+      "cache_n": 99,
+      "prompt_n": 42,
+      "prompt_ms": 140.352,
+      "prompt_per_token_ms": 3.3417142857142856,
+      "prompt_per_second": 299.2476060191518,
+      "predicted_n": 36,
+      "predicted_ms": 927.045,
+      "predicted_per_token_ms": 26.487,
+      "predicted_per_second": 37.75437006833541
+    }
+  },
+  "completed_at": "2026-11-08T14:15:58.627342+00:00",
+  "elapsed_s": 1.2704093000211287
+}

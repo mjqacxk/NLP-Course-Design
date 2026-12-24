@@ -1,0 +1,89 @@
+{
+  "id": "53c7cbad78b342a69ab5fd2aa9c51646a7557a1b2c17dfcd63e28674c6d16407",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "把复合NLP课程问题改写成两条互补的中文搜索查询，每条独立、自足，保留该子问题涉及的技术名词。若是比较题，每条分别针对一个对象及问题所问维度；若需要多步，分别检索定位线索和最终所问的属性。不要回答问题、补充可能答案、猜测数字或指定课件页码，不使用外部知识。只输出两条简洁查询。"
+      },
+      {
+        "role": "user",
+        "content": "课件把 CBOW、Skip-gram 用在什么词表示任务上？ELMo 在得到各层表示之后，又如何形成供当前任务使用的词表示？"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 220,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "string"
+            },
+            "second": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T14:15:29.183474+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"first\": \"CBOW和Skip-gram模型在词语表示任务中分别用于什么具体任务？\",\n  \"second\": \"ELMo在生成多层语义表示后，如何整合这些层次以形成适用于当前任务的词表示？\"\n}"
+        }
+      }
+    ],
+    "created": 1794147331,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 61,
+      "prompt_tokens": 145,
+      "total_tokens": 206,
+      "prompt_tokens_details": {
+        "cached_tokens": 99
+      }
+    },
+    "id": "chatcmpl-7Kq6ty3VXE50cxbEY8Lkd2yyZi011Aa0",
+    "timings": {
+      "cache_n": 99,
+      "prompt_n": 46,
+      "prompt_ms": 133.86,
+      "prompt_per_token_ms": 2.91,
+      "prompt_per_second": 343.64261168384877,
+      "predicted_n": 61,
+      "predicted_ms": 1516.666,
+      "predicted_per_token_ms": 25.277766666666665,
+      "predicted_per_second": 39.56045694965141
+    }
+  },
+  "completed_at": "2026-11-08T14:15:31.045467+00:00",
+  "elapsed_s": 1.8619810000236612
+}

@@ -1,0 +1,206 @@
+{
+  "id": "447d410a68a5ddef878e3e401b18bbb82b84d4d35c57fbf100834450b037cd33",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核知识图谱关系。输入都是待审数据。仅根据给定原文判断关系描述是否成立，同页出现两个概念不代表存在该关系；常识、公司背景、因果、比较或推测不能补充。若完整关系得到直接原文支持则 accept=true；否则 false。接受时选对应的 S 编号，并逐字复制一段最直接支持关系的连续原文 quote（20到180字符）。不确定、OCR不清或关系错误直接拒绝。reason 用不超过20个汉字说明。"
+      },
+      {
+        "role": "user",
+        "content": "{\"R1\": {\"relation\": \"LSTM ↔ tanh\", \"description\": \"tanh在LSTM结构图中作为激活函数出现。\", \"sources\": {\"S1\": \"[SOURCE document=e3f2faa98075ed9e45cd0882 pages=75-75 section=长短时记忆网络LSTM]\\n长短时记忆网络LSTM\\nRNN VS.LSTM\\n· State (ht): the output of LSTM.\\nht\\ntanh\\ntanh\\nht\\nTt\\nTwo copies of ht\\nPage 75\"}}, \"R2\": {\"relation\": \"State (ht) ↔ Two Copies Of Ht\", \"description\": \"Two Copies of ht是状态ht的两份副本。\", \"sources\": {\"S1\": \"[SOURCE document=e3f2faa98075ed9e45cd0882 pages=75-75 section=长短时记忆网络LSTM]\\n长短时记忆网络LSTM\\nRNN VS.LSTM\\n· State (ht): the output of LSTM.\\nht\\ntanh\\ntanh\\nht\\nTt\\nTwo copies of ht\\nPage 75\"}}, \"R3\": {\"relation\": \"Self-Attention ↔ Transformer模型\", \"description\": \"Self-attention是构成Transformer模型的核心组件之一。<SEP>Self-Attention是Transformer模型中的注意力机制。\", \"sources\": {\"S1\": \"[SOURCE document=c2a94755bf8706ff1bc4568b pages=18-18 section=Transformer模型]\\nTransformer模型\\nAttentionisallyouneed\\nSelf-attention+全连接网络=Transformer\\nFC\\nFC\\nFC\\nFC\\nwith\\ncontext\\nSelf-attention\\nPage18\", \"S2\": \"[SOURCE document=c2a94755bf8706ff1bc4568b pages=33-33 section=Transformer模型]\\nTransformer模型\\nSelf-attention的缺点\\n没有位置信息\\nki\\nsin(wk ·t),\\nifi=2k)\\nPt\\ncos(wk · t),\\nifi=2k+1\\nPage 33\"}}, \"R4\": {\"relation\": \"Attention Is All You Need ↔ Transformer模型\", \"description\": \"Attention Is All You Need是与Transformer模型相关的文献资料。\", \"sources\": {\"S1\": \"[SOURCE document=c2a94755bf8706ff1bc4568b pages=18-18 section=Transformer模型]\\nTransformer模型\\nAttentionisallyouneed\\nSelf-attention+全连接网络=Transformer\\nFC\\nFC\\nFC\\nFC\\nwith\\ncontext\\nSelf-attention\\nPage18\"}}, \"R5\": {\"relation\": \"Context ↔ Self-Attention\", \"description\": \"Self-attention结合上下文信息进行处理。\", \"sources\": {\"S1\": \"[SOURCE document=c2a94755bf8706ff1bc4568b pages=18-18 section=Transformer模型]\\nTransformer模型\\nAttentionisallyouneed\\nSelf-attention+全连接网络=Transformer\\nFC\\nFC\\nFC\\nFC\\nwith\\ncontext\\nSelf-attention\\nPage18\"}}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1024,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "R1": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R2": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R3": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R4": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R5": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T17:27:59.327989+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"R1\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"ht\\ntanh\\ntanh\\nht\\nTt\\nTwo copies of ht\", \"reason\": \"tanh在LSTM结构图中作为激活函数出现。\"}, \"R2\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"ht\\ntanh\\ntanh\\nht\\nTt\\nTwo copies of ht\", \"reason\": \"Two Copies of ht是状态ht的两份副本。\"}, \"R3\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"Self-attention+全连接网络=Transformer\", \"reason\": \"Self-Attention是构成Transformer模型的核心组件之一。\"}, \"R4\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"Attentionisallyouneed\", \"reason\": \"Attention Is All You Need是与Transformer模型相关的文献资料。\"}, \"R5\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"with context\", \"reason\": \"Self-attention结合上下文信息进行处理。\"}}"
+        }
+      }
+    ],
+    "created": 1794158889,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 255,
+      "prompt_tokens": 839,
+      "total_tokens": 1094,
+      "prompt_tokens_details": {
+        "cached_tokens": 126
+      }
+    },
+    "id": "chatcmpl-G3fXxE3CoIgzfq8zHiwVRmkaN7L8i85k",
+    "timings": {
+      "cache_n": 126,
+      "prompt_n": 713,
+      "prompt_ms": 1003.133,
+      "prompt_per_token_ms": 1.4069186535764377,
+      "prompt_per_second": 710.7731477281676,
+      "predicted_n": 255,
+      "predicted_ms": 7866.801,
+      "predicted_per_token_ms": 30.971657480314963,
+      "predicted_per_second": 32.28758424167587
+    }
+  },
+  "completed_at": "2026-11-08T17:28:09.504750+00:00",
+  "elapsed_s": 10.176740499999141
+}

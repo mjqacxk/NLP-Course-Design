@@ -1,0 +1,495 @@
+{
+  "id": "81cc7918d246d1d5e9c8d6725fee482b4d8b0ba9c201c84f7a3545a4c83dd04e",
+  "request_key": "d9114a9e6f3685c5e9d967e5e56a3322527810314bd24b86220aa513a4b7eb0e",
+  "attempt": 1,
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "从NLP课件中抽取明确的知识关系。只使用提供的实体ID、关系类型和原文行号。每条关系必须由同一页的一段连续原文明示，subject和object都必须在该段出现。start/end是原文行号，包含首尾，最多20行。不要把同页出现视为语义关系。不要根据常识补充，不从问句、练习题或目录推断事实。关系方向必须准确。is_a=A属于B；part_of=A是B的组成部分；uses=A使用B；used_for=A用于任务B；predicts=A预测B；outputs=A输出B；takes_input=A接收B作为输入；mitigates=A缓解B；contrasts_with=原文对比A和B；represents=A表示B；evaluated_by=A用指标B评价；trained_by=A用方法B训练；extends=A扩展自B；stores=A存储B；requires=A依赖B。候选记忆和细胞状态不是LSTM的额外门；不要把缓解问题改成保证解决问题。JSON每个P编号对应该页的关系数组。逐页处理，只能用该页列出的实体ID。每页最多三条最重要的明示关系；无直接关系则该页返回空数组。"
+      },
+      {
+        "role": "user",
+        "content": "{\"entities\": [{\"id\": \"attention\", \"label\": \"注意力机制\"}, {\"id\": \"bert\", \"label\": \"BERT\"}, {\"id\": \"decoder\", \"label\": \"解码器\"}, {\"id\": \"decoding\", \"label\": \"解码\"}, {\"id\": \"embedding\", \"label\": \"嵌入表示\"}, {\"id\": \"encoder\", \"label\": \"编码器\"}, {\"id\": \"encoder-decoder\", \"label\": \"编码器-解码器\"}, {\"id\": \"fnn\", \"label\": \"前馈神经网络（FNN）\"}, {\"id\": \"glove\", \"label\": \"GloVe\"}, {\"id\": \"gpt\", \"label\": \"GPT\"}, {\"id\": \"mask\", \"label\": \"掩码\"}, {\"id\": \"multihead\", \"label\": \"多头注意力\"}, {\"id\": \"positional\", \"label\": \"位置编码\"}, {\"id\": \"scaled-dot-product\", \"label\": \"缩放点积注意力\"}, {\"id\": \"softmax\", \"label\": \"Softmax\"}, {\"id\": \"training-data\", \"label\": \"训练数据\"}, {\"id\": \"transformer\", \"label\": \"Transformer\"}], \"pages\": [{\"id\": \"P1\", \"concepts_present\": [\"attention\", \"mask\", \"scaled-dot-product\", \"softmax\", \"transformer\"], \"lines\": {\"1\": \"Transformer模型\", \"2\": \"ScaledDot-Product\", \"3\": \"Attention\", \"4\": \"Linear\", \"5\": \"MatMul\", \"6\": \"Concat\", \"7\": \"SoftMax\", \"8\": \"Scaled Dot-Product\", \"9\": \"Mask (opt.)\", \"10\": \"Attention\", \"11\": \"Scale\", \"12\": \"Linear\", \"13\": \"Linear\", \"14\": \"Linear\", \"15\": \"MatMul\", \"16\": \"Page 36\"}}, {\"id\": \"P2\", \"concepts_present\": [\"decoder\", \"decoding\", \"embedding\", \"encoder\", \"encoder-decoder\", \"softmax\"], \"lines\": {\"1\": \"Decoding time step\", \"2\": \"3 \", \"3\": \"45\", \"4\": \"OUTPUT\", \"5\": \"Linear+Softmax\", \"6\": \"ENCODER\", \"7\": \"DECODER\", \"8\": \"ENCODER\", \"9\": \"DECODER\", \"10\": \"EMBEDDING\", \"11\": \"WITHTIME\", \"12\": \"SIGNAL\", \"13\": \"EMBEDDINGS\", \"14\": \"suis\", \"15\": \"étudiant\", \"16\": \"INPUT\", \"17\": \"Je\"}}, {\"id\": \"P3\", \"concepts_present\": [\"decoder\", \"decoding\", \"embedding\", \"encoder\", \"softmax\"], \"lines\": {\"1\": \"Decoding time step:\", \"2\": \"OUTPUT\", \"3\": \"Kencdec\", \"4\": \"encdec\", \"5\": \"Linear+Softmax\", \"6\": \"ENCODERS\", \"7\": \"DECODERS\", \"8\": \"EMBEDDING\", \"9\": \"WITHTIME\", \"10\": \"SIGNAL\", \"11\": \"EMBEDDINGS\", \"12\": \"étudiant\", \"13\": \"suis\", \"14\": \"PREVIOUS\", \"15\": \"INPUT\", \"16\": \"Je\", \"17\": \"OUTPUTS\"}}, {\"id\": \"P4\", \"concepts_present\": [\"attention\", \"decoder\", \"embedding\", \"fnn\", \"mask\", \"multihead\", \"positional\", \"softmax\", \"training-data\", \"transformer\"], \"lines\": {\"1\": \"Transformer模型\", \"2\": \"Probabilities\", \"3\": \"decoder中的masked multi-head\", \"4\": \"Softmax\", \"5\": \"attention和multi-head attention多了一\", \"6\": \"Linear\", \"7\": \"个masked，来遮挡t时刻的单词关注\", \"8\": \"Add&Norm\", \"9\": \"到t时刻之后的单词，正是有了这个\", \"10\": \"Feed\", \"11\": \"Forward\", \"12\": \"masked掩码矩阵，transformer才具\", \"13\": \"Add&Norm\", \"14\": \"Add&Norm\", \"15\": \"Multi-Head\", \"16\": \"备有推理能力。如果没有masked,\", \"17\": \"Feed\", \"18\": \"Attention\", \"19\": \"Forward\", \"20\": \"Nx\", \"21\": \"训练阶段loss会直降为0，也就是说\", \"22\": \"Add&Norm\", \"23\": \"Nx\", \"24\": \"Add&Norm\", \"25\": \"Masked\", \"26\": \"transformer完全拟合训练数据，因\", \"27\": \"Multi-Head\", \"28\": \"Multi-Head\", \"29\": \"Attention\", \"30\": \"Attention\", \"31\": \"为transformer拿着答案来输出单词，\", \"32\": \"在推理阶段，是推理不出正确的单\", \"33\": \"Positional\", \"34\": \"Positional\", \"35\": \"Encoding\", \"36\": \"Encoding\", \"37\": \"词的。\", \"38\": \"Input\", \"39\": \"Embedding\", \"40\": \"Embedding\", \"41\": \"Inputs\", \"42\": \"(shifted right)\", \"43\": \"Page 39\"}}, {\"id\": \"P5\", \"concepts_present\": [\"bert\", \"decoder\", \"encoder\", \"glove\", \"gpt\"], \"lines\": {\"1\": \"Evolutionary\", \"2\": \"Tr\", \"3\": \"Bard\", \"4\": \"GPT-4\", \"5\": \"Jurassic-2A21\", \"6\": \"Tree\", \"7\": \"ClaudeAV\", \"8\": \"LLaMAOO\", \"9\": \"2023\", \"10\": \"OPT-IMLO0\", \"11\": \"Anthropic\", \"12\": \"LM.V-53\", \"13\": \"Self-atti\", \"14\": \"AN\", \"15\": \"ChatGPTS\", \"16\": \"号ZN0078\", \"17\": \"Galactica0\", \"18\": \"Flan\", \"19\": \"PaLM\", \"20\": \"Sparrow\", \"21\": \"BLOOM\", \"22\": \"Open-Source\", \"23\": \"YaLM\", \"24\": \"MinervaG\", \"25\": \"Closed-Source\", \"26\": \"OPT0\", \"27\": \"PaLMG\", \"28\": \"Chinchillao\", \"29\": \"InstructGPT\", \"30\": \"GPT-NeOXO\", \"31\": \"ST-MOEG\", \"32\": \"LaMDA\", \"33\": \"2022\", \"34\": \"GLaMG\", \"35\": \"GopherO\", \"36\": \"ERNIE3.08\", \"37\": \"ntropic\", \"38\": \"LM\", \"39\": \"Cohere\", \"40\": \"MT-NLG\", \"41\": \"Jurassic-1421\", \"42\": \"GPT-JO\", \"43\": \"GPT-NeoO\", \"44\": \"Switdh\", \"45\": \"2021\", \"46\": \"MISG\", \"47\": \"DeBEKTa\", \"48\": \"GPT-3家\", \"49\": \"ELECTRAS\", \"50\": \"2020\", \"51\": \"BART00\", \"52\": \"A121\", \"53\": \"ALBERT\", \"54\": \"BERT\", \"55\": \"XLNetG\", \"56\": \"open source\", \"57\": \"ROBERTO\", \"58\": \"ERNTE福\", \"59\": \"closed source\", \"60\": \"GPT-2\", \"61\": \"2019\", \"62\": \"BERT\", \"63\": \"CPT-1S\", \"64\": \"ELMOA12ULMFLTF\", \"65\": \"Encoder-Only\", \"66\": \"Decoder-Only\", \"67\": \"2018\", \"68\": \"GLoVe\", \"69\": \"FastText\", \"70\": \"Nord2Vec\", \"71\": \"Page 40\"}}, {\"id\": \"P6\", \"concepts_present\": [\"attention\", \"fnn\", \"mask\", \"multihead\", \"positional\", \"softmax\", \"transformer\"], \"lines\": {\"1\": \"Transformer模型\", \"2\": \"Transformer模型\", \"3\": \"Probabilities\", \"4\": \"Softmax\", \"5\": \"Linear\", \"6\": \"Add&Nom\", \"7\": \"Feed\", \"8\": \"Forward\", \"9\": \"Add&Norm\", \"10\": \"Add&Nom\", \"11\": \"Multi-Head\", \"12\": \"Feed\", \"13\": \"Attention\", \"14\": \"Forward\", \"15\": \"Nx\", \"16\": \"Add&Nom\", \"17\": \"Nx\", \"18\": \"Add&Norm\", \"19\": \"Masked\", \"20\": \"Multi-Head\", \"21\": \"Multi-Head\", \"22\": \"Attention\", \"23\": \"Attention\", \"24\": \"Positional\", \"25\": \"Positional\", \"26\": \"Encoding\", \"27\": \"Encoding\", \"28\": \"有了模型架构以后，该如何让模型发挥效用呢？\", \"29\": \"(shifted right)\", \"30\": \"Page 41\"}}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 2304,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "P1": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "mask",
+                      "scaled-dot-product",
+                      "softmax",
+                      "transformer"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "mask",
+                      "scaled-dot-product",
+                      "softmax",
+                      "transformer"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P2": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "decoder",
+                      "decoding",
+                      "embedding",
+                      "encoder",
+                      "encoder-decoder",
+                      "softmax"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "decoder",
+                      "decoding",
+                      "embedding",
+                      "encoder",
+                      "encoder-decoder",
+                      "softmax"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P3": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "decoder",
+                      "decoding",
+                      "embedding",
+                      "encoder",
+                      "softmax"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "decoder",
+                      "decoding",
+                      "embedding",
+                      "encoder",
+                      "softmax"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P4": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "decoder",
+                      "embedding",
+                      "fnn",
+                      "mask",
+                      "multihead",
+                      "positional",
+                      "softmax",
+                      "training-data",
+                      "transformer"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "decoder",
+                      "embedding",
+                      "fnn",
+                      "mask",
+                      "multihead",
+                      "positional",
+                      "softmax",
+                      "training-data",
+                      "transformer"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P5": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "bert",
+                      "decoder",
+                      "encoder",
+                      "glove",
+                      "gpt"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "bert",
+                      "decoder",
+                      "encoder",
+                      "glove",
+                      "gpt"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P6": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "fnn",
+                      "mask",
+                      "multihead",
+                      "positional",
+                      "softmax",
+                      "transformer"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "attention",
+                      "fnn",
+                      "mask",
+                      "multihead",
+                      "positional",
+                      "softmax",
+                      "transformer"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-13T09:16:30.978680+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"P1\": [\n    {\n      \"subject\": \"scaled-dot-product\",\n      \"predicate\": \"is_a\",\n      \"object\": \"attention\",\n      \"start\": 2,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"softmax\",\n      \"predicate\": \"is_a\",\n      \"object\": \"attention\",\n      \"start\": 7,\n      \"end\": 8\n    },\n    {\n      \"subject\": \"mask\",\n      \"predicate\": \"is_a\",\n      \"object\": \"attention\",\n      \"start\": 9,\n      \"end\": 10\n    }\n  ],\n  \"P2\": [],\n  \"P3\": [],\n  \"P4\": [\n    {\n      \"subject\": \"multihead\",\n      \"predicate\": \"uses\",\n      \"object\": \"mask\",\n      \"start\": 3,\n      \"end\": 7\n    },\n    {\n      \"subject\": \"mask\",\n      \"predicate\": \"used_for\",\n      \"object\": \"decoder\",\n      \"start\": 7,\n      \"end\": 11\n    },\n    {\n      \"subject\": \"softmax\",\n      \"predicate\": \"used_for\",\n      \"object\": \"attention\",\n      \"start\": 4,\n      \"end\": 8\n    }\n  ],\n  \"P5\": [],\n  \"P6\": [\n    {\n      \"subject\": \"multihead\",\n      \"predicate\": \"is_a\",\n      \"object\": \"attention\",\n      \"start\": 11,\n      \"end\": 13\n    },\n    {\n      \"subject\": \"positional\",\n      \"predicate\": \"is_a\",\n      \"object\": \"attention\",\n      \"start\": 24,\n      \"end\": 26\n    },\n    {\n      \"subject\": \"softmax\",\n      \"predicate\": \"is_a\",\n      \"object\": \"attention\",\n      \"start\": 4,\n      \"end\": 6\n    }\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794561407,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 417,
+      "prompt_tokens": 2453,
+      "total_tokens": 2870,
+      "prompt_tokens_details": {
+        "cached_tokens": 288
+      }
+    },
+    "id": "chatcmpl-jWxRSvzw3Zjz0XxxWfE2kS2etRBJhGPr",
+    "timings": {
+      "cache_n": 288,
+      "prompt_n": 2165,
+      "prompt_ms": 2509.74,
+      "prompt_per_token_ms": 1.1592332563510392,
+      "prompt_per_second": 862.6391578410513,
+      "predicted_n": 417,
+      "predicted_ms": 12525.666,
+      "predicted_per_token_ms": 30.109774038461538,
+      "predicted_per_second": 33.21180686120802
+    }
+  },
+  "completed_at": "2026-11-13T09:16:47.274843+00:00",
+  "elapsed_s": 16.296152599999914
+}

@@ -29,10 +29,15 @@ from research.stage6_experiments import load_frozen
 from research.stage5_experiments import RecordingTransport, run_lock, settings_for
 from research.run_experiments import validate_scope, validate_evidence
 from research.evidence_metrics import evidence_metrics
+from research.corpus_snapshot import create_snapshot, load_snapshot, matching_snapshot, runtime_index
 
 METHODS = (*MODES, *TEXT_METHODS)
 GENERATOR = "course-common-generator-v2"
 SYSTEM = GROUNDING + "\n按给出的原文证据与辅助关系解释问题。引用必须来自原文证据的SOURCE头。"
+PROMPT_TEMPLATE = "问题：{question}\n\n原文证据：\n{context}\n\n辅助实体关系：\n{graph}"
+LLM_ONLY_SYSTEM = "用中文解释NLP问题；没有课程材料，不要伪造课程引用。"
+ENTITY_TOKENS = RELATION_TOKENS = 1500
+SEED = 20261104
 
 
 class RetrievalError(ValueError):
@@ -76,7 +81,36 @@ def write(path, value):
     tmp.replace(path)
 
 
-def plan(base, store, dataset_version, methods=METHODS, repeats=1):
+def planned_settings(s, count, methods, repeats=1):
+    tasks = count * len(methods) * repeats
+    s = settings_for(s, tasks, False)
+    expected_llm = tasks + count * sum(m in MODES and m != "naive" for m in methods) * repeats
+    expected_bge = count * sum(m in MODES or m in {"bge", "hybrid_text"} for m in methods) * repeats * 3
+    s.max_calls = expected_llm * 2
+    s.llm_input_cap = max(32768, expected_llm * 10000 * 2)
+    s.llm_output_cap = max(4096, expected_llm * 4096 * 2)
+    rates = (s.llm_input_price, s.llm_output_price, s.llm_cache_price)
+    s.llm_usd_cap = (
+        round((s.llm_input_cap * rates[0] + s.llm_output_cap * rates[1]) / 1e6, 6)
+        if all(rate is not None for rate in rates)
+        else None
+    )
+    s.embed_max_calls = s.kg_embedding_max_calls = max(2, expected_bge * 2)
+    s.kg_embedding_token_cap = max(8192, expected_bge * 1200 * 2)
+    s.embed_concurrency = 1
+    return s, tasks, expected_llm, expected_bge
+
+
+def text_admission(records):
+    return [
+        r["id"]
+        for r in records
+        if (r.get("research") or {}).get("index_support") != "sufficient"
+        or (r.get("research") or {}).get("text_sufficiency") != "sufficient"
+    ]
+
+
+def plan(base, store, dataset_version, methods=METHODS, repeats=1, *, read_only=False):
     if (
         not methods
         or len(set(methods)) != len(methods)
@@ -93,35 +127,23 @@ def plan(base, store, dataset_version, methods=METHODS, repeats=1):
         raise ValueError("至少15道人工获批可答题才可进行试点比较")
     if any(not r.get("research", {}).get("classification_confirmed") for r in records):
         raise ValueError("题集缺人工研究标签确认")
-    if frozen["kind"] == "answerable" and any(
-        r["research"]["text_sufficiency"] != "sufficient" for r in records
-    ):
-        raise ValueError("主要文本RAG对比需确认OCR可答；文本不足题保留在独立OCR/图示诊断集合")
+    if frozen["kind"] == "answerable" and text_admission(records):
+        raise ValueError("主要文本RAG对比需分别确认OCR及实际索引充分；待核验或不足题留在OCR/图示诊断集合")
     s = expansion_settings(base)
     if frozen["index_id"] != s.index_id:
         raise ValueError("知识库身份不一致")
     validate_evidence(records, store)
-    validate_scope(records, store, s)
-    text = TextBaseline.build(s, store)
-    tasks = len(records) * len(methods) * repeats
-    s = settings_for(s, tasks, False)
-    if s.llm_input_price is None or s.llm_output_price is None or s.llm_cache_price is None:
+    source_documents = validate_scope(records, store, s)
+    from backend.review6 import indexed_text_identity
+
+    indexed_text = indexed_text_identity(store, s.index_id)
+    if "indexed_text" in frozen and indexed_text != frozen["indexed_text"]:
+        raise ValueError("索引文本已改变，不能沿用冻结数据的实验计划")
+    text = TextBaseline.build(s, store, allow_build=not read_only)
+    snapshot_folder, snapshot = (matching_snapshot(s, text) if read_only else create_snapshot(s, store, text))
+    s, tasks, expected_llm, expected_bge_max = planned_settings(s, len(records), methods, repeats)
+    if s.llm_usd_cap is None:
         raise ValueError("缺少定价配置；先核价再生成费用上限")
-    graph_tasks = len(records) * sum(m in MODES and m != "naive" for m in methods) * repeats
-    expected_llm = tasks + graph_tasks
-    expected_bge_max = (
-        len(records) * sum(m in MODES or m in {"bge", "hybrid_text"} for m in methods) * repeats * 3
-    )
-    # New campaign limits, independent of old conditional caps; retry allowance is explicit.
-    s.max_calls = expected_llm * 2
-    s.llm_input_cap = max(32768, expected_llm * 10000 * 2)
-    s.llm_output_cap = max(4096, expected_llm * 4096 * 2)
-    s.llm_usd_cap = round(
-        (s.llm_input_cap * s.llm_input_price + s.llm_output_cap * s.llm_output_price) / 1e6, 6
-    )
-    s.embed_max_calls = s.kg_embedding_max_calls = max(2, expected_bge_max * 2)
-    s.kg_embedding_token_cap = max(8192, expected_bge_max * 1200 * 2)
-    s.embed_concurrency = 1
     index = s.data_dir / "indexes" / s.index_id / s.index_id
     current_graph = digest(index / "graph_chunk_entity_relation.graphml")
     if current_graph != frozen["graph_sha256"]:
@@ -132,6 +154,7 @@ def plan(base, store, dataset_version, methods=METHODS, repeats=1):
             "research/controlled_experiments.py",
             "research/evidence_metrics.py",
             "research/paired_analysis.py",
+            "research/corpus_snapshot.py",
             "backend/text_baseline.py",
             "backend/research_schema.py",
             "backend/rag.py",
@@ -148,15 +171,31 @@ def plan(base, store, dataset_version, methods=METHODS, repeats=1):
         "dataset_sha256": fingerprint(records),
         "dataset_file_sha256": frozen["dataset_sha256"],
         "index_id": s.index_id,
+        "corpus_snapshot": {"id": snapshot["id"], "manifest_sha256": digest(snapshot_folder / "manifest.json")},
+        "corpus": {
+            "pages": sorted(s.kg_scope["pages"], key=lambda page: (page["document_id"], page["page"])),
+            "documents": source_documents,
+            "scope_sha256": text.manifest["spec"]["scope_sha256"],
+            "ocr_parser": s.index_spec["parser"],
+            "ocr_revision": None,
+        },
         "graph_sha256": current_graph,
+        "indexed_text": indexed_text,
         "methods": list(methods),
         "repeats": repeats,
         "questions": len(records),
         "planned_tasks": tasks,
-        "seed": 20261104,
+        "seed": SEED,
         "generator": GENERATOR,
         "prompt_sha256": fingerprint(SYSTEM),
+        "prompt_template_sha256": fingerprint(PROMPT_TEMPLATE),
         "temperature": 0,
+        "max_output_tokens": s.llm_max_output,
+        "cache": {"lightrag_llm": False, "provider_cache_hits": "recorded"},
+        "dataset_splits": {
+            split: sum((row.get("research") or {}).get("split", "unassigned") == split for row in records)
+            for split in sorted({(row.get("research") or {}).get("split", "unassigned") for row in records})
+        },
         "context_tokens": s.context_tokens,
         "chunk_top_k": s.chunk_top_k,
         "top_k": s.top_k,
@@ -195,6 +234,7 @@ def plan(base, store, dataset_version, methods=METHODS, repeats=1):
         ).strip()
     except subprocess.CalledProcessError:
         campaign["git_commit"] = "uncommitted"
+    campaign["experiment_id"] = "course40-" + fingerprint(campaign)[:20]
     campaign["plan_hash"] = fingerprint(campaign)[:20]
     s.llm_budget_id = "rectification-" + campaign["plan_hash"] + "-llm"
     s.embed_budget_id = s.kg_embedding_budget_id = "rectification-" + campaign["plan_hash"] + "-bge"
@@ -215,7 +255,35 @@ class ControlledService(RAGService):
         )
         self.testing = False
         self.campaign = campaign
-        self.text = TextBaseline.build(s, store)
+        snapshot_folder = s.data_dir / "research_snapshots" / campaign["corpus_snapshot"]["id"]
+        snapshot = load_snapshot(snapshot_folder)
+        if digest(snapshot_folder / "manifest.json") != campaign["corpus_snapshot"]["manifest_sha256"]:
+            raise ValueError("实验清单绑定的研究快照已改变")
+        self.s.research_working_dir = runtime_index(snapshot_folder, output)
+        self.frozen_sources = {row["chunk_id"]: row for row in json.loads((snapshot_folder / "sources.json").read_text("utf-8"))}
+        self.text = TextBaseline(snapshot_folder / "text")
+        if self.text.manifest != campaign["text_baseline"]:
+            raise ValueError("执行加载的文本索引与实验清单不一致")
+        graph_path = self.s.research_working_dir / s.index_id / "graph_chunk_entity_relation.graphml"
+        self.loaded_index = {
+            "graph_sha256": digest(graph_path),
+            "text_index_id": self.text.manifest["id"],
+            "corpus_sha256": self.text.manifest["spec"]["corpus_sha256"],
+            "scope_sha256": self.text.manifest["spec"]["scope_sha256"],
+            "snapshot_id": snapshot["id"],
+        }
+        if self.loaded_index["graph_sha256"] != campaign["graph_sha256"]:
+            raise ValueError("执行加载的图谱与实验清单不一致")
+
+    def sources(self, data):
+        if self.testing:
+            return super().sources(data)
+        citations = []
+        for chunk in data.get("chunks", []):
+            row = self.frozen_sources.get(chunk.get("chunk_id"))
+            if row:
+                citations.append({**row, "reference_id": chunk.get("reference_id")})
+        return citations
 
     def authorize(self, action):
         grant = (
@@ -243,8 +311,8 @@ class ControlledService(RAGService):
                     top_k=self.s.top_k,
                     chunk_top_k=self.s.chunk_top_k,
                     max_total_tokens=self.s.context_tokens,
-                    max_entity_tokens=1500,
-                    max_relation_tokens=1500,
+                    max_entity_tokens=ENTITY_TOKENS,
+                    max_relation_tokens=RELATION_TOKENS,
                     enable_rerank=False,
                 ),
             )
@@ -273,13 +341,12 @@ class ControlledService(RAGService):
         citations, context, graph_text, packing = pack_context(
             citations, graph, self.s.context_tokens, self.s.chunk_top_k
         )
-        prompt = f"问题：{question}\n\n原文证据：\n{context}\n\n辅助实体关系：\n{graph_text}"
+        prompt = PROMPT_TEMPLATE.format(question=question, context=context, graph=graph_text)
+        system = SYSTEM
         if method == "llm_only":
-            answer = await self.provider.llm_client.llm(
-                question, "用中文解释NLP问题；没有课程材料，不要伪造课程引用。"
-            )
-        else:
-            answer = await self.provider.llm_client.llm(prompt, SYSTEM)
+            prompt, system = question, LLM_ONLY_SYSTEM
+        answer = await self.provider.llm_client.llm(prompt, system)
+        if method != "llm_only":
             try:
                 self.validate_citations(answer, citations)
             except ValueError as exc:
@@ -289,6 +356,8 @@ class ControlledService(RAGService):
             "citations": citations,
             "retrieval": raw,
             "packing": packing,
+            "generation_input_sha256": fingerprint([prompt, system]),
+            "loaded_index": self.loaded_index,
             "operation_id": op,
             "elapsed_s": time.perf_counter() - started,
         }
@@ -314,6 +383,7 @@ def task_summary(rows):
             state: sum(r["status"] == state for r in group)
             for state in [
                 "pending",
+                "not_run",
                 "success",
                 "model_error",
                 "retrieval_error",
@@ -395,6 +465,7 @@ async def execute(s, store, records, campaign, output, *, service_factory=Contro
                 write(file, row)
                 start = time.perf_counter()
                 event_start = len(getattr(service.provider, "events", []))
+                operation_id.set(None)
                 try:
                     result = await service.query(q["question"], m)
                     row.update(result, status="success")

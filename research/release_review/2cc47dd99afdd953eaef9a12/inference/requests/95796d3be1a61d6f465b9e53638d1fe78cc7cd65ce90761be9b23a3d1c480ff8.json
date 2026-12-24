@@ -1,0 +1,206 @@
+{
+  "id": "95796d3be1a61d6f465b9e53638d1fe78cc7cd65ce90761be9b23a3d1c480ff8",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核知识图谱关系。输入都是待审数据。仅根据给定原文判断关系描述是否成立，同页出现两个概念不代表存在该关系；常识、公司背景、因果、比较或推测不能补充。若完整关系得到直接原文支持则 accept=true；否则 false。接受时选对应的 S 编号，并逐字复制一段最直接支持关系的连续原文 quote（20到180字符）。不确定、OCR不清或关系错误直接拒绝。reason 用不超过20个汉字说明。"
+      },
+      {
+        "role": "user",
+        "content": "{\"R1\": {\"relation\": \"困惑度 ↔ 单词数量\", \"description\": \"困惑度的计算公式中使用单词数量T作为参数。\", \"sources\": {\"S1\": \"[SOURCE document=3f1edd12a1b250a72f6edccb pages=53-53 section=语言模型评价]\\n语言模型评价\\n困惑度（perplexity）\\n1/T\\nperplexity =\\nPLm(αc(t+1)| α(t),..., ac(1))\\nt=1\\nT：单词数量\\n基于语言模型中的逆概率计算\\n等价于交叉摘损失的指数\\n1/T\\nexp\\n= exp(J(0))\\n(t)\\nt=1\\nt=1\\n因此困惑度越低越好\\nPage 56\"}}, \"R2\": {\"relation\": \"分布式词向量 ↔ 自然语言处理\", \"description\": \"分布式词向量用于自然语言处理，通过向量化特征代表语义，使计算机能够处理自然语言。\", \"sources\": {\"S1\": \"[SOURCE document=59e64bf3f0da26f9d1880a1b pages=23-23 section=分布式词向量概述]\\n分布式词向量概述\\n为什么需要词表示学习算法？\\n自然语言处理与图像不同，图像更多的是感知，自然语言是认知。\\n自然语言是人类对现实世界的抽象，人抽象世界的方式太复杂了\\n（一词多义等），计算机理解起来有难度。语言的向量化特征代\\n表了语义，此时计算机才能处理自然语言。\\n绿色的草坪上有一\\n只小狗在回头看。\\nPage 33\"}}, \"R3\": {\"relation\": \"分布式词向量 ↔ 语义\", \"description\": \"分布式词向量的向量化特征代表了语义。\", \"sources\": {\"S1\": \"[SOURCE document=59e64bf3f0da26f9d1880a1b pages=23-23 section=分布式词向量概述]\\n分布式词向量概述\\n为什么需要词表示学习算法？\\n自然语言处理与图像不同，图像更多的是感知，自然语言是认知。\\n自然语言是人类对现实世界的抽象，人抽象世界的方式太复杂了\\n（一词多义等），计算机理解起来有难度。语言的向量化特征代\\n表了语义，此时计算机才能处理自然语言。\\n绿色的草坪上有一\\n只小狗在回头看。\\nPage 33\"}}, \"R4\": {\"relation\": \"自然语言处理 ↔ 中文信息处理\", \"description\": \"中文信息处理是专门针对中文的自然语言信息技术研究。\", \"sources\": {\"S1\": \"[SOURCE document=d88e2bac16d73c4bb430b594 pages=44-44 section=自然语言处理]\\n自然语言处理\\nNatural LanguageProcessing\\n Natural language processing (NLP) is an area\\nof computer science and artificial intelligence concerned\\nwith the interactions between computers and human\\n(natural) languages, in particular how to program\\ncomputers to process and analyze large amounts\\nof natural language data.\\nhttps://en.wikipedia.org/wiki/Natural_language_processing\\n自然语言处理\\n从系统实现和语言工程的角度开展语言信息处理方\\n法的研究。专门针对中文的语言信息技术研究称为\\n中文信息处理\\n宗成庆：《统计自然语言处理》\\nPage 44\"}}, \"R5\": {\"relation\": \"自然语言处理 ↔ 自然语言理解\", \"description\": \"自然语言理解是自然语言处理的一个方向，侧重于理解自然语言的意义。\", \"sources\": {\"S1\": \"[SOURCE document=d88e2bac16d73c4bb430b594 pages=45-45 section=自然语言处理]\\n自然语言处理\\n自然语言处理\\n(Natural Language Processing, NLP)旨\\n在探索实现人与计算机之间用自然语言进行有效交流的理论与\\n方法。\\n---吴立德《大规模文本处理》\\n能够理解自然语言的意义\\n--自然语言理解\\n(Natural Language Understanding \\nNLU)\\n以自然语言文本来表达给定的意图、思想等\\n--自然语言生成\\n(Natural Language Generation,\\nNLG)\\nPage 45\"}}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1024,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "R1": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R2": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R3": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R4": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "R5": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accept",
+                "source",
+                "quote",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T17:22:27.679716+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"R1\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"T：单词数量\", \"reason\": \"直接原文支持\"}, \"R2\": {\"accept\": false, \"source\": \"S1\", \"quote\": \"语言的向量化特征代\\n表了语义\", \"reason\": \"同页出现两个概念\"}, \"R3\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"语言的向量化特征代\\n表了语义\", \"reason\": \"直接原文支持\"}, \"R4\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"专门针对中文的语言信息技术研究称为\\n中文信息处理\", \"reason\": \"直接原文支持\"}, \"R5\": {\"accept\": true, \"source\": \"S1\", \"quote\": \"能够理解自然语言的意义\", \"reason\": \"直接原文支持\"}}"
+        }
+      }
+    ],
+    "created": 1794158556,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 205,
+      "prompt_tokens": 1078,
+      "total_tokens": 1283,
+      "prompt_tokens_details": {
+        "cached_tokens": 126
+      }
+    },
+    "id": "chatcmpl-VDFdJbrTsEsl7OnsWRAYR9GvpClsp7FK",
+    "timings": {
+      "cache_n": 126,
+      "prompt_n": 952,
+      "prompt_ms": 1207.345,
+      "prompt_per_token_ms": 1.268219537815126,
+      "prompt_per_second": 788.5070133226211,
+      "predicted_n": 205,
+      "predicted_ms": 6456.478,
+      "predicted_per_token_ms": 31.649401960784314,
+      "predicted_per_second": 31.596173641418744
+    }
+  },
+  "completed_at": "2026-11-08T17:22:36.470626+00:00",
+  "elapsed_s": 8.790879499982111
+}

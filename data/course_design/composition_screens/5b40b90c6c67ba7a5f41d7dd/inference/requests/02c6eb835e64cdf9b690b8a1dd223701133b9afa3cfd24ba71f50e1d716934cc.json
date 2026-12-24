@@ -1,0 +1,97 @@
+{
+  "id": "02c6eb835e64cdf9b690b8a1dd223701133b9afa3cfd24ba71f50e1d716934cc",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "根据提供的课程原文回答题目。对计算题使用课件给定的量，可根据题设计算。answer填写简短结果，citations填写实际使用的证据ID。缺少必要信息时，answer填写空字符串，citations填写空数组。不得用模型记忆补全缺失的课件信息。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"做一个均分练习：把大模型训练课件给出的 GPT-3 层数，按 Transformer 课件的 BLOOM 示例所用流水线组数均分。每组分到几层？\", \"evidence\": [{\"id\": \"E1\", \"text\": \"大模型的第一性原理\\nGPT-3(2020-05/06)\\n规模定律的公开验证，和API时代的开始\\n项目\\n内容\\nLanguageModels areFew-Shot Learners(arXiv\\n论文\\n2020-05-28,NeurlPS2020)\\n参数量\\n1750亿，96层，12288维，96头，序列长2048\\nfew-shot是\\\"推理时的适配\\\"，模型权重不变，示例只作为\\n上下文。能力存在于模型里，任务只是”把宅唤醒。\\n实验现象：SuperGLUE：zero-shot明显弱于微调的\\nRoBERTa-large，但few-shot反超。\\n核心论点\\n不再改权重，只在prompt里放几个例子\\nPage 24\"}, {\"id\": \"E2\", \"text\": \"Transformer应用\\n大规模预训练语言模型\\n>BLoOM使用Megatron-DeepSpeed框架进行训练，主要包含两个部分：\\nMegatron-LM提供张量并行能力和数据加载原语；DeepSpeed提供ZeRO\\n优化器、模型流水线以及常规的分布式训练组件。通过这种方式可以实\\n现数据、张量和流水线三维并行。\\n模型的8个副本在总共384个GPU上并行训练\\n张里井行\\n（数据并行性=8）\\n数据并行\\n模型参数划分到4个GPU\\n（张至并行性=4）\\n流水线井行\\n模型的各层分布在12组GPU上\\n（流水线井行性=12）\\nPage 78\"}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "answer": {
+              "type": "string"
+            },
+            "citations": {
+              "type": "array",
+              "maxItems": 2,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "E1",
+                  "E2"
+                ]
+              }
+            }
+          },
+          "required": [
+            "answer",
+            "citations"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-07T16:14:10.286442+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"answer\": \"每组分到8层\", \"citations\": [\"E1\", \"E2\"]}"
+        }
+      }
+    ],
+    "created": 1794068051,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 24,
+      "prompt_tokens": 517,
+      "total_tokens": 541,
+      "prompt_tokens_details": {
+        "cached_tokens": 77
+      }
+    },
+    "id": "chatcmpl-WVhsXxm05FEmQZKo6GXaWkZXz7TvXuxS",
+    "timings": {
+      "cache_n": 77,
+      "prompt_n": 440,
+      "prompt_ms": 738.268,
+      "prompt_per_token_ms": 1.6778818181818183,
+      "prompt_per_second": 595.9895322565789,
+      "predicted_n": 24,
+      "predicted_ms": 639.351,
+      "predicted_per_token_ms": 27.79786956521739,
+      "predicted_per_second": 35.97397986395579
+    }
+  },
+  "completed_at": "2026-11-07T16:14:11.919960+00:00",
+  "elapsed_s": 1.6335143000178505
+}

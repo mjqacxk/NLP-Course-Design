@@ -1,0 +1,155 @@
+{
+  "id": "925e009d685891e86a0b7d8b50b7d249068c162ac16e7f91393c63080d854956",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你在为NLP课程设计评测题。只依据给出的真实课件片段。输出自足、自然、能脱离这份输入直接提问的中文题干。不要提到单元、编号、上文、原文或页码。避免复述概念的标题作为完整得分点。每题给简明答案和必要得分点，每项写实际支持结论的片段编号、独立的事实表述和一段证据与答案中逐字共有的有辨识度的术语。原理题必须解释过程、机制或原因，比较题明确比较对象和维度，避免隐含的优劣结论。跨章题必须同时使用不同课件的两个片段。优先让第一步识别出的概念决定第二步要查的事实，保留明确的桥接概念。纯比较可归跨章，但不算多跳。每项关键事实分别引用对应片段；一段能独立回答就不要写成跨章题。数值公式题必须基于清晰的原文数字、带单位的量或可辨识的公式解释，不能从 OCR 猜测图形内容。缺少可靠依据时可少出题或返回空列表。每个指定类别和页的配额见任务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"最多两题，每页最多一题。答复必须给出有依据的数值、范围或比例。keyword带数字和相应单位或符号。\", \"categories\": [\"numeric_formula\"], \"sources\": {\"P1\": \"lec7 Language Model.pdf\", \"P2\": \"lec5 HMM.pdf\", \"P3\": \"lec9 RNN&LSTM.pdf\"}, \"fragments\": {\"P1-1\": \"最简单的概率模型\\n似然函数指的是取到指定样本集时的概率大小。\\nP(D) = k(1 - 0)N-k\\n这个现象之所以会发生，是因为这个现象（与其他现\\n象相比）发生的\", \"P1-4\": \"这个现象之所以会发生，是因为这个现象（与其他现\\n象相比）发生的\\n“可能性”最大，因此我们需要找到\\n使得似然函数最大的参数0。\\nMLE\", \"P1-7\": \"使得似然函数最大的参数0。\\nMLE\\nP(head)\\nhead\\nP(tail)\", \"P1-10\": \"head\\nP(tail)\\nktimes\\n\\\"K/N\\\"\\nN-k times\", \"P1-13\": \"\\\"K/N\\\"\\nN-k times\\n\\\"(N-k)/N\\\"\\nRepresentprobabilityby\\nOutcomeofrandomevents\", \"P1-16\": \"Representprobabilityby\\nOutcomeofrandomevents\\ncountingrelativefrequency\\nPage 12\", \"P2-1\": \"马尔科夫模型\\n计算马尔科夫链的状态序列\\n一个马尔科夫状态序列的概率可以通过计算形成该状\\n态序列的所有状态之间的转移弧上的概率乘积得出\\np(S1...., ST) = p(S1)x p(S2 I SI)x p(S3 I Si, S2)x ... × p(ST /Si....,ST-1)\", \"P2-4\": \"态序列的所有状态之间的转移弧上的概率乘积得出\\np(S1...., ST) = p(S1)x p(S2 I SI)x p(S3 I Si, S2)x ... × p(ST /Si....,ST-1)\\np(Si)x p(S2 / S1)x p(S3 / S2)×... × p(Sr/ST-1)\\n=TS1\\nIli=1 αs;Si+1\", \"P2-7\": \"=TS1\\nIli=1 αs;Si+1\\n其中，πi =p(q1 = Si)，为初始状态的概率。\\nPage 41\", \"P3-1\": \"RNN文本分类\\nCode\\n网络结构\\n#LSTMmodelpreparation，构建模型\\nEMBEDDING_SIZE=128\", \"P3-4\": \"#LSTMmodelpreparation，构建模型\\nEMBEDDING_SIZE=128\\nHIDDENLAYER SIZE=64\\n#隐层大小\\nmodel=Sequentialo\", \"P3-7\": \"#隐层大小\\nmodel=Sequentialo\\n#Sequential序贯模型，net通过ADD加入\\nembLayer-Embedding(vocab_size,EMBEDDING_SIZE,input_length-MAX_SENTENCE_LENGTH)\\nmodel.add（embLayer）#词表向量，vocab_size:2002;\", \"P3-10\": \"embLayer-Embedding(vocab_size,EMBEDDING_SIZE,input_length-MAX_SENTENCE_LENGTH)\\nmodel.add（embLayer）#词表向量，vocab_size:2002;\\nlstmCel1=LSTM(HIDDENLAYER_SIZE,dropout=0.25,recurrent_dropout=0.25)\\nmodel.add(lstmCell)\\nmodel.add（Dense（1））#全连接层\", \"P3-13\": \"model.add(lstmCell)\\nmodel.add（Dense（1））#全连接层\\nmodel.add(Activation(\\\"sigmoid\\\"))\\nPage 57\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1600,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "questions": {
+              "type": "array",
+              "maxItems": 2,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "answer": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "numeric_formula"
+                    ]
+                  },
+                  "bridge": {
+                    "type": "string"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "unit_id": {
+                          "type": "string",
+                          "enum": [
+                            "P1-1",
+                            "P1-4",
+                            "P1-7",
+                            "P1-10",
+                            "P1-13",
+                            "P1-16",
+                            "P2-1",
+                            "P2-4",
+                            "P2-7",
+                            "P3-1",
+                            "P3-4",
+                            "P3-7",
+                            "P3-10",
+                            "P3-13"
+                          ]
+                        },
+                        "claim": {
+                          "type": "string"
+                        },
+                        "keyword": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "unit_id",
+                        "claim",
+                        "keyword"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "question",
+                  "answer",
+                  "type",
+                  "bridge",
+                  "points"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "questions"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T13:46:08.475113+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"questions\": [{\"question\": \"根据lec7 Language Model.pdf中的内容，计算当有K次成功和N-k次失败时，成功概率的似然函数值是多少？\", \"answer\": \"K/N\", \"type\": \"numeric_formula\", \"bridge\": \"P1-13\", \"points\": [{\"unit_id\": \"P1-13\", \"claim\": \"似然函数中成功概率的计算方式为K/N\", \"keyword\": \"K/N\"}, {\"unit_id\": \"P1-10\", \"claim\": \"似然函数中成功概率的计算方式为K/N\", \"keyword\": \"K/N\"}]}]}"
+        }
+      }
+    ],
+    "created": 1794145573,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 145,
+      "prompt_tokens": 1101,
+      "total_tokens": 1246,
+      "prompt_tokens_details": {
+        "cached_tokens": 319
+      }
+    },
+    "id": "chatcmpl-KPUFBFy1FNDRBBelFCOD8O2NiIN1VXSC",
+    "timings": {
+      "cache_n": 319,
+      "prompt_n": 782,
+      "prompt_ms": 1072.101,
+      "prompt_per_token_ms": 1.3709731457800514,
+      "prompt_per_second": 729.4088896475238,
+      "predicted_n": 145,
+      "predicted_ms": 3979.469,
+      "predicted_per_token_ms": 27.635201388888888,
+      "predicted_per_second": 36.18573231755292
+    }
+  },
+  "completed_at": "2026-11-08T13:46:13.830953+00:00",
+  "elapsed_s": 5.355836300004739
+}

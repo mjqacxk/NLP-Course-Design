@@ -1,0 +1,88 @@
+{
+  "id": "85136b1be8515ccd723d4ed32109e8f9154e3f16ffa88ddaa3de16c3706634a6",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核NLP课程短答题。只批准技术相关、题干独立明确且参考片段直接答全的题。拒绝人物履历、时效性数据、离题例子、损坏OCR、孤立标题、语义不完整或问原理却只给例子的答案。语言不同可以批准，答案必须有确定含义。只返回批准的页码。"
+      },
+      {
+        "role": "user",
+        "content": "[{\"page\": 35, \"question\": \"什么是输出概率在自然语言处理中的作用？\", \"answer\": \"Output\\nProbabilities\"}, {\"page\": 82, \"question\": \"为什么需要优化模型以生成更贴近人类习惯的文本？\", \"answer\": \"类人对齐\"}, {\"page\": 42, \"question\": \"Self-attention在自然语言处理中的应用是什么？\", \"answer\": \"Self-attention的应用\"}]"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 120,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "approved_pages": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "approved_pages"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T11:37:59.185617+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"approved_pages\": [35, 82, 42]}"
+        }
+      }
+    ],
+    "created": 1794224281,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 17,
+      "prompt_tokens": 191,
+      "total_tokens": 208,
+      "prompt_tokens_details": {
+        "cached_tokens": 88
+      }
+    },
+    "id": "chatcmpl-i3Y68Cv6NdxuUgnhTjey8VMr0Fcyr0Qa",
+    "timings": {
+      "cache_n": 88,
+      "prompt_n": 103,
+      "prompt_ms": 308.306,
+      "prompt_per_token_ms": 2.99326213592233,
+      "prompt_per_second": 334.0836701199458,
+      "predicted_n": 17,
+      "predicted_ms": 515.065,
+      "predicted_per_token_ms": 32.1915625,
+      "predicted_per_second": 31.064040460912697
+    }
+  },
+  "completed_at": "2026-11-09T11:38:01.131639+00:00",
+  "elapsed_s": 1.946008200000506
+}

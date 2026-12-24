@@ -1,0 +1,157 @@
+{
+  "id": "304eea5028c81e7f6c07083fb7104c692962d8bceb01f8912312a6541c1e62fc",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你在为NLP课程设计评测题。只依据给出的真实课件片段。输出自足、自然、能脱离这份输入直接提问的中文题干。不要提到单元、编号、上文、原文或页码。避免复述概念的标题作为完整得分点。每题给简明答案和必要得分点，每项写实际支持结论的片段编号、独立的事实表述和一段证据与答案中逐字共有的有辨识度的术语。原理题必须解释过程、机制或原因，比较题明确比较对象和维度，避免隐含的优劣结论。跨章题必须同时使用不同课件的两个片段。优先让第一步识别出的概念决定第二步要查的事实，保留明确的桥接概念。纯比较可归跨章，但不算多跳。每项关键事实分别引用对应片段；一段能独立回答就不要写成跨章题。数值公式题必须基于清晰的原文数字、带单位的量或可辨识的公式解释，不能从 OCR 猜测图形内容。缺少可靠依据时可少出题或返回空列表。每个指定类别和页的配额见任务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"最多四题，每页最多一题。优先出原理和对照，至少两种题型。找不到可自足的问题可以略过该页。\", \"categories\": [\"definition\", \"principle\", \"comparison\"], \"sources\": {\"P1\": \"lec1 Introduction to NLP_1.pdf\", \"P2\": \"lec2 Introduction to NLP_2.pdf\", \"P3\": \"lec1 Introduction to NLP_1.pdf\", \"P4\": \"lec1 Introduction to NLP_1.pdf\"}, \"fragments\": {\"P1-1\": \"普遍语法(Universal Grammar,\\n, UG)\\n普遍语法并非某一种具体语言的语法，而是所有人类语言都必须遵循\\n的一套基本原则、条件和规则系统。它就像一个“语法的语法”，代\\n表了人类语言最深层的共性。\", \"P1-4\": \"的一套基本原则、条件和规则系统。它就像一个“语法的语法”，代\\n表了人类语言最深层的共性。\\n普遍语法是所有语言共有的、不可更改的底层规则。\\n参数：是不同语言之间存在差异的选项。例如，一个参数可能决定\\n主语是否可以省略”\", \"P1-7\": \"参数：是不同语言之间存在差异的选项。例如，一个参数可能决定\\n主语是否可以省略”\\n儿童在学习母语时，就像是根据听到的语言环境，将这些预设的开\\n关拨到正确的位置。一旦参数被设定，他们就掌握了这门特定语言的\\n语法。\", \"P1-10\": \"关拨到正确的位置。一旦参数被设定，他们就掌握了这门特定语言的\\n语法。\\nPage 31\", \"P2-1\": \"信息抽取任务\\n（关系抽取）\\nRelationextraction\\nidentify relations between entity under a set of\\nprespecified relation categories\", \"P2-4\": \"identify relations between entity under a set of\\nprespecified relation categories\\nORG-AFF\\nPER-SOC\\nPHYS\", \"P2-7\": \"PER-SOC\\nPHYS\\nTim[PER] met his wife Mary[PER] when he was working at MSRA(oRc) in Beijing[Loc].\\nPage 63\", \"P3-1\": \"现代语言学\\n三大假设\\n第一，天赋论假设 innateness Hypothesis\\n第二，\\n普遍语法 Universal Grammar\", \"P3-4\": \"第二，\\n普遍语法 Universal Grammar\\n第三，语言机能/习得机制Languagefaculty/\\nLanguage acquisition device\\n1，天赋论假设是哲学基础，回答了“语言能力从何而来”的根\", \"P3-7\": \"Language acquisition device\\n1，天赋论假设是哲学基础，回答了“语言能力从何而来”的根\\n本问题。\\n2，普遍语法是核心内容，具体说明了“我们天生拥有什么”。\\n3，语言习得机制是实现方式，解释了“这套天生的东西是如\", \"P3-10\": \"2，普遍语法是核心内容，具体说明了“我们天生拥有什么”。\\n3，语言习得机制是实现方式，解释了“这套天生的东西是如\\n何工作的”。\\nPage 29\", \"P4-1\": \"句法分析\\nNLP基础任务：\\n（句级）\\nSyntatic Parsing(Constituent Parsing)\\n Building the syntactic tree of a sentence\", \"P4-4\": \"Syntatic Parsing(Constituent Parsing)\\n Building the syntactic tree of a sentence\\nex: I saw the man with a telescope\\nParse tree\\n(ROOT (S (NP (PRP I)) (VP (VBD sawW) (NP (DT the) (NN\", \"P4-7\": \"Parse tree\\n(ROOT (S (NP (PRP I)) (VP (VBD sawW) (NP (DT the) (NN\\nman)(PP (IN with) (NP (DT a) (NN telescope)))D)\\nROOT\\nNP\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 1600,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "questions": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "answer": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "definition",
+                      "principle",
+                      "comparison"
+                    ]
+                  },
+                  "bridge": {
+                    "type": "string"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "unit_id": {
+                          "type": "string",
+                          "enum": [
+                            "P1-1",
+                            "P1-4",
+                            "P1-7",
+                            "P1-10",
+                            "P2-1",
+                            "P2-4",
+                            "P2-7",
+                            "P3-1",
+                            "P3-4",
+                            "P3-7",
+                            "P3-10",
+                            "P4-1",
+                            "P4-4",
+                            "P4-7"
+                          ]
+                        },
+                        "claim": {
+                          "type": "string"
+                        },
+                        "keyword": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "unit_id",
+                        "claim",
+                        "keyword"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "question",
+                  "answer",
+                  "type",
+                  "bridge",
+                  "points"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "questions"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T13:44:59.131222+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"questions\": [\n    {\n      \"question\": \"普遍语法（Universal Grammar）的定义是什么？它在语言学中的作用是什么？\",\n      \"answer\": \"普遍语法是一套所有人类语言都必须遵循的基本原则、条件和规则系统，代表了人类语言最深层的共性。它被认为是语言能力的底层规则，儿童在学习母语时，会根据语言环境将这些预设的参数拨到正确的位置，从而掌握特定语言的语法。\",\n      \"type\": \"principle\",\n      \"bridge\": \"普遍语法\",\n      \"points\": [\n        {\n          \"unit_id\": \"P1-1\",\n          \"claim\": \"普遍语法是所有语言共有的、不可更改的底层规则。\",\n          \"keyword\": \"普遍语法\"\n        },\n        {\n          \"unit_id\": \"P1-4\",\n          \"claim\": \"普遍语法是所有语言共有的、不可更改的底层规则。\",\n          \"keyword\": \"普遍语法\"\n        },\n        {\n          \"unit_id\": \"P1-7\",\n          \"claim\": \"儿童在学习母语时，就像是根据听到的语言环境，将这些预设的开关拨到正确的位置。\",\n          \"keyword\": \"参数\"\n        }\n      ]\n    },\n    {\n      \"question\": \"信息抽取任务中的关系抽取（Relation Extraction）是什么？它如何识别实体之间的关系？\",\n      \"answer\": \"信息抽取任务中的关系抽取是识别实体之间关系的任务，它基于预设的关系类别来判断实体之间的联系。例如，ORG-AFF表示组织与事件的关系，PER-SOC表示人物与社会的关系，PHYS表示物理关系。\",\n      \"type\": \"definition\",\n      \"bridge\": \"关系抽取\",\n      \"points\": [\n        {\n          \"unit_id\": \"P2-1\",\n          \"claim\": \"信息抽取任务中的关系抽取是识别实体之间关系的任务。\",\n          \"keyword\": \"关系抽取\"\n        },\n        {\n          \"unit_id\": \"P2-4\",\n          \"claim\": \"关系抽取基于预设的关系类别来判断实体之间的联系。\",\n          \"keyword\": \"关系类别\"\n        },\n        {\n          \"unit_id\": \"P2-7\",\n          \"claim\": \"PER-SOC表示人物与社会的关系，PHYS表示物理关系。\",\n          \"keyword\": \"PER-SOC\"\n        }\n      ]\n    },\n    {\n      \"question\": \"句法分析在NLP中的作用是什么？它如何构建句子的句法树？\",\n      \"answer\": \"句法分析是NLP的基础任务之一，用于构建句子的句法树，以展示句子的结构。例如，句子“I saw the man with a telescope”可以通过句法树分析出主语、谓语和宾语的结构关系。\",\n      \"type\": \"principle\",\n      \"bridge\": \"句法分析\",\n      \"points\": [\n        {\n          \"unit_id\": \"P4-1\",\n          \"claim\": \"句法分析是NLP基础任务之一，用于构建句子的句法树。\",\n          \"keyword\": \"句法分析\"\n        },\n        {\n          \"unit_id\": \"P4-4\",\n          \"claim\": \"句法分析用于构建句子的句法树，以展示句子的结构。\",\n          \"keyword\": \"句法树\"\n        },\n        {\n          \"unit_id\": \"P4-7\",\n          \"claim\": \"句法树展示了句子的结构，如主语、谓语和宾语的关系。\",\n          \"keyword\": \"句法树\"\n        }\n      ]\n    }\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794145516,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 765,
+      "prompt_tokens": 1143,
+      "total_tokens": 1908,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-xPzXWIBFtzNdw7T5UN2LlryxPbcM6usy",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 1140,
+      "prompt_ms": 1373.771,
+      "prompt_per_token_ms": 1.2050622807017544,
+      "prompt_per_second": 829.8326285822018,
+      "predicted_n": 765,
+      "predicted_ms": 15282.117,
+      "predicted_per_token_ms": 20.00277094240838,
+      "predicted_per_second": 49.993073603611336
+    }
+  },
+  "completed_at": "2026-11-08T13:45:16.015339+00:00",
+  "elapsed_s": 16.88570179999806
+}

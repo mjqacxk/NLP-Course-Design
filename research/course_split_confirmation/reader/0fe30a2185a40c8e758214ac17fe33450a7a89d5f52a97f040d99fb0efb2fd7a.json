@@ -1,0 +1,80 @@
+{
+ "request": {
+  "model": "qwen3-4b-q4km",
+  "temperature": 0,
+  "seed": 224,
+  "max_tokens": 240,
+  "stream": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "answers",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "a1": {
+       "type": "string"
+      },
+      "a2": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "a1",
+      "a2"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "按顺序分别简答两个问题；每项末尾用[P1]这样的编号注明直接支持该项的课件。证据不足请说明。"
+   },
+   {
+    "role": "user",
+    "content": "（1）课件的计算成本比较中，两种 BERT 配置训练天数相同。只比较所列 TPU 数量，大配置是基础配置的几倍？\n（2）RNN-LM是基于什么进行训练的？\n[P1] RNN-LM文本生成\nHowdowetrainsuchanRNN?\npredictthe next char\n. Cut text to segments (with overlap).\n.E.g.,seglen=40 and stride=3.\nMachinelearning isa subset ofartificial intelligence in\nthe field of computer science that often uses statistical\nprogressively improve performance on a specific task) with\nsequence (char-level)\ndata, without being explicitly programmed.The name machine\nlearning was coined in 1959 by Arthur Samuel.\ninputtext\nPage41\n[P2] 主观题\n10分\nRNN模型+注意力机制的过程应该是怎样的?\n[P3] Cost of Computation\n·BERTBase\n.110Mparameters.\n.16 TPUs,4 days of training (without hyper-parameter tuning.)\n·BERT Large\n235Mparameters.\n.64 TPUs, 4 days of training (without hyper-parameter tuning.)\n[P4] 大模型发展历程\nTransformer之后，NLP卡在哪里？\nBERT架构的核心痛点在于：\n不具备通用能力。一个任务一份标注数据：微调范式要求每个下游任务\n都有标注，成本高、迁移慢，而且模型学完新任务会忘掉旧任务。\n>不会“回答问题。prompt输入、文本输出这条通路在BERT上不自然。\n当时普遍认为”堆参数，性能最终会饱和“，只能不停的修改模型架构，\n引入更多的模式。\nPage 21"
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{ \"a1\": \"BERT Large 是基础配置的 2.17 倍。\",\"a2\": \"RNN-LM 是基于字符序列进行训练的。\" }"
+    }
+   }
+  ],
+  "created": 1796133820,
+  "model": "qwen3-4b-q4km",
+  "system_fingerprint": "b12143-2bc46baa9",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 46,
+   "prompt_tokens": 408,
+   "total_tokens": 454,
+   "prompt_tokens_details": {
+    "cached_tokens": 42
+   }
+  },
+  "id": "chatcmpl-F8aV7k6jz1NDgygfyrBVPBilxAoAGMeX",
+  "timings": {
+   "cache_n": 42,
+   "prompt_n": 366,
+   "prompt_ms": 250.516,
+   "prompt_per_token_ms": 0.6844699453551912,
+   "prompt_per_second": 1460.9845279343435,
+   "predicted_n": 46,
+   "predicted_ms": 880.227,
+   "predicted_per_token_ms": 19.5606,
+   "predicted_per_second": 51.123176180689754
+  }
+ }
+}

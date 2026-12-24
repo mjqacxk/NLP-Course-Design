@@ -1,0 +1,88 @@
+{
+  "id": "2770fe27898820086b704c1ad41c47ffd1d9cd16c3cbf0b820baee40f6bbaba1",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "审核NLP课程短答题。只批准技术相关、题干独立明确且参考片段直接答全的题。拒绝人物履历、时效性数据、离题例子、损坏OCR、孤立标题、语义不完整或问原理却只给例子的答案。语言不同可以批准，答案必须有确定含义。只返回批准的页码。"
+      },
+      {
+        "role": "user",
+        "content": "[{\"page\": 2, \"question\": \"硬模型和软模型在分类任务中的区别是什么？\", \"answer\": \"硬模型：基于确定性规则或绝对阈值做出“非黑即白”的决策（输出为离散标签）。（对于二分类任务，其输出就是0和1)\"}]"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 120,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "approved_pages": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "approved_pages"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-09T11:47:36.738435+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"approved_pages\": [2]}"
+        }
+      }
+    ],
+    "created": 1794224858,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 8,
+      "prompt_tokens": 161,
+      "total_tokens": 169,
+      "prompt_tokens_details": {
+        "cached_tokens": 89
+      }
+    },
+    "id": "chatcmpl-cWRkuOD9qEj1FVisPEcLxu96ZuOmCxEB",
+    "timings": {
+      "cache_n": 89,
+      "prompt_n": 72,
+      "prompt_ms": 290.511,
+      "prompt_per_token_ms": 4.034875,
+      "prompt_per_second": 247.8391523900988,
+      "predicted_n": 8,
+      "predicted_ms": 323.769,
+      "predicted_per_token_ms": 46.25271428571428,
+      "predicted_per_second": 21.62035278238497
+    }
+  },
+  "completed_at": "2026-11-09T11:47:38.581283+00:00",
+  "elapsed_s": 1.8428352000191808
+}

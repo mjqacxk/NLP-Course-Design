@@ -1,0 +1,123 @@
+{
+  "id": "945af59d5d1bc0d66d301e37315fc3177385ce61bba8325b44233370bdf05cd9",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核两道题。只依据原文判断参考答案、必要得分点是否全部有据，题干是否清晰完整。多证据题检查是否确需两页。比较题检查双方依据。缺失依据、因果编造或图示仅有OCR均不应判supported。用简短中文说明原因。这是自主Silver审核。"
+      },
+      {
+        "role": "user",
+        "content": "{\"pages\": {\"S1\": \"知识回顾\\n自然语言处理的发展过程：\\nEdwardFeigenbaum\\nJudeaPearl\\n专家系统由知识库与推理机\\n概率与统计方法被引入自\\n构成，知识库存储事实和规\\n然语言处理，模型从符号\\n则，推理机则基于知识库进\\n系统推演转变为数据驱动\\n行推理\\n学习\\n1960\\n1980\\n1990\\n2010\\nNoamChomsky\\nYann LeCun\\n20世纪50年代后，词法、句\\n2010年后神经网络兴起，\\n法、语法规则被广泛应用于\\n将数据驱动的效果推到新\\n自然语言理解\\n高位，成为当前自然语言\\n处理主要范式\\nPage 4\", \"S2\": \"杰弗里·辛顿教授的观点\\n杰弗里·辛顿\\nWAIC2025\\nWANIC2025\\nGeoffreyHinton\\nENENEHARECRUM\\n2024年适员年买、2018年图奖区排\\n草大多纪多大平计屏机科宇名聚数程\\nWAIC\\nPage 38\"}, \"questions\": {\"first\": {\"question\": \"什么是自然语言处理的发展历程？\", \"answer\": \"自然语言处理的发展历程包括符号系统、专家系统、概率与统计方法，以及2010年后神经网络的兴起，最终形成数据驱动的范式。\", \"points\": [{\"source\": \"S1\", \"quote\": \"自然语言处理的发展过程：EdwardFeigenbaum JudeaPearl 专家系统由知识库与推理机 构成，知识库存储事实和规则，推理机则基于知识库进行推理 系统推演转变为数据驱动 学习 1960 1980 1990 2010 NoamChomsky Yann LeCun 20世纪50年代后，词法、句 法、语法规则被广泛应用于 自然语言理解 高位，成为当前自然语言 处理主要范式\", \"keyword\": \"自然语言处理\"}, {\"source\": \"S2\", \"quote\": \"杰弗里·辛顿教授的观点 杰弗里·辛顿 WAIC2025 WANIC2025 GeoffreyHinton ENENEHARECRUM 2024年适员年买、2018年图奖区排 草大多纪多大平计屏机科宇名聚数程 WAIC\", \"keyword\": \"自然语言处理\"}]}, \"second\": {\"question\": \"自然语言处理的发展历程中，符号系统与数据驱动范式有何区别？\", \"answer\": \"符号系统基于规则和知识库，而数据驱动范式依赖神经网络和大规模数据，后者在2010年后成为主流。\", \"points\": [{\"source\": \"S1\", \"quote\": \"系统推演转变为数据驱动 学习 1960 1980 1990 2010 NoamChomsky Yann LeCun 20世纪50年代后，词法、句 法、语法规则被广泛应用于 自然语言理解 高位，成为当前自然语言 处理主要范式\", \"keyword\": \"数据驱动\"}, {\"source\": \"S1\", \"quote\": \"专家系统由知识库与推理机 构成，知识库存储事实和规则，推理机则基于知识库进行推理\", \"keyword\": \"符号系统\"}]}}, \"types\": [\"definition\", \"comparison\"]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 512,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:14:53.036991+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"题干清晰，答案依据S1和S2中的内容，正确概括了自然语言处理的发展历程。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"题干清晰，答案依据S1中的内容，正确区分了符号系统与数据驱动范式的区别。\"}}"
+        }
+      }
+    ],
+    "created": 1794125697,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 85,
+      "prompt_tokens": 879,
+      "total_tokens": 964,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-FrqEE5B5CLP9llVWhRBXbky4eUVn6h4X",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 876,
+      "prompt_ms": 1182.618,
+      "prompt_per_token_ms": 1.3500205479452054,
+      "prompt_per_second": 740.72946631964,
+      "predicted_n": 85,
+      "predicted_ms": 2580.878,
+      "predicted_per_token_ms": 30.7247380952381,
+      "predicted_per_second": 32.54706344120102
+    }
+  },
+  "completed_at": "2026-11-08T08:14:57.920689+00:00",
+  "elapsed_s": 4.88368790000095
+}

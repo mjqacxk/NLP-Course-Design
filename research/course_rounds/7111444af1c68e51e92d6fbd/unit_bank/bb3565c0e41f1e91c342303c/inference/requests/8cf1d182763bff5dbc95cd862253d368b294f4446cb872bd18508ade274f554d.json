@@ -1,0 +1,144 @@
+{
+  "id": "8cf1d182763bff5dbc95cd862253d368b294f4446cb872bd18508ade274f554d",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核问题自足性、参考答案每个事实和选中单元的支持关系。不能仅因为词相同就判支持。无因果依据时不得支持原因解释。图表数字或角色关系不明时判不支持。每项简短说明。自主Silver标签。"
+      },
+      {
+        "role": "user",
+        "content": "{\"questions\": {\"first\": {\"question\": \"在S1单元中，数据构建的目的是什么？\", \"answer\": \"数据构建的目的是为基于机器学习的方法提供训练所需的数据。\", \"type\": \"definition\", \"unit_id\": \"S1-0\", \"keyword\": \"数据构建\"}, \"second\": {\"question\": \"在S2单元中，自然语言理解的定义是什么？\", \"answer\": \"自然语言理解是指能够理解自然语言的意义。\", \"type\": \"definition\", \"unit_id\": \"S2-6\", \"keyword\": \"自然语言理解\"}, \"roles\": {\"supported\": true, \"unit_id\": \"S2-6\", \"first_question\": \"自然语言理解的定义是什么？\", \"first_value\": \"能够理解自然语言的意义\", \"second_question\": \"自然语言理解的目的是什么？\", \"second_value\": \"以自然语言文本来表达给定的意图、思想等\"}}, \"evidence\": {\"first\": \"NLP研究方法\\n基于机器学习的方法\\n数据构建\", \"second\": \"能够理解自然语言的意义\\n--自然语言理解\\n(Natural Language Understanding\", \"roles\": \"能够理解自然语言的意义\\n--自然语言理解\\n(Natural Language Understanding\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 640,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "roles": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "clear": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "supported",
+                "clear",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second",
+            "roles"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T08:30:20.671435+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"supported\": true, \"clear\": true, \"reason\": \"问题‘在S2单元中，自然语言理解的定义是什么？’的答‘自然语言理解是指能够理解自然语言的意义。’与‘自然语言理解’的定义直接对应，且在‘evidence’中明确提到‘能够理解自然语言的意义’是‘自然语言理解’的定义。\"}, \"second\": {\"supported\": true, \"clear\": true, \"reason\": \"问题‘在S2单元中，自然语言理解的目的是什么？’的答‘以自然语言文本来表达给定的意图、思想等’与‘自然语言理解’的定义和目的在‘evidence’中有所关联，且‘自然语言理解’被定义为‘能够理解自然语言的意义’，而其目的与‘表达意图、思想’一致。\"}, \"roles\": {\"supported\": true, \"clear\": true, \"reason\": \"‘能够理解自然语言的意义’被明确标注为‘自然语言理解’的定义，且在‘roles’中直接对应‘自然语言理解’的定义，符合支持关系。\"}}"
+        }
+      }
+    ],
+    "created": 1794126629,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 242,
+      "prompt_tokens": 335,
+      "total_tokens": 577,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      }
+    },
+    "id": "chatcmpl-zNgf2r0XqnoOYVuuiNLE4XoS9s87AZUI",
+    "timings": {
+      "cache_n": 3,
+      "prompt_n": 332,
+      "prompt_ms": 611.974,
+      "prompt_per_token_ms": 1.8432951807228917,
+      "prompt_per_second": 542.5067078013118,
+      "predicted_n": 242,
+      "predicted_ms": 7207.826,
+      "predicted_per_token_ms": 29.907991701244814,
+      "predicted_per_second": 33.435879278994804
+    }
+  },
+  "completed_at": "2026-11-08T08:30:29.643078+00:00",
+  "elapsed_s": 8.971628400002373
+}

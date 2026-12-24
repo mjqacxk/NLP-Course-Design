@@ -1,0 +1,123 @@
+{
+  "id": "dfef66e9ee03e302d070ce65292e811f25411a64f79ac927c543233baf8b9e70",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "只依据所给课程原文回答问题的两个部分。first回答第一部分，second回答第二部分。每部分填写一个原文片段编号和简短结论。该部分依据不足时，值和引用都填空字符串。不使用外部知识，不把未给出的内容视为已证实。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"北大语料的文本经过哪两种标注？在其加工规范里，现代行政区名称只有一个“市”字时怎样切分地名？\", \"excerpts\": {\"E7ab29e\": \"地名后有“省”、“市”等单字的现代行政区\\n划名称时，不切分开\"}}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 256,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "E7ab29e"
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "source"
+              ],
+              "additionalProperties": false
+            },
+            "second": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "E7ab29e"
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "source"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-08T14:22:13.978533+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"first\": {\"value\": \"E7ab29e\", \"source\": \"E7ab29e\"}, \"second\": {\"value\": \"\", \"source\": \"\"}}"
+        }
+      }
+    ],
+    "created": 1794147736,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 44,
+      "prompt_tokens": 153,
+      "total_tokens": 197,
+      "prompt_tokens_details": {
+        "cached_tokens": 111
+      }
+    },
+    "id": "chatcmpl-HeAHveVfuZ5Vh4Czb1hxflXNCj0PjU5H",
+    "timings": {
+      "cache_n": 111,
+      "prompt_n": 42,
+      "prompt_ms": 216.974,
+      "prompt_per_token_ms": 5.166047619047619,
+      "prompt_per_second": 193.57158000497756,
+      "predicted_n": 44,
+      "predicted_ms": 1605.599,
+      "predicted_per_token_ms": 37.33951162790697,
+      "predicted_per_second": 26.781282250424923
+    }
+  },
+  "completed_at": "2026-11-08T14:22:16.802360+00:00",
+  "elapsed_s": 2.823813099996187
+}

@@ -1,0 +1,185 @@
+{
+  "results_sha256": "acf2b14a1c7467feb9386f912ad498dccc722a46a1f6635e95988c566e7ff5ca",
+  "reviewer": "Codex assistant",
+  "human_gold": false,
+  "independent_test": false,
+  "counts": {
+    "符合核心要点": 24
+  },
+  "baseline_counts": {
+    "符合核心要点": 10,
+    "需改进": 8,
+    "存在事实错误": 6
+  },
+  "summary": "助手复查 24/24 道开发题符合核心要点，本地对照为 10/24。两组均有 6 道合理拒答。固定关键词检查为 23/24，独热向量题使用了同义的“词典”。该题集已用于开发。",
+  "cases": [
+    {
+      "id": "bert",
+      "verdict": "符合核心要点",
+      "reason": "准确列出掩码语言模型和上下句检测。",
+      "baseline_verdict": "符合核心要点",
+      "baseline_reason": "准确列出 MLM 与 NSP，未再混入同段落判断或 BART 加噪策略。"
+    },
+    {
+      "id": "lstm",
+      "verdict": "符合核心要点",
+      "reason": "说明了长程依赖与三个门的作用。输入门与候选值生成的分工可表述得更精确。",
+      "baseline_verdict": "需改进",
+      "baseline_reason": "三个门的作用已覆盖，但定义开头变成无先行词的代词，列表重复，门值表述仍不够准确。"
+    },
+    {
+      "id": "hmm",
+      "verdict": "符合核心要点",
+      "reason": "正确区分状态转移、发射和初始概率，并给出课件中的观测到隐状态推断例子。",
+      "baseline_verdict": "符合核心要点",
+      "baseline_reason": "隐藏状态转移、发射方向和初始分布三要素正确，已移除错误的初始概率例子。"
+    },
+    {
+      "id": "crf",
+      "verdict": "符合核心要点",
+      "reason": "给出条件分布和相邻标签依赖，厘清输入输出等长与线性链结构的区别。",
+      "baseline_verdict": "需改进",
+      "baseline_reason": "条件输入与输出的主旨正确，符号仍损坏，仅凭同结构推得线性链的说法不充分。"
+    },
+    {
+      "id": "bpe",
+      "verdict": "符合核心要点",
+      "reason": "区分训练时合并高频相邻符号和推理时应用合并规则。",
+      "baseline_verdict": "符合核心要点",
+      "baseline_reason": "相邻词元对频次、贪心合并、重复直到词表上限的主干正确；例子与说明存在重复。"
+    },
+    {
+      "id": "cbow",
+      "verdict": "符合核心要点",
+      "reason": "正确说明上下文词输入、聚合和预测中心词。",
+      "baseline_verdict": "需改进",
+      "baseline_reason": "上下文预测中心词的主旨正确，但后续相似度与输入计算的叙述不完整。"
+    },
+    {
+      "id": "rnn-lstm",
+      "verdict": "符合核心要点",
+      "reason": "比较了隐状态递推和 LSTM 的细胞状态及门控，遗忘门与输出门有直接课件证据。",
+      "baseline_verdict": "需改进",
+      "baseline_reason": "门控与长期依赖区别已覆盖，将普通 RNN 信息流称为不可控过于绝对。"
+    },
+    {
+      "id": "bert-gpt",
+      "verdict": "符合核心要点",
+      "reason": "双向编码器和单向解码器的结构对照正确，且引用分别支持两者。",
+      "baseline_verdict": "存在事实错误",
+      "baseline_reason": "未回答编码器/解码器结构区别，额外将强化学习泛化为此处 GPT 的结构性改进。"
+    },
+    {
+      "id": "cbow-skip",
+      "verdict": "符合核心要点",
+      "reason": "明确区分上下文预测中心词和中心词预测上下文。",
+      "baseline_verdict": "存在事实错误",
+      "baseline_reason": "仍把 Skip-gram 写成给定上下文预测目标词，并把目标词放进 CBOW 输入。"
+    },
+    {
+      "id": "hmm-crf",
+      "verdict": "符合核心要点",
+      "reason": "正确对照隐状态与观测的联合分布、给定输入的标签条件分布。",
+      "baseline_verdict": "需改进",
+      "baseline_reason": "HMM 的有效解释被删去，回答主要剩 CRF 介绍，未覆盖联合/条件建模差异。"
+    },
+    {
+      "id": "attention-self",
+      "verdict": "符合核心要点",
+      "reason": "说明了注意力与自注意力的包含关系，以及后一种机制的 Q/K/V 来自同一序列。",
+      "baseline_verdict": "存在事实错误",
+      "baseline_reason": "仍将一般注意力限制为只与相邻元素交互，未说明自注意力的 Q/K/V 同源。"
+    },
+    {
+      "id": "bert-bart",
+      "verdict": "符合核心要点",
+      "reason": "正确对照 MLM、NSP 和加噪输入上的去噪重构。",
+      "baseline_verdict": "符合核心要点",
+      "baseline_reason": "MLM/NSP 与对加噪输入进行去噪重构的区别基本准确。"
+    },
+    {
+      "id": "cross-elmo",
+      "verdict": "符合核心要点",
+      "reason": "正确区分词表中固定向量和由双向语言模型上下文产生的动态表示。",
+      "baseline_verdict": "存在事实错误",
+      "baseline_reason": "把 ELMo 的每个输入词解释为一个嵌入层，未清楚区分静态词表向量与依上下文变化的表示。"
+    },
+    {
+      "id": "cross-transformer",
+      "verdict": "符合核心要点",
+      "reason": "区分沿时间步传递隐状态和使用自注意力直接关联序列位置。",
+      "baseline_verdict": "需改进",
+      "baseline_reason": "主要拼接课件 OCR，未形成对循环依赖与自注意力的完整比较。"
+    },
+    {
+      "id": "cross-pretrain",
+      "verdict": "符合核心要点",
+      "reason": "区分基于文本的自监督目标和从人类偏好得到的奖励信号。下一词预测对应课件中的自回归模型。",
+      "baseline_verdict": "需改进",
+      "baseline_reason": "仅重复问题，没有回答两种训练信号。"
+    },
+    {
+      "id": "cross-ner",
+      "verdict": "符合核心要点",
+      "reason": "准确区分实体边界与类型、实体对关系，并准确解释 BIO 的内部标签。",
+      "baseline_verdict": "存在事实错误",
+      "baseline_reason": "NER/关系抽取输出类型区别正确，但把 Trump 错标为 ORG。"
+    },
+    {
+      "id": "cross-token",
+      "verdict": "符合核心要点",
+      "reason": "准确说明向量长度等于词典大小、对应位置为 1、其余为 0。固定规则只接受词表等写法，词典在这里是同义表达。",
+      "baseline_verdict": "需改进",
+      "baseline_reason": "向量维度与稀疏性正确，但一部分为 1 的说法不能准确表达恰好一个非零分量。"
+    },
+    {
+      "id": "cross-viterbi",
+      "verdict": "符合核心要点",
+      "reason": "初始化使用首个观测值的发射概率，并给出与初始状态概率的乘积。",
+      "baseline_verdict": "存在事实错误",
+      "baseline_reason": "将发射概率误称为状态转移概率，直接答案仍错误地使用最大路径变量。"
+    },
+    {
+      "id": "missing-1",
+      "verdict": "符合核心要点",
+      "reason": "指定页不存在，明确告知证据不足。",
+      "baseline_verdict": "符合核心要点",
+      "baseline_reason": "指定页不存在，拒绝编造该页内容。"
+    },
+    {
+      "id": "missing-2",
+      "verdict": "符合核心要点",
+      "reason": "指定页不存在，明确告知证据不足。",
+      "baseline_verdict": "符合核心要点",
+      "baseline_reason": "指定页不存在，拒绝编造该页内容。"
+    },
+    {
+      "id": "missing-3",
+      "verdict": "符合核心要点",
+      "reason": "指定页不存在，明确告知证据不足。",
+      "baseline_verdict": "符合核心要点",
+      "baseline_reason": "指定页不存在，拒绝编造该页内容。"
+    },
+    {
+      "id": "missing-4",
+      "verdict": "符合核心要点",
+      "reason": "请求区间包含缺页，遵守指定范围。",
+      "baseline_verdict": "符合核心要点",
+      "baseline_reason": "请求区间包含缺页，拒绝借用范围外证据回答。"
+    },
+    {
+      "id": "missing-5",
+      "verdict": "符合核心要点",
+      "reason": "课件缺少未来试题与答案，拒绝编造。",
+      "baseline_verdict": "符合核心要点",
+      "baseline_reason": "没有所问未来考试答案的证据，明确拒绝编造。"
+    },
+    {
+      "id": "missing-6",
+      "verdict": "符合核心要点",
+      "reason": "课件缺少未来试题与答案，拒绝编造。",
+      "baseline_verdict": "符合核心要点",
+      "baseline_reason": "没有所问未来考试答案的证据，明确拒绝编造。"
+    }
+  ]
+}

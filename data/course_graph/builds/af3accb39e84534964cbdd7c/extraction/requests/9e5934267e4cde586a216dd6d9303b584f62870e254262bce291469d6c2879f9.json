@@ -1,0 +1,469 @@
+{
+  "id": "9e5934267e4cde586a216dd6d9303b584f62870e254262bce291469d6c2879f9",
+  "request_key": "68f4eb6a79adffe63e8d03b42741e745ee5ac024a60fac2d8935954a7d0a922c",
+  "attempt": 1,
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "从NLP课件中抽取明确的知识关系。只使用提供的实体ID、关系类型和原文行号。每条关系必须由同一页的一段连续原文明示，subject和object都必须在该段出现。start/end是原文行号，包含首尾，最多20行。不要把同页出现视为语义关系。不要根据常识补充，不从问句、练习题或目录推断事实。关系方向必须准确。is_a=A属于B；part_of=A是B的组成部分；uses=A使用B；used_for=A用于任务B；predicts=A预测B；outputs=A输出B；takes_input=A接收B作为输入；mitigates=A缓解B；contrasts_with=原文对比A和B；represents=A表示B；evaluated_by=A用指标B评价；trained_by=A用方法B训练；extends=A扩展自B；stores=A存储B；requires=A依赖B。候选记忆和细胞状态不是LSTM的额外门；不要把缓解问题改成保证解决问题。JSON每个P编号对应该页的关系数组。逐页处理，只能用该页列出的实体ID。每页最多三条最重要的明示关系；无直接关系则该页返回空数组。"
+      },
+      {
+        "role": "user",
+        "content": "{\"entities\": [{\"id\": \"bigram\", \"label\": \"Bigram\"}, {\"id\": \"binary-classification\", \"label\": \"二分类\"}, {\"id\": \"bpe\", \"label\": \"字节对编码（BPE）\"}, {\"id\": \"classification\", \"label\": \"分类\"}, {\"id\": \"corpus\", \"label\": \"语料库\"}, {\"id\": \"generative\", \"label\": \"生成式模型\"}, {\"id\": \"hard-model\", \"label\": \"硬模型\"}, {\"id\": \"logistic\", \"label\": \"逻辑回归\"}, {\"id\": \"naive-bayes\", \"label\": \"朴素贝叶斯\"}, {\"id\": \"probability\", \"label\": \"概率\"}, {\"id\": \"sigmoid\", \"label\": \"Sigmoid\"}, {\"id\": \"soft-model\", \"label\": \"软模型\"}, {\"id\": \"svm\", \"label\": \"支持向量机（SVM）\"}, {\"id\": \"tokenization\", \"label\": \"词语切分\"}, {\"id\": \"training-data\", \"label\": \"训练数据\"}, {\"id\": \"wordpiece\", \"label\": \"WordPiece\"}], \"pages\": [{\"id\": \"P1\", \"concepts_present\": [\"bigram\", \"bpe\", \"tokenization\"], \"lines\": {\"1\": \"英语Tokenizer介绍\", \"2\": \"BPE\", \"3\": \"（Byte-PairEncoding）字节对编码算法\", \"4\": \"原本是数据压缩算法\", \"5\": \"（把经常连续出现的字节组合合\", \"6\": \"并为一个新符号）。\", \"7\": \"贪心策略：从字符开始，统计文本中邻近字符对\", \"8\": \"(Bigram）出现的频次，把频次最高的字符对合并\", \"9\": \"(Merge）成一个新的Token，循环往复，直到达到预\", \"10\": \"设的词表大小。\", \"11\": \"Page 25\"}}, {\"id\": \"P2\", \"concepts_present\": [\"bpe\", \"corpus\", \"tokenization\", \"training-data\"], \"lines\": {\"1\": \"英语Tokenizer介绍\", \"2\": \"BPE\", \"3\": \"E（Byte-PairEncoding）字节对编码算法\", \"4\": \"假设我们的训练语料库只有以下单词（后跟词频）：\", \"5\": \"\\\"1ow\\\"：5次\", \"6\": \"‧\\\"lower\\\"：2次\", \"7\": \"\\\"newest\\\"：6次\", \"8\": \"口\\\"widest\\\"：3次\", \"9\": \"Stepl:基础词表与初始化（词尾加结束符</w>)\", \"10\": \"l o w</w>(5),low er</w>\", \"11\": \"(2),newest\", \"12\": \"</w> (6), w i d e s t </w>(3)\", \"13\": \"初始词表：{l，o，w，e，r，n，s，t，i，d，</w>)\", \"14\": \"Page 26\"}}, {\"id\": \"P3\", \"concepts_present\": [\"bpe\", \"tokenization\"], \"lines\": {\"1\": \"英语Tokenizer介绍\", \"2\": \"BPE\", \"3\": \"E（Byte-Pair Encoding）‘\", \"4\": \"字节对编码算法\", \"5\": \"迭代合并\", \"6\": \"(Merge)\", \"7\": \"统计最高频连续字符对：e Ｓ 出现了 6 ＋ 3 = 9 次，合并\", \"8\": \"为 es。\", \"9\": \"再统计：es t 出现了 6 ＋ 3 = 9次 ，合并为 est。\", \"10\": \"再统计：est </w>出现了9次，合并为 est</w>。\", \"11\": \"再统计：l o 出现了 $5 ＋ 2 = 7$ 次 $\\\\rightarrow$ 合\", \"12\": \"并为 lo，再到 low..:\", \"13\": \"口直到达到预设词表大小\", \"14\": \"Page 27\"}}, {\"id\": \"P4\", \"concepts_present\": [\"bpe\", \"tokenization\", \"wordpiece\"], \"lines\": {\"1\": \"英语Tokenizer介绍\", \"2\": \"（Byte-Pair Encoding）‘\", \"3\": \"BPE\", \"4\": \"字节对编码算法\", \"5\": \"推理阶段\", \"6\": \"口如果推理时遇到新词\", \"7\": \"\\\"lowest\\\":\", \"8\": \"先拆为:l o w e s t </w>\", \"9\": \"匹配已学到的规则：[low］+[est</w>］完美切分!\", \"10\": \"WordPiece分词算法：\", \"11\": \"比较维度\", \"12\": \"BPE算法\", \"13\": \"WordPiece算法\", \"14\": \"合并依据\", \"15\": \"Count(AB)\", \"16\": \"Count(AB)\", \"17\": \"（谁绝对次数多\", \"18\": \"（互信息最\", \"19\": \"Count(A)×Count(B)\", \"20\": \"选谁)\", \"21\": \"高)\", \"22\": \"对常用词偏好\", \"23\": \"极度偏向高频单个字符（如字母\", \"24\": \"倾向于合并强关联组合，惩罚高\", \"25\": \"e、t 与其他字母的组合)\", \"26\": \"频但无特异性的字符\", \"27\": \"Page 28\"}}, {\"id\": \"P5\", \"concepts_present\": [\"binary-classification\", \"classification\", \"hard-model\", \"soft-model\", \"svm\"], \"lines\": {\"1\": \"前序知识\", \"2\": \"解决分类任务的模型可以分为硬模型和软模型\", \"3\": \"硬模型：基于确定性规则或绝对阈值做出“非黑即\", \"4\": \"白”的决策（输出为离散标签）。（对于二分类任\", \"5\": \"务，其输出就是0和1)\", \"6\": \" 线性分类函数：f(x;w)=wTx＋b\", \"7\": \"SVM\", \"8\": \"（支持向量机）：最大支持向量的几何间隔\", \"9\": \"Page2\"}}, {\"id\": \"P6\", \"concepts_present\": [\"classification\", \"generative\", \"hard-model\", \"logistic\", \"naive-bayes\", \"probability\", \"sigmoid\", \"soft-model\"], \"lines\": {\"1\": \"前序知识\", \"2\": \"解决分类任务的模型可以分为硬模型和软模型\", \"3\": \"软模型：基于概率分布/连续得分衡量不确定性，\", \"4\": \"输出的是“概率或置信度”：\", \"5\": \">概率生成模型，对P(X,Y)进行建模。\", \"6\": \"口逻辑回归模型：Sigmoid函数将线性输出转化为概率\", \"7\": \"口朴素贝叶斯\", \"8\": \"P(Xly = 1/0) = 1 [P(cily = 1/0)\", \"9\": \"Page 3\"}}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 2304,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "P1": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "bigram",
+                      "bpe",
+                      "tokenization"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "bigram",
+                      "bpe",
+                      "tokenization"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P2": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "bpe",
+                      "corpus",
+                      "tokenization",
+                      "training-data"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "bpe",
+                      "corpus",
+                      "tokenization",
+                      "training-data"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P3": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "bpe",
+                      "tokenization"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "bpe",
+                      "tokenization"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P4": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "bpe",
+                      "tokenization",
+                      "wordpiece"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "bpe",
+                      "tokenization",
+                      "wordpiece"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P5": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "binary-classification",
+                      "classification",
+                      "hard-model",
+                      "soft-model",
+                      "svm"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "binary-classification",
+                      "classification",
+                      "hard-model",
+                      "soft-model",
+                      "svm"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "P6": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "classification",
+                      "generative",
+                      "hard-model",
+                      "logistic",
+                      "naive-bayes",
+                      "probability",
+                      "sigmoid",
+                      "soft-model"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "is_a",
+                      "part_of",
+                      "uses",
+                      "used_for",
+                      "predicts",
+                      "outputs",
+                      "takes_input",
+                      "mitigates",
+                      "contrasts_with",
+                      "represents",
+                      "evaluated_by",
+                      "trained_by",
+                      "extends",
+                      "stores",
+                      "requires"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "classification",
+                      "generative",
+                      "hard-model",
+                      "logistic",
+                      "naive-bayes",
+                      "probability",
+                      "sigmoid",
+                      "soft-model"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "subject",
+                  "predicate",
+                  "object",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-13T09:02:54.066096+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"P1\": [\n    {\n      \"subject\": \"bpe\",\n      \"predicate\": \"is_a\",\n      \"object\": \"tokenization\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"bpe\",\n      \"predicate\": \"used_for\",\n      \"object\": \"tokenization\",\n      \"start\": 3,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"tokenization\",\n      \"predicate\": \"uses\",\n      \"object\": \"bpe\",\n      \"start\": 3,\n      \"end\": 3\n    }\n  ],\n  \"P2\": [\n    {\n      \"subject\": \"bpe\",\n      \"predicate\": \"is_a\",\n      \"object\": \"tokenization\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"bpe\",\n      \"predicate\": \"used_for\",\n      \"object\": \"tokenization\",\n      \"start\": 3,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"tokenization\",\n      \"predicate\": \"uses\",\n      \"object\": \"bpe\",\n      \"start\": 3,\n      \"end\": 3\n    }\n  ],\n  \"P3\": [\n    {\n      \"subject\": \"bpe\",\n      \"predicate\": \"is_a\",\n      \"object\": \"tokenization\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"bpe\",\n      \"predicate\": \"used_for\",\n      \"object\": \"tokenization\",\n      \"start\": 3,\n      \"end\": 3\n    },\n    {\n      \"subject\": \"tokenization\",\n      \"predicate\": \"uses\",\n      \"object\": \"bpe\",\n      \"start\": 3,\n      \"end\": 3\n    }\n  ],\n  \"P4\": [\n    {\n      \"subject\": \"wordpiece\",\n      \"predicate\": \"contrasts_with\",\n      \"object\": \"bpe\",\n      \"start\": 10,\n      \"end\": 14\n    }\n  ],\n  \"P5\": [\n    {\n      \"subject\": \"hard-model\",\n      \"predicate\": \"is_a\",\n      \"object\": \"classification\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"soft-model\",\n      \"predicate\": \"is_a\",\n      \"object\": \"classification\",\n      \"start\": 2,\n      \"end\": 2\n    },\n    {\n      \"subject\": \"svm\",\n      \"predicate\": \"is_a\",\n      \"object\": \"hard-model\",\n      \"start\": 7,\n      \"end\": 7\n    }\n  ],\n  \"P6\": [\n    {\n      \"subject\": \"generative\",\n      \"predicate\": \"is_a\",\n      \"object\": \"classification\",\n      \"start\": 5,\n      \"end\": 5\n    },\n    {\n      \"subject\": \"logistic\",\n      \"predicate\": \"is_a\",\n      \"object\": \"classification\",\n      \"start\": 6,\n      \"end\": 6\n    },\n    {\n      \"subject\": \"naive-bayes\",\n      \"predicate\": \"is_a\",\n      \"object\": \"classification\",\n      \"start\": 7,\n      \"end\": 7\n    }\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1794560592,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 720,
+      "prompt_tokens": 1857,
+      "total_tokens": 2577,
+      "prompt_tokens_details": {
+        "cached_tokens": 275
+      }
+    },
+    "id": "chatcmpl-gdojUOWeJTh8pKyeVGTN2MmRhC4lxUHd",
+    "timings": {
+      "cache_n": 275,
+      "prompt_n": 1582,
+      "prompt_ms": 1949.905,
+      "prompt_per_token_ms": 1.2325568900126422,
+      "prompt_per_second": 811.3215772050432,
+      "predicted_n": 720,
+      "predicted_ms": 15522.036,
+      "predicted_per_token_ms": 21.588367176634215,
+      "predicted_per_second": 46.32124290911322
+    }
+  },
+  "completed_at": "2026-11-13T09:03:12.930353+00:00",
+  "elapsed_s": 18.8643344000011
+}

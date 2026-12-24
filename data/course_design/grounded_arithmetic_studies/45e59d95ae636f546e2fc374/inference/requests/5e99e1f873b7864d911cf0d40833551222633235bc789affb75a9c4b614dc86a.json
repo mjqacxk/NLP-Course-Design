@@ -1,0 +1,120 @@
+{
+  "id": "5e99e1f873b7864d911cf0d40833551222633235bc789affb75a9c4b614dc86a",
+  "kind": "llm",
+  "endpoint": "http://127.0.0.1:8777/v1/chat/completions",
+  "request_json": {
+    "model": "qwen3-4b-q4km",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer using only the passage and numbered numeric spans. Bind each operand to the correct entity, attribute and unit in the question, using its numeric span ID. Return the operation and operand IDs. select returns one quantity; sum, multiply, average, minimum and maximum aggregate quantities; subtract is first minus second; absolute_difference is their positive difference; divide is first/second; count counts selected distinct occurrences; percent_complement is 100 minus the selected sum. For more/fewer or a gap between quantities, normally select absolute_difference and exactly two IDs. Also write your final numeric answer alone in answer. Use abstain and an empty answer when necessary."
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"How many more houses were destroyed according to Georgi Khadziev compared to Barbara Jelavich?\", \"evidence\": [{\"id\": \"P1\", \"text\": \"The reaction of the Ottoman Turks to the uprisings was disproportionate, savage and involved overwhelming force. The only hope for the insurgents was outside intervention, and that was never politically feasible. Indeed, although Bulgarian interests were favoured by the actions, the Bulgarian government itself had been required to outlaw the Macedonian rebel groups prior to the uprisings, and sought the arrest of its leaders. This was a condition of diplomacy with Russia. The waning Ottoman Empire dealt with the instability by taking vengeance on local populations that had supported the rebels. Casualties during the military campaigns themselves were comparatively small, but afterwards thousands were killed, executed or made homeless. Historian Barbara Jelavich estimates that about nine thousand homes were destroyed, and thousands of refugees were produced. According to Georgi Khadziev, 201 villages and 12,400 houses were burned, 4,694 people killed, with some 30,000 refugees fleeing to Bulgaria. On September 29, the General staff of the Uprising sent the Letter N 534 to the Bulgarian government, appealing for immediate armed intervention:\"}], \"numeric_spans\": [{\"id\": \"N1\", \"source\": \"P1\", \"start\": 793, \"end\": 797, \"literal\": \"nine\", \"value\": \"9\", \"unit\": \"\", \"context\": \"r made homeless. Historian Barbara Jelavich estimates that about nine thousand homes were destroyed, and thousands of refugees were produced. According to\"}, {\"id\": \"N2\", \"source\": \"P1\", \"start\": 900, \"end\": 903, \"literal\": \"201\", \"value\": \"201\", \"unit\": \"\", \"context\": \"ousands of refugees were produced. According to Georgi Khadziev, 201 villages and 12,400 houses were burned, 4,694 people killed, with some 30,000 refuge\"}, {\"id\": \"N3\", \"source\": \"P1\", \"start\": 917, \"end\": 923, \"literal\": \"12,400\", \"value\": \"12400\", \"unit\": \"\", \"context\": \"es were produced. According to Georgi Khadziev, 201 villages and 12,400 houses were burned, 4,694 people killed, with some 30,000 refugees fleeing to Bulgar\"}, {\"id\": \"N4\", \"source\": \"P1\", \"start\": 944, \"end\": 949, \"literal\": \"4,694\", \"value\": \"4694\", \"unit\": \"\", \"context\": \" to Georgi Khadziev, 201 villages and 12,400 houses were burned, 4,694 people killed, with some 30,000 refugees fleeing to Bulgaria. On September 29, the G\"}, {\"id\": \"N5\", \"source\": \"P1\", \"start\": 975, \"end\": 981, \"literal\": \"30,000\", \"value\": \"30000\", \"unit\": \"\", \"context\": \"es and 12,400 houses were burned, 4,694 people killed, with some 30,000 refugees fleeing to Bulgaria. On September 29, the General staff of the Uprising sen\"}, {\"id\": \"N6\", \"source\": \"P1\", \"start\": 1025, \"end\": 1027, \"literal\": \"29\", \"value\": \"29\", \"unit\": \"\", \"context\": \"led, with some 30,000 refugees fleeing to Bulgaria. On September 29, the General staff of the Uprising sent the Letter N 534 to the Bulgarian government\"}, {\"id\": \"N7\", \"source\": \"P1\", \"start\": 1081, \"end\": 1084, \"literal\": \"534\", \"value\": \"534\", \"unit\": \"\", \"context\": \"eptember 29, the General staff of the Uprising sent the Letter N 534 to the Bulgarian government, appealing for immediate armed intervention:\"}]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 20261106,
+    "max_tokens": 192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "result",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "type": "string",
+              "enum": [
+                "select",
+                "sum",
+                "subtract",
+                "absolute_difference",
+                "multiply",
+                "divide",
+                "average",
+                "minimum",
+                "maximum",
+                "count",
+                "percent_complement",
+                "abstain"
+              ]
+            },
+            "operands": {
+              "type": "array",
+              "maxItems": 8,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "N1",
+                  "N2",
+                  "N3",
+                  "N4",
+                  "N5",
+                  "N6",
+                  "N7"
+                ]
+              }
+            },
+            "answer": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation",
+            "operands",
+            "answer"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "paid_api": false,
+  "started_at": "2026-11-07T17:13:04.450294+00:00",
+  "status_code": 200,
+  "response_json": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"operation\": \"subtract\", \"operands\": [\"N3\", \"N1\"], \"answer\": \"11500\"}"
+        }
+      }
+    ],
+    "created": 1794071588,
+    "model": "qwen3-4b-q4km",
+    "system_fingerprint": "b12143-2bc46baa9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 29,
+      "prompt_tokens": 1140,
+      "total_tokens": 1169,
+      "prompt_tokens_details": {
+        "cached_tokens": 4
+      }
+    },
+    "id": "chatcmpl-lqip7WkgxsI5AbuHYoTR8xF6YqapTVeA",
+    "timings": {
+      "cache_n": 4,
+      "prompt_n": 1136,
+      "prompt_ms": 1506.466,
+      "prompt_per_token_ms": 1.3261144366197182,
+      "prompt_per_second": 754.0827340278507,
+      "predicted_n": 29,
+      "predicted_ms": 937.382,
+      "predicted_per_token_ms": 33.47792857142857,
+      "predicted_per_second": 29.87042635766422
+    }
+  },
+  "completed_at": "2026-11-07T17:13:08.057080+00:00",
+  "elapsed_s": 3.6067610000027344
+}

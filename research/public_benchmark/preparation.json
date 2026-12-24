@@ -1,0 +1,124 @@
+{
+  "schema": "public-benchmark-status-v1",
+  "state": "prepared",
+  "verified_at": "2026-11-05T11:08:03.394777+00:00",
+  "dataset": "TommyChien/UltraDomain",
+  "revision": "aa8a51d523f8fc3c5a0ab90dd16b7f6b9dbb5d0d",
+  "version": "d4c93ac3bb186217cb20d3ad",
+  "manifest_relative_path": "data/public_benchmarks/ultradomain/aa8a51d523f8fc3c5a0ab90dd16b7f6b9dbb5d0d/prepared/d4c93ac3bb186217cb20d3ad",
+  "manifest_sha256": "e60a99a1e4f922904eb3571f31df9f910c26f9bd2b1576d92c05274068e8af6b",
+  "model_requests": 0,
+  "domains": [
+    {
+      "domain": "agriculture",
+      "source_rows": 100,
+      "source_qa": 100,
+      "missing_questions": 0,
+      "characters": 8861306,
+      "paper_documents": 12,
+      "paper_document_count_matches": true,
+      "documents": 12
+    },
+    {
+      "domain": "cs",
+      "source_rows": 100,
+      "source_qa": 100,
+      "missing_questions": 0,
+      "characters": 8700758,
+      "paper_documents": 10,
+      "paper_document_count_matches": true,
+      "documents": 10
+    },
+    {
+      "domain": "legal",
+      "source_rows": 438,
+      "source_qa": 438,
+      "missing_questions": 0,
+      "characters": 21466107,
+      "paper_documents": 94,
+      "paper_document_count_matches": true,
+      "documents": 94
+    },
+    {
+      "domain": "mix",
+      "source_rows": 130,
+      "source_qa": 130,
+      "missing_questions": 0,
+      "characters": 2632966,
+      "paper_documents": 61,
+      "paper_document_count_matches": true,
+      "documents": 61
+    }
+  ],
+  "original_paper_queries": 0,
+  "expected_paper_queries": 500,
+  "source_audit": {
+    "sources": [
+      {
+        "folder": "LightRAG-v1.5.7",
+        "commit": "28ff1b05f2ac3f3e6fa14dd2cd33656579bd0c9c",
+        "role": "current_engineering_reference",
+        "verified_commit": "28ff1b05f2ac3f3e6fa14dd2cd33656579bd0c9c",
+        "question_files_found": [],
+        "script_sha256": {
+          "reproduce/Step_0.py": "a54473ed5e941e05a8827852df6a4f5734aa730f9eccbad90fd696f8ba00b914",
+          "reproduce/Step_1.py": "e00be9bc194066d2374ac07ab1fc9a3c25294e96186f89c21321dd8f98665e80",
+          "reproduce/Step_1_openai_compatible.py": "898e2a8c66fc9bf884ce78d83d9e6ec7b843b4769a0b582b3eedc2e8f3c81351",
+          "reproduce/Step_2.py": "f8ee452ba31b26e935d62439cb5ab50f520237f9451a4b80d306f02cc0e64356",
+          "reproduce/Step_3.py": "a5c14fa8444a73024a78b6364d3c4b975ead9e20bb746d68b40e4eeca7674340",
+          "reproduce/Step_3_openai_compatible.py": "1b6c94f1bfd950406d9265b25dcac681d7f4cbae34b3930711ee6d5806dc0b1b",
+          "reproduce/batch_eval.py": "96c9f19062e0fd583b63e1c34c3d386ef0cc5d2a374b80c00beae37ed129800e"
+        }
+      },
+      {
+        "folder": "LightRAG-early",
+        "commit": "eeded24b42b518a3dfbb96276b3afee1e613cc6f",
+        "role": "early_reference_not_confirmed_paper_result_commit",
+        "verified_commit": "eeded24b42b518a3dfbb96276b3afee1e613cc6f",
+        "question_files_found": [],
+        "script_sha256": {
+          "reproduce/Step_0.py": "71ecb7c6bc4d8b5c3fa75a0b4e57579cc6c732701df21a0576372fe3803171df",
+          "reproduce/Step_1.py": "44c3a683fb01b099bcf6b613ee9d944a43ebd6a0f7b1731ee9b749e8f98bae7f",
+          "reproduce/Step_2.py": "483a09dc00250f5b25e2786b10ca867b342517c614bf67b8bde6ab3055fdeb4f",
+          "reproduce/Step_3.py": "7ac667298045859236ea36135d3fbeecb1c19c9f8e7305e81923f22960572e2a"
+        }
+      }
+    ],
+    "published_results_commit": null,
+    "original_question_files": 0,
+    "question_search_scope": "Two pinned official source trees, their reproduce scripts and official reproduction documentation; not a claim that no author release exists anywhere.",
+    "issues": [
+      {
+        "id": "early_working_dir",
+        "scope": "early Step_1/Step_3",
+        "finding": "WORKING_DIR is a literal ../{cls}; do not execute unpatched against shared directories."
+      },
+      {
+        "id": "summary_slice",
+        "scope": "both Step_2 scripts",
+        "finding": "End excerpt tokens[-(1000+half_tokens):1000] is empty for long documents. Preserved upstream; description policy must be fixed and declared before regenerated queries."
+      },
+      {
+        "id": "answer_alignment",
+        "scope": "batch_eval.py",
+        "finding": "zip of independent query/answer arrays may truncate or misalign; require exact question IDs and lengths."
+      },
+      {
+        "id": "judge_order",
+        "scope": "batch_eval.py",
+        "finding": "One answer order is emitted by default; explicit AB/BA tasks are required for the paper protocol."
+      },
+      {
+        "id": "doc_schema",
+        "scope": "docs/Reproduce.md",
+        "finding": "Displayed JSON example omits Diversity; executable batch_eval.py includes it. Preserve all four reported dimensions."
+      }
+    ]
+  },
+  "blockers": [
+    "Original paper queries not acquired; source QA is auxiliary data.",
+    "Published-results commit and exact model/embedding snapshots not confirmed.",
+    "Public high-level generation, baseline execution and judging require a separate budget.",
+    "Course Gold approval is separate and is not a gate for the public paper protocol."
+  ]
+}
