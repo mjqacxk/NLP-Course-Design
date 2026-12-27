@@ -1,4 +1,10 @@
-# NLP LAB · B＋C 课程设计
+# NLP LAB · 自然语言处理课程设计
+
+[真实问答验收](data/acceptance/full-course-graph/course-e2e.json) · [语义抽查](data/acceptance/full-course-graph/semantic-review.json) · [205 条语义关系版本的离线验收记录](data/acceptance/full-course-graph/live-verification.json)
+
+六道应用案例的 11 条引用均可打开，内容检查有部分遗漏或误解。24 条语义关系按固定规则抽查，均为 AI 辅助复核。详见上方记录。报告与视频通过课程渠道提交。
+
+以下日期记录对应历史版本，当前图谱含 271 个概念、205 条语义关系和 128 个关系证据页。
 
 > 2026-11-13：全课程知识图谱已发布，12讲、271个规范概念、186条原页审定关系。见 [构建与交付记录](docs/FULL_COURSE_KNOWLEDGE_GRAPH.md) 和 [提交包使用说明](SUBMISSION_README.md)。
 
