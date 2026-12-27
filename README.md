@@ -1,69 +1,63 @@
-# NLP LAB · 自然语言处理课程设计
+# NLP LAB · 可溯源问答与知识图谱系统
 
-[真实问答验收](data/acceptance/full-course-graph/course-e2e.json) · [语义抽查](data/acceptance/full-course-graph/semantic-review.json) · [205 条语义关系版本的离线验收记录](data/acceptance/full-course-graph/live-verification.json)
+**[观看《页码为证》｜90 秒 · 720p](media/NLP-LAB.mp4)**　·　[下载 MP4](https://github.com/mjqacxk/NLP-Course-Design/raw/refs/heads/main/media/NLP-LAB.mp4)　·　[查看逐文件更新记录](docs/FILE_UPDATES.csv)
 
-六道应用案例的 11 条引用均可打开，内容检查有部分遗漏或误解。24 条语义关系按固定规则抽查，均为 AI 辅助复核。详见上方记录。报告与视频通过课程渠道提交。
+项目地址为 [github.com/mjqacxk/NLP-Course-Design](https://github.com/mjqacxk/NLP-Course-Design)。课程平台提交的 60 页 PDF 是本次评阅稿。仓库 output 目录中的早期报告仅供追溯。
 
-以下日期记录对应历史版本，当前图谱含 271 个概念、205 条语义关系和 128 个关系证据页。
+## 给评阅老师的观看说明
 
-> 2026-11-13：全课程知识图谱已发布，12讲、271个规范概念、186条原页审定关系。见 [构建与交付记录](docs/FULL_COURSE_KNOWLEDGE_GRAPH.md) 和 [提交包使用说明](SUBMISSION_README.md)。
+1. 点击上方《页码为证》。若页面只显示文件信息，请点击 **Download raw file**，保存后播放。视频约 3.4 MB，无需安装项目或启动模型。
+2. 如 GitHub 显示 404，请确认登录了有访问权限的账号。也可直接下载课程平台上的完整 PDF，用支持附件的桌面 PDF 阅读器打开附件面板，将 **NLP-LAB.mp4** 保存后播放。浏览器预览可能隐藏附件。
+3. PDF 第 38–40 页保留了 12 张关键帧和分镜分析。网络受限或平台过滤附件时，可按下表对照阅读。
 
-> 2026-11-13：默认智能问答已改为完整讲解与课件引用，修复“只返回课件摘录”的问题。查看 [问答修复与验证](docs/COURSE_EXPLANATION_FIX.md)。
+| 时间 | 观察重点 | 可回查的内容 |
+|---|---|---|
+| 00:00–00:12 | 从一个问题进入课程库 | 12 讲、891 个物理页 |
+| 00:12–00:31 | 从答案点开引用 | 发射概率公式、Transformer 结构图 |
+| 00:31–00:42 | 从图谱返回课件 | 第 10 讲第 22 页的查询向量 |
+| 00:42–01:06 | 交互计算和换序评判 | 修改权重后重算，检查模型偏好是否随顺序改变 |
+| 01:06–01:30 | 两问交替取页与结果回看 | 四页预算下，双页命中由 15/70 提高至 32/70 |
 
-> 2026-11-13：前端已重构为语言智能研究工作台，新增真实数据总览、全局搜索、网格/列表课件库和分页练习题库，完成桌面、平板与手机检查。查看 [界面重构与验收](docs/UI_REDESIGN_2026-11-13.md)。
+## 报告与项目怎样对应
 
-> 2026-11-13：生产修复与验收已更新。查看 [逐项修复记录](docs/GAP_REPAIR_COMPLETION_2026-11-13.md) 和 [B+C 主报告](output/pdf/NLP课程设计报告_BC整合版.pdf)。历史实验保留原版本。
+学生查阅模型回答时，怎样知道哪一页支持哪一句？我从复现 LightRAG 开始，把候选检索、证据入模、引用输出和答案评价分开记录，再把原页核对功能做进课程系统。宣传片展示这条查证路径。
 
-围绕 LightRAG 论文复现构建的课程问答与知识图谱平台，支持课件检索、带原页引用的回答、课程题库、实验比较和审核溯源。
+| 赛道与页码 | 内容 | 仓库入口 |
+|---|---|---|
+| B · 第 6–25 页 | 缩小复现、来源更新、跨讲检索与回答评价 | [论文与实现](research/PAPER_IMPLEMENTATION_MAPPING.md) · [逐题排名](research/course_retrieval_robustness/rankings.json) · [回答记录指针](research/bc_round/reader-pointer.json) |
+| C · 第 26–37 页 | 课件检索、问答、原页、知识图谱、练习与审核 | [后端](backend/) · [前端](frontend/) · [图谱版本](data/course_graph/active.json) |
+| A · 第 38–40 页 | 宣传片分镜、操作记录和实验数字 | [成片](media/NLP-LAB.mp4) |
+| 总结与附录 · 第 41–60 页 | 学习反思、参考文献、复算路径、实机截图、语义抽查 | [系统架构](docs/ARCHITECTURE.md) · [验收记录](data/acceptance/full-course-graph/) |
 
-**2026-11-09 发布版已结项：审核清单 1,896 / 1,896 项完成处置，未结事项 0。** 图谱保留 338 个有据条目、隔离 389 个问题条目；120 道课程题完成自主 Silver 复核，158 条旧候选结档。详情见 [发布结项记录](docs/RELEASE_COMPLETION.md)。
+## 如何复核结论
 
-| 当前资源 | 实际范围 |
-| --- | --- |
-| 课程资料 | 12 份 PDF，891 个物理页，全部完成文件和渲染检查 |
-| 全课检索与问答 | 890 个非空 OCR 页，本地 BGE-M3 检索，按配置使用 DeepSeek Flash 或本地 Qwen2.5-3B 讲解；图谱与冻结研究保留 Qwen3-4B |
-| 全课程知识图谱 | 12讲统一入口，271概念 / 205语义关系，890页全量扫描 |
-| 研究历史图谱 | 5页、40页和第7/10/12讲旧版本折叠保留 |
-| 课程题库 | 240 道练习，支持按问题和课件筛选。首批含 18 道原图复查题 |
-| 新页问答测试 | 120 道测试，分为单问、跨 PDF 双问与指定页拒答 |
-| B 研究交付 | 论文分析、缩小复现、80 题证据打包消融、27 题跨章节四方法比较 |
-| C 项目交付 | 问答、图谱、课件、学习记录、题库、双来源规则练习、评测与审核档案 |
+- **检索**。对每题分别检查两个指定物理页是否都在前四页内。70 题中，分检独有成功 18 题，换序独有成功 1 题。子问边界已给定，结果不代表自动拆问能力。
+- **生成**。另一个题集的 26 个有效配对中，模型初评答全且指定页引齐的题数由 2 增至 6，事后双侧检验 p = 0.219。引用页齐全仍需检查对应句子。
+- **工程**。图谱有 271 个规范概念、205 条语义关系及 780 条组织关系。离线验收通过 35 项检查，未调用回答模型。另做 6 道应用测试，5 道生成回答的 11 条引用均能取回文件，1 道越界题正确拒答。BPE 例子说明页码正确时仍可能误读计数。
+- **语义**。24 条抽查关系中，20 条有原页直接支持，1 条需限定架构，3 条只见目录层级。答题与图谱内容均为 AI 辅助复核，未进行独立人工盲评。
 
-图谱显示原文摘录与来源关联，原始实验索引单独保留。自主审核结果可追溯，不冒充人工 Gold；完成率指发布清单处置完成率。
+## 本轮与上一轮逐文件更新
 
-## 使用入口
+| 文件 | 更新及核对方式 |
+|---|---|
+| [README.md](README.md) | 将观看与下载入口放在首页首屏，补充时间轴、页码、数据解释、版本与访问说明。 |
+| [SUBMISSION_README.md](SUBMISSION_README.md) | 区分 PDF 评阅、在线观片和完整离线包运行，保留模型配置与启动步骤。 |
+| [media/NLP-LAB.mp4](media/NLP-LAB.mp4) | 新增与 PDF 附件逐字节一致的 90 秒版本，1280 × 720，H.264 视频和 AAC 音频。 |
+| [docs/FILE_UPDATES.csv](docs/FILE_UPDATES.csv) | 新增全仓路径索引。下载后按路径、状态、最近提交或说明筛选。 |
+| [.gitattributes](.gitattributes) | 保留发布目录中 GraphML 原始字节，避免 Windows 检出时的换行转换。 |
+| [live-verification.json](data/acceptance/full-course-graph/live-verification.json) | 将离线验收更新为 205 条语义关系版本，可核对版本号与逐项结果。 |
+| [course-e2e.json](data/acceptance/full-course-graph/course-e2e.json) | 记录六次提问、回答、返回页、模型请求数和复核意见。 |
+| [semantic-review.json](data/acceptance/full-course-graph/semantic-review.json) | 记录 24 条关系的标识、方向、原始页键及支持范围，对应 PDF 附录 C。 |
 
-本次已启动的服务：[研究工作台](http://127.0.0.1:8768/#home) · [课程问答](http://127.0.0.1:8768/#chat) · [全课图谱](http://127.0.0.1:8768/#graph) · [交付质量](http://127.0.0.1:8768/#baseline) · [课程题库](http://127.0.0.1:8768/#review)。已有旧页面请刷新一次以载入新界面。
+[实验与工程基线 4bf00c5](https://github.com/mjqacxk/NLP-Course-Design/tree/4bf00c5ff15e82b43d5d5ae212711416cf549d76) 固定了报告所用的验收证据。本次补充观看入口和文件索引，不改变模型、图谱或实验结果。索引覆盖本次提交中的全部跟踪文件，历史行按 Git 记录最近一次变更，本次更新行以“本次发布”标记。提交日期反映入库时间，不代表实验日期。可用下列命令查看任一文件的具体改动。
 
-当前机器启动命令：
-
-```powershell
-cd 'E:\project\NLP课程设计'
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start_course_demo.ps1 -Port 8768
+```bash
+git log --follow --oneline -- README.md
+git log -p -- data/acceptance/full-course-graph/live-verification.json
 ```
 
-服务仅监听本机。全课讲解按课程问答配置选择模型；本机已配置 DeepSeek Flash，并使用独立的课程授权和额度。离线模式可设置 COURSE_READER_PROVIDER=local。原课件、OCR 缓存和索引保存在项目目录中。新机器安装见 [安装说明](docs/INSTALLATION.md)。
+## 运行与历史资料
 
-## 提交材料
+仅观看视频、核对实验记录时无需安装依赖。要运行系统，请阅读[完整交付包说明](SUBMISSION_README.md)。Git 仓库不包含完整本地模型权重或原始课件包，完整演示需要授权课件、对应索引及本地模型。历史记录见[开发历程](docs/DEVELOPMENT_HISTORY.md)和[早期版本说明](https://github.com/mjqacxk/NLP-Course-Design/blob/4bf00c5ff15e82b43d5d5ae212711416cf549d76/README.md)。
 
-- [B+C 整合报告](docs/BC_INTEGRATED_REPORT.md) · [PDF 报告](output/pdf/NLP课程设计报告_BC整合版.pdf)
-- [提交与答辩指南](docs/BC_DELIVERY_GUIDE.md)
-- [当前发布结项记录](docs/RELEASE_COMPLETION.md)
-- [论文与实现映射](research/PAPER_IMPLEMENTATION_MAPPING.md)
-- [系统架构](docs/ARCHITECTURE.md)
-- [历史开发记录](docs/DEVELOPMENT_HISTORY.md)
-
-B+C 报告中的实测结果对应冻结实验版本；本次界面与审核收尾以发布结项记录为准。
-
-## 验证
-
-```powershell
-.\.venv\Scripts\python.exe -X utf8 scripts/verify_review_workspace.py -q
-.\.venv\Scripts\python.exe -X utf8 -m research.verify_release_review
-.\.venv\Scripts\python.exe -X utf8 -m research.verify_bc_delivery
-npm --prefix frontend test
-npm --prefix frontend run build
-npm --prefix frontend run test:bundle
-```
-
-自动回归使用临时存储并阻止外部网络连接。发布校验与 B+C 回放不发新的模型请求。日志位于 `research/release_review/`。
+视频 SHA-256 为 `a12f46b765997fde5ed3656b3d0a8520dfcc0ef860a432d524973c9cd3ae700b`。

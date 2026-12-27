@@ -1,6 +1,10 @@
 # NLP课程设计 · 论文复现、课程项目与宣传片
 
-[真实问答验收](data/acceptance/full-course-graph/course-e2e.json) · [语义抽查](data/acceptance/full-course-graph/semantic-review.json) · [205 条语义关系版本的离线验收记录](data/acceptance/full-course-graph/live-verification.json)。报告通过课程渠道单独提交。宣传片 NLP-LAB.mp4 内嵌于 PDF 附件面板。随课提交的 PDF 第 34 页记录 35 项接口与文件检查，另有 25 项回归测试。后文的 ZIP 说明仅适用于完整离线包。
+**[观看宣传片《页码为证》](media/NLP-LAB.mp4)** · [项目首页](README.md) · [逐文件更新索引](docs/FILE_UPDATES.csv)
+
+- 评阅 PDF 时，第 38–40 页可看分镜，附件面板可保存同一份 720p 成片。若网页显示 404，请登录有权限的账号或使用 PDF 附件。
+- 线上复核可查看[六道问答](data/acceptance/full-course-graph/course-e2e.json)、[语义抽查](data/acceptance/full-course-graph/semantic-review.json)和[离线验收](data/acceptance/full-course-graph/live-verification.json)。第 34 页记录 35 项接口与文件检查和 25 项回归测试。
+- 以下命令仅适用于含授权课件、数据库和构建产物的完整交付包。仅看视频或查阅 JSON 无需启动服务。
 
 ## 新电脑：离线审阅模式
 
