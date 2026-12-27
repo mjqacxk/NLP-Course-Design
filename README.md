@@ -1,67 +1,71 @@
-# NLP LAB · 可溯源问答与知识图谱系统
+# NLP LAB · 可溯源问答与知识图谱
 
-**[观看《算法之美》｜3 分 15 秒 · 720p](media/NLP-LAB.mp4)**　·　[下载 MP4](https://github.com/mjqacxk/NLP-Course-Design/raw/refs/heads/main/media/NLP-LAB.mp4)　·　[查看逐文件更新记录](docs/FILE_UPDATES.csv)
+NLP LAB 帮你在自然语言处理课件中找答案、查原文、理清概念之间的关系。比如复习 LSTM 时，你可以从回答中的引用打开课件，核对门控结构图，再沿图谱查看它与 RNN 的联系。
 
-项目地址为 [github.com/mjqacxk/NLP-Course-Design](https://github.com/mjqacxk/NLP-Course-Design)。课程平台提交的 60 页 PDF 是本次评阅稿。仓库 output 目录中的早期报告仅供追溯。
+**[观看《算法之美》MV](media/NLP-LAB.mp4)** · [下载 MP4](https://github.com/mjqacxk/NLP-Course-Design/raw/refs/heads/main/media/NLP-LAB.mp4) · [本地运行指南](SUBMISSION_README.md) · [逐文件更新记录](docs/FILE_UPDATES.csv)
 
-## 给评阅老师的观看说明
+## 从哪里开始
 
-1. 点击上方《算法之美》。若页面只显示文件信息，请点击 **Download raw file**，保存后播放。视频约 12.1 MB，无需安装项目或启动模型。
-2. 如 GitHub 显示 404，请确认登录了有访问权限的账号。也可直接下载课程平台上的完整 PDF，用支持附件的桌面 PDF 阅读器打开附件面板，将 **NLP-LAB.mp4** 保存后播放。浏览器预览可能隐藏附件。
-3. PDF 第 38–40 页保留了 12 张关键帧和分镜分析。网络受限或平台过滤附件时，可按下表对照阅读。
-
-| 时间 | 观察重点 | 可回查的内容 |
-|---|---|---|
-| 00:00–00:15 | 片头与课件引入 | 从课程材料进入算法演示 |
-| 00:15–00:45 | BPE、隐马尔可夫模型 | 对照频次、状态转移和原始课件 |
-| 00:45–01:15 | 词向量、循环网络与记忆 | 观察语义邻近和门控示意 |
-| 01:15–01:45 | 自注意力和 BERT | 比较位置间权重及双向上下文 |
-| 01:45–02:20 | 题库、图谱、工作台与审核 | 271 个概念、1,896 项历史处置记录 |
-| 02:20–02:45 | 四页证据预算实验 | 02:32–02:34 为动画过渡，不能作为统计结果，02:37 定格 32/70，对照 15/70，净增 17 题 |
-| 02:45–03:15 | 算法画面回顾、工作台与片尾 | 结尾回到答案依据的核对 |
-
-以上为便于定位的近似区间。数字表示四页内同时检出两张指定课件页的题数。报告第 17 页表 8 给出对照和配对检验。原片为《算法之美》MV v2，片长 195 秒，共 5,850 帧。仓库与 PDF 使用同一份完整时长的 720p 副本。
-
-## 报告与项目怎样对应
-
-学生查阅模型回答时，怎样知道哪一页支持哪一句？我从复现 LightRAG 开始，把候选检索、证据入模、引用输出和答案评价分开记录，再把原页核对功能做进课程系统。MV 用算法动画、实机界面与原始课件串起这条查证路径。
-
-| 赛道与页码 | 内容 | 仓库入口 |
-|---|---|---|
-| B · 第 6–25 页 | 缩小复现、来源更新、跨讲检索与回答评价 | [论文与实现](research/PAPER_IMPLEMENTATION_MAPPING.md) · [逐题排名](research/course_retrieval_robustness/rankings.json) · [回答记录指针](research/bc_round/reader-pointer.json) |
-| C · 第 26–37 页 | 课件检索、问答、原页、知识图谱、练习与审核 | [后端](backend/) · [前端](frontend/) · [图谱版本](data/course_graph/active.json) |
-| A · 第 38–40 页 | 宣传片分镜、操作记录和实验数字 | [成片](media/NLP-LAB.mp4) |
-| 总结与附录 · 第 41–60 页 | 学习反思、参考文献、复算路径、实机截图、语义抽查 | [系统架构](docs/ARCHITECTURE.md) · [验收记录](data/acceptance/full-course-graph/) |
-
-## 如何复核结论
-
-- **检索**。对每题分别检查两个指定物理页是否都在前四页内。70 题中，分检独有成功 18 题，换序独有成功 1 题。子问边界已给定，结果不代表自动拆问能力。
-- **生成**。另一个题集的 26 个有效配对中，模型初评答全且指定页引齐的题数由 2 增至 6，事后双侧检验 p = 0.219。引用页齐全仍需检查对应句子。
-- **工程**。图谱有 271 个规范概念、205 条语义关系及 780 条组织关系。离线验收通过 35 项检查，未调用回答模型。另做 6 道应用测试，5 道生成回答的 11 条引用均能取回文件，1 道越界题正确拒答。BPE 例子说明页码正确时仍可能误读计数。
-- **语义**。24 条抽查关系中，20 条有原页直接支持，1 条需限定架构，3 条只见目录层级。答题与图谱内容均为 AI 辅助复核，未进行独立人工盲评。
-
-## 本轮与上一轮逐文件更新
-
-| 文件 | 更新及核对方式 |
+| 你想做什么 | 建议从这里开始 |
 |---|---|
-| [README.md](README.md) | 将观看与下载入口放在首页首屏，补充时间轴、页码、数据解释、版本与访问说明。 |
-| [SUBMISSION_README.md](SUBMISSION_README.md) | 区分 PDF 评阅、在线观片和完整离线包运行，保留模型配置与启动步骤。 |
-| [media/NLP-LAB.mp4](media/NLP-LAB.mp4) | 以《算法之美》MV v2 替换旧片。与 PDF 附件逐字节一致的 3 分 15 秒版本，1280 × 720，H.264 视频和 AAC 音频。 |
-| [docs/FILE_UPDATES.csv](docs/FILE_UPDATES.csv) | 同步全仓路径索引。下载后按路径、状态、最近提交或说明筛选。 |
-| [.gitattributes](.gitattributes) | 保留发布目录中 GraphML 原始字节，避免 Windows 检出时的换行转换。 |
-| [live-verification.json](data/acceptance/full-course-graph/live-verification.json) | 将离线验收更新为 205 条语义关系版本，可核对版本号与逐项结果。 |
-| [course-e2e.json](data/acceptance/full-course-graph/course-e2e.json) | 记录六次提问、回答、返回页、模型请求数和复核意见。 |
-| [semantic-review.json](data/acceptance/full-course-graph/semantic-review.json) | 记录 24 条关系的标识、方向、原始页键及支持范围，对应 PDF 附录 C。 |
+| 快速了解项目 | 打开上方视频，跳到 **01:45** 看题库、知识图谱和工作台。无需安装软件。 |
+| 看一次真实问答 | 打开[六个问答示例](data/acceptance/full-course-graph/course-e2e.json)，对照问题、模型回答、引用和复核意见。 |
+| 用课件复习 | 已有完整课程包时，按[运行指南](SUBMISSION_README.md)打开资料库。浏览原页和图谱无需运行大模型。 |
+| 研究检索方法 | 查看[论文与代码对应关系](research/PAPER_IMPLEMENTATION_MAPPING.md)和[逐题检索结果](research/course_retrieval_robustness/rankings.json)。 |
 
-[实验与工程基线 4bf00c5](https://github.com/mjqacxk/NLP-Course-Design/tree/4bf00c5ff15e82b43d5d5ae212711416cf549d76) 固定了报告所用的验收证据。本次替换成片并更新观看指引和文件索引，不改变模型、图谱或实验结果。索引覆盖本次提交中的全部跟踪文件，历史行按 Git 记录最近一次变更，本次更新行以“本次发布”标记。提交日期反映入库时间，不代表实验日期。可用下列命令查看任一文件的具体改动。
+## 试着核对一道题
 
-```bash
-git log --follow --oneline -- README.md
-git log -p -- data/acceptance/full-course-graph/live-verification.json
-```
+> BPE 第一轮应该合并哪一对字符？为什么？
 
-## 运行与历史资料
+在课程问答中提出这个问题，点击回答里的引用，打开第 4 讲第 27 页。页面显示相邻字符对 `e s` 出现了 9 次。再往前翻一页，你会看到 `newest` 出现 6 次，`widest` 出现 3 次，每个词都包含一次 `e s`。
 
-仅观看视频、核对实验记录时无需安装依赖。要运行系统，请阅读[完整交付包说明](SUBMISSION_README.md)。Git 仓库不包含完整本地模型权重或原始课件包，完整演示需要授权课件、对应索引及本地模型。历史记录见[开发历程](docs/DEVELOPMENT_HISTORY.md)和[早期版本说明](https://github.com/mjqacxk/NLP-Course-Design/blob/4bf00c5ff15e82b43d5d5ae212711416cf549d76/README.md)。
+这就是 **6 + 3 = 9** 的由来。一次实测中，模型找到了正确页面，却把 6 和 3 解释成两个字符各自的出现次数。遇到类似情况，可以同时打开相邻页，检查数字的单位、公式的条件和图中的标注。
 
-视频 SHA-256 为 `d900a5e497faf0a6321111acc6fb730127d6131c5baa09e1354941f09606770c`。
+## 《算法之美》视频导航
+
+视频全长 **3 分 15 秒**，720p，约 12.1 MB。GitHub 若只显示文件详情，请点 **Download raw file** 保存后播放。若页面返回 404，请确认当前账号有仓库访问权限。已有配套 PDF 的读者也可以在桌面阅读器的附件面板中保存 `NLP-LAB.mp4`。
+
+<details>
+<summary>展开时间轴，直接找到感兴趣的片段</summary>
+
+| 时间 | 内容 | 可以留意的细节 |
+|---|---|---|
+| 00:00–00:15 | 片头 | 课件怎样过渡到算法动画 |
+| 00:15–00:45 | 分词与序列模型 | BPE 频次比较、隐马尔可夫模型的候选路径 |
+| 00:45–01:15 | 词向量与循环网络 | 语义邻近和门控机制 |
+| 01:15–01:45 | 自注意力与 BERT | 连线与矩阵中的位置关系 |
+| 01:45–02:20 | 题库、图谱与工作台 | 从概念关系返回课件 |
+| 02:20–02:45 | 跨讲检索实验 | 02:37 显示最终结果，前面的跳动数字是动画过渡 |
+| 02:45–03:15 | 回顾与片尾 | 算法和实际操作的对应关系 |
+
+</details>
+
+## 本地运行
+
+[完整课程包运行指南](SUBMISSION_README.md)提供 Windows 安装步骤、端口设置和模型配置。**直接克隆仓库不会获得原始课件包和模型权重。** 如果只有源码，可以先浏览[前端](frontend/src/)、[后端](backend/)和[系统架构](docs/ARCHITECTURE.md)，也可以直接查看已保存的实验记录。
+
+| 模式 | 可用功能 | 所需资源 |
+|---|---|---|
+| 离线浏览 | 查课件、打开原页、浏览知识图谱、查看已有实验 | 完整课程包及 Python 依赖 |
+| 本地问答 | 在浏览功能上增加语义检索、生成回答和引用 | 完整课程包及[本地模型与运行环境](docs/SUBMISSION_MODELS.md) |
+
+## 实验与数据
+
+课程库覆盖 12 讲、891 个物理页，其中 890 页有可检索文本。知识图谱收录 271 个概念和 205 条语义关系。另有 780 条关系记录概念所属讲次。
+
+**一次问两讲的内容，怎样找齐两处依据？** 在 70 道已标明子问边界的双问中，两种方法都执行两次编码，最多返回四页。整题交换顺序检索找齐了 15 题，分别检索再交替合并找齐了 32 题。这里统计的是两张指定页都被检出的题数。另有 26 对可评分回答，同时满足得分点齐全和指定页引齐的题数从 2 增至 6，证据仍不足以确认稳定改善。
+
+<details>
+<summary>查看实验依据、测试范围与版本记录</summary>
+
+| 记录 | 可以核对什么 |
+|---|---|
+| [检索排名](research/course_retrieval_robustness/rankings.json) | 检查每题两张指定页是否都出现在前四页中。分别检索改善 18 题，退步 1 题。 |
+| [回答评价记录入口](research/bc_round/reader-pointer.json) | 定位另一组回答实验。26 个有效配对的事后双侧检验 p = 0.219。 |
+| [离线检查](data/acceptance/full-course-graph/live-verification.json) | 35 项接口与文件检查的结果。该轮关闭了生成模型。 |
+| [应用问答](data/acceptance/full-course-graph/course-e2e.json) | 5 道题共返回 11 条可访问引用，另 1 道指定页越界的问题触发拒答。 |
+| [图谱关系抽查](data/acceptance/full-course-graph/semantic-review.json) | 24 条关系中，20 条有直接依据，1 条需限定架构，3 条只见目录层级。内容复核由 AI 辅助完成，未进行独立人工盲评。 |
+
+[实验与工程版本 4bf00c5](https://github.com/mjqacxk/NLP-Course-Design/tree/4bf00c5ff15e82b43d5d5ae212711416cf549d76)保留了上述测试记录。[开发历程](docs/DEVELOPMENT_HISTORY.md)和[文件索引](docs/FILE_UPDATES.csv)可用于追踪历史变化。索引中的日期是 Git 提交日期。查看单个文件的完整变更可运行 `git log --follow --oneline -- README.md`，将文件名换成目标路径即可。
+
+</details>
