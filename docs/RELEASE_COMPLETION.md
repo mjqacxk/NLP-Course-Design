@@ -65,7 +65,7 @@ npm --prefix frontend run test:bundle
 
 证据目录：`research/release_review/`。其中 `active.json` 指向当前发布文件，版本目录保存原始输入、58 批审核回执、逐页源文件检查和发布校验结果。B+C 校验确认 322 个受保护历史文件保持不变，120 份审核、108 份跨章节答案及 160 份补充消融答案可追溯。
 
-完整研究报告见 [B+C 课程报告](BC_INTEGRATED_REPORT.md)，提交与讲解流程见 [B+C 交付指南](BC_DELIVERY_GUIDE.md)。[开发历程](DEVELOPMENT_HISTORY.md) 保存历史阶段状态。
+项目总览与复现入口见 [README](../README.md)，运行与讲解流程见 [B+C 交付指南](BC_DELIVERY_GUIDE.md)。[开发历程](DEVELOPMENT_HISTORY.md) 保存历史阶段状态。
 
 
 ## 2026-11-09 严格评审后的修订

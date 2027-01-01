@@ -11,7 +11,7 @@
 锁文件的复现环境为 Python 3.13.5、Node 24.14.0 / npm 11.9.0，依赖已安装。新机器建议使用同一 Python 3.13 系列，并具备包下载网络。其他 Python 版本需要独立解析兼容依赖，不能直接称为相同环境。首次安装执行：
 
 ```powershell
-cd 'E:\project\NLP课程设计'
+cd NLP-Course-Design
 powershell -ExecutionPolicy Bypass -File scripts/setup.ps1
 powershell -ExecutionPolicy Bypass -File scripts/start.ps1
 ```

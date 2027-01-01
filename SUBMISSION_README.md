@@ -1,6 +1,6 @@
 # NLP LAB 本地运行指南
 
-[返回项目首页](README.md) · [观看《算法之美》](media/NLP-LAB.mp4) · [查看问答示例](data/acceptance/full-course-graph/course-e2e.json)
+[返回项目首页](README.md) · [下载《算法之美》MP4](https://github.com/mjqacxk/NLP-Course-Design/releases/download/v1.0/NLP-LAB.mp4) · [查看问答示例](data/acceptance/full-course-graph/course-e2e.json)
 
 本指南适用于 **Windows 上的完整课程包**。开始前确认包中有授权课件、数据库、索引、文件清单和已构建的前端。GitHub 的源码 ZIP 不包含全部资源。只看视频或阅读实验记录可跳过安装。
 
