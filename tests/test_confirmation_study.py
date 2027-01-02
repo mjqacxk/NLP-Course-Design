@@ -126,6 +126,10 @@ async def test_connection_failure_preserves_unknown_reservations_and_stops(tmp_p
     assert client.stats()['input_tokens_charged'] == 8192 and client.stats()['states'] == {'failed': 1}
 
 
+@pytest.mark.skipif(
+    not (ROOT / 'data/reproduction_local/secondary_benchmark/2wiki-resources/2wikimultihop_evaluate_v1.1.py').exists(),
+    reason='Requires optional local 2WikiMultihopQA official scorer',
+)
 def test_external_scoring_uses_aliases_and_does_not_invent_triple_joint_score():
     evidence = fixture_payload()['evidence']
     reference = {'reference_answer': 'The Example Republic', 'answer_id': 'Qfixture',

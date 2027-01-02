@@ -8,6 +8,9 @@ import pytest
 from research.two_wiki_metrics import load_aliases, official_functions, score
 from research.public_benchmark import ROOT
 
+_TWO_WIKI_SCORER = ROOT / 'data/reproduction_local/secondary_benchmark/2wiki-resources/2wikimultihop_evaluate_v1.1.py'
+_NEEDS_TWO_WIKI = pytest.mark.skipif(not _TWO_WIKI_SCORER.exists(), reason='Requires optional local 2WikiMultihopQA official scorer')
+
 
 def reference():
     return {'_id': 'fixture-q', 'answer': '[FIXTURE] country name', 'answer_id': 'Qfixture',
@@ -16,6 +19,7 @@ def reference():
             'evidences_id': [['Qperson', 'country', 'Qfixture']]}
 
 
+@_NEEDS_TWO_WIKI
 def test_alias_answer_is_scored_by_official_functions_and_absent_triples_are_not_fake_joint():
     alias = {'Qfixture': {'aliases': ['Fixture alias'], 'demonyms': []}}
     result = score('Fixture alias', [['Fixture paragraph', 0]], reference(), alias)
@@ -30,6 +34,7 @@ def test_alias_jsonl_matches_official_last_record_wins_semantics():
     assert aliases['Qfixture'] == {'aliases': ['[FIXTURE] final'], 'demonyms': ['[FIXTURE] final demonym']}
 
 
+@_NEEDS_TWO_WIKI
 def test_joint_requires_all_three_components_and_preserves_reference_labels():
     labels = reference()
     before = copy.deepcopy(labels)
@@ -40,6 +45,7 @@ def test_joint_requires_all_three_components_and_preserves_reference_labels():
     assert labels == before
 
 
+@_NEEDS_TWO_WIKI
 def test_adapter_matches_unchanged_full_official_program_on_explicit_synthetic_inputs(tmp_path):
     path = ROOT / 'data/reproduction_local/secondary_benchmark/2wiki-resources/2wikimultihop_evaluate_v1.1.py'
     # Compile only its original function definitions, including eval; imports,
